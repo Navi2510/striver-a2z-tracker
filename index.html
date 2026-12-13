@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('a2z-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -77,6 +78,8 @@ header p{margin:4px 0 0;color:var(--muted)}
 .auth input{flex:1;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
 .auth button{padding:6px 12px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .auth button:disabled{opacity:.6;cursor:default}
+.auth button.gh{background:#24292f;border-color:#24292f;display:inline-flex;align-items:center;gap:6px}
+.auth .or{font-size:12px}
 .empty{padding:24px;text-align:center;color:var(--muted)}
 @media (max-width:480px){.colhd{grid-template-columns:22px 1fr 54px 34px 32px 32px;padding:6px 10px;font-size:10px}.q{grid-template-columns:22px 1fr 54px 34px 32px 32px;padding:7px 10px}.minibar{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -84,18 +87,19 @@ header p{margin:4px 0 0;color:var(--muted)}
 <div class="wrap">
 <header>
   <h1>Striver's A2Z DSA Sheet</h1>
-  <p>18 steps · 61 sub-topics · 453 questions · tick karo ya ★ lagao, sab apne aap save hota hai</p>
+  <p>18 steps · 61 sub-topics · 453 questions · tick or ★ to mark, everything saves automatically</p>
 </header>
 <div class="sum">
-  <div class="sumrow"><span class="big"><span id="doneN">0</span> <small>/ 453 done</small></span><span class="pct" id="pct">0%</span><span class="revchip" id="revN">★ 0 questions revision me</span><span class="sync" id="sync">Loading…</span></div>
+  <div class="sumrow"><span class="big"><span id="doneN">0</span> <small>/ 453 done</small></span><span class="pct" id="pct">0%</span><span class="revchip" id="revN">★ 0 questions to revise</span><span class="sync" id="sync">Loading…</span></div>
   <div class="auth" id="auth" hidden></div>
   <div class="bar"><i id="barI"></i></div>
   <div class="tools">
-    <input id="q" type="search" placeholder="Question search karo…" aria-label="Search questions">
-    <button id="pend" aria-pressed="false">Sirf pending</button>
-    <button id="revf" aria-pressed="false">★ Sirf revision</button>
-    <button id="exp">Sab kholo</button>
-    <button id="col">Sab band karo</button>
+    <input id="q" type="search" placeholder="Search questions…" aria-label="Search questions">
+    <button id="pend" aria-pressed="false">Pending only</button>
+    <button id="revf" aria-pressed="false">★ Revision only</button>
+    <button id="exp">Expand all</button>
+    <button id="col">Collapse all</button>
+    <button id="theme" type="button" aria-label="Toggle dark or light theme">🌙 Dark</button>
   </div>
 </div>
 <main id="list"></main>
@@ -131,53 +135,54 @@ function render(){
     if(!inner&&(ql||onlyPending||onlyRev))return;
     const rc=all.filter(q=>rev.has(q[3])).length;
     const open=ql||openSteps.has(si);
-    html+=`<section class="step${open?'':' closed'}"><button class="stephd" data-step="${si}" aria-expanded="${!!open}"><span class="chev">▾</span><span class="t">${esc(s.title)}</span><span class="minibar"><i style="width:${all.length?dn/all.length*100:0}%"></i></span><span class="c">${rc?'★'+rc+' · ':''}${dn}/${all.length}</span></button><div class="body"><div class="colhd"><span>#</span><span>Problem</span><span>Link</span><span>Video</span><span>Done</span><span>Rev</span></div>${inner||'<div class="empty">Sab ho gaya 🔥</div>'}</div></section>`;
+    html+=`<section class="step${open?'':' closed'}"><button class="stephd" data-step="${si}" aria-expanded="${!!open}"><span class="chev">▾</span><span class="t">${esc(s.title)}</span><span class="minibar"><i style="width:${all.length?dn/all.length*100:0}%"></i></span><span class="c">${rc?'★'+rc+' · ':''}${dn}/${all.length}</span></button><div class="body"><div class="colhd"><span>#</span><span>Problem</span><span>Link</span><span>Video</span><span>Done</span><span>Rev</span></div>${inner||'<div class="empty">All done 🔥</div>'}</div></section>`;
   });
-  $('list').innerHTML=html||'<div class="empty">Kuch nahi mila.</div>';
-  const n=done.size;$('doneN').textContent=n;$('pct').textContent=Math.round(n/453*100)+'%';$('barI').style.width=(n/453*100)+'%';$('revN').textContent='★ '+rev.size+(rev.size===1?' question':' questions')+' revision me';
+  $('list').innerHTML=html||'<div class="empty">Nothing found.</div>';
+  const n=done.size;$('doneN').textContent=n;$('pct').textContent=Math.round(n/453*100)+'%';$('barI').style.width=(n/453*100)+'%';$('revN').textContent='★ '+rev.size+(rev.size===1?' question':' questions')+' to revise';
 }
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify([...done]));localStorage.setItem('a2z-rev-v1',JSON.stringify([...rev]))}catch(e){}}
-// ================= Supabase config: apna project URL aur key yaha daalo =================
-// Supabase dashboard -> Project Settings -> API (ya "Connect" button) se milega
+// ================= Supabase config: your project URL and key =================
+// Found in Supabase dashboard -> Project Settings -> API (or the "Connect" button)
 const SUPABASE_URL='https://cemvrkfimvhbossgrtzo.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_Z86geFa2c6RO06YMR3U-XQ_WunYENVR';
 // ==========================================================================================
 let sb=null,user=null,timer=null,writing=false,dirty=false;const readOnly=false;
 function setSync(t){$('sync').textContent=t}
-// tick/star ke baad: pehle local me save, phir 600ms baad cloud me (fast clicks ek hi save me jaate hain)
+// after a tick/star: save locally first, then to the cloud after 600ms (rapid clicks become one save)
 function changed(){saveLocal();render();if(user){setSync('Saving…');clearTimeout(timer);timer=setTimeout(flush,600)}}
 async function flush(){
   timer=null;if(!sb||!user)return;if(writing){dirty=true;return}
   writing=true;setSync('Saving…');
   const {error}=await sb.from('progress').upsert({user_id:user.id,done:[...done],revision:[...rev],updated_at:new Date().toISOString()});
-  setSync(error?'Save nahi hua, net check karke dobara tick karo':'✓ Saved · har device pe same');
+  setSync(error?'Save failed, check your connection and tick again':'✓ Saved · synced across devices');
   writing=false;if(dirty){dirty=false;flush()}
 }
-// cloud se latest progress laao (login pe, aur jab tab dobara open ho)
+// pull the latest progress from the cloud (on login, and when the tab is reopened)
 async function pull(){
   if(!sb||!user||writing||timer)return;
   setSync('Syncing…');
   const {data,error}=await sb.from('progress').select('done,revision').eq('user_id',user.id).maybeSingle();
-  if(error){setSync('Sync nahi hua, is browser me save ho raha hai');return}
-  if(data){done=new Set(data.done||[]);rev=new Set(data.revision||[]);saveLocal();render();setSync('✓ Synced · har device pe same')}
-  else await flush(); // pehli baar login: is browser ki purani progress cloud me daal do
+  if(error){setSync('Sync failed, saving in this browser');return}
+  if(data){done=new Set(data.done||[]);rev=new Set(data.revision||[]);saveLocal();render();setSync('✓ Synced across devices')}
+  else await flush(); // first login: push this browser's existing progress to the cloud
 }
 function renderAuth(msg){
   const a=$('auth');
   if(!sb){a.hidden=true;return}
   a.hidden=false;
   if(user){a.innerHTML=`<span>☁️ ${esc(user.email||'Logged in')}</span><button id="logout" type="button">Logout</button>`;return}
-  a.innerHTML=`<form id="loginf"><input id="email" type="email" required placeholder="Email daalo, login link aayega" aria-label="Email"><button type="submit">Login link bhejo</button></form><span id="authmsg">${esc(msg||'Login karo taaki progress har device pe sync ho')}</span>`;
+  a.innerHTML=`<form id="loginf"><input id="email" type="email" required placeholder="Enter your email for a login link" aria-label="Email"><button type="submit">Send login link</button></form><span class="or">or</span><button id="ghlogin" class="gh" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Sign in with GitHub</button><span id="authmsg">${esc(msg||'Sign in to sync your progress across devices')}</span>`;
 }
 $('auth').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('email').value.trim();if(!email)return;
-  const btn=e.target.querySelector('button');btn.disabled=true;$('authmsg').textContent='Bhej rahe hain…';
+  const btn=e.target.querySelector('button');btn.disabled=true;$('authmsg').textContent='Sending…';
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  btn.disabled=false;$('authmsg').textContent=error?('Error: '+error.message):'📩 Mail check karo, link pe click karte hi login ho jaoge';
+  btn.disabled=false;$('authmsg').textContent=error?('Error: '+error.message):'📩 Check your email and click the link to sign in';
 });
 $('auth').addEventListener('click',async e=>{
+  if(e.target.closest('#ghlogin')){const {error}=await sb.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.origin+location.pathname}});if(error)$('authmsg').textContent='Error: '+error.message;return}
   if(e.target.id!=='logout')return;
-  await sb.auth.signOut();setSync('Logged out · is browser me save ho raha hai');
+  await sb.auth.signOut();setSync('Logged out · saving in this browser');
 });
 $('list').addEventListener('change',e=>{
   const id=e.target.dataset.id;if(!id)return;
@@ -196,18 +201,24 @@ $('pend').addEventListener('click',e=>{onlyPending=!onlyPending;e.target.setAttr
 $('revf').addEventListener('click',e=>{onlyRev=!onlyRev;e.target.setAttribute('aria-pressed',onlyRev);render()});
 $('exp').addEventListener('click',()=>{openSteps=new Set(DATA.map((_,i)=>i));render()});
 $('col').addEventListener('click',()=>{openSteps=new Set();render()});
+// theme: dark/light toggle, choice is remembered
+const root=document.documentElement;
+const curTheme=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const themeBtn=()=>{$('theme').textContent=curTheme()==='dark'?'☀️ Light':'🌙 Dark'};
+themeBtn();
+$('theme').addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('a2z-theme',n)}catch(e){}themeBtn()});
 render();
 if(window.supabase&&!SUPABASE_ANON_KEY.includes('YOUR-')){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   sb.auth.onAuthStateChange((event,session)=>{
     const was=user&&user.id;user=session?session.user:null;renderAuth();
-    // callback ke andar seedha await nahi karte (supabase docs), isliye setTimeout
+    // don't await inside this callback (per Supabase docs), hence setTimeout
     if(user&&user.id!==was)setTimeout(pull,0);
-    if(!user)setSync('Is browser me save ho raha hai');
+    if(!user)setSync('Saving in this browser');
   });
-  // dusre device pe tick kiya? tab pe wapas aate hi latest le aao
+  // ticked on another device? fetch the latest when the tab becomes visible again
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
-}else{renderAuth();setSync('Is browser me save ho raha hai')}
+}else{renderAuth();setSync('Saving in this browser')}
 </script>
 
 </body>
