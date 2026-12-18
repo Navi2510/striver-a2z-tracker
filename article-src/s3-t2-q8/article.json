@@ -1,0 +1,168 @@
+{
+ "title": "Next Permutation",
+ "links": [
+  {
+   "name": "LeetCode 31",
+   "url": "https://leetcode.com/problems/next-permutation/"
+  }
+ ],
+ "problem": {
+  "en": "Rearrange `nums` **in place** into the next lexicographically greater permutation. If it's already the largest (descending), rearrange it into the smallest (ascending).",
+  "hi": "`nums` ko **in place** agli lexicographically badi permutation me badlo. Agar ye sabse badi hai (descending), to sabse chhoti (ascending) bana do."
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 2, 3]",
+   "output": "[1, 3, 2]"
+  },
+  {
+   "input": "nums = [3, 2, 1]",
+   "output": "[1, 2, 3]",
+   "explain": {
+    "en": "Last permutation wraps around.",
+    "hi": "Last permutation wapas pehli pe."
+   }
+  },
+  {
+   "input": "nums = [2, 1, 5, 4, 3, 0, 0]",
+   "output": "[2, 3, 0, 0, 1, 4, 5]"
+  }
+ ],
+ "understand": {
+  "en": "List all permutations of [1, 2, 3] in dictionary order: 123, 132, 213, 231, 312, 321. \"Next\" = the one right after the current. To make the **smallest possible increase**, change the number as far to the **right** as possible.\n\nIntuition example: `[2, 1, 5, 4, 3, 0, 0]` → **[2, 3, 0, 0, 1, 4, 5]**.",
+  "hi": "[1, 2, 3] ki saari permutations dictionary order me: 123, 132, 213, 231, 312, 321. \"Next\" = current ke turant baad wali. **Sabse chhota badhaav** karne ke liye number ko jitna ho sake **right** me badlo.\n\nIntuition example: `[2, 1, 5, 4, 3, 0, 0]` → **[2, 3, 0, 0, 1, 4, 5]**."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Generate all permutations",
+    "hi": "Brute Force — Saari permutations banao"
+   },
+   "short": {
+    "en": "All perms",
+    "hi": "All perms"
+   },
+   "intuition": {
+    "en": "Generate every permutation (recursion), keep them sorted and unique, find the current one and return the next (or the first if current is last). For n elements that's n! permutations — fine for 3, hopeless for 10+.",
+    "hi": "Har permutation banao (recursion), sorted aur unique rakho, current dhoondo aur uske baad wali return karo (current last ho to pehli). n elements ke n! permutations — 3 ke liye theek, 10+ ke liye bekaar."
+   },
+   "algo": {
+    "en": [
+     "Generate all permutations into a sorted set.",
+     "Find the first permutation greater than `nums`.",
+     "If none, use the smallest one."
+    ],
+    "hi": [
+     "Saari permutations sorted set me.",
+     "`nums` se badi pehli permutation dhoondo.",
+     "Na mile to sabse chhoti."
+    ]
+   },
+   "oneLiner": {
+    "en": "List them all, take the next.",
+    "hi": "Sab banao, agli lo."
+   },
+   "pseudo": "function nextPermutation(nums):\n    all = sorted set of every permutation of nums\n    next = first permutation in all greater than nums\n    if none: next = smallest permutation in all\n    copy next into nums",
+   "tc": {
+    "v": "O(N! × N)",
+    "why": {
+     "en": "Every permutation is built and compared.",
+     "hi": "Har permutation banti aur compare hoti hai."
+    }
+   },
+   "sc": {
+    "v": "O(N! × N)",
+    "why": {
+     "en": "Stores all permutations.",
+     "hi": "Saari permutations store."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Break point, swap, reverse",
+    "hi": "Optimal — Break point, swap, reverse"
+   },
+   "short": {
+    "en": "3 steps",
+    "hi": "3 steps"
+   },
+   "intuition": {
+    "en": "Three steps on `[2, 1, 5, 4, 3, 0, 0]`:\n\n1. **Find the break point** — from the right, the first index `ind` with `nums[ind] < nums[ind + 1]`. The suffix after it is descending (already its largest arrangement), so we must change `nums[ind]`. Here `ind = 1` (value 1, since 1 < 5).\n2. **Swap with the next-bigger** — from the right, the first element greater than `nums[ind]`: that's 3. Swap → `[2, 3, 5, 4, 1, 0, 0]`.\n3. **Reverse the suffix** after `ind` — it's still descending; reversing makes it the smallest → `[2, 3, 0, 0, 1, 4, 5]`.\n\nIf there's no break point (fully descending), just reverse the whole array.",
+    "hi": "`[2, 1, 5, 4, 3, 0, 0]` pe teen steps:\n\n1. **Break point dhoondo** — right se, pehla index `ind` jahan `nums[ind] < nums[ind + 1]`. Uske baad ka suffix descending hai (apni sabse badi arrangement), to `nums[ind]` badalna padega. Yahan `ind = 1` (value 1, kyunki 1 < 5).\n2. **Usse thoda bade se swap** — right se, pehla element jo `nums[ind]` se bada ho: 3. Swap → `[2, 3, 5, 4, 1, 0, 0]`.\n3. **Suffix reverse karo** `ind` ke baad — wo ab bhi descending hai; reverse karne se sabse chhota → `[2, 3, 0, 0, 1, 4, 5]`.\n\nBreak point na mile (poora descending) to bas poora array reverse."
+   },
+   "algo": {
+    "en": [
+     "Find `ind` = largest i with `nums[i] < nums[i+1]`.",
+     "If none: reverse all, return.",
+     "From the right, find the first `nums[j] > nums[ind]`; swap.",
+     "Reverse `nums[ind+1 .. n−1]`."
+    ],
+    "hi": [
+     "`ind` = sabse bada i jahan `nums[i] < nums[i+1]`.",
+     "Na mile: sab reverse, return.",
+     "Right se pehla `nums[j] > nums[ind]`; swap.",
+     "`nums[ind+1 .. n−1]` reverse."
+    ]
+   },
+   "oneLiner": {
+    "en": "Dip from the right, swap with the next bigger, reverse the tail.",
+    "hi": "Right se dip dhoondo, thode bade se swap, tail ulti."
+   },
+   "pseudo": "function nextPermutation(nums):\n    ind = -1\n    for i = n - 2 down to 0:\n        if nums[i] < nums[i + 1]: ind = i; break\n    if ind == -1: reverse(nums, 0, n - 1); return\n    for j = n - 1 down to ind + 1:\n        if nums[j] > nums[ind]: swap(nums[j], nums[ind]); break\n    reverse(nums, ind + 1, n - 1)",
+   "tc": {
+    "v": "O(3N)",
+    "why": {
+     "en": "Three linear scans at most.",
+     "hi": "Max teen linear scans."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "In place.",
+     "hi": "In place."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Sorting the suffix instead of reversing",
+    "hi": "Suffix reverse ki jagah sort"
+   },
+   "f": {
+    "en": "Works but O(N log N); the suffix is already descending, so reverse is enough.",
+    "hi": "Chalta hai par O(N log N); suffix pehle se descending hai, reverse kaafi."
+   }
+  },
+  {
+   "m": {
+    "en": "Using `<=` when finding the break point",
+    "hi": "Break point me `<=`"
+   },
+   "f": {
+    "en": "With duplicates like [1, 1], you'd pick a wrong index. Use strict `<`.",
+    "hi": "[1, 1] jaise duplicates me galat index milega. Strict `<` lo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Break point = first dip from the right.",
+   "Swap with the smallest bigger element on its right, then reverse the tail.",
+   "C++ has `std::next_permutation` — know how to write it yourself."
+  ],
+  "hi": [
+   "Break point = right se pehla dip.",
+   "Uske right me sabse chhote bade se swap, phir tail reverse.",
+   "C++ me `std::next_permutation` hai — khud likhna aana chahiye."
+  ]
+ }
+}

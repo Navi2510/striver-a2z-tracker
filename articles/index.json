@@ -51,7 +51,21 @@
   "s3-t1-q11",
   "s3-t1-q12",
   "s3-t1-q13",
-  "s3-t1-q14"
+  "s3-t1-q14",
+  "s3-t2-q1",
+  "s3-t2-q2",
+  "s3-t2-q3",
+  "s3-t2-q4",
+  "s3-t2-q5",
+  "s3-t2-q6",
+  "s3-t2-q7",
+  "s3-t2-q8",
+  "s3-t2-q9",
+  "s3-t2-q10",
+  "s3-t2-q11",
+  "s3-t2-q12",
+  "s3-t2-q13",
+  "s3-t2-q14"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -105,6 +119,20 @@
   "s3-t1-q11": "Maximum Consecutive Ones",
   "s3-t1-q12": "Find the Number that Appears Once (others appear twice)",
   "s3-t1-q13": "Longest Subarray with Sum K (Positives)",
-  "s3-t1-q14": "Longest Subarray with Sum K (Positives and Negatives)"
+  "s3-t1-q14": "Longest Subarray with Sum K (Positives and Negatives)",
+  "s3-t2-q1": "Two Sum",
+  "s3-t2-q2": "Sort an Array of 0s, 1s and 2s",
+  "s3-t2-q3": "Majority Element (> n/2 times)",
+  "s3-t2-q4": "Kadane's Algorithm — Maximum Subarray Sum",
+  "s3-t2-q5": "Print the Subarray with Maximum Sum",
+  "s3-t2-q6": "Stock Buy and Sell (one transaction)",
+  "s3-t2-q7": "Rearrange Array Elements by Sign",
+  "s3-t2-q8": "Next Permutation",
+  "s3-t2-q9": "Leaders in an Array",
+  "s3-t2-q10": "Longest Consecutive Sequence",
+  "s3-t2-q11": "Set Matrix Zeroes",
+  "s3-t2-q12": "Rotate Matrix by 90 Degrees",
+  "s3-t2-q13": "Spiral Traversal of a Matrix",
+  "s3-t2-q14": "Count Subarrays with Given Sum"
  }
 }

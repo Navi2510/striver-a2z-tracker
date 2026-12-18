@@ -1,0 +1,164 @@
+{
+ "title": "Stock Buy and Sell (one transaction)",
+ "links": [
+  {
+   "name": "LeetCode 121",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+  }
+ ],
+ "problem": {
+  "en": "`prices[i]` is the price on day i. Buy on one day and sell on a **later** day to maximise profit. Return the max profit, or 0 if no profit is possible.",
+  "hi": "`prices[i]` din i ka price hai. Ek din kharido aur **baad ke** kisi din becho, profit max karo. Max profit return karo, ya 0 agar profit possible nahi."
+ },
+ "examples": [
+  {
+   "input": "prices = [7, 1, 5, 3, 6, 4]",
+   "output": "5",
+   "explain": {
+    "en": "Buy at 1 (day 1), sell at 6 (day 4).",
+    "hi": "1 pe kharido (din 1), 6 pe becho (din 4)."
+   }
+  },
+  {
+   "input": "prices = [7, 6, 4, 3, 1]",
+   "output": "0",
+   "explain": {
+    "en": "Prices only fall.",
+    "hi": "Price sirf girta hai."
+   }
+  }
+ ],
+ "understand": {
+  "en": "If we sell on day i, the best buy price is the **minimum of all earlier days**. So the answer is the best `prices[i] − (min before i)`.\n\nIntuition example for both approaches: `prices = [7, 1, 5, 3, 6, 4]` → **5**.",
+  "hi": "Din i pe beche to sabse accha buy price **pichle saare dino ka minimum** hai. To answer = sabse accha `prices[i] − (i se pehle ka min)`.\n\nDono approaches ke liye intuition example: `prices = [7, 1, 5, 3, 6, 4]` → **5**."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Try every buy/sell pair",
+    "hi": "Brute Force — Har buy/sell pair"
+   },
+   "short": {
+    "en": "All pairs",
+    "hi": "All pairs"
+   },
+   "intuition": {
+    "en": "For each buy day i and each later sell day j, profit = prices[j] − prices[i]. Max over all pairs: 6 − 1 = 5.",
+    "hi": "Har buy din i aur baad ke har sell din j ke liye profit = prices[j] − prices[i]. Sab pairs ka max: 6 − 1 = 5."
+   },
+   "algo": {
+    "en": [
+     "For `i < j`: `best = max(best, prices[j] − prices[i])`.",
+     "Return `best` (starts at 0)."
+    ],
+    "hi": [
+     "`i < j`: `best = max(best, prices[j] − prices[i])`.",
+     "`best` return (0 se start)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Every buy day with every later sell day.",
+    "hi": "Har buy din ke saath baad ka har sell din."
+   },
+   "pseudo": "function maxProfit(prices):\n    best = 0\n    for i = 0 to n - 1:\n        for j = i + 1 to n - 1:\n            best = max(best, prices[j] - prices[i])\n    return best",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "All pairs.",
+     "hi": "Saare pairs."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One variable.",
+     "hi": "Ek variable."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Track the minimum so far",
+    "hi": "Optimal — Ab tak ka minimum track karo"
+   },
+   "short": {
+    "en": "Min so far",
+    "hi": "Min so far"
+   },
+   "intuition": {
+    "en": "Walk the days keeping `mini` = cheapest price seen so far. On each day, selling today gives `prices[i] − mini`; keep the best. Then update `mini`.\n\n7: mini 7. 1: profit −6 → 0, mini 1. 5: 4. 3: 2. 6: **5**. 4: 3. Answer 5.",
+    "hi": "Dino pe chalo, `mini` = ab tak ka sabse sasta price. Har din aaj bechne ka profit `prices[i] − mini`; best rakho. Phir `mini` update.\n\n7: mini 7. 1: profit −6 → 0, mini 1. 5: 4. 3: 2. 6: **5**. 4: 3. Answer 5."
+   },
+   "algo": {
+    "en": [
+     "`mini = prices[0]`, `best = 0`.",
+     "For each later day: `best = max(best, prices[i] − mini)`, then `mini = min(mini, prices[i])`.",
+     "Return `best`."
+    ],
+    "hi": [
+     "`mini = prices[0]`, `best = 0`.",
+     "Baad ke har din: `best = max(best, prices[i] − mini)`, phir `mini = min(mini, prices[i])`.",
+     "`best` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sell today against the cheapest day so far.",
+    "hi": "Aaj becho, ab tak ke sabse saste din ke against."
+   },
+   "pseudo": "function maxProfit(prices):\n    mini = prices[0], best = 0\n    for i = 1 to n - 1:\n        best = max(best, prices[i] - mini)\n        mini = min(mini, prices[i])\n    return best",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two variables.",
+     "hi": "Do variables."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using the global min and global max",
+    "hi": "Global min aur global max lena"
+   },
+   "f": {
+    "en": "The max may come before the min (you can't sell before buying).",
+    "hi": "Max, min se pehle aa sakta hai (khareedne se pehle bech nahi sakte)."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning a negative profit",
+    "hi": "Negative profit return"
+   },
+   "f": {
+    "en": "If prices only fall, the answer is 0 (don't trade).",
+    "hi": "Price sirf gire to answer 0 (trade mat karo)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Best sell today = today − min of the past.",
+   "This \"min so far\" is a mini-DP — the base of all stock problems.",
+   "O(N), O(1)."
+  ],
+  "hi": [
+   "Aaj ka best sell = aaj − past ka min.",
+   "\"Min so far\" ek chhota DP hai — saare stock problems ka base.",
+   "O(N), O(1)."
+  ]
+ }
+}

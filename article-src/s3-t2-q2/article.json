@@ -1,0 +1,203 @@
+{
+ "title": "Sort an Array of 0s, 1s and 2s",
+ "links": [
+  {
+   "name": "LeetCode 75",
+   "url": "https://leetcode.com/problems/sort-colors/"
+  }
+ ],
+ "problem": {
+  "en": "Given `nums` containing only 0, 1 and 2, sort it **in place** (without the library sort for the optimal solution).",
+  "hi": "`nums` me sirf 0, 1 aur 2 hain; use **in place** sort karo (optimal me library sort nahi)."
+ },
+ "examples": [
+  {
+   "input": "nums = [2, 0, 2, 1, 1, 0]",
+   "output": "[0, 0, 1, 1, 2, 2]"
+  },
+  {
+   "input": "nums = [2, 0, 1]",
+   "output": "[0, 1, 2]"
+  }
+ ],
+ "understand": {
+  "en": "Only three distinct values exist — that's the key. Generic sorting ignores it; counting and the Dutch National Flag algorithm exploit it.\n\nIntuition example for all approaches: `nums = [0, 1, 2, 0, 1, 2, 1, 2, 0, 0, 0, 1]`… we'll dry-run the shorter `[2, 0, 2, 1, 1, 0]`.",
+  "hi": "Sirf teen distinct values — yahi key hai. Normal sorting isko ignore karta hai; counting aur Dutch National Flag iska fayda uthate hain.\n\nSab approaches ke liye dry run `[2, 0, 2, 1, 1, 0]` pe."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Just sort",
+    "hi": "Brute Force — Bas sort karo"
+   },
+   "short": {
+    "en": "Sort",
+    "hi": "Sort"
+   },
+   "intuition": {
+    "en": "Any O(N log N) sort (merge sort / library sort) gives `[0, 0, 1, 1, 2, 2]`. Correct but ignores that there are only 3 values.",
+    "hi": "Koi bhi O(N log N) sort `[0, 0, 1, 1, 2, 2]` de dega. Sahi hai par 3 values wala fact ignore."
+   },
+   "algo": {
+    "en": [
+     "Sort the array."
+    ],
+    "hi": [
+     "Array sort karo."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort it.",
+    "hi": "Sort karo."
+   },
+   "pseudo": "function sortColors(nums):\n    sort(nums)",
+   "tc": {
+    "v": "O(N log N)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(1) / O(N)",
+    "why": {
+     "en": "Depends on the sort used.",
+     "hi": "Sort pe depend."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — Count 0s, 1s, 2s and overwrite",
+    "hi": "Better — 0, 1, 2 gino aur overwrite"
+   },
+   "short": {
+    "en": "Counting",
+    "hi": "Counting"
+   },
+   "intuition": {
+    "en": "Count: two 0s, two 1s, two 2s. Then write 0, 0, 1, 1, 2, 2. Two passes, no comparisons.",
+    "hi": "Gino: do 0, do 1, do 2. Phir likho 0, 0, 1, 1, 2, 2. Do pass, koi comparison nahi."
+   },
+   "algo": {
+    "en": [
+     "Count `c0`, `c1`, `c2`.",
+     "Overwrite: c0 zeros, then c1 ones, then c2 twos."
+    ],
+    "hi": [
+     "`c0`, `c1`, `c2` gino.",
+     "Overwrite: c0 zeros, phir c1 ones, phir c2 twos."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count each value, then rewrite in order.",
+    "hi": "Har value gino, phir order me likho."
+   },
+   "pseudo": "function sortColors(nums):\n    count c0, c1, c2\n    write c0 zeros, then c1 ones, then c2 twos",
+   "tc": {
+    "v": "O(2N)",
+    "why": {
+     "en": "Count pass + write pass.",
+     "hi": "Count pass + write pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Three counters.",
+     "hi": "Teen counters."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Dutch National Flag (low, mid, high)",
+    "hi": "Optimal — Dutch National Flag (low, mid, high)"
+   },
+   "short": {
+    "en": "DNF",
+    "hi": "DNF"
+   },
+   "intuition": {
+    "en": "Keep three pointers that split the array into four zones:\n\n- `[0 .. low−1]` = all 0s\n- `[low .. mid−1]` = all 1s\n- `[mid .. high]` = **unknown**\n- `[high+1 .. n−1]` = all 2s\n\nLook at `nums[mid]`: **0** → swap into the 0-zone (with `low`), `low++`, `mid++`. **1** → already right, `mid++`. **2** → swap into the 2-zone (with `high`), `high--`, but **don't move `mid`** — the value that came from `high` hasn't been checked yet. Stop when the unknown zone is empty (`mid > high`). One pass.",
+    "hi": "Teen pointers array ko chaar zones me baant'te hain:\n\n- `[0 .. low−1]` = sab 0\n- `[low .. mid−1]` = sab 1\n- `[mid .. high]` = **unknown**\n- `[high+1 .. n−1]` = sab 2\n\n`nums[mid]` dekho: **0** → 0-zone me swap (`low` ke saath), `low++`, `mid++`. **1** → sahi jagah, `mid++`. **2** → 2-zone me swap (`high` ke saath), `high--`, par **`mid` mat badhao** — `high` se aaya value abhi check nahi hua. Unknown zone khali (`mid > high`) to ruko. Ek pass."
+   },
+   "algo": {
+    "en": [
+     "`low = mid = 0`, `high = n − 1`.",
+     "While `mid <= high`:",
+     "0 → swap(low, mid), low++, mid++.",
+     "1 → mid++.",
+     "2 → swap(mid, high), high--."
+    ],
+    "hi": [
+     "`low = mid = 0`, `high = n − 1`.",
+     "Jab tak `mid <= high`:",
+     "0 → swap(low, mid), low++, mid++.",
+     "1 → mid++.",
+     "2 → swap(mid, high), high--."
+    ]
+   },
+   "oneLiner": {
+    "en": "0 → left zone, 1 → stay, 2 → right zone; shrink the unknown middle.",
+    "hi": "0 → left zone, 1 → wahin, 2 → right zone; beech ka unknown chhota karo."
+   },
+   "pseudo": "function sortColors(nums):\n    low = 0, mid = 0, high = n - 1\n    while mid <= high:\n        if nums[mid] == 0:\n            swap(nums[low], nums[mid]); low++; mid++\n        else if nums[mid] == 1:\n            mid++\n        else:\n            swap(nums[mid], nums[high]); high--",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Each step shrinks the unknown zone by one.",
+     "hi": "Har step unknown zone ek se chhota."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Three pointers.",
+     "hi": "Teen pointers."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "`mid++` after swapping a 2",
+    "hi": "2 swap ke baad `mid++`"
+   },
+   "f": {
+    "en": "The element swapped in from `high` is unchecked (it may be 0). Keep `mid`.",
+    "hi": "`high` se aaya element unchecked hai (0 ho sakta hai). `mid` wahin rakho."
+   }
+  },
+  {
+   "m": {
+    "en": "Loop condition `mid < high`",
+    "hi": "Loop condition `mid < high`"
+   },
+   "f": {
+    "en": "The last unknown element (mid == high) is skipped. Use `<=`.",
+    "hi": "Aakhri unknown (mid == high) chhoot jaata hai. `<=` lo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Few distinct values → counting or partitioning beats comparison sorting.",
+   "DNF zones: 0s | 1s | unknown | 2s.",
+   "One pass, O(1) space."
+  ],
+  "hi": [
+   "Kam distinct values → counting ya partitioning comparison sort se behtar.",
+   "DNF zones: 0s | 1s | unknown | 2s.",
+   "Ek pass, O(1) space."
+  ]
+ }
+}

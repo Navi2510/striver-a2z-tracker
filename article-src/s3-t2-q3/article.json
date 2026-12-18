@@ -1,0 +1,205 @@
+{
+ "title": "Majority Element (> n/2 times)",
+ "links": [
+  {
+   "name": "LeetCode 169",
+   "url": "https://leetcode.com/problems/majority-element/"
+  }
+ ],
+ "problem": {
+  "en": "Given an array `nums` of size n, return the element that appears **more than ⌊n/2⌋ times**. Such an element is guaranteed to exist.",
+  "hi": "Size n ka array `nums` diya hai; wo element return karo jo **⌊n/2⌋ se zyada baar** aata hai. Aisa element hamesha hai."
+ },
+ "examples": [
+  {
+   "input": "nums = [3, 2, 3]",
+   "output": "3"
+  },
+  {
+   "input": "nums = [2, 2, 1, 1, 1, 2, 2]",
+   "output": "2",
+   "explain": {
+    "en": "2 appears 4 times > 7/2.",
+    "hi": "2, 4 baar > 7/2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "More than half means the majority element **outnumbers all other elements combined**. That single fact powers Moore's voting algorithm.\n\nIntuition example for all approaches: `nums = [7, 7, 5, 7, 5, 1, 5, 7, 5, 5, 7, 7, 5, 5, 5, 5]` is long, so we use `[2, 2, 1, 1, 1, 2, 2]` → **2**.",
+  "hi": "Aadhe se zyada matlab majority element **baaki saare elements ko milake bhi hara deta hai**. Moore's voting isi ek fact pe chalta hai.\n\nSab approaches ke liye intuition example: `[2, 2, 1, 1, 1, 2, 2]` → **2**."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Count each element",
+    "hi": "Brute Force — Har element gino"
+   },
+   "short": {
+    "en": "Count each",
+    "hi": "Count each"
+   },
+   "intuition": {
+    "en": "For each element, count it across the whole array; return the first whose count > n/2. 2 → 4 times > 3 ✅.",
+    "hi": "Har element ko poore array me gino; jiska count > n/2 ho, return. 2 → 4 baar > 3 ✅."
+   },
+   "algo": {
+    "en": [
+     "For each `i`: count occurrences of `nums[i]`.",
+     "If count > n/2, return it."
+    ],
+    "hi": [
+     "Har `i`: `nums[i]` ki ginti.",
+     "Count > n/2 ho to return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count everything until something crosses n/2.",
+    "hi": "Gino jab tak koi n/2 cross na kare."
+   },
+   "pseudo": "function majority(nums):\n    for i = 0 to n - 1:\n        cnt = count of nums[i] in nums\n        if cnt > n / 2: return nums[i]",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "Nested counting.",
+     "hi": "Nested counting."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One counter.",
+     "hi": "Ek counter."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — HashMap counts",
+    "hi": "Better — HashMap counts"
+   },
+   "short": {
+    "en": "Hash map",
+    "hi": "Hash map"
+   },
+   "intuition": {
+    "en": "Count with a map in one pass and stop as soon as some count exceeds n/2. `[2, 2, 1, 1, 1, 2, 2]`: …2 reaches 4 at the last element → return 2.",
+    "hi": "Map se ek pass me gino aur jaise hi koi count n/2 se upar jaye, ruk jao. `[2, 2, 1, 1, 1, 2, 2]`: …last element pe 2 ka count 4 → 2 return."
+   },
+   "algo": {
+    "en": [
+     "For each `x`: `freq[x]++`; if `freq[x] > n/2` return x."
+    ],
+    "hi": [
+     "Har `x`: `freq[x]++`; `freq[x] > n/2` ho to x return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count with a map; return when a count passes n/2.",
+    "hi": "Map se gino; count n/2 paar ho to return."
+   },
+   "pseudo": "function majority(nums):\n    freq = {}\n    for x in nums:\n        freq[x] = freq[x] + 1\n        if freq[x] > n / 2: return x",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass (O(N log N) with an ordered map).",
+     "hi": "Ek pass (ordered map me O(N log N))."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The map.",
+     "hi": "Map."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Moore's Voting Algorithm",
+    "hi": "Optimal — Moore's Voting Algorithm"
+   },
+   "short": {
+    "en": "Moore's voting",
+    "hi": "Moore's voting"
+   },
+   "intuition": {
+    "en": "Think of an election where each vote for a candidate **cancels** one vote against it. Keep a candidate `el` and a counter `cnt`: same as `el` → `cnt++`; different → `cnt--`; when `cnt` hits 0, the next element becomes the new candidate. Since the majority has more votes than everyone else together, it can't be fully cancelled — it is the candidate at the end.\n\n`[2, 2, 1, 1, 1, 2, 2]`: el=2 cnt 1, 2 → 1 cancels → 1 → 1 cancels → 0 → el=1 cnt 1 → 2 cancels → 0 → el=2 cnt 1. Answer **2**.\n\n(If a majority is **not** guaranteed, do a second pass to verify that `el` really appears > n/2 times.)",
+    "hi": "Ek election socho jahan candidate ka har vote ek virodhi vote ko **cancel** karta hai. Candidate `el` aur counter `cnt` rakho: `el` jaisa → `cnt++`; alag → `cnt--`; `cnt` 0 ho to agla element naya candidate. Majority ke votes baaki sab milake se zyada hain, isliye wo poora cancel nahi ho sakta — end me wahi candidate hai.\n\n`[2, 2, 1, 1, 1, 2, 2]`: el=2 cnt 1, 2 → 1 cancel → 1 → 1 cancel → 0 → el=1 cnt 1 → 2 cancel → 0 → el=2 cnt 1. Answer **2**.\n\n(Agar majority ki guarantee **nahi** hai to doosre pass me check karo ki `el` sach me > n/2 baar hai.)"
+   },
+   "algo": {
+    "en": [
+     "`cnt = 0`, `el = 0`.",
+     "For each `x`: if `cnt == 0` → `el = x`, `cnt = 1`.",
+     "Else if `x == el` → `cnt++`, else `cnt--`.",
+     "Return `el` (verify with a count if not guaranteed)."
+    ],
+    "hi": [
+     "`cnt = 0`, `el = 0`.",
+     "Har `x`: `cnt == 0` → `el = x`, `cnt = 1`.",
+     "Warna `x == el` → `cnt++`, warna `cnt--`.",
+     "`el` return (guarantee na ho to count se verify)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Same → +1, different → −1, at 0 pick a new candidate.",
+    "hi": "Same → +1, alag → −1, 0 pe naya candidate."
+   },
+   "pseudo": "function majority(nums):\n    cnt = 0, el = 0\n    for x in nums:\n        if cnt == 0:\n            el = x; cnt = 1\n        else if x == el: cnt = cnt + 1\n        else: cnt = cnt - 1\n    return el",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass (+1 more if verification is needed).",
+     "hi": "Ek pass (verify chahiye to +1)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two variables.",
+     "hi": "Do variables."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Trusting Moore's result without a guarantee",
+    "hi": "Guarantee ke bina Moore ka result maan lena"
+   },
+   "f": {
+    "en": "`[1, 2, 3]` ends with el=3, but there's no majority. Verify with a second count pass.",
+    "hi": "`[1, 2, 3]` me end me el=3, par majority hai hi nahi. Doosre pass me count se verify."
+   }
+  },
+  {
+   "m": {
+    "en": "Checking `>= n/2`",
+    "hi": "`>= n/2` check karna"
+   },
+   "f": {
+    "en": "Must be strictly more than ⌊n/2⌋.",
+    "hi": "Strictly ⌊n/2⌋ se zyada hona chahiye."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Majority > n/2 survives pairwise cancellation.",
+   "Moore: O(N) time, O(1) space.",
+   "Extension: Majority Element II (> n/3) keeps two candidates (Step 3 Hard)."
+  ],
+  "hi": [
+   "> n/2 majority pairwise cancellation se bach jaata hai.",
+   "Moore: O(N) time, O(1) space.",
+   "Extension: Majority Element II (> n/3) do candidates rakhta hai (Step 3 Hard)."
+  ]
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "title": "Two Sum",
+ "links": [
+  {
+   "name": "LeetCode 1",
+   "url": "https://leetcode.com/problems/two-sum/"
+  }
+ ],
+ "problem": {
+  "en": "Given an array `nums` and an integer `target`, return the indices of the two numbers that add up to `target` (exactly one answer exists; you can't use the same element twice). Return the indices in increasing order.",
+  "hi": "Array `nums` aur integer `target` diya hai; un do numbers ke indices return karo jinka sum `target` ho (bilkul ek answer hai; same element do baar nahi). Indices increasing order me."
+ },
+ "examples": [
+  {
+   "input": "nums = [2, 7, 11, 15], target = 9",
+   "output": "[0, 1]",
+   "explain": {
+    "en": "2 + 7 = 9.",
+    "hi": "2 + 7 = 9."
+   }
+  },
+  {
+   "input": "nums = [3, 2, 4], target = 6",
+   "output": "[1, 2]",
+   "explain": {
+    "en": "3 + 3 would reuse index 0 — not allowed.",
+    "hi": "3 + 3 me index 0 do baar — allowed nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "For each number `x` we're really asking: **is `target − x` somewhere else in the array?** Every approach is a faster way to answer that question. (Striver also mentions a yes/no variant — the two-pointer approach answers that one most naturally.)\n\nIntuition example for all approaches: `nums = [2, 6, 5, 8, 11]`, `target = 14` → 6 + 8 → **[1, 3]**.",
+  "hi": "Har number `x` ke liye asal sawaal: **kya `target − x` array me kahin aur hai?** Har approach is sawaal ka tez jawab hai. (Striver yes/no wala variant bhi batate hain — two-pointer usi ka natural jawab hai.)\n\nSab approaches ke liye intuition example: `nums = [2, 6, 5, 8, 11]`, `target = 14` → 6 + 8 → **[1, 3]**."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Check every pair",
+    "hi": "Brute Force — Har pair check karo"
+   },
+   "short": {
+    "en": "All pairs",
+    "hi": "All pairs"
+   },
+   "intuition": {
+    "en": "Try every pair (i, j) with i < j. 2+6, 2+5, 2+8, 2+11, 6+5, 6+8 = 14 ✅ → [1, 3].",
+    "hi": "Har pair (i, j), i < j, try karo. 2+6, 2+5, 2+8, 2+11, 6+5, 6+8 = 14 ✅ → [1, 3]."
+   },
+   "algo": {
+    "en": [
+     "For `i` from 0 to n−1, for `j` from i+1 to n−1:",
+     "If `nums[i] + nums[j] == target`, return `[i, j]`."
+    ],
+    "hi": [
+     "`i` 0 se n−1, `j` i+1 se n−1:",
+     "`nums[i] + nums[j] == target` ho to `[i, j]` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Try all pairs.",
+    "hi": "Saare pairs try karo."
+   },
+   "pseudo": "function twoSum(nums, target):\n    for i = 0 to n - 1:\n        for j = i + 1 to n - 1:\n            if nums[i] + nums[j] == target:\n                return [i, j]",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "All pairs.",
+     "hi": "Saare pairs."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Koi extra space nahi."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — HashMap of values seen so far",
+    "hi": "Better — Ab tak dekhe values ka HashMap"
+   },
+   "short": {
+    "en": "Hash map",
+    "hi": "Hash map"
+   },
+   "intuition": {
+    "en": "Walk left to right; for each `x` look up `target − x` in a map of **earlier** values → index. If it's there, done; otherwise store `x`. 2: need 12 ✗ store; 6: need 8 ✗ store; 5: need 9 ✗; 8: need 6 ✓ at index 1 → **[1, 3]**. Checking before storing also stops an element pairing with itself.",
+    "hi": "Left se right chalo; har `x` ke liye **pehle ke** values → index wale map me `target − x` dhoondo. Mila to ho gaya; warna `x` store karo. 2: 12 chahiye ✗ store; 6: 8 chahiye ✗ store; 5: 9 ✗; 8: 6 chahiye ✓ index 1 pe → **[1, 3]**. Store se pehle check karne se element khud se pair nahi banata."
+   },
+   "algo": {
+    "en": [
+     "For each `i`: `need = target − nums[i]`.",
+     "If `need` is in the map, return `[map[need], i]`.",
+     "Else store `map[nums[i]] = i`."
+    ],
+    "hi": [
+     "Har `i`: `need = target − nums[i]`.",
+     "`need` map me ho to `[map[need], i]` return.",
+     "Warna `map[nums[i]] = i` store."
+    ]
+   },
+   "oneLiner": {
+    "en": "Look for the partner among the values already seen.",
+    "hi": "Partner ko pehle dekhe values me dhoondo."
+   },
+   "pseudo": "function twoSum(nums, target):\n    map = {}\n    for i = 0 to n - 1:\n        need = target - nums[i]\n        if need in map: return [map[need], i]\n        map[nums[i]] = i",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass, O(1) average lookups (O(N log N) with an ordered map).",
+     "hi": "Ek pass, average O(1) lookups (ordered map me O(N log N))."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The map.",
+     "hi": "Map."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Two pointers on sorted values (no hashing)",
+    "hi": "Sorted values pe do pointers (hashing nahi)"
+   },
+   "short": {
+    "en": "Two pointers",
+    "hi": "Two pointers"
+   },
+   "intuition": {
+    "en": "Sort the values (keeping their original indices). Put `left` at the smallest and `right` at the largest: sum too small → move `left` right (bigger); too big → move `right` left (smaller); equal → found. Sorted `[2, 5, 6, 8, 11]`: 2+11=13 <14 → left; 5+11=16 >14 → right; 5+8=13 → left; 6+8=14 ✅.\n\nIt uses O(N log N) time, so for returning indices the HashMap is faster — but this is the optimal **without extra map space**, and it's the go-to for the yes/no variant and for 3Sum/4Sum.",
+    "hi": "Values sort karo (original indices saath rakh ke). `left` sabse chhote pe, `right` sabse bade pe: sum kam → `left` aage (bada); zyada → `right` peeche (chhota); barabar → mil gaya. Sorted `[2, 5, 6, 8, 11]`: 2+11=13 <14 → left; 5+11=16 >14 → right; 5+8=13 → left; 6+8=14 ✅.\n\nIsme O(N log N) lagta hai, to indices ke liye HashMap tez hai — par ye **bina map ke** optimal hai, yes/no variant aur 3Sum/4Sum ka base yahi."
+   },
+   "algo": {
+    "en": [
+     "Sort indices by value.",
+     "`left = 0`, `right = n − 1`.",
+     "While `left < right`: sum = value(left) + value(right).",
+     "Equal → return the two original indices (smaller first). Less → `left++`. More → `right--`."
+    ],
+    "hi": [
+     "Indices ko value ke hisaab se sort.",
+     "`left = 0`, `right = n − 1`.",
+     "Jab tak `left < right`: sum = value(left) + value(right).",
+     "Barabar → dono original indices (chhota pehle). Kam → `left++`. Zyada → `right--`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Small sum → move left up; big sum → move right down.",
+    "hi": "Sum kam → left aage; zyada → right peeche."
+   },
+   "pseudo": "function twoSum(nums, target):\n    idx = indices sorted by nums value\n    left = 0, right = n - 1\n    while left < right:\n        s = nums[idx[left]] + nums[idx[right]]\n        if s == target: return sorted([idx[left], idx[right]])\n        else if s < target: left = left + 1\n        else: right = right - 1",
+   "tc": {
+    "v": "O(N log N)",
+    "why": {
+     "en": "Sorting; the scan is O(N).",
+     "hi": "Sorting; scan O(N)."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The index array (O(1) for the yes/no variant that sorts in place).",
+     "hi": "Index array (yes/no variant me in-place sort se O(1))."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Storing x before checking",
+    "hi": "Check se pehle x store karna"
+   },
+   "f": {
+    "en": "`[3, 2, 4]`, target 6 would pair 3 with itself.",
+    "hi": "`[3, 2, 4]`, target 6 me 3 khud se pair ho jayega."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting and returning sorted positions",
+    "hi": "Sort karke sorted positions return karna"
+   },
+   "f": {
+    "en": "Indices change after sorting; keep the original indices.",
+    "hi": "Sort ke baad indices badal jaate hain; original indices rakho."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Question per element: is `target − x` present?",
+   "HashMap: O(N) for indices. Two pointers: base for 3Sum / 4Sum.",
+   "Check-then-insert avoids using an element twice."
+  ],
+  "hi": [
+   "Har element ka sawaal: `target − x` hai kya?",
+   "HashMap: indices ke liye O(N). Two pointers: 3Sum / 4Sum ka base.",
+   "Pehle check, phir insert — element do baar use nahi hota."
+  ]
+ }
+}

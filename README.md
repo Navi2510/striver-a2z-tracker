@@ -30,4 +30,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 
 - Step 1 → Learn the Basics (31/31)
 - Step 2 → Sorting (7/7)
-- Step 3 → Arrays → Easy (14/14)
+- Step 3 → Arrays → Easy (14/14), Medium (14/14)

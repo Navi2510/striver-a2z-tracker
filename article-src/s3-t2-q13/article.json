@@ -1,0 +1,103 @@
+{
+ "title": "Spiral Traversal of a Matrix",
+ "links": [
+  {
+   "name": "LeetCode 54",
+   "url": "https://leetcode.com/problems/spiral-matrix/"
+  }
+ ],
+ "problem": {
+  "en": "Given an m × n matrix, return all its elements in **spiral order** (right along the top, down the right side, left along the bottom, up the left side, then repeat inwards).",
+  "hi": "m × n matrix diya hai; uske saare elements **spiral order** me return karo (top pe right, right side pe neeche, bottom pe left, left side pe upar, phir andar repeat)."
+ },
+ "examples": [
+  {
+   "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+   "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
+  },
+  {
+   "input": "matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
+   "output": "[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]"
+  }
+ ],
+ "understand": {
+  "en": "Think of peeling an onion: each loop prints the outer ring and then shrinks the four walls `top`, `bottom`, `left`, `right` inward. The only trap is a single remaining row or column, which must not be printed twice.\n\nIntuition example: `[[1,2,3,4],[5,6,7,8],[9,10,11,12]]`.",
+  "hi": "Pyaaz chheelne jaisa socho: har loop bahar ki ring print karta hai aur chaaron deewaarein `top`, `bottom`, `left`, `right` andar sarkata hai. Ek hi trap: aakhri bachi single row ya column do baar print nahi honi chahiye.\n\nIntuition example: `[[1,2,3,4],[5,6,7,8],[9,10,11,12]]`."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Four boundaries, shrink after each side",
+    "hi": "Chaar boundaries, har side ke baad chhota karo"
+   },
+   "short": {
+    "en": "Boundaries",
+    "hi": "Boundaries"
+   },
+   "intuition": {
+    "en": "While `top <= bottom` and `left <= right`:\n- top row left→right, then `top++`\n- right column top→bottom, then `right--`\n- **if `top <= bottom`**: bottom row right→left, then `bottom--`\n- **if `left <= right`**: left column bottom→top, then `left++`\n\nThe two `if`s stop a single leftover row/column from being walked back. There's no separate brute force — every element must be visited once, so this is already optimal.",
+    "hi": "Jab tak `top <= bottom` aur `left <= right`:\n- top row left→right, phir `top++`\n- right column top→bottom, phir `right--`\n- **agar `top <= bottom`**: bottom row right→left, phir `bottom--`\n- **agar `left <= right`**: left column bottom→top, phir `left++`\n\nDono `if` bachi hui single row/column ko wapas chalne se rokte hain. Alag brute force nahi — har element ek baar visit karna hi hai, to ye already optimal."
+   },
+   "algo": {
+    "en": [
+     "`top = 0`, `bottom = n−1`, `left = 0`, `right = m−1`.",
+     "Loop while the box is valid: top row →, `top++`; right col ↓, `right--`.",
+     "If `top <= bottom`: bottom row ←, `bottom--`.",
+     "If `left <= right`: left col ↑, `left++`."
+    ],
+    "hi": [
+     "`top = 0`, `bottom = n−1`, `left = 0`, `right = m−1`.",
+     "Box valid rahe tab tak: top row →, `top++`; right col ↓, `right--`.",
+     "`top <= bottom` ho to: bottom row ←, `bottom--`.",
+     "`left <= right` ho to: left col ↑, `left++`."
+    ]
+   },
+   "oneLiner": {
+    "en": "→ ↓ ← ↑, shrink a wall after each, guard the last two.",
+    "hi": "→ ↓ ← ↑, har ke baad ek deewaar andar, aakhri do guard."
+   },
+   "pseudo": "function spiral(mat):\n    top = 0, bottom = n - 1, left = 0, right = m - 1\n    while top <= bottom and left <= right:\n        for j = left to right: out(mat[top][j]);   top++\n        for i = top to bottom: out(mat[i][right]); right--\n        if top <= bottom:\n            for j = right down to left: out(mat[bottom][j]); bottom--\n        if left <= right:\n            for i = bottom down to top: out(mat[i][left]); left++",
+   "tc": {
+    "v": "O(N·M)",
+    "why": {
+     "en": "Every cell once.",
+     "hi": "Har cell ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(1) extra",
+    "why": {
+     "en": "Besides the output list.",
+     "hi": "Output ke alawa."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Missing the `top <= bottom` / `left <= right` checks",
+    "hi": "`top <= bottom` / `left <= right` checks bhoolna"
+   },
+   "f": {
+    "en": "A single middle row gets printed forwards and backwards (duplicates).",
+    "hi": "Beech ki single row aage aur peeche dono print (duplicates)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Four walls, shrink one after each direction.",
+   "Guard the bottom and left passes.",
+   "O(N·M) time."
+  ],
+  "hi": [
+   "Chaar deewaarein, har direction ke baad ek andar.",
+   "Bottom aur left pass guard karo.",
+   "O(N·M) time."
+  ]
+ }
+}

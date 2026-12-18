@@ -1,0 +1,174 @@
+{
+ "title": "Count Subarrays with Given Sum",
+ "links": [
+  {
+   "name": "LeetCode 560",
+   "url": "https://leetcode.com/problems/subarray-sum-equals-k/"
+  }
+ ],
+ "problem": {
+  "en": "Given an integer array `nums` (negatives allowed) and an integer `k`, return the **number** of contiguous subarrays whose sum equals `k`.",
+  "hi": "Integer array `nums` (negatives allowed) aur integer `k` diya hai; jin contiguous subarrays ka sum `k` hai unki **ginti** return karo."
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 1, 1], k = 2",
+   "output": "2"
+  },
+  {
+   "input": "nums = [3, 1, 2, 4], k = 6",
+   "output": "2",
+   "explain": {
+    "en": "[3, 1, 2] and [2, 4].",
+    "hi": "[3, 1, 2] aur [2, 4]."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Same prefix-sum idea as \"longest subarray with sum K\", but now we **count**: the number of subarrays ending at index i with sum k equals the number of earlier prefix sums equal to `prefix(i) − k`. So store **how many times** each prefix sum occurred, not its index.\n\nIntuition example for both approaches: `nums = [1, 2, 3, -3, 1, 1, 1, 4, 2, -3]`, `k = 3` — we dry-run the shorter `[3, 1, 2, 4]`, k = 6.",
+  "hi": "\"Longest subarray with sum K\" wala hi prefix-sum idea, par ab **ginti**: index i pe khatam hone wale sum-k subarrays = pehle ke kitne prefix sums `prefix(i) − k` the. To har prefix sum **kitni baar** aaya wo store karo, index nahi.\n\nDono approaches ka dry run `[3, 1, 2, 4]`, k = 6 pe."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Every subarray with a running sum",
+    "hi": "Brute Force — Running sum ke saath har subarray"
+   },
+   "short": {
+    "en": "All subarrays",
+    "hi": "All subarrays"
+   },
+   "intuition": {
+    "en": "Fix the start i, extend j, add `nums[j]` to a running sum, count whenever it equals k. [3,1,2] = 6 ✓, [2,4] = 6 ✓ → 2.",
+    "hi": "Start i fix, j badhao, running sum me `nums[j]` jodo, k ke barabar ho to gino. [3,1,2] = 6 ✓, [2,4] = 6 ✓ → 2."
+   },
+   "algo": {
+    "en": [
+     "For each `i`: `sum = 0`.",
+     "For `j ≥ i`: `sum += nums[j]`; if `sum == k`, `cnt++`."
+    ],
+    "hi": [
+     "Har `i`: `sum = 0`.",
+     "`j ≥ i`: `sum += nums[j]`; `sum == k` ho to `cnt++`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Every start, every end, count the hits.",
+    "hi": "Har start, har end, hits gino."
+   },
+   "pseudo": "function count(nums, k):\n    cnt = 0\n    for i = 0 to n - 1:\n        sum = 0\n        for j = i to n - 1:\n            sum = sum + nums[j]\n            if sum == k: cnt = cnt + 1\n    return cnt",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "All subarrays.",
+     "hi": "Saare subarrays."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Variables.",
+     "hi": "Variables."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Prefix sum + frequency map",
+    "hi": "Optimal — Prefix sum + frequency map"
+   },
+   "short": {
+    "en": "Prefix + map",
+    "hi": "Prefix + map"
+   },
+   "intuition": {
+    "en": "Keep `preSum` and a map `freq` of how many times each prefix sum has appeared, starting with `freq[0] = 1` (the empty prefix, so subarrays starting at index 0 are counted). At each element: `cnt += freq[preSum − k]`, then `freq[preSum]++`.\n\n`[3, 1, 2, 4]`, k=6: pre 3 (need −3: 0), pre 4 (need −2: 0), pre 6 (need 0: **1** → [3,1,2]), pre 10 (need 4: **1** → [2,4]). Total **2**.",
+    "hi": "`preSum` rakho aur map `freq` me har prefix sum kitni baar aaya, shuru me `freq[0] = 1` (khali prefix, taaki index 0 se shuru hone wale subarrays gine jayein). Har element pe: `cnt += freq[preSum − k]`, phir `freq[preSum]++`.\n\n`[3, 1, 2, 4]`, k=6: pre 3 (−3 chahiye: 0), pre 4 (−2: 0), pre 6 (0: **1** → [3,1,2]), pre 10 (4: **1** → [2,4]). Total **2**."
+   },
+   "algo": {
+    "en": [
+     "`freq = {0: 1}`, `preSum = 0`, `cnt = 0`.",
+     "For each `x`: `preSum += x`.",
+     "`cnt += freq[preSum − k]` (0 if absent).",
+     "`freq[preSum]++`.",
+     "Return `cnt`."
+    ],
+    "hi": [
+     "`freq = {0: 1}`, `preSum = 0`, `cnt = 0`.",
+     "Har `x`: `preSum += x`.",
+     "`cnt += freq[preSum − k]` (na ho to 0).",
+     "`freq[preSum]++`.",
+     "`cnt` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count earlier prefixes equal to preSum − k.",
+    "hi": "Pehle ke preSum − k wale prefixes gino."
+   },
+   "pseudo": "function count(nums, k):\n    freq = {0: 1}, preSum = 0, cnt = 0\n    for x in nums:\n        preSum = preSum + x\n        cnt = cnt + freq[preSum - k]\n        freq[preSum] = freq[preSum] + 1\n    return cnt",
+   "tc": {
+    "v": "O(N) avg",
+    "why": {
+     "en": "One pass with O(1) average map ops.",
+     "hi": "Ek pass, map ops average O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The map.",
+     "hi": "Map."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting `freq[0] = 1`",
+    "hi": "`freq[0] = 1` bhoolna"
+   },
+   "f": {
+    "en": "Subarrays starting at index 0 are missed.",
+    "hi": "Index 0 se shuru hone wale subarrays chhoot jaate hain."
+   }
+  },
+  {
+   "m": {
+    "en": "Updating `freq` before adding to `cnt`",
+    "hi": "`cnt` me jodne se pehle `freq` update"
+   },
+   "f": {
+    "en": "With k = 0 an element would pair with itself (empty subarray).",
+    "hi": "k = 0 pe element khud se pair ho jayega (khali subarray)."
+   }
+  },
+  {
+   "m": {
+    "en": "Using sliding window",
+    "hi": "Sliding window lagana"
+   },
+   "f": {
+    "en": "Negatives break it.",
+    "hi": "Negatives se toot jaata hai."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Count version → store frequencies; longest version → store first index.",
+   "Seed the map with {0: 1}.",
+   "O(N) time, O(N) space. Same pattern: subarrays with XOR k."
+  ],
+  "hi": [
+   "Count version → frequencies; longest version → pehla index.",
+   "Map me shuru se {0: 1}.",
+   "O(N) time, O(N) space. Same pattern: XOR k wale subarrays."
+  ]
+ }
+}

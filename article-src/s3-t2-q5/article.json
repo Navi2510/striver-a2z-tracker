@@ -1,0 +1,105 @@
+{
+ "title": "Print the Subarray with Maximum Sum",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/max-sum-subarray-of-size-k5313/1"
+  }
+ ],
+ "problem": {
+  "en": "Return the elements of a contiguous subarray with the maximum sum (Kadane's problem, but print the subarray, not just the sum). If several have the same sum, return the one Kadane finds first.",
+  "hi": "Maximum sum wale contiguous subarray ke elements return karo (Kadane wala problem, par sum ki jagah subarray). Same sum ke kai hon to Kadane ko jo pehle mile wo."
+ },
+ "examples": [
+  {
+   "input": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+   "output": "[4, -1, 2, 1]"
+  },
+  {
+   "input": "nums = [5, -10, 3]",
+   "output": "[5]"
+  }
+ ],
+ "understand": {
+  "en": "Run Kadane and additionally remember **where** the current running subarray started. Whenever we get a new best sum, save `(start, i)`.\n\nIntuition example: the Kadane example → **[4, −1, 2, 1]**.",
+  "hi": "Kadane chalao aur saath me yaad rakho current running subarray **kahan** se shuru hua. Jab bhi naya best sum mile, `(start, i)` save karo.\n\nIntuition example: Kadane wala example → **[4, −1, 2, 1]**."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Kadane + start/end tracking",
+    "hi": "Kadane + start/end tracking"
+   },
+   "short": {
+    "en": "Kadane + indices",
+    "hi": "Kadane + indices"
+   },
+   "intuition": {
+    "en": "A new subarray begins exactly when the running sum is 0 (at the start, or right after a reset). So `if sum == 0: start = i` before adding. When `sum > maxi`, record `ansStart = start`, `ansEnd = i`.\n\nOn the example: the run starting at index 3 reaches 6 at index 6 → `[3..6]` = [4, −1, 2, 1]. (Brute force: try all subarrays and keep the best indices — same as Kadane's brute with two extra variables.)",
+    "hi": "Naya subarray tabhi shuru hota hai jab running sum 0 ho (shuru me, ya reset ke turant baad). To jodne se pehle `if sum == 0: start = i`. Jab `sum > maxi`, `ansStart = start`, `ansEnd = i` save.\n\nExample pe: index 3 se shuru run index 6 pe 6 tak pahunchta hai → `[3..6]` = [4, −1, 2, 1]. (Brute force: saare subarrays try karke best indices — Kadane ke brute me bas do extra variables.)"
+   },
+   "algo": {
+    "en": [
+     "`sum = 0`, `maxi = −∞`, `start = 0`.",
+     "For each `i`: if `sum == 0`, `start = i`.",
+     "`sum += nums[i]`; if `sum > maxi`: `maxi = sum`, `ansStart = start`, `ansEnd = i`.",
+     "If `sum < 0`, `sum = 0`.",
+     "Return `nums[ansStart..ansEnd]`."
+    ],
+    "hi": [
+     "`sum = 0`, `maxi = −∞`, `start = 0`.",
+     "Har `i`: `sum == 0` ho to `start = i`.",
+     "`sum += nums[i]`; `sum > maxi` ho to `maxi = sum`, `ansStart = start`, `ansEnd = i`.",
+     "`sum < 0` ho to `sum = 0`.",
+     "`nums[ansStart..ansEnd]` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Kadane, plus: start resets with the sum, save indices on a new best.",
+    "hi": "Kadane, plus: sum ke saath start reset, naye best pe indices save."
+   },
+   "pseudo": "function maxSubArray(nums):\n    sum = 0, maxi = -infinity, start = 0\n    for i = 0 to n - 1:\n        if sum == 0: start = i\n        sum = sum + nums[i]\n        if sum > maxi:\n            maxi = sum; ansStart = start; ansEnd = i\n        if sum < 0: sum = 0\n    return nums[ansStart .. ansEnd]",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass + copying the answer.",
+     "hi": "Ek pass + answer copy."
+    }
+   },
+   "sc": {
+    "v": "O(1) extra",
+    "why": {
+     "en": "Besides the output.",
+     "hi": "Output ke alawa."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Setting `start = i + 1` on reset",
+    "hi": "Reset pe `start = i + 1`"
+   },
+   "f": {
+    "en": "Works too, but `if sum == 0: start = i` before adding is simpler and handles the first element.",
+    "hi": "Ye bhi chalta hai, par jodne se pehle `if sum == 0: start = i` simple hai aur pehla element bhi sambhalta hai."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Track `start` when the running sum is 0.",
+   "Save (start, i) on each new maximum.",
+   "O(N), O(1)."
+  ],
+  "hi": [
+   "Running sum 0 ho to `start` track.",
+   "Har naye maximum pe (start, i) save.",
+   "O(N), O(1)."
+  ]
+ }
+}

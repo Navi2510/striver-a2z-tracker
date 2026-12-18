@@ -325,6 +325,18 @@ function svgArrays(arrs){
   });
   const W=Math.max(w,120);return `<svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" role="img" aria-label="array state">${body}</svg>`;
 }
+// matrix drawn as a square grid with row/column numbers
+function svgMatrix(m){
+  const g=m.vals,R=g.length,Cn=R?g[0].length:0,H=34,G=4,C=Math.max(H,12+9*Math.max(...g.flat().map(x=>String(x).length))),L=22,T=16;
+  const key=(r,c)=>r+','+c,hlS=new Set((m.hl||[]).map(([r,c])=>key(r,c))),ok=new Set((m.ok||[]).map(([r,c])=>key(r,c))),dim=new Set((m.dim||[]).map(([r,c])=>key(r,c)));
+  let b='';
+  for(let c=0;c<Cn;c++)b+=`<text class="ix" x="${L+c*(C+G)+C/2}" y="${T-5}">${c}</text>`;
+  for(let r=0;r<R;r++){b+=`<text class="ix" x="${L-10}" y="${T+r*(H+G)+H/2+3}">${r}</text>`;
+    for(let c=0;c<Cn;c++){const x=L+c*(C+G),y=T+r*(H+G),k=key(r,c);
+      b+=`<rect class="cell${hlS.has(k)?' hl':ok.has(k)?' ok':''}${dim.has(k)?' dim':''}" x="${x}" y="${y}" width="${C}" height="${H}" rx="6"/><text class="cv" x="${x+C/2}" y="${y+H/2}">${esc(String(g[r][c]))}</text>`}}
+  const W=L+Cn*(C+G),Hh=T+R*(H+G)+4;
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="matrix state">${(m.name?'':'')}${b}</svg>`+(m.name?`<div class="vars" style="margin-top:-2px"><span>${esc(m.name)}</span></div>`:'');
+}
 function dryTable(d){
   const st=d.steps,first=JSON.stringify((st[0].arrays||[]).map(a=>a.vals));
   const arrCh=st.some(x=>JSON.stringify((x.arrays||[]).map(a=>a.vals))!==first);
@@ -345,6 +357,7 @@ function dryHtml(d){
   d.steps.forEach((st,k)=>{
     const fin=st.final;
     h+=`<div class="card${fin?' final':''}"><div class="sn">${fin?L('✅ Result','✅ Result'):L('Step ','Step ')+(k+1)}${st.title?' · '+esc(T(st.title)):''}</div>`;
+    if(st.mat)h+=svgMatrix(st.mat);
     if(st.arrays)h+=svgArrays(st.arrays);
     if(st.vars){const ch=new Set(st.changed||[]);h+='<div class="vars">'+Object.entries(st.vars).map(([a,b])=>`<span class="${ch.has(a)?'ch':''}">${esc(a)} = ${esc(String(b))}</span>`).join('')+'</div>'}
     if(st.check)h+=`<div class="chk">${esc(st.check)}</div>`;

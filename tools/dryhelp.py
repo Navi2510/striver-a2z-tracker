@@ -32,3 +32,14 @@ def rec(stack, out=None, outname="output", title=None, check=None, en="", hi=Non
         arrays.append(arr(out if out else ["∅"], outname, ok=outok))
     if extra: arrays += extra
     return step(arrays=arrays or None, title=title, check=check, en=en, hi=hi, final=final, vars=vars, changed=changed)
+
+def mstep(grid, name=None, hl=None, ok=None, dim=None, **kw):
+    """A card whose main picture is a matrix (list of rows). hl/ok/dim are lists of (r, c)."""
+    s = step(**kw)
+    m = {"vals": [list(r) for r in grid]}
+    if name: m["name"] = name
+    if hl: m["hl"] = [list(x) for x in hl]
+    if ok: m["ok"] = [list(x) for x in ok]
+    if dim: m["dim"] = [list(x) for x in dim]
+    s["mat"] = m
+    return s
