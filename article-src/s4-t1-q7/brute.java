@@ -1,0 +1,7 @@
+class Solution {
+    public int count(int[] arr, int x) {
+        int cnt = 0;
+        for (int v : arr) if (v == x) cnt++;
+        return cnt;
+    }
+}

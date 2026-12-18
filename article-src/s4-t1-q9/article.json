@@ -1,0 +1,188 @@
+{
+ "title": "Search in Rotated Sorted Array II",
+ "links": [
+  {
+   "name": "LeetCode 81",
+   "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/"
+  }
+ ],
+ "problem": {
+  "en": "Same as Rotated Sorted Array I, but `nums` may contain **duplicates**. Return `true` if `target` exists, else `false`.",
+  "hi": "Rotated Sorted Array I jaisa hi, par `nums` me **duplicates** ho sakte hain. `target` ho to `true`, warna `false`."
+ },
+ "examples": [
+  {
+   "input": "nums = [2, 5, 6, 0, 0, 1, 2], target = 0",
+   "output": "true"
+  },
+  {
+   "input": "nums = [3, 1, 2, 3, 3, 3, 3], target = 2",
+   "output": "true",
+   "explain": {
+    "en": "The tricky case: first and last equal mid.",
+    "hi": "Tricky case: pehla aur aakhri mid ke barabar."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Everything from version I holds, except one situation where duplicates hide which half is sorted. We handle just that case.\n\nIntuition example: `nums = [3, 1, 2, 3, 3, 3, 3]`, `target = 2`.",
+  "hi": "Version I ki saari baatein chalti hain, bas ek situation me duplicates chhupa dete hain ki kaunsa half sorted hai. Bas wahi case handle karna hai.\n\nIntuition example: `nums = [3, 1, 2, 3, 3, 3, 3]`, `target = 2`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Linear search",
+    "hi": "Brute Force — Linear search"
+   },
+   "short": {
+    "en": "O(N)",
+    "hi": "O(N)"
+   },
+   "intuition": {
+    "en": "Ignore the rotation and check every element.",
+    "hi": "Rotation ignore karo aur har element check karo."
+   },
+   "algo": {
+    "en": [
+     "Loop `i` from 0 to n − 1:",
+     "    If `nums[i] == target` → return `true`.",
+     "Loop ended → not found."
+    ],
+    "hi": [
+     "Loop `i` 0 se n − 1:",
+     "    `nums[i] == target` ho to `true` return.",
+     "Loop khatam → nahi mila."
+    ]
+   },
+   "oneLiner": {
+    "en": "Check everything.",
+    "hi": "Sab check."
+   },
+   "pseudo": "function search(nums, target):\n    for i = 0 to n - 1:\n        if nums[i] == target: return true\n    return not found",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Koi extra space nahi."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Rotated search + shrink on ambiguity",
+    "hi": "Optimal — Rotated search + confusion pe shrink"
+   },
+   "short": {
+    "en": "O(log N) avg",
+    "hi": "O(log N) avg"
+   },
+   "intuition": {
+    "en": "Same as version I, plus: if `nums[low] == nums[mid] == nums[high]`, do `low++`, `high--` and continue.\n\n`[3, 1, 2, 3, 3, 3, 3]`, target 2: mid 3 → all three are 3 → shrink to `[1..5]`. mid 3 → `nums[1] = 1 <= 3` left sorted, `1 <= 2 < 3` → go left. mid 1 → right `[1, 2]` sorted, `1 < 2 <= 2` → go right. mid 2 → found.",
+    "hi": "Version I jaisa, plus: `nums[low] == nums[mid] == nums[high]` ho to `low++`, `high--` aur continue.\n\n`[3, 1, 2, 3, 3, 3, 3]`, target 2: mid 3 → teeno 3 → `[1..5]` tak shrink. mid 3 → `nums[1] = 1 <= 3` left sorted, `1 <= 2 < 3` → left. mid 1 → right `[1, 2]` sorted, `1 < 2 <= 2` → right. mid 2 → mil gaya."
+   },
+   "algo": {
+    "en": [
+     "Make `low = 0`, `high = n − 1`.",
+     "While `low <= high`:",
+     "    `mid = low + (high − low) / 2`; if `nums[mid] == target` → return `true`.",
+     "    If `nums[low] == nums[mid]` and `nums[mid] == nums[high]`:",
+     "        `low++`, `high--`, continue (ends are not the target; drop them).",
+     "    If `nums[low] <= nums[mid]` (left half `[low..mid]` is sorted):",
+     "        If `nums[low] <= target < nums[mid]` → `high = mid − 1` (target is inside the sorted left).",
+     "        Else → `low = mid + 1`.",
+     "    Else (right half `[mid..high]` is sorted):",
+     "        If `nums[mid] < target <= nums[high]` → `low = mid + 1`.",
+     "        Else → `high = mid − 1`.",
+     "Return `false`."
+    ],
+    "hi": [
+     "`low = 0`, `high = n − 1` banao.",
+     "Jab tak `low <= high`:",
+     "    `mid = low + (high − low) / 2`; `nums[mid] == target` → `true` return.",
+     "    `nums[low] == nums[mid]` aur `nums[mid] == nums[high]` ho:",
+     "        `low++`, `high--`, continue (ends target nahi; hata do).",
+     "    `nums[low] <= nums[mid]` ho (left half `[low..mid]` sorted):",
+     "        `nums[low] <= target < nums[mid]` ho → `high = mid − 1` (target sorted left me).",
+     "        Warna → `low = mid + 1`.",
+     "    Warna (right half `[mid..high]` sorted):",
+     "        `nums[mid] < target <= nums[high]` ho → `low = mid + 1`.",
+     "        Warna → `high = mid − 1`.",
+     "`false` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Rotated search; when low = mid = high, shrink both ends.",
+    "hi": "Rotated search; low = mid = high pe dono end shrink."
+   },
+   "pseudo": "function search(nums, target):\n    low = 0, high = n - 1\n    while low <= high:\n        mid = low + (high - low) / 2\n        if nums[mid] == target: return true\n        if nums[low] == nums[mid] == nums[high]:\n            low++, high--; continue\n        if nums[low] <= nums[mid]:\n            if nums[low] <= target < nums[mid]: high = mid - 1\n            else: low = mid + 1\n        else:\n            if nums[mid] < target <= nums[high]: low = mid + 1\n            else: high = mid - 1\n    return false",
+   "tc": {
+    "v": "O(log N) avg, O(N/2) worst",
+    "why": {
+     "en": "Shrinking removes only 2 per step in the worst case.",
+     "hi": "Worst case me shrink sirf 2 hatata hai."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Few variables.",
+     "hi": "Kuch variables."
+    }
+   },
+   "formula": {
+    "en": "**Where the sorted-half test fails:** `[3, 1, 2, 3, 3, 3, 3]`, low 0, mid 3, high 6. `nums[low] = 3 <= nums[mid] = 3` claims \"left sorted\", but `[3, 1, 2, 3]` is not sorted. With duplicates, `nums[low] == nums[mid]` no longer proves anything.\n\n**When exactly is it ambiguous?** Only when `nums[low] == nums[mid] == nums[high]`. If `nums[low] < nums[mid]` the old argument still works (strictly increasing from low to mid ⇒ no break), and if `nums[mid] < nums[high]` the right side is provably sorted.\n\n**Why shrinking is safe:** mid ≠ target (just checked) and `nums[low] = nums[high] = nums[mid]`, so neither end is the target. Removing them cannot remove the answer.\n\n**Worst case:** `[1, 1, 1, 1, 1, 1, 0, 1]` keeps hitting \"all equal\", each time removing only 2 elements → about N/2 steps → O(N/2).",
+    "hi": "**Sorted-half test kahan fail:** `[3, 1, 2, 3, 3, 3, 3]`, low 0, mid 3, high 6. `nums[low] = 3 <= nums[mid] = 3` kehta \"left sorted\", par `[3, 1, 2, 3]` sorted nahi. Duplicates ke saath `nums[low] == nums[mid]` kuch prove nahi karta.\n\n**Exactly kab confusion?** Sirf jab `nums[low] == nums[mid] == nums[high]`. `nums[low] < nums[mid]` ho to purana argument chalta hai (low se mid strictly badh raha ⇒ break nahi), aur `nums[mid] < nums[high]` ho to right side sorted pakka.\n\n**Shrink safe kyun:** mid ≠ target (abhi check kiya) aur `nums[low] = nums[high] = nums[mid]`, to dono end bhi target nahi. Unhe hatane se answer nahi hatega.\n\n**Worst case:** `[1, 1, 1, 1, 1, 1, 0, 1]` baar-baar \"sab barabar\" pe aata hai, har baar sirf 2 hatte → ~N/2 steps → O(N/2)."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using version I unchanged",
+    "hi": "Version I bina badle"
+   },
+   "f": {
+    "en": "Wrong half chosen on `[3, 1, 2, 3, 3, 3, 3]` → misses 2.",
+    "hi": "`[3, 1, 2, 3, 3, 3, 3]` pe galat half → 2 miss."
+   }
+  },
+  {
+   "m": {
+    "en": "Shrinking when only `nums[low] == nums[mid]`",
+    "hi": "Sirf `nums[low] == nums[mid]` pe shrink"
+   },
+   "f": {
+    "en": "Still correct, but do the full three-way check to keep O(log N) on most inputs.",
+    "hi": "Sahi hai, par zyadatar inputs pe O(log N) ke liye teeno ka check karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Duplicates break the sorted-half test only when low, mid, high are equal.",
+   "Then trim both ends and retry.",
+   "O(log N) average, O(N/2) worst."
+  ],
+  "hi": [
+   "Duplicates sorted-half test tabhi todte jab low, mid, high barabar.",
+   "Tab dono end trim karke dobara.",
+   "O(log N) average, O(N/2) worst."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** same as *Search in Rotated Sorted Array I*, but values may **repeat**; return true/false.\n2. **Start from the known solution:** find the sorted half with `nums[low] <= nums[mid]`, then range-check.\n3. **Where duplicates break it:** `[3, 1, 2, 3, 3, 3, 3]`, low = 0, mid = 3, high = 6 → `nums[low] = nums[mid] = nums[high] = 3`. The test says \"left is sorted\", but the left half `[3, 1, 2, 3]` is not! We simply **cannot tell** which half is sorted.\n4. **What can we safely do in that case?** mid is not the target (checked already), and `nums[low]`, `nums[high]` equal `nums[mid]`, so they are not the target either. Dropping them loses nothing → `low++`, `high--`, try again.\n5. **Cost:** usually still log N, but an array like `[1, 1, 1, 1, 1, 0, 1]` can force many shrinks → worst case O(N/2).\n6. **Plan:** brute linear → rotated-array binary search + the \"all three equal → shrink both ends\" rule.",
+  "hi": "1. **Diya / maanga:** *Search in Rotated Sorted Array I* jaisa hi, par values **repeat** ho sakti hain; true/false.\n2. **Jaane hue solution se shuru:** `nums[low] <= nums[mid]` se sorted half, phir range check.\n3. **Duplicates kahan todte hain:** `[3, 1, 2, 3, 3, 3, 3]`, low = 0, mid = 3, high = 6 → `nums[low] = nums[mid] = nums[high] = 3`. Test kehta hai \"left sorted\", par left half `[3, 1, 2, 3]` sorted nahi! Hum **bata hi nahi sakte** kaunsa half sorted hai.\n4. **Us case me safe kya hai?** mid target nahi (check ho chuka), aur `nums[low]`, `nums[high]` bhi `nums[mid]` ke barabar, to wo bhi target nahi. Hatane se kuch nahi khota → `low++`, `high--`, dobara try.\n5. **Cost:** aam taur pe log N, par `[1, 1, 1, 1, 1, 0, 1]` jaisa array bahut shrink karwa sakta hai → worst case O(N/2).\n6. **Plan:** brute linear → rotated binary search + \"teeno barabar → dono end shrink\" rule."
+ }
+}

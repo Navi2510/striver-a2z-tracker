@@ -77,7 +77,20 @@
   "s3-t3-q9",
   "s3-t3-q10",
   "s3-t3-q11",
-  "s3-t3-q12"
+  "s3-t3-q12",
+  "s4-t1-q1",
+  "s4-t1-q2",
+  "s4-t1-q3",
+  "s4-t1-q4",
+  "s4-t1-q5",
+  "s4-t1-q6",
+  "s4-t1-q7",
+  "s4-t1-q8",
+  "s4-t1-q9",
+  "s4-t1-q10",
+  "s4-t1-q11",
+  "s4-t1-q12",
+  "s4-t1-q13"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -157,6 +170,19 @@
   "s3-t3-q9": "Find the Repeating and Missing Numbers",
   "s3-t3-q10": "Count Inversions",
   "s3-t3-q11": "Reverse Pairs",
-  "s3-t3-q12": "Maximum Product Subarray"
+  "s3-t3-q12": "Maximum Product Subarray",
+  "s4-t1-q1": "Binary Search to find X in sorted array",
+  "s4-t1-q2": "Implement Lower Bound",
+  "s4-t1-q3": "Implement Upper Bound",
+  "s4-t1-q4": "Search Insert Position",
+  "s4-t1-q5": "Floor and Ceil in Sorted Array",
+  "s4-t1-q6": "First and Last Occurrences in Array",
+  "s4-t1-q7": "Count occurrences in a sorted array",
+  "s4-t1-q8": "Search in Rotated Sorted Array I",
+  "s4-t1-q9": "Search in Rotated Sorted Array II",
+  "s4-t1-q10": "Find minimum in Rotated Sorted Array",
+  "s4-t1-q11": "Find out how many times the array has been rotated",
+  "s4-t1-q12": "Single element in a Sorted Array",
+  "s4-t1-q13": "Find Peak Element"
  }
 }
