@@ -1,0 +1,249 @@
+{
+ "title": "3Sum",
+ "links": [
+  {
+   "name": "LeetCode 15",
+   "url": "https://leetcode.com/problems/3sum/"
+  }
+ ],
+ "problem": {
+  "en": "Return all **unique** triplets `[a, b, c]` from `nums` (different indices) with `a + b + c = 0`. Triplets are compared as sets of values, so `[-1, 0, 1]` and `[0, -1, 1]` are the same.",
+  "hi": "`nums` se saare **unique** triplets `[a, b, c]` (alag indices) return karo jinka `a + b + c = 0`. Triplets values ke set ki tarah compare hote hain, isliye `[-1, 0, 1]` aur `[0, -1, 1]` same hain."
+ },
+ "examples": [
+  {
+   "input": "nums = [-1, 0, 1, 2, -1, -4]",
+   "output": "[[-1, -1, 2], [-1, 0, 1]]"
+  },
+  {
+   "input": "nums = [0, 0, 0, 0]",
+   "output": "[[0, 0, 0]]",
+   "explain": {
+    "en": "Only one unique triplet.",
+    "hi": "Sirf ek unique triplet."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Two challenges: find triplets fast, and avoid duplicates. Sorting each triplet + a set handles duplicates in the brute/better; sorting the **array** and skipping equal neighbours handles them in the optimal.\n\nIntuition example: `nums = [-1, 0, 1, 2, -1, -4]` (sorted: `[-4, -1, -1, 0, 1, 2]`).",
+  "hi": "Do challenges: triplets jaldi dhoondo, aur duplicates se bacho. Brute/better me har triplet sort + set se duplicates hatte hain; optimal me **array** sort karke barabar padosi skip karte hain.\n\nIntuition example: `nums = [-1, 0, 1, 2, -1, -4]` (sorted: `[-4, -1, -1, 0, 1, 2]`)."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Three loops + set",
+    "hi": "Brute Force — Teen loops + set"
+   },
+   "short": {
+    "en": "O(N³)",
+    "hi": "O(N³)"
+   },
+   "intuition": {
+    "en": "Try every (i, j, k); when the sum is 0, sort the triplet and put it in a set so duplicates collapse.",
+    "hi": "Har (i, j, k) try karo; sum 0 ho to triplet sort karke set me daalo taaki duplicates ek ho jayein."
+   },
+   "algo": {
+    "en": [
+     "Make a set `st` of lists.",
+     "Loop `i` 0..n−1, `j` i+1..n−1, `k` j+1..n−1:",
+     "    If `nums[i] + nums[j] + nums[k] == 0`:",
+     "        Make `temp = [nums[i], nums[j], nums[k]]`, sort it, add to `st`.",
+     "Return `st` as a list."
+    ],
+    "hi": [
+     "Lists ka set `st` banao.",
+     "Loop `i` 0..n−1, `j` i+1..n−1, `k` j+1..n−1:",
+     "    Agar `nums[i] + nums[j] + nums[k] == 0`:",
+     "        `temp = [nums[i], nums[j], nums[k]]` banao, sort, `st` me add.",
+     "`st` ko list bana ke return."
+    ]
+   },
+   "oneLiner": {
+    "en": "All triples, sorted into a set.",
+    "hi": "Saare triples, sort karke set me."
+   },
+   "pseudo": "function threeSum(nums):\n    st = set()\n    for i, j, k with i < j < k:\n        if nums[i] + nums[j] + nums[k] == 0:\n            st.add(sorted([nums[i], nums[j], nums[k]]))\n    return list(st)",
+   "tc": {
+    "v": "O(N³ · log M)",
+    "why": {
+     "en": "Three loops; set insert log M (M = number of triplets).",
+     "hi": "Teen loops; set insert log M (M = triplets)."
+    }
+   },
+   "sc": {
+    "v": "O(M)",
+    "why": {
+     "en": "The set.",
+     "hi": "Set."
+    }
+   },
+   "formula": {
+    "en": "**Hashing step:** we need `nums[i] + nums[j] + third = 0`, so `third = −(nums[i] + nums[j])`. For i = 0 (value −1) and j with value 2: third = −(−1 + 2) = −1.\n\n**Two-pointer step (after sorting):** fix `a[i]`, then look for `a[j] + a[k] = −a[i]`. If the current sum `a[i] + a[j] + a[k]` is **< 0**, the only way to increase it is to move `j` right (to a bigger value); if **> 0**, move `k` left. Sorting is what makes this direction rule valid.",
+    "hi": "**Hashing step:** chahiye `nums[i] + nums[j] + third = 0`, to `third = −(nums[i] + nums[j])`. i = 0 (value −1) aur j value 2 ke liye: third = −(−1 + 2) = −1.\n\n**Two-pointer step (sort ke baad):** `a[i]` fix karo, phir `a[j] + a[k] = −a[i]` dhoondo. Current sum `a[i] + a[j] + a[k]` **< 0** ho to badhane ka ek hi tareeka — `j` right (bada value); **> 0** ho to `k` left. Sorting ki wajah se hi ye direction rule sahi hai."
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — Two loops + hashing the third",
+    "hi": "Better — Do loops + teesre ki hashing"
+   },
+   "short": {
+    "en": "O(N²) hashing",
+    "hi": "O(N²) hashing"
+   },
+   "intuition": {
+    "en": "Fix i, then walk j. The needed third is `−(nums[i] + nums[j])`; check if it appeared **between i and j** (a HashSet filled as j moves). This avoids reusing an index.",
+    "hi": "i fix, phir j chalao. Teesra chahiye `−(nums[i] + nums[j])`; check karo kya wo **i aur j ke beech** aaya tha (HashSet jo j ke saath bharta hai). Isse index dobara use nahi hota."
+   },
+   "algo": {
+    "en": [
+     "Make a set `st` of lists.",
+     "Loop `i` from 0 to n−1:",
+     "    Make an empty `HashSet<Integer> seen`.",
+     "    Loop `j` from i+1 to n−1:",
+     "        `third = −(nums[i] + nums[j])`.",
+     "        If `seen` contains `third` → add sorted `[nums[i], nums[j], third]` to `st`.",
+     "        Add `nums[j]` to `seen`.",
+     "Return `st` as a list."
+    ],
+    "hi": [
+     "Lists ka set `st` banao.",
+     "Loop `i` 0 se n−1:",
+     "    Khali `HashSet<Integer> seen` banao.",
+     "    Loop `j` i+1 se n−1:",
+     "        `third = −(nums[i] + nums[j])`.",
+     "        `seen` me `third` ho to sorted `[nums[i], nums[j], third]` ko `st` me add.",
+     "        `nums[j]` ko `seen` me add.",
+     "`st` ko list bana ke return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Fix two, look up the third in a set.",
+    "hi": "Do fix, teesra set me dhoondo."
+   },
+   "pseudo": "function threeSum(nums):\n    st = set()\n    for i = 0 to n - 1:\n        seen = {}\n        for j = i + 1 to n - 1:\n            third = -(nums[i] + nums[j])\n            if third in seen: st.add(sorted([nums[i], nums[j], third]))\n            seen.add(nums[j])\n    return list(st)",
+   "tc": {
+    "v": "O(N² · log M)",
+    "why": {
+     "en": "Two loops with O(1) set lookups.",
+     "hi": "Do loops, O(1) set lookups."
+    }
+   },
+   "sc": {
+    "v": "O(N + M)",
+    "why": {
+     "en": "`seen` + result set.",
+     "hi": "`seen` + result set."
+    }
+   },
+   "formula": {
+    "en": "**Hashing step:** we need `nums[i] + nums[j] + third = 0`, so `third = −(nums[i] + nums[j])`. For i = 0 (value −1) and j with value 2: third = −(−1 + 2) = −1.\n\n**Two-pointer step (after sorting):** fix `a[i]`, then look for `a[j] + a[k] = −a[i]`. If the current sum `a[i] + a[j] + a[k]` is **< 0**, the only way to increase it is to move `j` right (to a bigger value); if **> 0**, move `k` left. Sorting is what makes this direction rule valid.",
+    "hi": "**Hashing step:** chahiye `nums[i] + nums[j] + third = 0`, to `third = −(nums[i] + nums[j])`. i = 0 (value −1) aur j value 2 ke liye: third = −(−1 + 2) = −1.\n\n**Two-pointer step (sort ke baad):** `a[i]` fix karo, phir `a[j] + a[k] = −a[i]` dhoondo. Current sum `a[i] + a[j] + a[k]` **< 0** ho to badhane ka ek hi tareeka — `j` right (bada value); **> 0** ho to `k` left. Sorting ki wajah se hi ye direction rule sahi hai."
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Sort + fix one + two pointers",
+    "hi": "Optimal — Sort + ek fix + two pointers"
+   },
+   "short": {
+    "en": "Sort + 2 pointers",
+    "hi": "Sort + 2 pointers"
+   },
+   "intuition": {
+    "en": "Sort. For each i (skipping a value equal to the previous i), put `j = i + 1`, `k = n − 1`: sum < 0 → j++, sum > 0 → k−−, sum = 0 → record, move both and skip duplicates of j and k.\n\nSorted `[-4, -1, -1, 0, 1, 2]`: i=0 (−4): no pair. i=1 (−1): j=−1, k=2 → 0 ✅ `[−1, −1, 2]`; then j=0, k=1 → 0 ✅ `[−1, 0, 1]`. i=2 (−1) duplicate → skip. Done.",
+    "hi": "Sort karo. Har i (pichle i ke barabar value skip) ke liye `j = i + 1`, `k = n − 1`: sum < 0 → j++, sum > 0 → k−−, sum = 0 → record, dono badhao aur j, k ke duplicates skip.\n\nSorted `[-4, -1, -1, 0, 1, 2]`: i=0 (−4): koi pair nahi. i=1 (−1): j=−1, k=2 → 0 ✅ `[−1, −1, 2]`; phir j=0, k=1 → 0 ✅ `[−1, 0, 1]`. i=2 (−1) duplicate → skip. Ho gaya."
+   },
+   "algo": {
+    "en": [
+     "Sort a copy `a` of nums; make an empty list `ans`.",
+     "Loop `i` from 0 to n−1:",
+     "    If `i > 0` and `a[i] == a[i − 1]` → continue.",
+     "    Make `j = i + 1`, `k = n − 1`.",
+     "    While `j < k`:",
+     "        `sum = a[i] + a[j] + a[k]`.",
+     "        If `sum < 0` → `j++`; else if `sum > 0` → `k--`.",
+     "        Else → add `[a[i], a[j], a[k]]`, `j++`, `k--`;",
+     "            while `j < k` and `a[j] == a[j − 1]` → `j++`; while `j < k` and `a[k] == a[k + 1]` → `k--`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "nums ki copy `a` sort; khali list `ans` banao.",
+     "Loop `i` 0 se n−1:",
+     "    `i > 0` aur `a[i] == a[i − 1]` ho to continue.",
+     "    `j = i + 1`, `k = n − 1` banao.",
+     "    Jab tak `j < k`:",
+     "        `sum = a[i] + a[j] + a[k]`.",
+     "        `sum < 0` → `j++`; warna `sum > 0` → `k--`.",
+     "        Warna → `[a[i], a[j], a[k]]` add, `j++`, `k--`;",
+     "            jab tak `j < k` aur `a[j] == a[j − 1]` → `j++`; jab tak `j < k` aur `a[k] == a[k + 1]` → `k--`.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort, fix one, squeeze the other two, skip duplicates.",
+    "hi": "Sort, ek fix, baaki do ko squeeze, duplicates skip."
+   },
+   "pseudo": "function threeSum(nums):\n    sort(a)\n    for i = 0 to n - 1:\n        if i > 0 and a[i] == a[i-1]: continue\n        j = i + 1, k = n - 1\n        while j < k:\n            s = a[i] + a[j] + a[k]\n            if s < 0: j++\n            else if s > 0: k--\n            else:\n                ans.add([a[i], a[j], a[k]]); j++; k--\n                skip equal a[j] and a[k]\n    return ans",
+   "tc": {
+    "v": "O(N log N + N²)",
+    "why": {
+     "en": "Sort + N two-pointer scans.",
+     "hi": "Sort + N two-pointer scans."
+    }
+   },
+   "sc": {
+    "v": "O(1) extra",
+    "why": {
+     "en": "Besides the answer (and the sorted copy).",
+     "hi": "Answer (aur sorted copy) ke alawa."
+    }
+   },
+   "formula": {
+    "en": "**Hashing step:** we need `nums[i] + nums[j] + third = 0`, so `third = −(nums[i] + nums[j])`. For i = 0 (value −1) and j with value 2: third = −(−1 + 2) = −1.\n\n**Two-pointer step (after sorting):** fix `a[i]`, then look for `a[j] + a[k] = −a[i]`. If the current sum `a[i] + a[j] + a[k]` is **< 0**, the only way to increase it is to move `j` right (to a bigger value); if **> 0**, move `k` left. Sorting is what makes this direction rule valid.",
+    "hi": "**Hashing step:** chahiye `nums[i] + nums[j] + third = 0`, to `third = −(nums[i] + nums[j])`. i = 0 (value −1) aur j value 2 ke liye: third = −(−1 + 2) = −1.\n\n**Two-pointer step (sort ke baad):** `a[i]` fix karo, phir `a[j] + a[k] = −a[i]` dhoondo. Current sum `a[i] + a[j] + a[k]` **< 0** ho to badhane ka ek hi tareeka — `j` right (bada value); **> 0** ho to `k` left. Sorting ki wajah se hi ye direction rule sahi hai."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Not skipping duplicate `i` values",
+    "hi": "Duplicate `i` values skip na karna"
+   },
+   "f": {
+    "en": "Same triplets are produced again.",
+    "hi": "Wahi triplets dobara banenge."
+   }
+  },
+  {
+   "m": {
+    "en": "Skipping duplicates before recording",
+    "hi": "Record se pehle duplicates skip"
+   },
+   "f": {
+    "en": "You'd miss `[-1, -1, 2]`. Skip only after a match (for j, k).",
+    "hi": "`[-1, -1, 2]` miss ho jayega. Match ke baad hi skip (j, k ke liye)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sort → fix one → two pointers: the pattern for k-Sum.",
+   "Skip equal neighbours to avoid duplicate triplets.",
+   "O(N²) time."
+  ],
+  "hi": [
+   "Sort → ek fix → two pointers: k-Sum ka pattern.",
+   "Duplicate triplets se bachne ke liye barabar padosi skip.",
+   "O(N²) time."
+  ]
+ }
+}

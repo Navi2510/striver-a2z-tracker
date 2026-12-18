@@ -153,6 +153,8 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:4px;color:#fff;background:var(--muted)}
 .tag.brute{background:#c2410c}.tag.better{background:#2563eb}.tag.optimal{background:#15803d}
 .drylbl{font-weight:700;margin:14px 0 4px;font-size:14px}.dryt td,.dryt th{font-size:13.5px;padding:6px 8px}.dryt tr.fin td{background:var(--doneBg)}
+.ascii{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;line-height:1.4}
+.formula{border-left:4px solid #2563eb}
 .artload{padding:60px 0;text-align:center;color:var(--muted)}
 @media (max-width:640px){.artin{margin:12px 8px 48px;padding:20px 16px 36px;border-radius:10px}}
 @media (max-width:480px){.artin{font-size:15px}.dry{grid-template-columns:1fr}}
@@ -293,7 +295,7 @@ const L=(en,hi)=>artLang==='hi'?hi:en;
 function md(s){
   s=T(s);if(Array.isArray(s))s=s.join('\n');
   const inl=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
-  return s.split(/\n{2,}/).map(b=>{const ls=b.split('\n');
+  return s.split(/\n{2,}/).map(b=>{if(/^```/.test(b))return '<pre class="ascii">'+esc(b.replace(/^```\w*\n?|\n?```$/g,''))+'</pre>';const ls=b.split('\n');
     if(ls.every(l=>/^- /.test(l)))return '<ul>'+ls.map(l=>'<li>'+inl(l.slice(2))+'</li>').join('')+'</ul>';
     if(ls.every(l=>/^\d+\. /.test(l)))return '<ol>'+ls.map(l=>'<li>'+inl(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
     return '<p>'+ls.map(inl).join('<br>')+'</p>'}).join('');
@@ -370,6 +372,7 @@ function dryHtml(d){
 function approachHtml(a,i){
   const id='ap'+i;let h=`<h2 id="${id}"><span class="apphd"><span class="tag ${esc(a.level||a.key)}">${esc(a.level||a.key)}</span>${esc(T(a.name))}</span></h2>`;
   h+=`<h3>💡 ${L('Intuition / Thought Process','Intuition / Soch kya hai')}</h3>${md(a.intuition)}`;
+  if(a.formula)h+=`<h3>📐 ${L('Formula & how it is derived','Formula kaise bana (Derivation)')}</h3><div class="box formula">${md(a.formula)}</div>`;
   h+=`<h3>🧭 ${L('Simple Algorithm','Simple Algo')}</h3>`+pre(T(a.algo).map((x,i)=>{const ind=x.match(/^ */)[0];return ind+`${String(i+1).padStart(2)}. `+x.trim().replace(/[`*]/g,'')}).join('\n'),'');
   if(a.oneLiner)h+=`<div class="oneliner">🔥 ${L('One-liner','Ek line me')}: ${esc(T(a.oneLiner))}</div>`;
   h+=`<h3>📝 ${L('Pseudocode','Pseudo Code')}</h3>${pre(a.pseudo,'')}`;

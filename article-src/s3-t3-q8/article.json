@@ -1,0 +1,237 @@
+{
+ "title": "Merge Two Sorted Arrays Without Extra Space",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1"
+  }
+ ],
+ "problem": {
+  "en": "Given two sorted arrays `a` (size n) and `b` (size m), merge them so that `a` holds the **smallest n** elements and `b` the remaining m, both sorted — without using an extra array (for the optimal solutions).",
+  "hi": "Do sorted arrays `a` (size n) aur `b` (size m) diye hain; aise merge karo ki `a` me **sabse chhote n** elements aur `b` me baaki m hon, dono sorted — bina extra array ke (optimal solutions me)."
+ },
+ "examples": [
+  {
+   "input": "a = [1, 4, 8, 10], b = [2, 3, 9]",
+   "output": "a = [1, 2, 3, 4], b = [8, 9, 10]"
+  },
+  {
+   "input": "a = [1, 3, 5, 7], b = [0, 2, 6, 8, 9]",
+   "output": "a = [0, 1, 2, 3], b = [5, 6, 7, 8, 9]"
+  }
+ ],
+ "understand": {
+  "en": "Think of the final combined sorted list `[1, 2, 3, 4, 8, 9, 10]`: the first n go to `a`, the rest to `b`. The challenge is reaching that without a third array.\n\nIntuition example for all approaches: `a = [1, 4, 8, 10]`, `b = [2, 3, 9]`.",
+  "hi": "Final combined sorted list `[1, 2, 3, 4, 8, 9, 10]` socho: pehle n `a` me, baaki `b` me. Challenge: teesre array ke bina wahan pahunchna.\n\nSab approaches ke liye intuition example: `a = [1, 4, 8, 10]`, `b = [2, 3, 9]`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Merge into a third array, copy back",
+    "hi": "Brute Force — Teesre array me merge, wapas copy"
+   },
+   "short": {
+    "en": "Extra array",
+    "hi": "Extra array"
+   },
+   "intuition": {
+    "en": "Do the normal merge step into `c` of size n + m, then copy `c[0..n−1]` into `a` and the rest into `b`.",
+    "hi": "Normal merge step se size n + m ka `c` banao, phir `c[0..n−1]` `a` me aur baaki `b` me copy."
+   },
+   "algo": {
+    "en": [
+     "Make an array `c` of size n + m, and `i = 0`, `j = 0`, `k = 0`.",
+     "While `i < n` and `j < m`: copy the smaller of `a[i]`, `b[j]` into `c[k++]` and move that pointer.",
+     "Copy the leftovers of `a` and `b` into `c`.",
+     "Loop `t` from 0 to n+m−1: if `t < n` → `a[t] = c[t]`, else → `b[t − n] = c[t]`."
+    ],
+    "hi": [
+     "Size n + m ka array `c`, aur `i = 0`, `j = 0`, `k = 0` banao.",
+     "Jab tak `i < n` aur `j < m`: `a[i]`, `b[j]` me chhota `c[k++]` me, wo pointer aage.",
+     "`a` aur `b` ke bache hue `c` me copy.",
+     "Loop `t` 0 se n+m−1: `t < n` → `a[t] = c[t]`, warna → `b[t − n] = c[t]`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Merge into a temp array and split it back.",
+    "hi": "Temp array me merge karke wapas baanto."
+   },
+   "pseudo": "function merge(a, b):\n    c = merge of a and b (two pointers)\n    for t = 0 to n + m - 1:\n        if t < n: a[t] = c[t]\n        else: b[t - n] = c[t]",
+   "tc": {
+    "v": "O(N + M)",
+    "why": {
+     "en": "Merge + copy.",
+     "hi": "Merge + copy."
+    }
+   },
+   "sc": {
+    "v": "O(N + M)",
+    "why": {
+     "en": "The extra array.",
+     "hi": "Extra array."
+    }
+   }
+  },
+  {
+   "key": "optimal1",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal 1 — Swap a's largest with b's smallest, then sort both",
+    "hi": "Optimal 1 — a ke bade ko b ke chhote se swap, phir dono sort"
+   },
+   "short": {
+    "en": "Swap + sort",
+    "hi": "Swap + sort"
+   },
+   "intuition": {
+    "en": "The biggest elements of `a` belong in `b` and the smallest of `b` belong in `a`. Compare `a[left]` (from the end of a) with `b[right]` (from the start of b): if `a[left] > b[right]` they're on the wrong sides → swap, move both. The first time it isn't, everything is on the correct side. Then sort each array.\n\na = [1, 4, 8, 10], b = [2, 3, 9]: 10 > 2 swap → 8 > 3 swap → 4 > 9? no → stop. a = [1, 4, 3, 2] → sort [1, 2, 3, 4]; b = [10, 8, 9] → sort [8, 9, 10].",
+    "hi": "`a` ke sabse bade `b` me jaane chahiye aur `b` ke sabse chhote `a` me. `a[left]` (a ke end se) ko `b[right]` (b ke shuru se) compare karo: `a[left] > b[right]` ho to galat taraf hain → swap, dono aage. Jis pehli baar nahi, sab sahi taraf. Phir dono arrays sort.\n\na = [1, 4, 8, 10], b = [2, 3, 9]: 10 > 2 swap → 8 > 3 swap → 4 > 9? nahi → ruko. a = [1, 4, 3, 2] → sort [1, 2, 3, 4]; b = [10, 8, 9] → sort [8, 9, 10]."
+   },
+   "algo": {
+    "en": [
+     "Make `left = n − 1`, `right = 0`.",
+     "While `left >= 0` and `right < m`:",
+     "    If `a[left] > b[right]` → swap them, `left--`, `right++`.",
+     "    Else → break.",
+     "Sort `a`; sort `b`."
+    ],
+    "hi": [
+     "`left = n − 1`, `right = 0` banao.",
+     "Jab tak `left >= 0` aur `right < m`:",
+     "    `a[left] > b[right]` ho to swap, `left--`, `right++`.",
+     "    Warna → break.",
+     "`a` sort; `b` sort."
+    ]
+   },
+   "oneLiner": {
+    "en": "Swap across the boundary while out of order, then sort each.",
+    "hi": "Boundary ke paar galat order tak swap, phir dono sort."
+   },
+   "pseudo": "function merge(a, b):\n    left = n - 1, right = 0\n    while left >= 0 and right < m:\n        if a[left] > b[right]: swap; left--; right++\n        else: break\n    sort(a); sort(b)",
+   "tc": {
+    "v": "O(min(N, M) + N log N + M log M)",
+    "why": {
+     "en": "Swap pass + two sorts.",
+     "hi": "Swap pass + do sorts."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "In place.",
+     "hi": "In place."
+    }
+   }
+  },
+  {
+   "key": "optimal2",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal 2 — Gap method (Shell sort idea)",
+    "hi": "Optimal 2 — Gap method (Shell sort idea)"
+   },
+   "short": {
+    "en": "Gap method",
+    "hi": "Gap method"
+   },
+   "intuition": {
+    "en": "Treat a + b as one array and compare pairs `gap` apart, swapping when out of order; shrink the gap with ceil(gap/2) until a gap-1 pass is done (see the derivation for why ceil).\n\nlen 7: gap 4 → compare (0,4), (1,5), (2,6); gap 2 → (0,2)…(4,6); gap 1 → neighbours. Result a = [1, 2, 3, 4], b = [8, 9, 10] — no sorting call needed.",
+    "hi": "a + b ko ek array samjho aur `gap` doori wale pairs compare karo, galat order ho to swap; gap ko ceil(gap/2) se chhota karo jab tak gap-1 pass na ho jaye (ceil kyun — derivation dekho).\n\nlen 7: gap 4 → (0,4), (1,5), (2,6) compare; gap 2 → (0,2)…(4,6); gap 1 → padosi. Result a = [1, 2, 3, 4], b = [8, 9, 10] — sort call ki zarurat nahi."
+   },
+   "algo": {
+    "en": [
+     "Make `len = n + m`, `gap = len / 2 + len % 2` (ceil).",
+     "While `gap > 0`:",
+     "    Make `left = 0`, `right = gap`.",
+     "    While `right < len`:",
+     "        Read the values at `left` and `right` (index ≥ n → from b at index − n).",
+     "        If value(left) > value(right) → swap them (in a/b).",
+     "        `left++`, `right++`.",
+     "    If `gap == 1` → break.",
+     "    `gap = gap / 2 + gap % 2`."
+    ],
+    "hi": [
+     "`len = n + m`, `gap = len / 2 + len % 2` (ceil) banao.",
+     "Jab tak `gap > 0`:",
+     "    `left = 0`, `right = gap` banao.",
+     "    Jab tak `right < len`:",
+     "        `left` aur `right` ke values padho (index ≥ n → b se, index − n).",
+     "        value(left) > value(right) ho to swap (a/b me).",
+     "        `left++`, `right++`.",
+     "    `gap == 1` ho to break.",
+     "    `gap = gap / 2 + gap % 2`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Shell-sort the virtual array a+b with ceil-halving gaps.",
+    "hi": "Virtual array a+b ko ceil-halving gaps se Shell-sort."
+   },
+   "pseudo": "function merge(a, b):\n    len = n + m\n    gap = ceil(len / 2)\n    while gap > 0:\n        left = 0, right = gap\n        while right < len:\n            if val(left) > val(right): swap(left, right)\n            left++; right++\n        if gap == 1: break\n        gap = ceil(gap / 2)",
+   "tc": {
+    "v": "O((N + M) log(N + M))",
+    "why": {
+     "en": "log(N + M) gap rounds × O(N + M) each.",
+     "hi": "log(N + M) gap rounds × har ek O(N + M)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "In place.",
+     "hi": "In place."
+    }
+   },
+   "formula": {
+    "en": "**What the gap method is:** treat `a` and `b` as **one** array of length `len = n + m` (index `i ≥ n` means `b[i − n]`). Compare elements that are `gap` apart and swap if out of order, like Shell sort. Start with a big gap and halve it until it becomes 1; after the gap-1 pass everything is sorted.\n\n**Why `ceil(len / 2)` and not `len / 2`?** Integer division rounds **down**, which can skip a pass. We need to round **up** so the sequence of gaps always ends exactly at 1 without missing comparisons.\n\n**How ceil is written without a library:** `ceil(x / 2) = x / 2 + x % 2`.\n- If x is even, `x % 2 = 0` → same as `x / 2`. Example `x = 10` → 5 + 0 = **5**.\n- If x is odd, `x % 2 = 1` → one more than the rounded-down value. Example `x = 7` → 3 + 1 = **4** (7/2 = 3.5 → ceil 4).\n\n(Equivalent form: `(x + 1) / 2`.)\n\n**Example:** a = [1, 4, 8, 10] and b = [2, 3, 9] → len 7 → gaps **4 → 2 → 1** (7 → ceil 3.5 = 4, 4 → 2, 2 → 1).\n\n**Why stop after gap 1:** `ceil(1 / 2) = 0 + 1 = 1` would loop forever, so the code breaks right after the gap-1 pass.",
+    "hi": "**Gap method kya hai:** `a` aur `b` ko **ek** array samjho, length `len = n + m` (index `i ≥ n` matlab `b[i − n]`). `gap` doori wale elements compare karo aur galat order ho to swap, Shell sort jaisa. Bade gap se shuru karo aur aadha karte jao jab tak 1 na ho; gap-1 pass ke baad sab sorted.\n\n**`len / 2` ki jagah `ceil(len / 2)` kyun?** Integer division **neeche** round karta hai, jisse pass chhoot sakta hai. **Upar** round karna hai taaki gaps ka sequence bina comparisons chhode theek 1 pe khatam ho.\n\n**Library ke bina ceil:** `ceil(x / 2) = x / 2 + x % 2`.\n- x even ho to `x % 2 = 0` → `x / 2` jaisa hi. Example `x = 10` → 5 + 0 = **5**.\n- x odd ho to `x % 2 = 1` → neeche wale se ek zyada. Example `x = 7` → 3 + 1 = **4** (7/2 = 3.5 → ceil 4).\n\n(Doosra form: `(x + 1) / 2`.)\n\n**Example:** a = [1, 4, 8, 10] aur b = [2, 3, 9] → len 7 → gaps **4 → 2 → 1** (7 → ceil 3.5 = 4, 4 → 2, 2 → 1).\n\n**Gap 1 ke baad kyun rukna:** `ceil(1 / 2) = 0 + 1 = 1` hamesha 1 hi rahega (infinite loop), isliye gap-1 pass ke turant baad break."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using `gap = len / 2` (floor)",
+    "hi": "`gap = len / 2` (floor) lena"
+   },
+   "f": {
+    "en": "Can skip needed comparisons; use ceil = x/2 + x%2.",
+    "hi": "Zaroori comparisons chhoot sakte hain; ceil = x/2 + x%2 lo."
+   }
+  },
+  {
+   "m": {
+    "en": "Looping while gap > 0 without the gap-1 break",
+    "hi": "gap-1 break ke bina gap > 0 tak loop"
+   },
+   "f": {
+    "en": "ceil(1/2) = 1 → infinite loop.",
+    "hi": "ceil(1/2) = 1 → infinite loop."
+   }
+  },
+  {
+   "m": {
+    "en": "Optimal 1: forgetting to sort at the end",
+    "hi": "Optimal 1: end me sort bhoolna"
+   },
+   "f": {
+    "en": "After the swaps the arrays are not sorted internally.",
+    "hi": "Swaps ke baad arrays andar se sorted nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Final state = combined sorted list split at n.",
+   "Optimal 1: swap across the boundary + sort both.",
+   "Optimal 2: gap method with ceil(gap/2) = gap/2 + gap%2."
+  ],
+  "hi": [
+   "Final state = combined sorted list, n pe split.",
+   "Optimal 1: boundary ke paar swap + dono sort.",
+   "Optimal 2: gap method, ceil(gap/2) = gap/2 + gap%2."
+  ]
+ }
+}

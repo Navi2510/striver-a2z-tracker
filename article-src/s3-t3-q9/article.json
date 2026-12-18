@@ -1,0 +1,282 @@
+{
+ "title": "Find the Repeating and Missing Numbers",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/find-missing-and-repeating2512/1"
+  }
+ ],
+ "problem": {
+  "en": "An array of size n contains numbers from 1 to n; one number **X appears twice** and one number **Y is missing**. Return `[X, Y]`.",
+  "hi": "Size n ke array me 1 se n tak numbers hain; ek number **X do baar** hai aur ek number **Y missing** hai. `[X, Y]` return karo."
+ },
+ "examples": [
+  {
+   "input": "a = [3, 1, 2, 5, 3]",
+   "output": "[3, 4]"
+  },
+  {
+   "input": "a = [1, 2, 3, 6, 7, 5, 7]",
+   "output": "[7, 4]"
+  }
+ ],
+ "understand": {
+  "en": "Compare \"what should be there\" (1..n) with \"what is there\". Counting does it directly; math and XOR compress the comparison into a few numbers.\n\nIntuition example for all approaches: `a = [3, 1, 2, 5, 3]` → **[3, 4]**.",
+  "hi": "\"Kya hona chahiye\" (1..n) ko \"kya hai\" se compare karo. Counting seedha karta hai; math aur XOR comparison ko kuch numbers me daba dete hain.\n\nSab approaches ke liye intuition example: `a = [3, 1, 2, 5, 3]` → **[3, 4]**."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Count each number 1..n",
+    "hi": "Brute Force — 1..n har number gino"
+   },
+   "short": {
+    "en": "Count",
+    "hi": "Count"
+   },
+   "intuition": {
+    "en": "For each x in 1..n count it in the array: count 2 → repeating, count 0 → missing.",
+    "hi": "1..n ke har x ko array me gino: count 2 → repeating, count 0 → missing."
+   },
+   "algo": {
+    "en": [
+     "Make `repeating = −1`, `missing = −1`.",
+     "Loop `x` from 1 to n:",
+     "    Make `cnt = 0`; loop over a: if value == x → `cnt++`.",
+     "    If `cnt == 2` → `repeating = x`; else if `cnt == 0` → `missing = x`.",
+     "    If both found → break.",
+     "Return `[repeating, missing]`."
+    ],
+    "hi": [
+     "`repeating = −1`, `missing = −1` banao.",
+     "Loop `x` 1 se n:",
+     "    `cnt = 0`; a pe loop: value == x ho to `cnt++`.",
+     "    `cnt == 2` → `repeating = x`; warna `cnt == 0` → `missing = x`.",
+     "    Dono mil gaye → break.",
+     "`[repeating, missing]` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count every expected number.",
+    "hi": "Har expected number gino."
+   },
+   "pseudo": "function find(a):\n    for x = 1 to n:\n        cnt = count of x in a\n        if cnt == 2: repeating = x\n        else if cnt == 0: missing = x\n    return [repeating, missing]",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "Nested counting.",
+     "hi": "Nested counting."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Variables.",
+     "hi": "Variables."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — Hash array of counts",
+    "hi": "Better — Counts ka hash array"
+   },
+   "short": {
+    "en": "Hashing",
+    "hi": "Hashing"
+   },
+   "intuition": {
+    "en": "Count everything once in `hash[1..n]`, then scan: 2 → repeating, 0 → missing.",
+    "hi": "`hash[1..n]` me ek baar sab gino, phir scan: 2 → repeating, 0 → missing."
+   },
+   "algo": {
+    "en": [
+     "Make an int array `hash` of size n + 1.",
+     "Loop over a: `hash[v]++`.",
+     "Loop `x` from 1 to n: `hash[x] == 2` → repeating = x; `hash[x] == 0` → missing = x.",
+     "Return `[repeating, missing]`."
+    ],
+    "hi": [
+     "Size n + 1 ka int array `hash` banao.",
+     "a pe loop: `hash[v]++`.",
+     "Loop `x` 1 se n: `hash[x] == 2` → repeating = x; `hash[x] == 0` → missing = x.",
+     "`[repeating, missing]` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count once, read the 2 and the 0.",
+    "hi": "Ek baar gino, 2 aur 0 padho."
+   },
+   "pseudo": "function find(a):\n    hash = [0] * (n + 1)\n    for v in a: hash[v]++\n    for x = 1 to n:\n        if hash[x] == 2: repeating = x\n        else if hash[x] == 0: missing = x\n    return [repeating, missing]",
+   "tc": {
+    "v": "O(2N)",
+    "why": {
+     "en": "Count + scan.",
+     "hi": "Count + scan."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The hash array.",
+     "hi": "Hash array."
+    }
+   }
+  },
+  {
+   "key": "optimalMath",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal 1 — Math: two equations, two unknowns",
+    "hi": "Optimal 1 — Math: do equations, do unknowns"
+   },
+   "short": {
+    "en": "Math",
+    "hi": "Math"
+   },
+   "intuition": {
+    "en": "Build two equations from the sum and the sum of squares (see the derivation) and solve for X and Y. One pass, O(1) space.",
+    "hi": "Sum aur squares ke sum se do equations banao (derivation dekho) aur X, Y solve karo. Ek pass, O(1) space."
+   },
+   "algo": {
+    "en": [
+     "Make `n` (long), `sn = n(n+1)/2`, `s2n = n(n+1)(2n+1)/6`.",
+     "Make `s = 0`, `s2 = 0`; loop over a: `s += v`, `s2 += v * v` (long).",
+     "`val1 = s − sn` (X − Y).",
+     "`val2 = (s2 − s2n) / val1` (X + Y).",
+     "`x = (val1 + val2) / 2`, `y = x − val1`.",
+     "Return `[x, y]`."
+    ],
+    "hi": [
+     "`n` (long), `sn = n(n+1)/2`, `s2n = n(n+1)(2n+1)/6` banao.",
+     "`s = 0`, `s2 = 0`; a pe loop: `s += v`, `s2 += v * v` (long).",
+     "`val1 = s − sn` (X − Y).",
+     "`val2 = (s2 − s2n) / val1` (X + Y).",
+     "`x = (val1 + val2) / 2`, `y = x − val1`.",
+     "`[x, y]` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "X − Y from sums, X + Y from squares, then solve.",
+    "hi": "Sums se X − Y, squares se X + Y, phir solve."
+   },
+   "pseudo": "function find(a):\n    sn = n(n+1)/2, s2n = n(n+1)(2n+1)/6\n    s = sum(a), s2 = sum of squares of a\n    val1 = s - sn            // X - Y\n    val2 = (s2 - s2n) / val1 // X + Y\n    x = (val1 + val2) / 2\n    y = x - val1\n    return [x, y]",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A few longs.",
+     "hi": "Kuch longs."
+    }
+   },
+   "formula": {
+    "en": "Let **X** = repeating, **Y** = missing, n = array size.\n\n**Equation 1 (sums).** The array is `1..n` with Y replaced by X. So `S − Sn = X − Y`, where `S` = array sum and `Sn = 1 + … + n = n(n+1)/2`.\n\n**Equation 2 (sums of squares).** Similarly `S2 − S2n = X² − Y²`, where `S2n = 1² + … + n² = n(n+1)(2n+1)/6`.\n\n**Solve.** `X² − Y² = (X − Y)(X + Y)`, so `X + Y = (S2 − S2n) / (X − Y)`. Now we know `X − Y` (val1) and `X + Y` (val2):\n- `X = (val1 + val2) / 2`\n- `Y = X − val1`\n\n**Example** `[3, 1, 2, 5, 3]` (n = 5): S = 14, Sn = 15 → X − Y = **−1**. S2 = 9+1+4+25+9 = 48, S2n = 55 → X² − Y² = −7 → X + Y = −7 / −1 = **7**. X = (−1 + 7)/2 = **3**, Y = 3 − (−1) = **4** ✅.\n\nUse `long`: for n = 10⁵, S2n ≈ 3.3×10¹⁴.",
+    "hi": "Maan lo **X** = repeating, **Y** = missing, n = array size.\n\n**Equation 1 (sums).** Array `1..n` hai bas Y ki jagah X. To `S − Sn = X − Y`, jahan `S` = array sum aur `Sn = 1 + … + n = n(n+1)/2`.\n\n**Equation 2 (squares ka sum).** Waise hi `S2 − S2n = X² − Y²`, jahan `S2n = 1² + … + n² = n(n+1)(2n+1)/6`.\n\n**Solve.** `X² − Y² = (X − Y)(X + Y)`, to `X + Y = (S2 − S2n) / (X − Y)`. Ab `X − Y` (val1) aur `X + Y` (val2) pata:\n- `X = (val1 + val2) / 2`\n- `Y = X − val1`\n\n**Example** `[3, 1, 2, 5, 3]` (n = 5): S = 14, Sn = 15 → X − Y = **−1**. S2 = 9+1+4+25+9 = 48, S2n = 55 → X² − Y² = −7 → X + Y = −7 / −1 = **7**. X = (−1 + 7)/2 = **3**, Y = 3 − (−1) = **4** ✅.\n\n`long` lo: n = 10⁵ pe S2n ≈ 3.3×10¹⁴."
+   }
+  },
+  {
+   "key": "optimalXor",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal 2 — XOR with bit grouping",
+    "hi": "Optimal 2 — Bit grouping ke saath XOR"
+   },
+   "short": {
+    "en": "XOR",
+    "hi": "XOR"
+   },
+   "intuition": {
+    "en": "XOR of array and 1..n leaves X ^ Y. Split everything by one differing bit to separate X and Y (see the derivation). No overflow risk at all.",
+    "hi": "Array aur 1..n ka XOR X ^ Y chhodta hai. Ek alag bit se sab baant ke X aur Y alag karo (derivation dekho). Overflow ka risk hi nahi."
+   },
+   "algo": {
+    "en": [
+     "Make `xr = 0`; loop `i` 0..n−1: `xr ^= a[i]`, `xr ^= (i + 1)`.",
+     "`bit = xr & −xr` (lowest set bit).",
+     "Make `one = 0`, `zero = 0`.",
+     "Loop `i` 0..n−1:",
+     "    If `a[i] & bit` → `one ^= a[i]`, else `zero ^= a[i]`.",
+     "    If `(i + 1) & bit` → `one ^= (i + 1)`, else `zero ^= (i + 1)`.",
+     "Count `zero` in a: if it appears twice → return `[zero, one]`, else `[one, zero]`."
+    ],
+    "hi": [
+     "`xr = 0`; loop `i` 0..n−1: `xr ^= a[i]`, `xr ^= (i + 1)`.",
+     "`bit = xr & −xr` (sabse neeche ka set bit).",
+     "`one = 0`, `zero = 0` banao.",
+     "Loop `i` 0..n−1:",
+     "    `a[i] & bit` ho to `one ^= a[i]`, warna `zero ^= a[i]`.",
+     "    `(i + 1) & bit` ho to `one ^= (i + 1)`, warna `zero ^= (i + 1)`.",
+     "a me `zero` gino: do baar ho to `[zero, one]`, warna `[one, zero]` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "XOR → X^Y, split by a set bit, identify which repeats.",
+    "hi": "XOR → X^Y, set bit se baanto, kaun repeat hai pehchano."
+   },
+   "pseudo": "function find(a):\n    xr = XOR of a and of 1..n        // X ^ Y\n    bit = xr & -xr\n    one = XOR of values (a and 1..n) with bit set\n    zero = XOR of values without bit\n    if count(zero in a) == 2: return [zero, one]\n    return [one, zero]",
+   "tc": {
+    "v": "O(3N)",
+    "why": {
+     "en": "Three linear passes.",
+     "hi": "Teen linear passes."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A few ints.",
+     "hi": "Kuch ints."
+    }
+   },
+   "formula": {
+    "en": "XOR all array values **and** all numbers 1..n: every number that appears once in each cancels, leaving **`xr = X ^ Y`**.\n\nSince X ≠ Y, `xr` has at least one set bit; take the lowest one with `xr & -xr` (two's complement trick: e.g. xr = 0b0111 → −xr = …1001 → AND = 0b0001). X and Y differ at that bit, so split **all** values (array + 1..n) into two groups by that bit and XOR each group: one group gives X, the other Y. Finally count which one appears twice in the array.\n\nExample `[3, 1, 2, 5, 3]`: xr = 3 ^ 4 = 7 → bit 1. Values with bit 1 set (odd) XOR → 3; even ones → 4. 3 appears twice → X = 3, Y = 4.",
+    "hi": "Array ke saare values **aur** 1..n ke saare numbers ka XOR lo: jo number dono me ek ek baar hai wo cancel, bachta **`xr = X ^ Y`**.\n\nX ≠ Y hai, to `xr` me kam se kam ek set bit; sabse neeche wala `xr & -xr` se (two's complement trick: jaise xr = 0b0111 → −xr = …1001 → AND = 0b0001). X aur Y us bit pe alag hain, to **saare** values (array + 1..n) ko us bit se do groups me baanto aur har group ka XOR: ek group X deta hai, doosra Y. End me gino kaun array me do baar hai.\n\nExample `[3, 1, 2, 5, 3]`: xr = 3 ^ 4 = 7 → bit 1. Bit 1 set wale (odd) ka XOR → 3; even wale → 4. 3 do baar → X = 3, Y = 4."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "int overflow in S2n",
+    "hi": "S2n me int overflow"
+   },
+   "f": {
+    "en": "n(n+1)(2n+1)/6 grows like n³/3. Use long.",
+    "hi": "n(n+1)(2n+1)/6 n³/3 jaisa badhta hai. long lo."
+   }
+  },
+  {
+   "m": {
+    "en": "XOR: forgetting the final count check",
+    "hi": "XOR: aakhri count check bhoolna"
+   },
+   "f": {
+    "en": "The two groups give X and Y but not which is which.",
+    "hi": "Do groups X aur Y dete hain par kaun kaun nahi batate."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sum gives X − Y, squares give X + Y.",
+   "XOR gives X ^ Y; split by a set bit.",
+   "Both O(N) time, O(1) space."
+  ],
+  "hi": [
+   "Sum se X − Y, squares se X + Y.",
+   "XOR se X ^ Y; set bit se baanto.",
+   "Dono O(N) time, O(1) space."
+  ]
+ }
+}

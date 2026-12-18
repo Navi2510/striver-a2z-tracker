@@ -65,7 +65,19 @@
   "s3-t2-q11",
   "s3-t2-q12",
   "s3-t2-q13",
-  "s3-t2-q14"
+  "s3-t2-q14",
+  "s3-t3-q1",
+  "s3-t3-q2",
+  "s3-t3-q3",
+  "s3-t3-q4",
+  "s3-t3-q5",
+  "s3-t3-q6",
+  "s3-t3-q7",
+  "s3-t3-q8",
+  "s3-t3-q9",
+  "s3-t3-q10",
+  "s3-t3-q11",
+  "s3-t3-q12"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -133,6 +145,18 @@
   "s3-t2-q11": "Set Matrix Zeroes",
   "s3-t2-q12": "Rotate Matrix by 90 Degrees",
   "s3-t2-q13": "Spiral Traversal of a Matrix",
-  "s3-t2-q14": "Count Subarrays with Given Sum"
+  "s3-t2-q14": "Count Subarrays with Given Sum",
+  "s3-t3-q1": "Pascal's Triangle",
+  "s3-t3-q2": "Majority Element II (> n/3 times)",
+  "s3-t3-q3": "3Sum",
+  "s3-t3-q4": "4Sum",
+  "s3-t3-q5": "Largest Subarray with 0 Sum",
+  "s3-t3-q6": "Count Subarrays with XOR K",
+  "s3-t3-q7": "Merge Overlapping Intervals",
+  "s3-t3-q8": "Merge Two Sorted Arrays Without Extra Space",
+  "s3-t3-q9": "Find the Repeating and Missing Numbers",
+  "s3-t3-q10": "Count Inversions",
+  "s3-t3-q11": "Reverse Pairs",
+  "s3-t3-q12": "Maximum Product Subarray"
  }
 }

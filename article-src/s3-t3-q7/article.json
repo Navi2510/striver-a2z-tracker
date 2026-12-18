@@ -1,0 +1,182 @@
+{
+ "title": "Merge Overlapping Intervals",
+ "links": [
+  {
+   "name": "LeetCode 56",
+   "url": "https://leetcode.com/problems/merge-intervals/"
+  }
+ ],
+ "problem": {
+  "en": "Given an array of intervals `[start, end]`, merge all overlapping intervals and return the non-overlapping intervals that cover the same ranges (sorted by start).",
+  "hi": "Intervals `[start, end]` ka array diya hai; saare overlapping intervals merge karo aur wahi ranges cover karne wale non-overlapping intervals return karo (start ke hisaab se sorted)."
+ },
+ "examples": [
+  {
+   "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+   "output": "[[1, 6], [8, 10], [15, 18]]",
+   "explain": {
+    "en": "[1,3] and [2,6] overlap → [1,6].",
+    "hi": "[1,3] aur [2,6] overlap → [1,6]."
+   }
+  },
+  {
+   "input": "intervals = [[1,4],[4,5]]",
+   "output": "[[1, 5]]",
+   "explain": {
+    "en": "Touching ends count as overlapping.",
+    "hi": "Chhoote kinare bhi overlap gine jaate hain."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Two intervals `[a, b]` and `[c, d]` with `a ≤ c` overlap exactly when **`c ≤ b`** (the next one starts before the current one ends). After sorting by start, overlapping intervals sit next to each other, so one left-to-right pass is enough.\n\nIntuition example for both approaches: `[[1,3],[8,10],[2,6],[9,9],[15,18]]` → sorted `[[1,3],[2,6],[8,10],[9,9],[15,18]]` → **[[1,6],[8,10],[15,18]]**.",
+  "hi": "Do intervals `[a, b]` aur `[c, d]`, `a ≤ c`, tabhi overlap karte hain jab **`c ≤ b`** (agla current ke khatam hone se pehle shuru). Start se sort karne ke baad overlapping intervals paas paas hote hain, to ek left-to-right pass kaafi.\n\nDono approaches ke liye intuition example: `[[1,3],[8,10],[2,6],[9,9],[15,18]]` → sorted `[[1,3],[2,6],[8,10],[9,9],[15,18]]` → **[[1,6],[8,10],[15,18]]**."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Sort, then for each interval scan ahead",
+    "hi": "Brute Force — Sort, phir har interval se aage scan"
+   },
+   "short": {
+    "en": "Scan ahead",
+    "hi": "Scan ahead"
+   },
+   "intuition": {
+    "en": "After sorting, take interval i and keep absorbing the following ones while they start ≤ the current end. Skip any interval already covered by the last merged one.",
+    "hi": "Sort ke baad interval i lo aur aage wale tab tak absorb karo jab tak wo current end se pehle ya barabar shuru hon. Jo interval pichle merged se already cover ho use skip."
+   },
+   "algo": {
+    "en": [
+     "Sort intervals by start (then end).",
+     "Make an empty list `ans`.",
+     "Loop `i` from 0 to n−1:",
+     "    Make `start = arr[i][0]`, `end = arr[i][1]`.",
+     "    If `ans` is not empty and `end <= ans.last[1]` → continue (already covered).",
+     "    Loop `j` from i+1 to n−1: if `arr[j][0] <= end` → `end = max(end, arr[j][1])`, else break.",
+     "    Add `[start, end]` to `ans`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "Intervals ko start (phir end) se sort.",
+     "Khali list `ans` banao.",
+     "Loop `i` 0 se n−1:",
+     "    `start = arr[i][0]`, `end = arr[i][1]` banao.",
+     "    `ans` khali nahi aur `end <= ans.last[1]` ho to continue (cover ho chuka).",
+     "    Loop `j` i+1 se n−1: `arr[j][0] <= end` ho to `end = max(end, arr[j][1])`, warna break.",
+     "    `[start, end]` ko `ans` me add.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "For each interval, swallow everything that starts before it ends.",
+    "hi": "Har interval ke liye, uske khatam hone se pehle shuru hone wale sab nigal lo."
+   },
+   "pseudo": "function merge(intervals):\n    sort(arr)\n    for i = 0 to n - 1:\n        start, end = arr[i]\n        if ans not empty and end <= last(ans).end: continue\n        for j = i + 1 to n - 1:\n            if arr[j].start <= end: end = max(end, arr[j].end)\n            else: break\n        ans.add([start, end])\n    return ans",
+   "tc": {
+    "v": "O(N log N + 2N)",
+    "why": {
+     "en": "Sort, then each interval is visited at most twice.",
+     "hi": "Sort, phir har interval max do baar."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Answer list.",
+     "hi": "Answer list."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Sort + one pass comparing with the last merged",
+    "hi": "Optimal — Sort + ek pass, last merged se compare"
+   },
+   "short": {
+    "en": "One pass",
+    "hi": "One pass"
+   },
+   "intuition": {
+    "en": "After sorting, look only at the **last** interval in the answer: if the current starts after its end → new interval; else extend its end with `max`. `[1,3]` → `[2,6]` overlaps → `[1,6]` → `[8,10]` new → `[9,9]` overlaps (end stays 10) → `[15,18]` new.",
+    "hi": "Sort ke baad answer ke sirf **last** interval ko dekho: current uske end ke baad shuru ho → naya interval; warna `max` se uska end badhao. `[1,3]` → `[2,6]` overlap → `[1,6]` → `[8,10]` naya → `[9,9]` overlap (end 10 hi) → `[15,18]` naya."
+   },
+   "algo": {
+    "en": [
+     "Sort intervals by start.",
+     "Make an empty list `ans`.",
+     "Loop over each interval `cur`:",
+     "    If `ans` is empty or `cur[0] > ans.last[1]` → add a copy of `cur` to `ans`.",
+     "    Else → `ans.last[1] = max(ans.last[1], cur[1])`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "Intervals ko start se sort.",
+     "Khali list `ans` banao.",
+     "Har interval `cur` pe loop:",
+     "    `ans` khali ho ya `cur[0] > ans.last[1]` → `cur` ki copy `ans` me add.",
+     "    Warna → `ans.last[1] = max(ans.last[1], cur[1])`.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort; overlap → extend the last, else start a new one.",
+    "hi": "Sort; overlap → last badhao, warna naya."
+   },
+   "pseudo": "function merge(intervals):\n    sort by start\n    ans = []\n    for cur in arr:\n        if ans empty or cur.start > last(ans).end: ans.add(cur)\n        else: last(ans).end = max(last(ans).end, cur.end)\n    return ans",
+   "tc": {
+    "v": "O(N log N + N)",
+    "why": {
+     "en": "Sorting + one pass.",
+     "hi": "Sorting + ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Answer list.",
+     "hi": "Answer list."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Setting the merged end to `cur[1]`",
+    "hi": "Merged end ko `cur[1]` rakhna"
+   },
+   "f": {
+    "en": "A nested interval like [1,10] + [2,3] would shrink to 3. Use max.",
+    "hi": "[1,10] + [2,3] jaisa nested interval 3 tak chhota ho jayega. max lo."
+   }
+  },
+  {
+   "m": {
+    "en": "Using `<` for overlap",
+    "hi": "Overlap ke liye `<`"
+   },
+   "f": {
+    "en": "[1,4], [4,5] must merge. Use `<=` (or `>` for the \"new interval\" check).",
+    "hi": "[1,4], [4,5] merge hone chahiye. `<=` lo (ya \"naya interval\" check me `>`)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sort by start; overlap ⇔ next.start ≤ current.end.",
+   "Compare only with the last merged interval.",
+   "O(N log N)."
+  ],
+  "hi": [
+   "Start se sort; overlap ⇔ next.start ≤ current.end.",
+   "Sirf last merged interval se compare.",
+   "O(N log N)."
+  ]
+ }
+}
