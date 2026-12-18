@@ -1,0 +1,43 @@
+{
+  "title": "Linear Search",
+  "links": [{"name": "GFG", "url": "https://www.geeksforgeeks.org/problems/search-an-element-in-an-array-1587115621/1"}],
+  "problem": {
+    "en": "Given an array `arr` and a value `target`, return the **index of the first occurrence** of `target`, or `-1` if it isn't present.",
+    "hi": "Array `arr` aur ek value `target` diya hai. `target` ki **pehli occurrence ka index** return karo, ya `-1` agar wo hai hi nahi."
+  },
+  "examples": [
+    {"input": "arr = [6, 7, 8, 4, 1], target = 4", "output": "3", "explain": {"en": "4 sits at index 3.", "hi": "4 index 3 pe hai."}},
+    {"input": "arr = [5, 4, 3, 2, 1], target = 9", "output": "-1", "explain": {"en": "9 never appears.", "hi": "9 kahin nahi hai."}}
+  ],
+  "understand": {
+    "en": "The array is **not sorted**, so we have no clue where the target might be — any position is possible. That means we must be ready to look at every element. If it appears more than once, the first (leftmost) index wins.\n\nIntuition example: `arr = [6, 7, 8, 4, 1]`, `target = 4` → 3.",
+    "hi": "Array **sorted nahi** hai, to target kahan hoga iska koi idea nahi — koi bhi position ho sakti hai. Matlab har element dekhne ke liye taiyaar rehna padega. Agar ek se zyada baar aaye, to pehla (leftmost) index jeetega.\n\nIntuition example: `arr = [6, 7, 8, 4, 1]`, `target = 4` → 3."
+  },
+  "approaches": [
+    {
+      "key": "optimal", "level": "optimal",
+      "name": {"en": "Check every element from left to right", "hi": "Left se right har element check karo"},
+      "short": {"en": "Linear scan", "hi": "Linear scan"},
+      "intuition": {
+        "en": "Like looking for a name in an unsorted attendance list: start at the top and read one name at a time until you find it. The moment it matches, stop and report the position. If you reach the end, it's not there.\n\nFor `[6, 7, 8, 4, 1]`, target 4: 6 ❌, 7 ❌, 8 ❌, 4 ✅ → index 3.\n\nFor an unsorted array this is already the best possible — any element we skip could be the target. (If the array were sorted, binary search would do it in O(log N) — that's Step 4.)",
+        "hi": "Jaise unsorted attendance list me naam dhoondhna: upar se shuru karo aur ek ek naam padho jab tak mil na jaye. Jaise hi match ho, ruk jao aur position bata do. End tak pahunch gaye to naam hai hi nahi.\n\n`[6, 7, 8, 4, 1]` me target 4: 6 ❌, 7 ❌, 8 ❌, 4 ✅ → index 3.\n\nUnsorted array ke liye yahi best hai — jo element skip karoge wahi target ho sakta hai. (Sorted hota to binary search O(log N) me kar deta — wo Step 4 me hai.)"
+      },
+      "algo": {
+        "en": ["Loop `i` from 0 to n-1.", "If `arr[i] == target`, return `i`.", "After the loop, return -1."],
+        "hi": ["`i` ko 0 se n-1 tak chalao.", "Agar `arr[i] == target` to `i` return karo.", "Loop ke baad -1 return karo."]
+      },
+      "oneLiner": {"en": "Look at each element until you find it; nothing found → -1.", "hi": "Har element dekho jab tak mil na jaye; nahi mila → -1."},
+      "pseudo": "function linearSearch(arr, n, target):\n    for i = 0 to n - 1:\n        if arr[i] == target:\n            return i\n    return -1",
+      "tc": {"v": "O(N)", "why": {"en": "Worst case (absent or at the end) checks all N. Best case O(1) if it's first.", "hi": "Worst case (nahi hai ya end me hai) N check. Best case O(1) agar pehla hi ho."}},
+      "sc": {"v": "O(1)", "why": {"en": "No extra space.", "hi": "Koi extra space nahi."}}
+    }
+  ],
+  "gotchas": [
+    {"m": {"en": "Returning the last match instead of the first", "hi": "Pehle ki jagah last match return karna"}, "f": {"en": "Return immediately on the first match instead of storing and continuing.", "hi": "Pehle match pe turant return karo, store karke aage mat chalo."}},
+    {"m": {"en": "Returning 0 for \"not found\"", "hi": "\"Nahi mila\" pe 0 return karna"}, "f": {"en": "0 is a valid index. Use -1.", "hi": "0 valid index hai. -1 use karo."}}
+  ],
+  "keyPoints": {
+    "en": ["Unsorted data → linear search O(N) is optimal.", "Sorted data → binary search O(log N) (Step 4).", "Early return on the first match."],
+    "hi": ["Unsorted data → linear search O(N) hi optimal hai.", "Sorted data → binary search O(log N) (Step 4).", "Pehle match pe early return."]
+  }
+}

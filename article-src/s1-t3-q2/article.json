@@ -1,0 +1,118 @@
+{
+ "type": "topic",
+ "title": "Java Collections",
+ "links": [
+  {
+   "name": "Java docs",
+   "url": "https://docs.oracle.com/javase/8/docs/technotes/guides/collections/overview.html"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "What it is",
+    "hi": "Ye kya hai"
+   },
+   "body": {
+    "en": "The **Java Collections Framework** gives ready-made data structures: List (ArrayList), Set (HashSet, TreeSet), Map (HashMap, TreeMap), Deque (ArrayDeque) and PriorityQueue, plus utilities like `Arrays.sort` and `Collections.sort`. Each section shows the Java code with the C++ STL equivalent in the other tab.",
+    "hi": "**Java Collections Framework** ready-made data structures deta hai: List (ArrayList), Set (HashSet, TreeSet), Map (HashMap, TreeMap), Deque (ArrayDeque) aur PriorityQueue, saath me `Arrays.sort` aur `Collections.sort` jaise utilities. Har section me Java code hai, aur doosre tab me C++ STL equivalent."
+   }
+  },
+  {
+   "h": {
+    "en": "Dynamic array: vector / ArrayList (+ pair)",
+    "hi": "Dynamic array: vector / ArrayList (+ pair)"
+   },
+   "body": {
+    "en": "A resizable array — use it whenever you don't know the size up front. Access O(1), add at end O(1) amortised, insert/remove in the middle O(N). Java `ArrayList`: `add`, `remove(index)`, `get(i)` / `set(i, x)`, `size()`. Java has no built-in pair — use a 2-element array or a small class/record.",
+    "hi": "Resizable array — jab size pehle se pata na ho. Access O(1), end me add O(1) amortised, beech me insert/remove O(N). Java `ArrayList`: `add`, `remove(index)`, `get(i)` / `set(i, x)`, `size()`. Java me built-in pair nahi — 2 element ka array ya chhota class/record lo."
+   },
+   "codeKey": "dyn",
+   "output": "[10, 1] size=2\n[1, 10]\n5 7"
+  },
+  {
+   "h": {
+    "en": "Sets: unique elements",
+    "hi": "Sets: unique elements"
+   },
+   "body": {
+    "en": "Ordered set (`set` / `TreeSet`): sorted, O(log N) insert/find, supports lower/upper bound (`lower_bound` / `ceiling`). Hash set (`unordered_set` / `HashSet`): no order, O(1) average.",
+    "hi": "Ordered set (`set` / `TreeSet`): sorted, O(log N) insert/find, lower/upper bound support (`lower_bound` / `ceiling`). Hash set (`unordered_set` / `HashSet`): koi order nahi, average O(1)."
+   },
+   "codeKey": "sets",
+   "output": "[1, 3, 5] contains 3? true\nceiling(2)=3 first=1\nhash size=3"
+  },
+  {
+   "h": {
+    "en": "Maps: key → value",
+    "hi": "Maps: key → value"
+   },
+   "body": {
+    "en": "Perfect for frequency counting. Ordered (`map` / `TreeMap`) keeps keys sorted, O(log N). Hash (`unordered_map` / `HashMap`) O(1) average. Example: frequencies in \"banana\" → a=3, b=1, n=2.",
+    "hi": "Frequency ginne ke liye perfect. Ordered (`map` / `TreeMap`) keys sorted rakhta hai, O(log N). Hash (`unordered_map` / `HashMap`) average O(1). Example: \"banana\" ki frequencies → a=3, b=1, n=2."
+   },
+   "codeKey": "maps",
+   "output": "{a=3, b=1, n=2}\n20 false"
+  },
+  {
+   "h": {
+    "en": "Stack, Queue, Priority Queue (heap)",
+    "hi": "Stack, Queue, Priority Queue (heap)"
+   },
+   "body": {
+    "en": "Stack = LIFO (last in, first out), Queue = FIFO, Priority queue = always gives the min (or max) in O(log N). Java `PriorityQueue` is a **min**-heap by default; use `Collections.reverseOrder()` for max. Prefer `ArrayDeque` over the old `Stack` class.",
+    "hi": "Stack = LIFO (last in, first out), Queue = FIFO, Priority queue = hamesha min (ya max) deta hai O(log N) me. Java `PriorityQueue` default **min**-heap hai; max ke liye `Collections.reverseOrder()`. Purane `Stack` class ki jagah `ArrayDeque` lo."
+   },
+   "codeKey": "sq",
+   "output": "stack top=3 pop=3\nqueue front=1 poll=1\nmin=1 max=9"
+  },
+  {
+   "h": {
+    "en": "Sorting and handy algorithms",
+    "hi": "Sorting aur kaam ke algorithms"
+   },
+   "body": {
+    "en": "Sort in O(N log N), custom comparators for descending or by-key sorting, binary search on sorted data, max/min.",
+    "hi": "O(N log N) me sort, descending ya key ke hisaab se sort ke liye custom comparator, sorted data pe binary search, max/min."
+   },
+   "codeKey": "algo",
+   "output": "[1, 2, 5, 8]\n[8, 5, 2, 1]\nindex of 5 = 2\nmax = 8"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "ArrayList for arrays, TreeSet/TreeMap when you need order, HashSet/HashMap for O(1) lookups.",
+   "PriorityQueue is a min-heap by default.",
+   "Use ArrayDeque for both stack and queue.",
+   "Compare boxed `Integer`s with `.equals()`, not `==`."
+  ],
+  "hi": [
+   "Arrays ke liye ArrayList, order chahiye to TreeSet/TreeMap, O(1) lookup ke liye HashSet/HashMap.",
+   "PriorityQueue default min-heap hai.",
+   "Stack aur queue dono ke liye ArrayDeque.",
+   "Boxed `Integer` ko `.equals()` se compare karo, `==` se nahi."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Java: `list.get(i) == list.get(j)` for Integers above 127",
+    "hi": "Java: 127 se bade Integers pe `list.get(i) == list.get(j)`"
+   },
+   "f": {
+    "en": "Compares references → false. Use `.equals()`.",
+    "hi": "Reference compare hota hai → false. `.equals()` lo."
+   }
+  },
+  {
+   "m": {
+    "en": "C++: `mp[key]` just to check existence",
+    "hi": "C++: sirf existence check ke liye `mp[key]`"
+   },
+   "f": {
+    "en": "`[]` inserts a default value. Use `mp.count(key)` or `mp.find(key)`.",
+    "hi": "`[]` default value insert kar deta hai. `mp.count(key)` ya `mp.find(key)` lo."
+   }
+  }
+ ]
+}

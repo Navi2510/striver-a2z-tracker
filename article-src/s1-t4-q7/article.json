@@ -1,0 +1,180 @@
+{
+ "title": "Check for Prime",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/prime-number2314/1"
+  }
+ ],
+ "problem": {
+  "en": "Given an integer `n`, return `true` if it is prime: greater than 1 and divisible only by 1 and itself.",
+  "hi": "Integer `n` diya hai; prime hai to `true` return karo: 1 se bada aur sirf 1 aur khud se divide hone wala."
+ },
+ "examples": [
+  {
+   "input": "n = 13",
+   "output": "true"
+  },
+  {
+   "input": "n = 15",
+   "output": "false",
+   "explain": {
+    "en": "15 = 3 × 5.",
+    "hi": "15 = 3 × 5."
+   }
+  },
+  {
+   "input": "n = 1",
+   "output": "false",
+   "explain": {
+    "en": "1 is not prime by definition.",
+    "hi": "Definition se 1 prime nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Prime ⇔ exactly **two** divisors (1 and n). So this is the divisor problem again, with a counting twist.\n\nIntuition example for both approaches: `n = 29` → prime.",
+  "hi": "Prime ⇔ bilkul **do** divisors (1 aur n). To ye phir se divisor wala problem hai, bas ginti ke saath.\n\nDono approaches ke liye intuition example: `n = 29` → prime."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Count all divisors from 1 to n",
+    "hi": "Brute Force — 1 se n tak saare divisors gino"
+   },
+   "short": {
+    "en": "Count to n",
+    "hi": "Count to n"
+   },
+   "intuition": {
+    "en": "Count how many `i` in 1..n divide n. A prime has exactly 2 (1 and itself). For 29, only 1 and 29 divide → count 2 → prime.",
+    "hi": "1..n me kitne `i` n ko divide karte hain, gino. Prime ke bilkul 2 hote hain (1 aur khud). 29 ke liye sirf 1 aur 29 → count 2 → prime."
+   },
+   "algo": {
+    "en": [
+     "`cnt = 0`.",
+     "For `i` from 1 to n: if `n % i == 0`, `cnt++`.",
+     "Return `cnt == 2`."
+    ],
+    "hi": [
+     "`cnt = 0`.",
+     "`i` 1 se n tak: `n % i == 0` ho to `cnt++`.",
+     "`cnt == 2` return karo."
+    ]
+   },
+   "oneLiner": {
+    "en": "A prime has exactly two divisors.",
+    "hi": "Prime ke bilkul do divisors."
+   },
+   "pseudo": "function isPrime(n):\n    cnt = 0\n    for i = 1 to n:\n        if n % i == 0: cnt = cnt + 1\n    return cnt == 2",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "n checks.",
+     "hi": "n checks."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One counter.",
+     "hi": "Ek counter."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Check divisors only up to √n",
+    "hi": "Optimal — Sirf √n tak divisors check"
+   },
+   "short": {
+    "en": "√n",
+    "hi": "√n"
+   },
+   "intuition": {
+    "en": "If n has any divisor other than 1 and n, then it has one **≤ √n** (divisors pair up around √n). So try `i = 2, 3, …` while `i × i ≤ n`; finding any divisor means not prime.\n\n29: √29 ≈ 5.4 → try 2, 3, 4, 5 — none divide → **prime**. Only 4 checks instead of 29.",
+    "hi": "Agar n ka 1 aur n ke alawa koi divisor hai, to ek **≤ √n** zaroor hoga (divisors √n ke aas paas jodi banate hain). To `i = 2, 3, …` try karo jab tak `i × i ≤ n`; koi bhi divisor mila to prime nahi.\n\n29: √29 ≈ 5.4 → 2, 3, 4, 5 try karo — koi divide nahi karta → **prime**. 29 ki jagah sirf 4 checks."
+   },
+   "algo": {
+    "en": [
+     "If `n < 2` return false.",
+     "For `i = 2` while `i × i ≤ n`: if `n % i == 0` return false.",
+     "Return true."
+    ],
+    "hi": [
+     "`n < 2` ho to false.",
+     "`i = 2` se jab tak `i × i ≤ n`: `n % i == 0` ho to false.",
+     "true return karo."
+    ]
+   },
+   "oneLiner": {
+    "en": "No divisor up to √n → prime.",
+    "hi": "√n tak koi divisor nahi → prime."
+   },
+   "pseudo": "function isPrime(n):\n    if n < 2: return false\n    for i = 2 while i * i <= n:\n        if n % i == 0: return false\n    return true",
+   "tc": {
+    "v": "O(√N)",
+    "why": {
+     "en": "At most √n checks.",
+     "hi": "Max √n checks."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Koi extra space nahi."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Treating 1 as prime",
+    "hi": "1 ko prime maanna"
+   },
+   "f": {
+    "en": "Return false for n < 2.",
+    "hi": "n < 2 pe false."
+   }
+  },
+  {
+   "m": {
+    "en": "`i * i` overflow for n near 2³¹",
+    "hi": "n ~2³¹ pe `i * i` overflow"
+   },
+   "f": {
+    "en": "Compute it as long (`(long) i * i`).",
+    "hi": "Long me compute karo (`(long) i * i`)."
+   }
+  },
+  {
+   "m": {
+    "en": "Loop `i < sqrt(n)` (strict)",
+    "hi": "Loop `i < sqrt(n)` (strict)"
+   },
+   "f": {
+    "en": "Misses squares like 49 = 7 × 7. Use `i * i <= n`.",
+    "hi": "49 = 7 × 7 jaise squares miss. `i * i <= n` lo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Prime ⇔ no divisor in [2, √n].",
+   "O(√N) per check; for many numbers use the Sieve of Eratosthenes (Step 8).",
+   "1 and negatives are not prime."
+  ],
+  "hi": [
+   "Prime ⇔ [2, √n] me koi divisor nahi.",
+   "Har check O(√N); bahut numbers ke liye Sieve of Eratosthenes (Step 8).",
+   "1 aur negatives prime nahi."
+  ]
+ }
+}

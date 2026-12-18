@@ -1,1 +1,32 @@
 # striver-a2z-tracker
+
+Striver A2Z DSA sheet tracker (GitHub Pages + Supabase sync) with Striver-style articles.
+
+## Articles
+
+Questions that have an article show a **📖 Article** pill. An article opens at `#a/<question-id>`
+(e.g. `#a/s3-t1-q2`) and has:
+
+- problem + examples, "understand the problem"
+- every approach (brute / better / optimal, more than one optimal where they exist):
+  intuition with an example → simple algo + one-liner → pseudocode → Java / C++ code →
+  dry run table + dry run picture cards → complexity
+- gotchas table and key points
+- English / Hinglish toggle and Java / C++ toggle (remembered)
+
+Question ids: `s<step>-t<sub-topic>-q<question>`, the same ids used for progress.
+
+### Adding an article
+
+1. Create `article-src/<id>/article.json` (copy an existing one).
+2. Add one code file per approach: `<key>.java` and `<key>.cpp`.
+3. Optional `dry.py` builds the dry runs from a real simulation (`tools/dryhelp.py`).
+4. Run `python3 tools/build_articles.py` → writes `articles/<id>.json` and `articles/index.json`.
+5. Commit `article-src/`, `articles/` and push.
+
+Theory topics use `"type": "topic"` with `sections` (heading, body, optional `codeKey`, `output`, `dry`).
+
+## Done so far
+
+- Step 1 → Learn the Basics (31/31)
+- Step 3 → Arrays → Easy (14/14)

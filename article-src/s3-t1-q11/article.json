@@ -1,0 +1,43 @@
+{
+  "title": "Maximum Consecutive Ones",
+  "links": [{"name": "LeetCode 485", "url": "https://leetcode.com/problems/max-consecutive-ones/"}],
+  "problem": {
+    "en": "Given a binary array `nums` (only 0s and 1s), return the **maximum number of consecutive 1s**.",
+    "hi": "Binary array `nums` (sirf 0 aur 1) diya hai. **Lagataar 1s ki maximum ginti** return karo."
+  },
+  "examples": [
+    {"input": "nums = [1, 1, 0, 1, 1, 1]", "output": "3", "explain": {"en": "The last three 1s form the longest run.", "hi": "Aakhri teen 1s sabse lamba run hai."}},
+    {"input": "nums = [0, 0]", "output": "0", "explain": {"en": "No 1 at all.", "hi": "Ek bhi 1 nahi."}}
+  ],
+  "understand": {
+    "en": "The array is a sequence of **runs** of 1s separated by 0s. We need the length of the longest run. A 0 ends the current run.\n\nIntuition example: `nums = [1, 1, 0, 1, 1, 1, 0, 1]` → runs of length 2, 3, 1 → answer **3**.",
+    "hi": "Array me 1s ke **runs** hain jo 0s se alag hote hain. Sabse lambe run ki length chahiye. 0 aate hi current run khatam.\n\nIntuition example: `nums = [1, 1, 0, 1, 1, 1, 0, 1]` → runs ki length 2, 3, 1 → answer **3**."
+  },
+  "approaches": [
+    {
+      "key": "optimal", "level": "optimal",
+      "name": {"en": "Optimal — Running counter + best so far", "hi": "Optimal — Running counter + ab tak ka best"},
+      "short": {"en": "Counter", "hi": "Counter"},
+      "intuition": {
+        "en": "Like counting a cricket batter's winning streak: every win (1) adds one to the current streak, every loss (0) resets it to zero. Keep a separate record of the **best streak ever** and update it whenever the current streak grows.\n\n(A brute force would start a count from every index — O(N²) — but this one-pass idea is so natural that Striver goes straight to it.)\n\n`[1, 1, 0, 1, 1, 1, 0, 1]`: cnt 1, 2 (max 2), reset 0, 1, 2, 3 (max 3), reset 0, 1 → **3**.",
+        "hi": "Kisi team ki winning streak ginne jaisa: har jeet (1) pe current streak +1, har haar (0) pe streak 0. Alag se **ab tak ki best streak** yaad rakho aur current badhe to update karo.\n\n(Brute force har index se count shuru karega — O(N²) — par ye one-pass idea itna natural hai ki Striver seedha isi pe aate hain.)\n\n`[1, 1, 0, 1, 1, 1, 0, 1]`: cnt 1, 2 (max 2), reset 0, 1, 2, 3 (max 3), reset 0, 1 → **3**."
+      },
+      "algo": {
+        "en": ["`cnt = 0`, `maxi = 0`.", "For each element: if it is 1 → `cnt++` and `maxi = max(maxi, cnt)`.", "If it is 0 → `cnt = 0`.", "Return `maxi`."],
+        "hi": ["`cnt = 0`, `maxi = 0`.", "Har element ke liye: 1 hai → `cnt++` aur `maxi = max(maxi, cnt)`.", "0 hai → `cnt = 0`.", "`maxi` return karo."]
+      },
+      "oneLiner": {"en": "1 → streak++, 0 → streak = 0, remember the best streak.", "hi": "1 → streak++, 0 → streak = 0, best streak yaad rakho."},
+      "pseudo": "function maxOnes(nums):\n    cnt = 0, maxi = 0\n    for x in nums:\n        if x == 1:\n            cnt = cnt + 1\n            maxi = max(maxi, cnt)\n        else:\n            cnt = 0\n    return maxi",
+      "tc": {"v": "O(N)", "why": {"en": "One pass.", "hi": "Ek loop."}},
+      "sc": {"v": "O(1)", "why": {"en": "Two counters.", "hi": "Do counters."}}
+    }
+  ],
+  "gotchas": [
+    {"m": {"en": "Updating `maxi` only when a 0 appears", "hi": "`maxi` sirf 0 aane pe update karna"}, "f": {"en": "A run that reaches the end of the array is never counted (`[0, 1, 1]` → 0). Update on every 1, or once more after the loop.", "hi": "Jo run array ke end tak jaata hai wo count hi nahi hota (`[0, 1, 1]` → 0). Har 1 pe update karo, ya loop ke baad ek baar aur."}},
+    {"m": {"en": "Initialising `maxi = 1`", "hi": "`maxi = 1` se start karna"}, "f": {"en": "All-zero array should give 0.", "hi": "Sab zero wale array ka answer 0 hona chahiye."}}
+  ],
+  "keyPoints": {
+    "en": ["\"Current streak + best streak\" is the seed of Kadane's algorithm (Step 3 Medium).", "Reset on the breaking element, update the best on every growth.", "Follow-up: Max Consecutive Ones III (flip up to k zeros) → sliding window, Step 10."],
+    "hi": ["\"Current streak + best streak\" hi Kadane's algorithm ka beej hai (Step 3 Medium).", "Todne wale element pe reset, har growth pe best update.", "Follow-up: Max Consecutive Ones III (k zeros flip) → sliding window, Step 10."]
+  }
+}

@@ -1,0 +1,180 @@
+{
+ "title": "Check if a String is Palindrome",
+ "links": [
+  {
+   "name": "LeetCode 125",
+   "url": "https://leetcode.com/problems/valid-palindrome/"
+  }
+ ],
+ "problem": {
+  "en": "A phrase is a palindrome if, after converting all uppercase letters to lowercase and **removing all non-alphanumeric characters**, it reads the same forwards and backwards. Given `s`, return `true` if it is a palindrome.",
+  "hi": "Ek phrase palindrome hai agar saare uppercase ko lowercase karke aur **saare non-alphanumeric characters hata ke** wo aage-peeche same padha jaye. `s` diya hai, palindrome ho to `true`."
+ },
+ "examples": [
+  {
+   "input": "s = \"A man, a plan, a canal: Panama\"",
+   "output": "true",
+   "explain": {
+    "en": "Cleaned: \"amanaplanacanalpanama\".",
+    "hi": "Saaf karke: \"amanaplanacanalpanama\"."
+   }
+  },
+  {
+   "input": "s = \"race a car\"",
+   "output": "false",
+   "explain": {
+    "en": "\"raceacar\" reversed is \"racaecar\".",
+    "hi": "\"raceacar\" ulta \"racaecar\"."
+   }
+  },
+  {
+   "input": "s = \" \"",
+   "output": "true",
+   "explain": {
+    "en": "Empty after cleaning → palindrome.",
+    "hi": "Saaf karne ke baad khali → palindrome."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Compare character `i` with its mirror `n − i − 1` — the same mirror idea as reversing an array, but **only letters and digits count** and case is ignored.\n\nIntuition example: `s = \"Ab,a\"` → cleaned \"aba\" → **true**.",
+  "hi": "Character `i` ko uske mirror `n − i − 1` se compare karo — array reverse wala hi mirror idea, par **sirf letters aur digits** count hote hain aur case ignore.\n\nIntuition example: `s = \"Ab,a\"` → saaf \"aba\" → **true**."
+ },
+ "approaches": [
+  {
+   "key": "recursive",
+   "level": "brute",
+   "name": {
+    "en": "Clean the string, then check mirrors recursively",
+    "hi": "String saaf karo, phir mirrors recursion se check"
+   },
+   "short": {
+    "en": "Clean + recursion",
+    "hi": "Clean + recursion"
+   },
+   "intuition": {
+    "en": "Step 1: build a cleaned lowercase string of only alphanumerics (\"Ab,a\" → \"aba\").\nStep 2: `check(i)`: if `i >= n/2` everything matched → true; if `t[i] != t[n−i−1]` → false; else `check(i + 1)`.\n\n\"aba\": i=0 'a' = 'a' ✅ → i=1 ≥ 3/2 → true.",
+    "hi": "Step 1: sirf alphanumerics ki lowercase saaf string banao (\"Ab,a\" → \"aba\").\nStep 2: `check(i)`: `i >= n/2` ho to sab match → true; `t[i] != t[n−i−1]` → false; warna `check(i + 1)`.\n\n\"aba\": i=0 'a' = 'a' ✅ → i=1 ≥ 3/2 → true."
+   },
+   "algo": {
+    "en": [
+     "Build `t` = lowercase alphanumerics of `s`.",
+     "`check(i)`: if `i >= n/2` return true.",
+     "If `t[i] != t[n − i − 1]` return false.",
+     "Return `check(i + 1)`."
+    ],
+    "hi": [
+     "`t` = `s` ke lowercase alphanumerics.",
+     "`check(i)`: `i >= n/2` ho to true.",
+     "`t[i] != t[n − i − 1]` ho to false.",
+     "`check(i + 1)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Clean it, then mirror-check recursively.",
+    "hi": "Saaf karo, phir recursion se mirror check."
+   },
+   "pseudo": "function isPalindrome(s):\n    t = lowercase letters/digits of s\n    return check(t, 0)\n\nfunction check(t, i):\n    if i >= len(t) / 2: return true\n    if t[i] != t[len(t) - i - 1]: return false\n    return check(t, i + 1)",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Cleaning + n/2 comparisons.",
+     "hi": "Saaf karna + n/2 comparisons."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Cleaned copy + recursion stack.",
+     "hi": "Saaf copy + recursion stack."
+    }
+   }
+  },
+  {
+   "key": "twoPointer",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Two pointers, skip junk in place",
+    "hi": "Optimal — Two pointers, junk wahin skip"
+   },
+   "short": {
+    "en": "Two pointers",
+    "hi": "Two pointers"
+   },
+   "intuition": {
+    "en": "No copy needed: put `l` at the start and `r` at the end. Move each pointer past non-alphanumeric characters, then compare lowercase letters. Mismatch → false; otherwise move both inward.\n\n\"Ab,a\": l→'A', r→'a' match → l→'b', r skips ',' → 'b'… pointers meet → true.",
+    "hi": "Copy ki zarurat nahi: `l` shuru pe, `r` end pe. Dono pointers non-alphanumeric characters ke aage nikalo, phir lowercase compare. Mismatch → false; warna dono andar.\n\n\"Ab,a\": l→'A', r→'a' match → l→'b', r ',' skip karke 'b'… pointers mile → true."
+   },
+   "algo": {
+    "en": [
+     "`l = 0`, `r = n − 1`.",
+     "While `l < r`: skip non-alphanumerics from both sides.",
+     "If lowercase `s[l] != s[r]` return false.",
+     "`l++`, `r--`.",
+     "Return true."
+    ],
+    "hi": [
+     "`l = 0`, `r = n − 1`.",
+     "Jab tak `l < r`: dono taraf non-alphanumerics skip.",
+     "Lowercase `s[l] != s[r]` ho to false.",
+     "`l++`, `r--`.",
+     "true return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Skip junk from both ends, compare, move inward.",
+    "hi": "Dono kinaron se junk skip, compare, andar badho."
+   },
+   "pseudo": "function isPalindrome(s):\n    l = 0, r = len(s) - 1\n    while l < r:\n        while l < r and not alnum(s[l]): l = l + 1\n        while l < r and not alnum(s[r]): r = r - 1\n        if lower(s[l]) != lower(s[r]): return false\n        l = l + 1; r = r - 1\n    return true",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Each character visited once.",
+     "hi": "Har character ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two pointers.",
+     "hi": "Do pointers."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting digits are alphanumeric",
+    "hi": "Digits ko alphanumeric na maanna"
+   },
+   "f": {
+    "en": "\"0P\" must be false: '0' vs 'p'.",
+    "hi": "\"0P\" false hona chahiye: '0' vs 'p'."
+   }
+  },
+  {
+   "m": {
+    "en": "Skipping loops without `l < r`",
+    "hi": "`l < r` ke bina skip loops"
+   },
+   "f": {
+    "en": "Pointers can run past each other on strings like \",.\".",
+    "hi": "\",.\" jaisi strings pe pointers ek doosre ke paar nikal jaate hain."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Mirror of i is n − i − 1 (same as array reverse).",
+   "Clean-then-check is simple; two pointers do it in O(1) space.",
+   "Java: `Character.isLetterOrDigit`, C++: `isalnum`."
+  ],
+  "hi": [
+   "i ka mirror n − i − 1 (array reverse jaisa).",
+   "Saaf-phir-check simple; two pointers O(1) space me.",
+   "Java: `Character.isLetterOrDigit`, C++: `isalnum`."
+  ]
+ }
+}

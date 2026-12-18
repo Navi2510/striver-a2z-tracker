@@ -1,0 +1,62 @@
+{
+  "title": "Check if the Array is Sorted",
+  "links": [{"name": "GFG", "url": "https://www.geeksforgeeks.org/problems/check-if-an-array-is-sorted0701/1"}, {"name": "LeetCode 1752 (rotated variant)", "url": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/"}],
+  "problem": {
+    "en": "Given an array `arr` of size `N`, return `true` if it is sorted in **non-decreasing** order (each element is ≤ the next), otherwise `false`.",
+    "hi": "Size `N` ka array `arr` diya hai. Agar wo **non-decreasing** order me sorted hai (har element agle se ≤ hai) to `true` return karo, warna `false`."
+  },
+  "examples": [
+    {"input": "arr = [1, 2, 2, 4, 5]", "output": "true", "explain": {"en": "Equal neighbours (2, 2) are allowed in non-decreasing order.", "hi": "Barabar padosi (2, 2) non-decreasing order me allowed hain."}},
+    {"input": "arr = [1, 3, 2, 4]", "output": "false", "explain": {"en": "3 is followed by the smaller 2.", "hi": "3 ke baad chhota 2 aa gaya."}}
+  ],
+  "understand": {
+    "en": "\"Sorted\" here means non-decreasing: going left to right, values never **drop**. An array of size 0 or 1 is sorted by definition.\n\nWe'll build intuition on `arr = [1, 2, 5, 3, 6]` — it rises, then drops from 5 to 3, so the answer is `false`.",
+    "hi": "Yahan \"sorted\" matlab non-decreasing: left se right jaate hue value kabhi **neeche nahi girti**. Size 0 ya 1 wala array apne aap sorted hai.\n\nIntuition ke liye `arr = [1, 2, 5, 3, 6]` lenge — badhta hai, phir 5 se 3 pe girta hai, to answer `false`."
+  },
+  "approaches": [
+    {
+      "key": "brute", "level": "brute",
+      "name": {"en": "Brute Force — Compare every pair", "hi": "Brute Force — Har pair compare karo"},
+      "short": {"en": "All pairs", "hi": "All pairs"},
+      "intuition": {
+        "en": "Straight from the definition: in a sorted array, **every** element is ≤ **every** element that comes after it. So pick each `i`, compare it with every `j > i`, and if any later element is smaller, it's not sorted.\n\nIn `[1, 2, 5, 3, 6]`: i=0 (1) is fine against all; i=1 (2) is fine; i=2 (5) vs j=3 (3) → 3 < 5 → `false`.",
+        "hi": "Definition se seedha: sorted array me **har** element apne baad wale **har** element se ≤ hota hai. To har `i` uthao, har `j > i` se compare karo, aur agar baad wala koi element chhota mila to sorted nahi hai.\n\n`[1, 2, 5, 3, 6]` me: i=0 (1) sabse theek; i=1 (2) theek; i=2 (5) vs j=3 (3) → 3 < 5 → `false`."
+      },
+      "algo": {
+        "en": ["Loop `i` from 0 to `n-1`.", "Inner loop `j` from `i+1` to `n-1`.", "If `arr[j] < arr[i]`, return `false`.", "If no such pair exists, return `true`."],
+        "hi": ["`i` ko 0 se `n-1` tak chalao.", "Andar `j` ko `i+1` se `n-1` tak chalao.", "Agar `arr[j] < arr[i]` to `false` return karo.", "Aisa koi pair nahi mila to `true` return karo."]
+      },
+      "oneLiner": {"en": "If anyone to the right is smaller than you, it's not sorted.", "hi": "Tumhare right me koi tumse chhota mila, to sorted nahi."},
+      "pseudo": "function isSorted(arr, n):\n    for i = 0 to n - 1:\n        for j = i + 1 to n - 1:\n            if arr[j] < arr[i]:\n                return false\n    return true",
+      "tc": {"v": "O(N²)", "why": {"en": "All pairs (i, j).", "hi": "Saare pairs (i, j)."}},
+      "sc": {"v": "O(1)", "why": {"en": "No extra space.", "hi": "Koi extra space nahi."}}
+    },
+    {
+      "key": "optimal", "level": "optimal",
+      "name": {"en": "Optimal — Compare only neighbours", "hi": "Optimal — Sirf padosiyon ko compare karo"},
+      "short": {"en": "Neighbours", "hi": "Neighbours"},
+      "intuition": {
+        "en": "Do we really need all pairs? No. ≤ is **transitive**: if `a ≤ b` and `b ≤ c` then `a ≤ c` automatically. So if every element is ≤ its immediate next neighbour, the whole array is sorted. And if the array is unsorted, there must be at least one spot where it drops between neighbours.\n\nThink of climbing stairs: you only check each step against the previous one. In `[1, 2, 5, 3, 6]`: 2≥1 ✅, 5≥2 ✅, 3≥5 ❌ → `false`.",
+        "hi": "Kya sach me saare pairs chahiye? Nahi. ≤ **transitive** hai: agar `a ≤ b` aur `b ≤ c` to `a ≤ c` apne aap. To agar har element apne agle padosi se ≤ hai, poora array sorted hai. Aur agar unsorted hai to kahin na kahin do padosiyon ke beech value girti hi hogi.\n\nSeedhiyan chadhne jaisa socho: har step ko bas pichle step se check karo. `[1, 2, 5, 3, 6]` me: 2≥1 ✅, 5≥2 ✅, 3≥5 ❌ → `false`."
+      },
+      "algo": {
+        "en": ["Loop `i` from 1 to `n-1`.", "If `arr[i] < arr[i-1]` (a drop), return `false`.", "If the loop finishes, return `true`."],
+        "hi": ["`i` ko 1 se `n-1` tak chalao.", "Agar `arr[i] < arr[i-1]` (value giri), to `false` return karo.", "Loop poora ho gaya to `true` return karo."]
+      },
+      "oneLiner": {"en": "One drop between neighbours = not sorted.", "hi": "Padosiyon ke beech ek bhi drop = sorted nahi."},
+      "pseudo": "function isSorted(arr, n):\n    for i = 1 to n - 1:\n        if arr[i] < arr[i - 1]:\n            return false\n    return true",
+      "tc": {"v": "O(N)", "why": {"en": "One pass.", "hi": "Ek loop."}},
+      "sc": {"v": "O(1)", "why": {"en": "No extra space.", "hi": "Koi extra space nahi."}}
+    }
+  ],
+  "compare": true,
+  "gotchas": [
+    {"m": {"en": "Using `<=` instead of `<` in the check", "hi": "Check me `<` ki jagah `<=` lagana"}, "f": {"en": "`[2, 2]` would be called unsorted. Equal neighbours are allowed.", "hi": "`[2, 2]` ko unsorted bol dega. Barabar padosi allowed hain."}},
+    {"m": {"en": "Starting the loop at 0 and reading `arr[i-1]`", "hi": "Loop 0 se shuru karke `arr[i-1]` padhna"}, "f": {"en": "Index -1 → crash. Start at 1 (or loop to `n-2` and compare with `i+1`).", "hi": "Index -1 → crash. 1 se shuru karo (ya `n-2` tak chalao aur `i+1` se compare karo)."}},
+    {"m": {"en": "Confusing it with LeetCode 1752", "hi": "LeetCode 1752 se confuse hona"}, "f": {"en": "1752 asks \"sorted **and rotated**\": count drops (including last → first) and allow at most one.", "hi": "1752 me \"sorted **aur rotated**\" poocha hai: drops gino (last → first bhi) aur zyada se zyada ek allowed hai."}}
+  ],
+  "keyPoints": {
+    "en": ["Transitivity lets us replace \"all pairs\" with \"adjacent pairs\" — a trick used a lot.", "Return early at the first drop.", "Optimal: O(N) time, O(1) space."],
+    "hi": ["Transitivity ki wajah se \"saare pairs\" ki jagah \"adjacent pairs\" kaafi hain — ye trick bahut kaam aati hai.", "Pehle drop pe hi return kar do.", "Optimal: O(N) time, O(1) space."]
+  }
+}

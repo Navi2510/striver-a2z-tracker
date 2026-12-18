@@ -1,0 +1,168 @@
+{
+ "title": "Print All Divisors",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/all-divisors-of-a-number/1"
+  }
+ ],
+ "problem": {
+  "en": "Given a positive integer `n`, return all its divisors in increasing order.",
+  "hi": "Positive integer `n` diya hai; uske saare divisors increasing order me return karo."
+ },
+ "examples": [
+  {
+   "input": "n = 36",
+   "output": "[1, 2, 3, 4, 6, 9, 12, 18, 36]"
+  },
+  {
+   "input": "n = 97",
+   "output": "[1, 97]",
+   "explain": {
+    "en": "97 is prime.",
+    "hi": "97 prime hai."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Divisors come in **pairs**: if `i` divides n, so does `n / i`. For 36: (1, 36), (2, 18), (3, 12), (4, 9), (6, 6). In every pair, one number is ≤ √n and the other ≥ √n.\n\nIntuition example for both approaches: `n = 36`.",
+  "hi": "Divisors **jodiyon** me aate hain: `i` n ko divide kare to `n / i` bhi karta hai. 36 ke liye: (1, 36), (2, 18), (3, 12), (4, 9), (6, 6). Har jodi me ek number ≤ √n aur doosra ≥ √n.\n\nDono approaches ke liye intuition example: `n = 36`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Check 1 to n",
+    "hi": "Brute Force — 1 se n tak check"
+   },
+   "short": {
+    "en": "1 → n",
+    "hi": "1 → n"
+   },
+   "intuition": {
+    "en": "Every divisor of n lies between 1 and n, so check them all: 1 ✅, 2 ✅, 3 ✅, 4 ✅, 5 ❌, 6 ✅, … 36 ✅. Output is already sorted.",
+    "hi": "n ka har divisor 1 aur n ke beech hai, to sab check karo: 1 ✅, 2 ✅, 3 ✅, 4 ✅, 5 ❌, 6 ✅, … 36 ✅. Output pehle se sorted."
+   },
+   "algo": {
+    "en": [
+     "For `i` from 1 to n: if `n % i == 0`, add `i`."
+    ],
+    "hi": [
+     "`i` 1 se n tak: `n % i == 0` ho to `i` add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Test every number up to n.",
+    "hi": "n tak har number test karo."
+   },
+   "pseudo": "function divisors(n):\n    res = []\n    for i = 1 to n:\n        if n % i == 0: res.add(i)\n    return res",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "n checks.",
+     "hi": "n checks."
+    }
+   },
+   "sc": {
+    "v": "O(1) extra",
+    "why": {
+     "en": "Besides the output list.",
+     "hi": "Output list ke alawa."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Loop only till √n, add both partners",
+    "hi": "Optimal — Sirf √n tak loop, dono partner add"
+   },
+   "short": {
+    "en": "√n",
+    "hi": "√n"
+   },
+   "intuition": {
+    "en": "Because divisors pair up around √n, we only need `i` from 1 to √n. For each `i` that divides, add `i` **and** its partner `n / i` — except when they are the same (perfect square: 6 × 6), so 6 isn't added twice. Finally sort.\n\n36: i=1 → 1, 36; i=2 → 2, 18; i=3 → 3, 12; i=4 → 4, 9; i=5 ❌; i=6 → 6 (once). Sorted → [1, 2, 3, 4, 6, 9, 12, 18, 36]. Only 6 iterations instead of 36.",
+    "hi": "Divisors √n ke aas paas jodi banate hain, isliye `i` sirf 1 se √n tak chahiye. Jo `i` divide kare uske liye `i` **aur** uska partner `n / i` dono add karo — sirf tab nahi jab dono same hon (perfect square: 6 × 6), taaki 6 do baar na aaye. End me sort.\n\n36: i=1 → 1, 36; i=2 → 2, 18; i=3 → 3, 12; i=4 → 4, 9; i=5 ❌; i=6 → 6 (ek baar). Sorted → [1, 2, 3, 4, 6, 9, 12, 18, 36]. 36 ki jagah sirf 6 iterations."
+   },
+   "algo": {
+    "en": [
+     "For `i = 1` while `i × i ≤ n`:",
+     "If `n % i == 0`: add `i`; if `n / i != i`, add `n / i`.",
+     "Sort the list and return it."
+    ],
+    "hi": [
+     "`i = 1` se, jab tak `i × i ≤ n`:",
+     "`n % i == 0` ho to `i` add; agar `n / i != i` to `n / i` bhi add.",
+     "List sort karke return karo."
+    ]
+   },
+   "oneLiner": {
+    "en": "Walk to √n, collect each divisor with its partner.",
+    "hi": "√n tak chalo, har divisor ko partner ke saath uthao."
+   },
+   "pseudo": "function divisors(n):\n    res = []\n    for i = 1 while i * i <= n:\n        if n % i == 0:\n            res.add(i)\n            if n / i != i: res.add(n / i)\n    sort(res)\n    return res",
+   "tc": {
+    "v": "O(√N + D log D)",
+    "why": {
+     "en": "√n loop plus sorting the D divisors (D is small).",
+     "hi": "√n loop + D divisors ka sort (D chhota hota hai)."
+    }
+   },
+   "sc": {
+    "v": "O(D)",
+    "why": {
+     "en": "The divisor list.",
+     "hi": "Divisors ki list."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Adding `i` and `n / i` when they are equal",
+    "hi": "Barabar hone par bhi `i` aur `n / i` dono add"
+   },
+   "f": {
+    "en": "Perfect squares get a duplicate (6, 6). Check `n / i != i`.",
+    "hi": "Perfect squares me duplicate (6, 6). `n / i != i` check karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Loop condition `i <= sqrt(n)` with floating sqrt",
+    "hi": "Floating sqrt ke saath `i <= sqrt(n)`"
+   },
+   "f": {
+    "en": "Use `i * i <= n` (as long) to avoid precision issues.",
+    "hi": "Precision issues se bachne ke liye `i * i <= n` (long me) lo."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to sort",
+    "hi": "Sort bhoolna"
+   },
+   "f": {
+    "en": "Partners come out in decreasing order; sort at the end.",
+    "hi": "Partners ghatte order me aate hain; end me sort karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Divisors pair up: i and n/i, one ≤ √n.",
+   "Loop `i * i <= n` → O(√N).",
+   "Same √n trick powers the prime check (next problem)."
+  ],
+  "hi": [
+   "Divisors jodi me: i aur n/i, ek ≤ √n.",
+   "Loop `i * i <= n` → O(√N).",
+   "Yahi √n trick prime check me (agla problem)."
+  ]
+ }
+}

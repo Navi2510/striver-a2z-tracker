@@ -1,0 +1,58 @@
+{
+ "type": "topic",
+ "title": "Switch Statement",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "What it is",
+    "hi": "Ye kya hai"
+   },
+   "body": {
+    "en": "`switch` picks a branch by matching **one value** against fixed cases — cleaner than a long `if-else` when you compare the same variable with constants.\n\nExample: day number → day name. `day = 3` → **Wednesday**.",
+    "hi": "`switch` ek **value** ko fixed cases se match karke branch chunta hai — jab ek hi variable ko constants se compare karna ho to lambi `if-else` se saaf.\n\nExample: day number → day ka naam. `day = 3` → **Wednesday**."
+   }
+  },
+  {
+   "h": {
+    "en": "Implementation",
+    "hi": "Implementation"
+   },
+   "body": {
+    "en": "Each `case` should end with `break`; otherwise execution **falls through** into the next case. `default` runs when nothing matches.",
+    "hi": "Har `case` ke end me `break` hona chahiye; warna execution agle case me **gir jaata hai (fall through)**. Kuch match na ho to `default` chalta hai."
+   },
+   "codeKey": "day",
+   "output": "Input:  3\nOutput: Wednesday"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Works on int, char, String (Java), enums — not on ranges like `x > 10`.",
+   "Forgetting `break` = fall-through bug.",
+   "Use if-else for ranges, switch for exact values."
+  ],
+  "hi": [
+   "int, char, String (Java), enums pe chalta hai — `x > 10` jaisi ranges pe nahi.",
+   "`break` bhoole = fall-through bug.",
+   "Ranges ke liye if-else, exact values ke liye switch."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Missing `break`",
+    "hi": "`break` bhool jana"
+   },
+   "f": {
+    "en": "Day 3 would print Wednesday, Thursday, … until a break.",
+    "hi": "Day 3 pe Wednesday, Thursday, … sab print jab tak break na mile."
+   }
+  }
+ ]
+}

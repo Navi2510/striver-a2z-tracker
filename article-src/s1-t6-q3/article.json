@@ -1,0 +1,162 @@
+{
+ "title": "Find the Highest / Lowest Frequency Element",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/arrays/find-the-highest-lowest-frequency-element/"
+  }
+ ],
+ "problem": {
+  "en": "Given an array, return the element with the **highest** frequency and the element with the **lowest** frequency. If there is a tie, return the one that appears first in the array.",
+  "hi": "Array diya hai; **sabse zyada** frequency wala aur **sabse kam** frequency wala element return karo. Tie ho to jo array me pehle aaye wo."
+ },
+ "examples": [
+  {
+   "input": "arr = [10, 5, 10, 15, 10, 5]",
+   "output": "[10, 15]",
+   "explain": {
+    "en": "10 → 3 times, 5 → 2, 15 → 1.",
+    "hi": "10 → 3 baar, 5 → 2, 15 → 1."
+   }
+  },
+  {
+   "input": "arr = [2, 2, 3, 4, 4, 2]",
+   "output": "[2, 3]"
+  }
+ ],
+ "understand": {
+  "en": "This is frequency counting plus one more pass to pick the max and min counts.\n\nIntuition example: `arr = [10, 5, 10, 15, 10, 5]` → highest 10, lowest 15.",
+  "hi": "Ye frequency counting hai, plus max aur min count chunne ke liye ek aur pass.\n\nIntuition example: `arr = [10, 5, 10, 15, 10, 5]` → highest 10, lowest 15."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Count each element with nested loops",
+    "hi": "Brute Force — Nested loops se har element gino"
+   },
+   "short": {
+    "en": "Nested loops",
+    "hi": "Nested loops"
+   },
+   "intuition": {
+    "en": "Same counting as the previous problem's brute force; while counting, keep `maxFreq/maxEle` and `minFreq/minEle`. Use strict `>` / `<` so the first element wins ties.",
+    "hi": "Pichle problem ke brute jaisi ginti; ginte hue `maxFreq/maxEle` aur `minFreq/minEle` rakho. Strict `>` / `<` lo taaki tie me pehla element jeete."
+   },
+   "algo": {
+    "en": [
+     "For each unvisited `i`: count `arr[i]` by scanning ahead (mark visited).",
+     "If `cnt > maxFreq`: update max. If `cnt < minFreq`: update min.",
+     "Return `(maxEle, minEle)`."
+    ],
+    "hi": [
+     "Har unvisited `i`: aage scan karke `arr[i]` gino (visited mark).",
+     "`cnt > maxFreq` ho to max update. `cnt < minFreq` ho to min update.",
+     "`(maxEle, minEle)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count each value, track the best and worst counts.",
+    "hi": "Har value gino, best aur worst count track karo."
+   },
+   "pseudo": "function highLow(arr):\n    maxF = 0, minF = n + 1\n    for each unvisited i:\n        cnt = occurrences of arr[i] (mark them visited)\n        if cnt > maxF: maxF = cnt, maxE = arr[i]\n        if cnt < minF: minF = cnt, minE = arr[i]\n    return (maxE, minE)",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "Nested loops.",
+     "hi": "Nested loops."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Visited array.",
+     "hi": "Visited array."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Map counts, then one pass over the map",
+    "hi": "Optimal — Map me count, phir map pe ek pass"
+   },
+   "short": {
+    "en": "Hash map",
+    "hi": "Hash map"
+   },
+   "intuition": {
+    "en": "Build the frequency map in one pass ({10: 3, 5: 2, 15: 1}), then walk it in first-appearance order to find max and min.",
+    "hi": "Ek pass me frequency map banao ({10: 3, 5: 2, 15: 1}), phir pehli appearance ke order me max aur min dhoondo."
+   },
+   "algo": {
+    "en": [
+     "Build `freq` (insertion-ordered).",
+     "Walk the entries: update max on `>`, min on `<`.",
+     "Return `(maxEle, minEle)`."
+    ],
+    "hi": [
+     "`freq` banao (insertion-ordered).",
+     "Entries pe chalo: `>` pe max, `<` pe min update.",
+     "`(maxEle, minEle)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count with a map, then pick the max and min counts.",
+    "hi": "Map se gino, phir max aur min count chuno."
+   },
+   "pseudo": "function highLow(arr):\n    freq = insertion-ordered map of counts\n    for (x, c) in freq:\n        if c > maxF: maxF = c, maxE = x\n        if c < minF: minF = c, minE = x\n    return (maxE, minE)",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Counting + one pass over ≤ N keys.",
+     "hi": "Counting + ≤ N keys pe ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The map.",
+     "hi": "Map."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using `>=` when updating",
+    "hi": "Update me `>=`"
+   },
+   "f": {
+    "en": "A later element would win ties. Use strict comparisons.",
+    "hi": "Tie me baad wala jeet jayega. Strict comparisons lo."
+   }
+  },
+  {
+   "m": {
+    "en": "Starting minFreq at 0",
+    "hi": "minFreq ko 0 se start"
+   },
+   "f": {
+    "en": "Nothing is ever smaller. Start at n + 1 / INT_MAX.",
+    "hi": "Kuch bhi chhota nahi hoga. n + 1 / INT_MAX se start."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Count first, then scan the counts.",
+   "Strict > / < keeps the first element on ties.",
+   "O(N) with a map."
+  ],
+  "hi": [
+   "Pehle gino, phir counts scan karo.",
+   "Strict > / < tie me pehla element rakhta hai.",
+   "Map se O(N)."
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "type": "topic",
+ "title": "C++ STL",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/c/c-stl-tutorial-most-frequent-used-stl-containers/"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "What it is",
+    "hi": "Ye kya hai"
+   },
+   "body": {
+    "en": "The **STL** (Standard Template Library) gives ready-made containers (vector, set, map, stack, queue, priority_queue) and algorithms (sort, binary search, max_element). In DSA you'll use them in almost every problem instead of writing data structures by hand. Each section shows the C++ code with the Java equivalent in the other tab.",
+    "hi": "**STL** (Standard Template Library) ready-made containers (vector, set, map, stack, queue, priority_queue) aur algorithms (sort, binary search, max_element) deta hai. DSA me lagbhag har problem me inhe use karoge, data structures haath se likhne ki jagah. Har section me C++ code hai, aur doosre tab me Java equivalent."
+   }
+  },
+  {
+   "h": {
+    "en": "Dynamic array: vector / ArrayList (+ pair)",
+    "hi": "Dynamic array: vector / ArrayList (+ pair)"
+   },
+   "body": {
+    "en": "A resizable array — use it whenever you don't know the size up front. Access O(1), add at end O(1) amortised, insert/remove in the middle O(N). C++ `vector`: `push_back`, `pop_back`, `v[i]`, `size()`. `pair<int,int>` groups two values (`.first`, `.second`).",
+    "hi": "Resizable array — jab size pehle se pata na ho. Access O(1), end me add O(1) amortised, beech me insert/remove O(N). C++ `vector`: `push_back`, `pop_back`, `v[i]`, `size()`. `pair<int,int>` do values ek saath (`.first`, `.second`)."
+   },
+   "codeKey": "dyn",
+   "output": "[10, 1] size=2\n[1, 10]\n5 7"
+  },
+  {
+   "h": {
+    "en": "Sets: unique elements",
+    "hi": "Sets: unique elements"
+   },
+   "body": {
+    "en": "Ordered set (`set` / `TreeSet`): sorted, O(log N) insert/find, supports lower/upper bound (`lower_bound` / `ceiling`). Hash set (`unordered_set` / `HashSet`): no order, O(1) average.",
+    "hi": "Ordered set (`set` / `TreeSet`): sorted, O(log N) insert/find, lower/upper bound support (`lower_bound` / `ceiling`). Hash set (`unordered_set` / `HashSet`): koi order nahi, average O(1)."
+   },
+   "codeKey": "sets",
+   "output": "[1, 3, 5] contains 3? true\nceiling(2)=3 first=1\nhash size=3"
+  },
+  {
+   "h": {
+    "en": "Maps: key → value",
+    "hi": "Maps: key → value"
+   },
+   "body": {
+    "en": "Perfect for frequency counting. Ordered (`map` / `TreeMap`) keeps keys sorted, O(log N). Hash (`unordered_map` / `HashMap`) O(1) average. Example: frequencies in \"banana\" → a=3, b=1, n=2.",
+    "hi": "Frequency ginne ke liye perfect. Ordered (`map` / `TreeMap`) keys sorted rakhta hai, O(log N). Hash (`unordered_map` / `HashMap`) average O(1). Example: \"banana\" ki frequencies → a=3, b=1, n=2."
+   },
+   "codeKey": "maps",
+   "output": "{a=3, b=1, n=2}\n20 false"
+  },
+  {
+   "h": {
+    "en": "Stack, Queue, Priority Queue (heap)",
+    "hi": "Stack, Queue, Priority Queue (heap)"
+   },
+   "body": {
+    "en": "Stack = LIFO (last in, first out), Queue = FIFO, Priority queue = always gives the min (or max) in O(log N). C++ `priority_queue` is a **max**-heap by default; use `greater<int>` for min.",
+    "hi": "Stack = LIFO (last in, first out), Queue = FIFO, Priority queue = hamesha min (ya max) deta hai O(log N) me. C++ `priority_queue` default **max**-heap hai; min ke liye `greater<int>`."
+   },
+   "codeKey": "sq",
+   "output": "stack top=3 pop=3\nqueue front=1 poll=1\nmin=1 max=9"
+  },
+  {
+   "h": {
+    "en": "Sorting and handy algorithms",
+    "hi": "Sorting aur kaam ke algorithms"
+   },
+   "body": {
+    "en": "Sort in O(N log N), custom comparators for descending or by-key sorting, binary search on sorted data, max/min.",
+    "hi": "O(N log N) me sort, descending ya key ke hisaab se sort ke liye custom comparator, sorted data pe binary search, max/min."
+   },
+   "codeKey": "algo",
+   "output": "[1, 2, 5, 8]\n[8, 5, 2, 1]\nindex of 5 = 2\nmax = 8"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "vector for arrays, set/map when you need sorted + unique, unordered_* for O(1) lookups.",
+   "priority_queue is a max-heap by default.",
+   "`lower_bound` = first element ≥ x, `upper_bound` = first element > x.",
+   "Pass containers by reference (`vector<int>&`) to avoid copies."
+  ],
+  "hi": [
+   "Arrays ke liye vector, sorted + unique chahiye to set/map, O(1) lookup ke liye unordered_*.",
+   "priority_queue default max-heap hai.",
+   "`lower_bound` = pehla element ≥ x, `upper_bound` = pehla element > x.",
+   "Containers reference se pass karo (`vector<int>&`), copy se bacho."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Java: `list.get(i) == list.get(j)` for Integers above 127",
+    "hi": "Java: 127 se bade Integers pe `list.get(i) == list.get(j)`"
+   },
+   "f": {
+    "en": "Compares references → false. Use `.equals()`.",
+    "hi": "Reference compare hota hai → false. `.equals()` lo."
+   }
+  },
+  {
+   "m": {
+    "en": "C++: `mp[key]` just to check existence",
+    "hi": "C++: sirf existence check ke liye `mp[key]`"
+   },
+   "f": {
+    "en": "`[]` inserts a default value. Use `mp.count(key)` or `mp.find(key)`.",
+    "hi": "`[]` default value insert kar deta hai. `mp.count(key)` ya `mp.find(key)` lo."
+   }
+  }
+ ]
+}

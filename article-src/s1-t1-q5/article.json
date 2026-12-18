@@ -1,0 +1,68 @@
+{
+ "type": "topic",
+ "title": "What are Arrays and Strings?",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "Arrays",
+    "hi": "Arrays"
+   },
+   "body": {
+    "en": "An **array** stores many values of the same type in **contiguous** memory, accessed by an index starting at **0**. Size is fixed when created.\n\n`arr = [10, 20, 30, 40]` → `arr[0] = 10`, `arr[3] = 40`, length 4. Reading or writing `arr[i]` is **O(1)** because the address is `base + i × size`.",
+    "hi": "**Array** ek hi type ki bahut saari values **lagataar (contiguous)** memory me rakhta hai, index **0** se shuru. Banate waqt size fix.\n\n`arr = [10, 20, 30, 40]` → `arr[0] = 10`, `arr[3] = 40`, length 4. `arr[i]` padhna/likhna **O(1)** hai kyunki address = `base + i × size`."
+   }
+  },
+  {
+   "h": {
+    "en": "Strings",
+    "hi": "Strings"
+   },
+   "body": {
+    "en": "A **string** is a sequence of characters. Java `String` is **immutable** — `s + \"x\"` creates a new string, so building strings in a loop should use `StringBuilder`. C++ `string` is mutable (`s[0] = 'H'` works).\n\n`s = \"hello\"` → `s.charAt(1)` / `s[1]` = `'e'`, length 5.",
+    "hi": "**String** characters ki sequence hai. Java `String` **immutable** hai — `s + \"x\"` nayi string banata hai, isliye loop me string banani ho to `StringBuilder` lo. C++ `string` mutable hai (`s[0] = 'H'` chalta hai).\n\n`s = \"hello\"` → `s.charAt(1)` / `s[1]` = `'e'`, length 5."
+   }
+  },
+  {
+   "h": {
+    "en": "Implementation",
+    "hi": "Implementation"
+   },
+   "body": {
+    "en": "Declare, fill, traverse, and access.",
+    "hi": "Declare karo, bharo, traverse karo, access karo."
+   },
+   "codeKey": "arrstr",
+   "output": "10 20 30 40 \nlength = 4\ne 5\nHello"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Index range is 0 … n−1; `arr[n]` is out of bounds.",
+   "Java: `arr.length` (array), `s.length()` (String). C++: `v.size()`, `s.size()`.",
+   "Use `StringBuilder` in Java when you append in a loop."
+  ],
+  "hi": [
+   "Index range 0 … n−1; `arr[n]` out of bounds.",
+   "Java: `arr.length` (array), `s.length()` (String). C++: `v.size()`, `s.size()`.",
+   "Java me loop me append karna ho to `StringBuilder`."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Looping `i <= n`",
+    "hi": "`i <= n` tak loop"
+   },
+   "f": {
+    "en": "Goes one past the end. Use `i < n`.",
+    "hi": "End se ek aage chala jaata hai. `i < n` lo."
+   }
+  }
+ ]
+}

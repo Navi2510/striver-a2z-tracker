@@ -1,0 +1,96 @@
+{
+  "title": "Find the Missing Number in an Array",
+  "links": [{"name": "GFG", "url": "https://www.geeksforgeeks.org/problems/missing-number-in-array1416/1"}, {"name": "LeetCode 268 (0..n version)", "url": "https://leetcode.com/problems/missing-number/"}],
+  "problem": {
+    "en": "Given an integer `N` and an array `a` of size `N-1` containing **distinct** numbers from `1` to `N`, exactly one number is missing. Return it.",
+    "hi": "Ek integer `N` aur size `N-1` ka array `a` diya hai jisme `1` se `N` tak ke **distinct** numbers hain — bilkul ek number missing hai. Wo return karo."
+  },
+  "examples": [
+    {"input": "N = 5, a = [1, 2, 4, 5]", "output": "3", "explain": {"en": "1..5 should be there; 3 is absent.", "hi": "1..5 hone chahiye; 3 nahi hai."}},
+    {"input": "N = 3, a = [3, 1]", "output": "2", "explain": {"en": "The array need not be sorted.", "hi": "Array sorted hona zaroori nahi."}}
+  ],
+  "understand": {
+    "en": "We know the **full guest list** (1 to N) and we see everyone who actually showed up (the array). Exactly one guest is absent. Every approach below is a different way of comparing \"who should be here\" with \"who is here\".\n\nIntuition example for all approaches: `N = 5`, `a = [1, 2, 4, 5]` → missing **3**.",
+    "hi": "Humein **poori guest list** pata hai (1 se N), aur jo aaye wo dikh rahe hain (array). Bilkul ek guest gayab hai. Neeche ka har approach \"kaun hona chahiye\" aur \"kaun hai\" ko compare karne ka alag tareeka hai.\n\nSab approaches ke liye intuition example: `N = 5`, `a = [1, 2, 4, 5]` → missing **3**."
+  },
+  "approaches": [
+    {
+      "key": "brute", "level": "brute",
+      "name": {"en": "Brute Force — Search every number 1..N", "hi": "Brute Force — 1..N har number dhoondo"},
+      "short": {"en": "Linear search each", "hi": "Har number search"},
+      "intuition": {
+        "en": "Go down the guest list: for each `x` from 1 to N, scan the array to see if `x` is there. The first `x` you can't find is the answer.\n\nx=1 found, x=2 found, x=3 → scanned all of `[1, 2, 4, 5]`, not found → answer 3.",
+        "hi": "Guest list pe chalo: har `x` (1 se N) ke liye array scan karo ki `x` hai ya nahi. Jo pehla `x` na mile wahi answer.\n\nx=1 mila, x=2 mila, x=3 → poora `[1, 2, 4, 5]` dekh liya, nahi mila → answer 3."
+      },
+      "algo": {
+        "en": ["For `x` from 1 to N:", "Set `found = false`; scan the array, if any element equals `x` set `found = true` and stop.", "If `found` is still false, return `x`."],
+        "hi": ["`x` 1 se N tak:", "`found = false`; array scan karo, koi element `x` ke barabar mile to `found = true` aur ruk jao.", "Agar `found` ab bhi false hai, `x` return karo."]
+      },
+      "oneLiner": {"en": "Check each expected number; the one you can't find is missing.", "hi": "Har expected number check karo; jo na mile wahi missing."},
+      "pseudo": "function missing(a, N):\n    for x = 1 to N:\n        found = false\n        for v in a:\n            if v == x:\n                found = true\n                break\n        if not found:\n            return x",
+      "tc": {"v": "O(N²)", "why": {"en": "N candidates × up to N-1 comparisons.", "hi": "N candidates × N-1 tak comparisons."}},
+      "sc": {"v": "O(1)", "why": {"en": "One flag.", "hi": "Ek flag."}}
+    },
+    {
+      "key": "better", "level": "better",
+      "name": {"en": "Better — Hash array (mark who is present)", "hi": "Better — Hash array (jo hain unhe mark karo)"},
+      "short": {"en": "Hashing", "hi": "Hashing"},
+      "intuition": {
+        "en": "Instead of searching again and again, take attendance **once**. Make `hash[0..N]` of zeros; for each value `v` in the array set `hash[v] = 1`. Then the only index in 1..N still holding 0 is the missing number.\n\n`a = [1, 2, 4, 5]` → `hash = [_, 1, 1, 0, 1, 1]` → index 3 is 0 → answer 3.",
+        "hi": "Baar baar dhoondhne ki jagah attendance **ek baar** le lo. `hash[0..N]` zeros ka banao; array ke har value `v` ke liye `hash[v] = 1`. Phir 1..N me jo index abhi bhi 0 hai wahi missing number hai.\n\n`a = [1, 2, 4, 5]` → `hash = [_, 1, 1, 0, 1, 1]` → index 3 pe 0 → answer 3."
+      },
+      "algo": {
+        "en": ["Create `hash` of size N+1, all 0.", "For each `v` in the array: `hash[v] = 1`.", "For `x` from 1 to N: if `hash[x] == 0`, return `x`."],
+        "hi": ["Size N+1 ka `hash` banao, sab 0.", "Array ke har `v` ke liye: `hash[v] = 1`.", "`x` 1 se N tak: agar `hash[x] == 0` to `x` return karo."]
+      },
+      "oneLiner": {"en": "Mark attendance, then find the empty seat.", "hi": "Attendance lagao, phir khali seat dhoondo."},
+      "pseudo": "function missing(a, N):\n    hash = [0] * (N + 1)\n    for v in a:\n        hash[v] = 1\n    for x = 1 to N:\n        if hash[x] == 0:\n            return x",
+      "tc": {"v": "O(2N)", "why": {"en": "One pass to mark, one to find.", "hi": "Ek loop mark, ek loop dhoondhna."}},
+      "sc": {"v": "O(N)", "why": {"en": "The hash array.", "hi": "Hash array."}}
+    },
+    {
+      "key": "optimalSum", "level": "optimal",
+      "name": {"en": "Optimal 1 — Sum formula", "hi": "Optimal 1 — Sum formula"},
+      "short": {"en": "Sum", "hi": "Sum"},
+      "intuition": {
+        "en": "If nobody were missing, the total would be `1 + 2 + … + N = N(N+1)/2`. The array's actual sum is short by exactly the missing number.\n\n`N = 5` → expected `5·6/2 = 15`. Actual `1+2+4+5 = 12`. Missing `15 − 12 = 3`.\n\nCareful: for large N, `N(N+1)/2` overflows `int` — use `long`.",
+        "hi": "Koi missing na hota to total `1 + 2 + … + N = N(N+1)/2` hota. Array ka actual sum theek missing number jitna kam hai.\n\n`N = 5` → expected `5·6/2 = 15`. Actual `1+2+4+5 = 12`. Missing `15 − 12 = 3`.\n\nDhyan do: bade N pe `N(N+1)/2` `int` me overflow karega — `long` lo."
+      },
+      "algo": {
+        "en": ["`expected = N × (N+1) / 2` (as long).", "`actual` = sum of the array (as long).", "Return `expected − actual`."],
+        "hi": ["`expected = N × (N+1) / 2` (long me).", "`actual` = array ka sum (long me).", "`expected − actual` return karo."]
+      },
+      "oneLiner": {"en": "Expected sum minus actual sum.", "hi": "Expected sum minus actual sum."},
+      "pseudo": "function missing(a, N):\n    expected = N * (N + 1) / 2\n    actual = 0\n    for v in a:\n        actual = actual + v\n    return expected - actual",
+      "tc": {"v": "O(N)", "why": {"en": "One pass for the sum.", "hi": "Sum ke liye ek loop."}},
+      "sc": {"v": "O(1)", "why": {"en": "Two variables.", "hi": "Do variables."}}
+    },
+    {
+      "key": "optimalXor", "level": "optimal",
+      "name": {"en": "Optimal 2 — XOR (no overflow)", "hi": "Optimal 2 — XOR (overflow nahi)"},
+      "short": {"en": "XOR", "hi": "XOR"},
+      "intuition": {
+        "en": "Two XOR facts: `x ^ x = 0` and `x ^ 0 = x` (and order doesn't matter). XOR together **all numbers 1..N** and **all array elements**. Every present number appears twice and cancels; the missing one appears only once and survives.\n\n`(1^2^3^4^5) ^ (1^2^4^5)` = `3`.\n\nWhy have it when the sum works? XOR never overflows — a classic interviewer follow-up.",
+        "hi": "XOR ke do facts: `x ^ x = 0` aur `x ^ 0 = x` (aur order se farak nahi). **1..N ke saare numbers** aur **array ke saare elements** ka XOR lo. Jo number present hai wo do baar aata hai aur cancel; missing sirf ek baar aata hai aur bach jaata hai.\n\n`(1^2^3^4^5) ^ (1^2^4^5)` = `3`.\n\nSum chal raha hai to ye kyun? XOR kabhi overflow nahi karta — interviewer ka classic follow-up."
+      },
+      "algo": {
+        "en": ["`xor1 = 0`, `xor2 = 0`.", "For `i` from 0 to N-2: `xor2 ^= a[i]` and `xor1 ^= (i+1)`.", "`xor1 ^= N` (now xor1 = 1^2^…^N).", "Return `xor1 ^ xor2`."],
+        "hi": ["`xor1 = 0`, `xor2 = 0`.", "`i` 0 se N-2 tak: `xor2 ^= a[i]` aur `xor1 ^= (i+1)`.", "`xor1 ^= N` (ab xor1 = 1^2^…^N).", "`xor1 ^ xor2` return karo."]
+      },
+      "oneLiner": {"en": "XOR of 1..N and the array — pairs cancel, the missing one remains.", "hi": "1..N aur array ka XOR — jodiyan cancel, missing bach jaata hai."},
+      "pseudo": "function missing(a, N):\n    xor1 = 0, xor2 = 0\n    for i = 0 to N - 2:\n        xor2 = xor2 ^ a[i]\n        xor1 = xor1 ^ (i + 1)\n    xor1 = xor1 ^ N\n    return xor1 ^ xor2",
+      "tc": {"v": "O(N)", "why": {"en": "One pass.", "hi": "Ek loop."}},
+      "sc": {"v": "O(1)", "why": {"en": "Two variables.", "hi": "Do variables."}}
+    }
+  ],
+  "compare": true,
+  "gotchas": [
+    {"m": {"en": "Computing `N*(N+1)/2` in `int`", "hi": "`N*(N+1)/2` ko `int` me nikalna"}, "f": {"en": "Overflows for N around 65,000+. Cast to long first (`(long) N * (N + 1) / 2`) or use XOR.", "hi": "N ~65,000+ pe overflow. Pehle long me cast karo (`(long) N * (N + 1) / 2`) ya XOR use karo."}},
+    {"m": {"en": "Mixing up the range (0..N vs 1..N)", "hi": "Range confuse karna (0..N vs 1..N)"}, "f": {"en": "GFG: 1..N with N-1 elements. LeetCode 268: 0..n with n elements — expected sum becomes `n(n+1)/2` and XOR runs over 0..n.", "hi": "GFG: 1..N, N-1 elements. LeetCode 268: 0..n, n elements — expected sum `n(n+1)/2` aur XOR 0..n pe."}},
+    {"m": {"en": "Sorting and looking for a gap", "hi": "Sort karke gap dhoondhna"}, "f": {"en": "Works, but O(N log N) — and forgets the case where N itself is missing.", "hi": "Chalta hai par O(N log N) — aur N khud missing ho wala case bhool jaate hain."}}
+  ],
+  "keyPoints": {
+    "en": ["Know-the-full-set problems → compare expected vs actual (sum / XOR).", "XOR: `a ^ a = 0`, `a ^ 0 = a` — pairs cancel. Used again in Single Number.", "Both optimals: O(N) time, O(1) space; XOR is overflow-proof."],
+    "hi": ["Poora set pata ho wale problems → expected vs actual compare (sum / XOR).", "XOR: `a ^ a = 0`, `a ^ 0 = a` — jodiyan cancel. Single Number me phir aayega.", "Dono optimal: O(N) time, O(1) space; XOR overflow-proof hai."]
+  }
+}

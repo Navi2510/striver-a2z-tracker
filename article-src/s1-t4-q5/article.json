@@ -1,0 +1,139 @@
+{
+ "title": "Armstrong Number",
+ "links": [
+  {
+   "name": "LeetCode 1134",
+   "url": "https://leetcode.com/problems/armstrong-number/"
+  }
+ ],
+ "problem": {
+  "en": "An integer `n` with `k` digits is an **Armstrong number** if the sum of each digit raised to the power `k` equals `n`. Return `true` if `n` is one.",
+  "hi": "`k` digits wala integer `n` **Armstrong number** hai agar har digit ki power `k` ka sum `n` ke barabar ho. Agar hai to `true` return karo."
+ },
+ "examples": [
+  {
+   "input": "n = 153",
+   "output": "true",
+   "explain": {
+    "en": "3 digits: 1³ + 5³ + 3³ = 1 + 125 + 27 = 153.",
+    "hi": "3 digits: 1³ + 5³ + 3³ = 1 + 125 + 27 = 153."
+   }
+  },
+  {
+   "input": "n = 123",
+   "output": "false",
+   "explain": {
+    "en": "1 + 8 + 27 = 36 ≠ 123.",
+    "hi": "1 + 8 + 27 = 36 ≠ 123."
+   }
+  },
+  {
+   "input": "n = 1634",
+   "output": "true",
+   "explain": {
+    "en": "4 digits: 1 + 1296 + 81 + 256 = 1634.",
+    "hi": "4 digits: 1 + 1296 + 81 + 256 = 1634."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Two sub-tasks we already know: **count the digits** (gives `k`) and **pull out each digit** with `% 10` and `/ 10`. Note the power is the number of digits, not always 3.\n\nIntuition example: `n = 371` → 27 + 343 + 1 = **371 → true**.",
+  "hi": "Do sub-kaam jo hum jaante hain: **digits gino** (`k` milta hai) aur har digit `% 10` aur `/ 10` se **nikalo**. Dhyan do power digits ki ginti hai, hamesha 3 nahi.\n\nIntuition example: `n = 371` → 27 + 343 + 1 = **371 → true**."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Extract digits and sum their k-th powers",
+    "hi": "Digits nikalo aur unki k-th power jodo"
+   },
+   "short": {
+    "en": "Digit powers",
+    "hi": "Digit powers"
+   },
+   "intuition": {
+    "en": "First find `k` (3 for 371). Then peel digits from the right: 1 → 1³ = 1, 7 → 343, 3 → 27. Sum 371 equals n → Armstrong. Work on a **copy** of n, because the loop destroys it and we still need n for the final comparison.\n\nThere's no meaningfully better approach — every digit must be looked at.",
+    "hi": "Pehle `k` nikalo (371 ke liye 3). Phir right se digits nikalo: 1 → 1³ = 1, 7 → 343, 3 → 27. Sum 371, n ke barabar → Armstrong. n ki **copy** pe kaam karo, kyunki loop use khatam kar deta hai aur last comparison ke liye n chahiye.\n\nIsse behtar approach nahi hai — har digit dekhna hi padega."
+   },
+   "algo": {
+    "en": [
+     "`k` = number of digits of n.",
+     "`sum = 0`, `dup = n`.",
+     "While `dup > 0`: `d = dup % 10`, `sum += d^k`, `dup /= 10`.",
+     "Return `sum == n`."
+    ],
+    "hi": [
+     "`k` = n ke digits.",
+     "`sum = 0`, `dup = n`.",
+     "Jab tak `dup > 0`: `d = dup % 10`, `sum += d^k`, `dup /= 10`.",
+     "`sum == n` return karo."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sum of digit^(digit count) must give back the number.",
+    "hi": "Digit^(digit count) ka sum wapas number dena chahiye."
+   },
+   "pseudo": "function isArmstrong(n):\n    k = countDigits(n)\n    sum = 0, dup = n\n    while dup > 0:\n        d = dup % 10\n        sum = sum + d^k\n        dup = dup / 10\n    return sum == n",
+   "tc": {
+    "v": "O(log₁₀ N)",
+    "why": {
+     "en": "One step per digit (the power is at most 10 multiplications).",
+     "hi": "Har digit ek step (power max 10 multiplications)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A few variables.",
+     "hi": "Kuch variables."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Always cubing the digits",
+    "hi": "Hamesha cube karna"
+   },
+   "f": {
+    "en": "The power is the digit count: 1634 uses 4th powers.",
+    "hi": "Power digits ki ginti hai: 1634 me 4th power."
+   }
+  },
+  {
+   "m": {
+    "en": "Comparing with `n` after dividing it to 0",
+    "hi": "n ko 0 tak divide karke usi se compare"
+   },
+   "f": {
+    "en": "Loop on a copy.",
+    "hi": "Copy pe loop chalao."
+   }
+  },
+  {
+   "m": {
+    "en": "`Math.pow` returning a double like 124.99999",
+    "hi": "`Math.pow` ka double jaise 124.99999 dena"
+   },
+   "f": {
+    "en": "Safe for these small integers in practice, but an integer power loop (as in the C++ code) avoids floating point entirely.",
+    "hi": "In chhote integers ke liye practically safe, par integer power loop (C++ code jaisa) floating point se bilkul bachata hai."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Armstrong = sum of digit^k equals n, k = number of digits.",
+   "Reuse: count digits + extract digits.",
+   "O(log N) time, O(1) space."
+  ],
+  "hi": [
+   "Armstrong = digit^k ka sum n ke barabar, k = digits.",
+   "Reuse: digits gino + digits nikalo.",
+   "O(log N) time, O(1) space."
+  ]
+ }
+}

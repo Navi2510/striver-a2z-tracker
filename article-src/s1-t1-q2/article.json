@@ -1,0 +1,58 @@
+{
+ "type": "topic",
+ "title": "Data Types",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "What it is",
+    "hi": "Ye kya hai"
+   },
+   "body": {
+    "en": "A data type tells the computer **what kind of value** a variable holds and **how much memory** it gets. Picking the wrong one causes overflow bugs that are very common in DSA.\n\n- `int`: 4 bytes, about −2.1×10⁹ to 2.1×10⁹\n- `long` (Java) / `long long` (C++): 8 bytes, about ±9.2×10¹⁸\n- `float`: 4 bytes, ~7 digits of precision; `double`: 8 bytes, ~15 digits\n- `char`: Java 2 bytes (Unicode), C++ 1 byte\n- `boolean` (Java) / `bool` (C++): true/false\n- `String` (Java) / `string` (C++): text",
+    "hi": "Data type computer ko batata hai ki variable me **kis type ki value** hai aur **kitni memory** milegi. Galat type choose karne se overflow bugs aate hain jo DSA me bahut common hain.\n\n- `int`: 4 bytes, lagbhag −2.1×10⁹ se 2.1×10⁹\n- `long` (Java) / `long long` (C++): 8 bytes, lagbhag ±9.2×10¹⁸\n- `float`: 4 bytes, ~7 digit precision; `double`: 8 bytes, ~15 digits\n- `char`: Java me 2 bytes (Unicode), C++ me 1 byte\n- `boolean` (Java) / `bool` (C++): true/false\n- `String` (Java) / `string` (C++): text"
+   }
+  },
+  {
+   "h": {
+    "en": "Example: overflow",
+    "hi": "Example: overflow"
+   },
+   "body": {
+    "en": "`100000 × 100000 = 10¹⁰` does not fit in an `int`. The multiplication happens in `int` **before** it's stored, so even `long x = a * b;` is wrong when `a`, `b` are ints. Cast first: `(long) a * b`.",
+    "hi": "`100000 × 100000 = 10¹⁰` `int` me fit nahi hota. Multiplication store hone se **pehle** `int` me hi ho jaata hai, isliye `a`, `b` int hon to `long x = a * b;` bhi galat hai. Pehle cast karo: `(long) a * b`."
+   },
+   "codeKey": "types",
+   "output": "wrong = 1410065408\nright = 10000000000"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Default choice: `int`; when values can exceed ~2×10⁹ (sums, products, counts of pairs) use `long` / `long long`.",
+   "Cast **before** multiplying.",
+   "Avoid `float` in DSA; use `double` when decimals are needed."
+  ],
+  "hi": [
+   "Default: `int`; jab values ~2×10⁹ se upar ja sakti hain (sums, products, pairs ki ginti) to `long` / `long long`.",
+   "Multiply se **pehle** cast karo.",
+   "DSA me `float` avoid karo; decimals chahiye to `double`."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "`long x = a * b;` with int a, b",
+    "hi": "`long x = a * b;` jab a, b int hain"
+   },
+   "f": {
+    "en": "`long x = (long) a * b;`",
+    "hi": "`long x = (long) a * b;`"
+   }
+  }
+ ]
+}

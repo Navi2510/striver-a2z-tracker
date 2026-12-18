@@ -1,0 +1,107 @@
+{
+ "title": "Print Name N Times using Recursion",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/print-gfg-n-times/1"
+  }
+ ],
+ "problem": {
+  "en": "Print a given name `n` times using recursion (no loops). Here the function returns the printed lines as a list.",
+  "hi": "Diya hua naam `n` baar recursion se print karo (loop nahi). Yahan function print hui lines list me return karta hai."
+ },
+ "examples": [
+  {
+   "input": "name = \"Raj\", n = 3",
+   "output": "[\"Raj\", \"Raj\", \"Raj\"]"
+  },
+  {
+   "input": "name = \"Raj\", n = 0",
+   "output": "[]",
+   "explain": {
+    "en": "Nothing to print.",
+    "hi": "Kuch print nahi karna."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Replace the loop counter by a **parameter**: `f(i, n)` means \"I'm at print number i\". Print once, then let `f(i+1, n)` handle the rest. Stop when `i > n`.\n\nIntuition example: `n = 3` → f(1) prints, f(2) prints, f(3) prints, f(4) stops.",
+  "hi": "Loop counter ki jagah **parameter** lo: `f(i, n)` matlab \"main print number i pe hoon\". Ek baar print karo, baaki `f(i+1, n)` pe chhod do. `i > n` pe ruk jao.\n\nIntuition example: `n = 3` → f(1) print, f(2) print, f(3) print, f(4) ruk."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Recursion with a counter parameter",
+    "hi": "Counter parameter ke saath recursion"
+   },
+   "short": {
+    "en": "f(i, n)",
+    "hi": "f(i, n)"
+   },
+   "intuition": {
+    "en": "Think of it as a relay: each runner (call) prints once and passes the baton (`i + 1`) to the next. The last runner sees `i > n` and stops. f(1): print → f(2): print → f(3): print → f(4): stop.",
+    "hi": "Relay race jaisa socho: har runner (call) ek baar print karta hai aur baton (`i + 1`) aage deta hai. Last runner `i > n` dekh ke ruk jaata hai. f(1): print → f(2): print → f(3): print → f(4): stop."
+   },
+   "algo": {
+    "en": [
+     "`f(i, n)`: if `i > n` return.",
+     "Print the name.",
+     "Call `f(i + 1, n)`.",
+     "Start with `f(1, n)`."
+    ],
+    "hi": [
+     "`f(i, n)`: `i > n` ho to return.",
+     "Naam print karo.",
+     "`f(i + 1, n)` call karo.",
+     "`f(1, n)` se shuru."
+    ]
+   },
+   "oneLiner": {
+    "en": "Print once, recurse on i+1, stop past n.",
+    "hi": "Ek baar print, i+1 pe recurse, n ke baad ruko."
+   },
+   "pseudo": "function f(i, n):\n    if i > n: return\n    print(name)\n    f(i + 1, n)\n\nf(1, n)",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "n calls, O(1) work each.",
+     "hi": "n calls, har ek me O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Recursion stack of depth n+1.",
+     "hi": "n+1 depth ka recursion stack."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Base case `i == n`",
+    "hi": "Base case `i == n`"
+   },
+   "f": {
+    "en": "Prints n−1 times. Use `i > n` (or start from 0 with `i == n`).",
+    "hi": "n−1 baar print. `i > n` lo (ya 0 se start karke `i == n`)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Loop counter → function parameter.",
+   "Base case stops it; the call on i+1 moves towards it.",
+   "Time O(N), stack space O(N)."
+  ],
+  "hi": [
+   "Loop counter → function parameter.",
+   "Base case rokta hai; i+1 wali call usi taraf le jaati hai.",
+   "Time O(N), stack space O(N)."
+  ]
+ }
+}
