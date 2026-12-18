@@ -115,7 +115,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 .ex .io{font-family:var(--mono);font-size:14px;white-space:pre-wrap}
 .oneliner{background:var(--surface2);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;font-weight:600;margin:10px 0}
 .pre{position:relative;margin:10px 0}
-.pre pre{margin:0;background:#0f1420;color:#e6e9ef;border-radius:8px;padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;tab-size:4}
+.pre pre{margin:0;white-space:pre-wrap;background:#0f1420;color:#e6e9ef;border-radius:8px;padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;tab-size:4}
 .pre pre code.hljs{background:none;padding:0}
 .pre .cp{position:absolute;top:8px;right:8px;z-index:1;background:rgba(255,255,255,.1);color:#e6e9ef;border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:3px 9px;font:12px var(--body);cursor:pointer}
 .codetabs{display:flex;gap:4px;margin-top:10px}
@@ -286,7 +286,7 @@ $('theme').addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'da
 // ================= Articles: Striver-style write-ups, opened at #a/<question-id> =================
 let artLang='en',codeLang='java',artCache={},hljsP=null;
 try{artLang=localStorage.getItem('a2z-lang')||'en';codeLang=localStorage.getItem('a2z-code')||'java'}catch(e){}
-fetch('articles/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j){ARTS=new Set(j.ids);render();route()}}).catch(()=>{});
+fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){ARTS=new Set(j.ids);render();route()}}).catch(()=>{});
 const T=x=>x==null?'':(typeof x==='string'||Array.isArray(x))?x:(x[artLang]!=null?x[artLang]:x.en);
 const L=(en,hi)=>artLang==='hi'?hi:en;
 // tiny markdown: paragraphs, "- " lists, `code`, **bold**
@@ -370,7 +370,7 @@ function dryHtml(d){
 function approachHtml(a,i){
   const id='ap'+i;let h=`<h2 id="${id}"><span class="apphd"><span class="tag ${esc(a.level||a.key)}">${esc(a.level||a.key)}</span>${esc(T(a.name))}</span></h2>`;
   h+=`<h3>💡 ${L('Intuition / Thought Process','Intuition / Soch kya hai')}</h3>${md(a.intuition)}`;
-  h+=`<h3>🧭 ${L('Simple Algorithm','Simple Algo')}</h3><ol>${T(a.algo).map(x=>'<li>'+md(x).replace(/^<p>|<\/p>$/g,'')+'</li>').join('')}</ol>`;
+  h+=`<h3>🧭 ${L('Simple Algorithm','Simple Algo')}</h3>`+pre(T(a.algo).map((x,i)=>`${i+1}. `+x.replace(/[`*]/g,'')).join('\n'),'');
   if(a.oneLiner)h+=`<div class="oneliner">🔥 ${L('One-liner','Ek line me')}: ${esc(T(a.oneLiner))}</div>`;
   h+=`<h3>📝 ${L('Pseudocode','Pseudo Code')}</h3>${pre(a.pseudo,'')}`;
   h+=`<h3>💻 ${L('Code','Code')}</h3><div class="codetabs">`+['java','cpp'].filter(l=>a.code[l]).map(l=>`<button type="button" data-cl="${l}" aria-pressed="${codeLang===l}">${l==='java'?'Java':'C++'}</button>`).join('')+'</div>';
@@ -419,7 +419,7 @@ function drawArt(keepScroll){
 async function openArt(id){
   const el=$('art');el.hidden=false;document.body.style.overflow='hidden';
   if(!(curArt&&curArt.id===id)){curArt=null;drawArt();el.scrollTop=0;
-    try{const A=artCache[id]||await fetch(`articles/${id}.json`).then(r=>{if(!r.ok)throw 0;return r.json()});artCache[id]=A;curArt=A}
+    try{const A=artCache[id]||await fetch(`articles/${id}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});artCache[id]=A;curArt=A}
     catch(e){el.querySelector('.artin').innerHTML=`<div class="artload">${L('No article for this question yet.','Is question ka article abhi nahi bana.')}</div>`;return}
   }
   drawArt();
