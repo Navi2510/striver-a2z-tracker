@@ -1,0 +1,123 @@
+{
+ "title": "Merge Sort",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/merge-sort/1"
+  }
+ ],
+ "problem": {
+  "en": "Given an array of `n` integers, sort it in **ascending** order using **Merge Sort**.",
+  "hi": "`n` integers ka array diya hai; use **Merge Sort** se **ascending** order me sort karo."
+ },
+ "examples": [
+  {
+   "input": "arr = [13, 46, 24, 52, 20, 9]",
+   "output": "[9, 13, 20, 24, 46, 52]"
+  },
+  {
+   "input": "arr = [5, 4, 3, 2, 1]",
+   "output": "[1, 2, 3, 4, 5]"
+  }
+ ],
+ "understand": {
+  "en": "Merge sort is **divide and conquer**: split the array into two halves, sort each half recursively, then **merge** the two sorted halves. A single element is already sorted (base case).\n\nIntuition example: `[4, 1, 3, 9, 7]` → `[4, 1, 3]` + `[9, 7]` → … → merge → `[1, 3, 4, 7, 9]`.",
+  "hi": "Merge sort **divide and conquer** hai: array ko do half me todo, har half recursion se sort karo, phir dono sorted halves ko **merge** karo. Ek element apne aap sorted (base case).\n\nIntuition example: `[4, 1, 3, 9, 7]` → `[4, 1, 3]` + `[9, 7]` → … → merge → `[1, 3, 4, 7, 9]`."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Divide, sort halves, merge",
+    "hi": "Todo, halves sort karo, merge karo"
+   },
+   "short": {
+    "en": "Merge sort",
+    "hi": "Merge sort"
+   },
+   "intuition": {
+    "en": "Merging two **sorted** lists is easy: compare their heads, take the smaller, repeat — like merging two sorted queues of students by height. Divide `[4, 1, 3, 9, 7]` at mid = 2 → `[4, 1, 3]` and `[9, 7]`. Keep halving until single elements, then merge back up: `[4]`+`[1]` → `[1, 4]`; with `[3]` → `[1, 3, 4]`; `[9]`+`[7]` → `[7, 9]`; finally `[1, 3, 4]`+`[7, 9]` → `[1, 3, 4, 7, 9]`.",
+    "hi": "Do **sorted** lists merge karna aasaan: dono ke heads compare, chhota lo, repeat — jaise height ke hisaab se do sorted lines ko ek karna. `[4, 1, 3, 9, 7]` ko mid = 2 pe todo → `[4, 1, 3]` aur `[9, 7]`. Single elements tak aadha karte raho, phir upar merge: `[4]`+`[1]` → `[1, 4]`; `[3]` ke saath → `[1, 3, 4]`; `[9]`+`[7]` → `[7, 9]`; end me `[1, 3, 4]`+`[7, 9]` → `[1, 3, 4, 7, 9]`."
+   },
+   "algo": {
+    "en": [
+     "`sort(low, high)`: if `low >= high` return.",
+     "`mid = (low + high) / 2`.",
+     "`sort(low, mid)`, `sort(mid + 1, high)`.",
+     "`merge(low, mid, high)`: two pointers on the halves, always take the smaller into `temp`, copy leftovers, copy `temp` back to `arr[low..high]`."
+    ],
+    "hi": [
+     "`sort(low, high)`: `low >= high` ho to return.",
+     "`mid = (low + high) / 2`.",
+     "`sort(low, mid)`, `sort(mid + 1, high)`.",
+     "`merge(low, mid, high)`: dono halves pe do pointers, hamesha chhota `temp` me, bache hue copy, `temp` ko `arr[low..high]` me wapas."
+    ]
+   },
+   "oneLiner": {
+    "en": "Halve until single, then merge sorted halves back up.",
+    "hi": "Single tak aadha karo, phir sorted halves merge karte upar aao."
+   },
+   "pseudo": "function sort(arr, low, high):\n    if low >= high: return\n    mid = (low + high) / 2\n    sort(arr, low, mid)\n    sort(arr, mid + 1, high)\n    merge(arr, low, mid, high)\n\nfunction merge(arr, low, mid, high):\n    temp = [], left = low, right = mid + 1\n    while left <= mid and right <= high:\n        if arr[left] <= arr[right]: temp.add(arr[left++])\n        else: temp.add(arr[right++])\n    add remaining arr[left..mid] and arr[right..high] to temp\n    copy temp into arr[low..high]",
+   "tc": {
+    "v": "O(N log N)",
+    "why": {
+     "en": "log N levels of halving, O(N) merge work per level — in every case.",
+     "hi": "Aadha karne ke log N levels, har level pe O(N) merge — har case me."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The temp array (+ O(log N) recursion stack).",
+     "hi": "Temp array (+ O(log N) recursion stack)."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "`mid = (low + high) / 2` overflow for huge indices",
+    "hi": "Bahut bade indices pe `(low + high) / 2` overflow"
+   },
+   "f": {
+    "en": "Use `low + (high − low) / 2` when indices can approach 2³¹.",
+    "hi": "Indices 2³¹ ke paas hon to `low + (high − low) / 2`."
+   }
+  },
+  {
+   "m": {
+    "en": "Copying temp back to `arr[i]` instead of `arr[low + i]`",
+    "hi": "temp ko `arr[low + i]` ki jagah `arr[i]` me copy"
+   },
+   "f": {
+    "en": "The merged range starts at `low`.",
+    "hi": "Merge hui range `low` se shuru hoti hai."
+   }
+  },
+  {
+   "m": {
+    "en": "`<` instead of `<=` when picking from the left",
+    "hi": "Left se lene me `<=` ki jagah `<`"
+   },
+   "f": {
+    "en": "Still sorts, but loses stability.",
+    "hi": "Sort to hoga, par stability chali jaati hai."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Divide → conquer → merge; base case: one element.",
+   "Always O(N log N); O(N) extra space.",
+   "Stable. The merge step reappears in Count Inversions and Reverse Pairs."
+  ],
+  "hi": [
+   "Divide → conquer → merge; base case: ek element.",
+   "Hamesha O(N log N); O(N) extra space.",
+   "Stable. Merge step Count Inversions aur Reverse Pairs me phir aayega."
+  ]
+ }
+}

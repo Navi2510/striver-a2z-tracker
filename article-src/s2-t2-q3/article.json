@@ -1,0 +1,99 @@
+{
+ "title": "Recursive Insertion Sort",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/recursive-insertion-sort/"
+  }
+ ],
+ "problem": {
+  "en": "Given an array of `n` integers, sort it in **ascending** order using **recursive Insertion Sort**.",
+  "hi": "`n` integers ka array diya hai; use **recursive Insertion Sort** se **ascending** order me sort karo."
+ },
+ "examples": [
+  {
+   "input": "arr = [13, 46, 24, 52, 20, 9]",
+   "output": "[9, 13, 20, 24, 46, 52]"
+  },
+  {
+   "input": "arr = [5, 4, 3, 2, 1]",
+   "output": "[1, 2, 3, 4, 5]"
+  }
+ ],
+ "understand": {
+  "en": "Insertion sort's outer loop walks `i` from left to right. Replace it with recursion: `insert(i)` places `arr[i]` into the sorted `arr[0..i−1]`, then calls `insert(i + 1)`.\n\nIntuition example: `[5, 1, 4, 2]`.",
+  "hi": "Insertion sort ka outer loop `i` ko left se right chalata hai. Use recursion se badlo: `insert(i)` `arr[i]` ko sorted `arr[0..i−1]` me rakhta hai, phir `insert(i + 1)` call karta hai.\n\nIntuition example: `[5, 1, 4, 2]`."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Insert arr[i], then recurse on i + 1",
+    "hi": "arr[i] insert karo, phir i + 1 pe recurse"
+   },
+   "short": {
+    "en": "insert(i)",
+    "hi": "insert(i)"
+   },
+   "intuition": {
+    "en": "insert(0): 5 alone. insert(1): 1 slides before 5 → `[1, 5, 4, 2]`. insert(2): 4 slides before 5 → `[1, 4, 5, 2]`. insert(3): 2 slides past 5 and 4 → `[1, 2, 4, 5]`. insert(4): i == n → stop.",
+    "hi": "insert(0): 5 akela. insert(1): 1, 5 se pehle → `[1, 5, 4, 2]`. insert(2): 4, 5 se pehle → `[1, 4, 5, 2]`. insert(3): 2, 5 aur 4 ke paar → `[1, 2, 4, 5]`. insert(4): i == n → ruk."
+   },
+   "algo": {
+    "en": [
+     "`insert(i)`: if `i == n` return.",
+     "`j = i`; while `j > 0` and `arr[j−1] > arr[j]`: swap, `j--`.",
+     "Call `insert(i + 1)`."
+    ],
+    "hi": [
+     "`insert(i)`: `i == n` ho to return.",
+     "`j = i`; jab tak `j > 0` aur `arr[j−1] > arr[j]`: swap, `j--`.",
+     "`insert(i + 1)` call."
+    ]
+   },
+   "oneLiner": {
+    "en": "Place one element, recurse for the next.",
+    "hi": "Ek element jagah pe, agle ke liye recurse."
+   },
+   "pseudo": "function insert(arr, i, n):\n    if i == n: return\n    j = i\n    while j > 0 and arr[j - 1] > arr[j]:\n        swap(arr[j - 1], arr[j]); j = j - 1\n    insert(arr, i + 1, n)",
+   "tc": {
+    "v": "O(N²) worst, O(N) best",
+    "why": {
+     "en": "Same as iterative.",
+     "hi": "Iterative jaisa."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Recursion depth n.",
+     "hi": "Recursion depth n."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Base case `i == n − 1` without inserting it",
+    "hi": "`i == n − 1` base case bina insert kiye"
+   },
+   "f": {
+    "en": "The last element is never placed. Stop at `i == n`.",
+    "hi": "Last element kabhi jagah pe nahi aata. `i == n` pe ruko."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Outer loop → recursion on i + 1.",
+   "Same O(N²)/O(N) as iterative, plus O(N) stack."
+  ],
+  "hi": [
+   "Outer loop → i + 1 pe recursion.",
+   "Iterative jaisa O(N²)/O(N), plus O(N) stack."
+  ]
+ }
+}
