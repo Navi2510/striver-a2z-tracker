@@ -42,12 +42,18 @@
    },
    "algo": {
     "en": [
-     "Copy the matrix.",
-     "For each cell that is 0 in the copy: set row i and column j to 0 in the matrix."
+     "Make `copy` = a deep copy of the matrix.",
+     "Loop over every cell (i, j):",
+     "    If `copy[i][j] == 0`:",
+     "        Loop c = 0..m−1: `matrix[i][c] = 0` (whole row).",
+     "        Loop r = 0..n−1: `matrix[r][j] = 0` (whole column)."
     ],
     "hi": [
-     "Matrix copy karo.",
-     "Copy me har 0 cell ke liye: matrix me row i aur column j zero."
+     "`copy` = matrix ki deep copy banao.",
+     "Har cell (i, j) pe loop:",
+     "    Agar `copy[i][j] == 0`:",
+     "        Loop c = 0..m−1: `matrix[i][c] = 0` (poori row).",
+     "        Loop r = 0..n−1: `matrix[r][j] = 0` (poora column)."
     ]
    },
    "oneLiner": {
@@ -87,14 +93,16 @@
    },
    "algo": {
     "en": [
-     "`row[n]`, `col[m]` all false.",
-     "For each 0 at (i, j): `row[i] = col[j] = true`.",
-     "For each cell: if `row[i] || col[j]`, set it to 0."
+     "Make boolean arrays `row[n]` and `col[m]`.",
+     "Loop over every cell: if `matrix[i][j] == 0` → `row[i] = true`, `col[j] = true`.",
+     "Loop over every cell again:",
+     "    If `row[i] || col[j]` → `matrix[i][j] = 0`."
     ],
     "hi": [
-     "`row[n]`, `col[m]` sab false.",
-     "(i, j) pe har 0: `row[i] = col[j] = true`.",
-     "Har cell: `row[i] || col[j]` ho to 0."
+     "Boolean arrays `row[n]` aur `col[m]` banao.",
+     "Har cell pe loop: `matrix[i][j] == 0` ho to `row[i] = true`, `col[j] = true`.",
+     "Har cell pe dobara loop:",
+     "    `row[i] || col[j]` ho to `matrix[i][j] = 0`."
     ]
    },
    "oneLiner": {
@@ -134,16 +142,22 @@
    },
    "algo": {
     "en": [
-     "`col0 = 1`. Scan: for 0 at (i, j): `matrix[i][0] = 0`; if `j != 0` then `matrix[0][j] = 0` else `col0 = 0`.",
-     "For i ≥ 1, j ≥ 1: if `matrix[i][0] == 0` or `matrix[0][j] == 0` → 0.",
-     "If `matrix[0][0] == 0`: zero row 0.",
-     "If `col0 == 0`: zero column 0."
+     "Make `col0 = 1`.",
+     "Loop over every cell (i, j): if `matrix[i][j] == 0`:",
+     "    `matrix[i][0] = 0` (mark row i).",
+     "    If `j != 0` → `matrix[0][j] = 0` (mark column j), else → `col0 = 0`.",
+     "Loop i = 1..n−1, j = 1..m−1: if `matrix[i][0] == 0 || matrix[0][j] == 0` → `matrix[i][j] = 0`.",
+     "If `matrix[0][0] == 0` → set the whole row 0 to 0.",
+     "If `col0 == 0` → set the whole column 0 to 0."
     ],
     "hi": [
-     "`col0 = 1`. Scan: (i, j) pe 0: `matrix[i][0] = 0`; `j != 0` ho to `matrix[0][j] = 0` warna `col0 = 0`.",
-     "i ≥ 1, j ≥ 1: `matrix[i][0] == 0` ya `matrix[0][j] == 0` → 0.",
-     "`matrix[0][0] == 0` ho to row 0 zero.",
-     "`col0 == 0` ho to column 0 zero."
+     "`col0 = 1` banao.",
+     "Har cell (i, j) pe loop: agar `matrix[i][j] == 0`:",
+     "    `matrix[i][0] = 0` (row i mark).",
+     "    `j != 0` ho to `matrix[0][j] = 0` (column j mark), warna → `col0 = 0`.",
+     "Loop i = 1..n−1, j = 1..m−1: `matrix[i][0] == 0 || matrix[0][j] == 0` ho to `matrix[i][j] = 0`.",
+     "`matrix[0][0] == 0` ho to poori row 0 zero.",
+     "`col0 == 0` ho to poora column 0 zero."
     ]
    },
    "oneLiner": {

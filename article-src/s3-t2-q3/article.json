@@ -46,12 +46,16 @@
    },
    "algo": {
     "en": [
-     "For each `i`: count occurrences of `nums[i]`.",
-     "If count > n/2, return it."
+     "Loop `i` from 0 to n−1:",
+     "    Make `cnt = 0`; loop `j` 0..n−1: if `nums[j] == nums[i]` → `cnt++`.",
+     "    If `cnt > n / 2` → return `nums[i]`.",
+     "Return −1."
     ],
     "hi": [
-     "Har `i`: `nums[i]` ki ginti.",
-     "Count > n/2 ho to return."
+     "Loop `i` 0 se n−1:",
+     "    `cnt = 0`; loop `j` 0..n−1: `nums[j] == nums[i]` ho to `cnt++`.",
+     "    `cnt > n / 2` ho to `nums[i]` return.",
+     "−1 return."
     ]
    },
    "oneLiner": {
@@ -91,10 +95,18 @@
    },
    "algo": {
     "en": [
-     "For each `x`: `freq[x]++`; if `freq[x] > n/2` return x."
+     "Make a `HashMap<Integer, Integer> freq`.",
+     "Loop over each `x` in nums:",
+     "    `freq[x] = freq.getOrDefault(x, 0) + 1`.",
+     "    If `freq[x] > n / 2` → return `x`.",
+     "Return −1."
     ],
     "hi": [
-     "Har `x`: `freq[x]++`; `freq[x] > n/2` ho to x return."
+     "`HashMap<Integer, Integer> freq` banao.",
+     "nums ke har `x` pe loop:",
+     "    `freq[x] = freq.getOrDefault(x, 0) + 1`.",
+     "    `freq[x] > n / 2` ho to `x` return.",
+     "−1 return."
     ]
    },
    "oneLiner": {
@@ -134,16 +146,22 @@
    },
    "algo": {
     "en": [
-     "`cnt = 0`, `el = 0`.",
-     "For each `x`: if `cnt == 0` → `el = x`, `cnt = 1`.",
-     "Else if `x == el` → `cnt++`, else `cnt--`.",
-     "Return `el` (verify with a count if not guaranteed)."
+     "Make `cnt = 0` and `el = 0`.",
+     "Loop over each `x` in nums:",
+     "    If `cnt == 0` → `el = x`, `cnt = 1`.",
+     "    Else if `x == el` → `cnt++`.",
+     "    Else → `cnt--`.",
+     "(If no guarantee: count `el` again and check `> n/2`.)",
+     "Return `el`."
     ],
     "hi": [
-     "`cnt = 0`, `el = 0`.",
-     "Har `x`: `cnt == 0` → `el = x`, `cnt = 1`.",
-     "Warna `x == el` → `cnt++`, warna `cnt--`.",
-     "`el` return (guarantee na ho to count se verify)."
+     "`cnt = 0` aur `el = 0` banao.",
+     "nums ke har `x` pe loop:",
+     "    `cnt == 0` ho to `el = x`, `cnt = 1`.",
+     "    Warna agar `x == el` → `cnt++`.",
+     "    Warna → `cnt--`.",
+     "(Guarantee na ho to: `el` dobara gino aur `> n/2` check.)",
+     "`el` return."
     ]
    },
    "oneLiner": {

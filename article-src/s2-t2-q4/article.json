@@ -42,16 +42,30 @@
    },
    "algo": {
     "en": [
-     "`qs(low, high)`: if `low < high`:",
-     "`p = partition(low, high)`.",
-     "`qs(low, p − 1)`, `qs(p + 1, high)`.",
-     "`partition`: pivot = `arr[low]`, `i = low`, `j = high`; while `i < j`: move `i` right past elements ≤ pivot, move `j` left past elements > pivot, swap if `i < j`. Finally swap `arr[low]`, `arr[j]`; return `j`."
+     "Write `quickSort(arr, low, high)`:",
+     "    If `low < high`:",
+     "        `p = partition(arr, low, high)`.",
+     "        Call `quickSort(arr, low, p − 1)` and `quickSort(arr, p + 1, high)`.",
+     "Write `partition(arr, low, high)`:",
+     "    Make `pivot = arr[low]`, `i = low`, `j = high`.",
+     "    While `i < j`:",
+     "        While `i <= high−1` and `arr[i] <= pivot` → `i++`.",
+     "        While `j >= low+1` and `arr[j] > pivot` → `j--`.",
+     "        If `i < j` → swap `arr[i]`, `arr[j]`.",
+     "    Swap `arr[low]` and `arr[j]`; return `j`."
     ],
     "hi": [
-     "`qs(low, high)`: agar `low < high`:",
-     "`p = partition(low, high)`.",
-     "`qs(low, p − 1)`, `qs(p + 1, high)`.",
-     "`partition`: pivot = `arr[low]`, `i = low`, `j = high`; jab tak `i < j`: `i` ko ≤ pivot wale elements ke aage, `j` ko > pivot wale ke peeche le jao, `i < j` ho to swap. End me `arr[low]`, `arr[j]` swap; `j` return."
+     "`quickSort(arr, low, high)` likho:",
+     "    Agar `low < high`:",
+     "        `p = partition(arr, low, high)`.",
+     "        `quickSort(arr, low, p − 1)` aur `quickSort(arr, p + 1, high)` call.",
+     "`partition(arr, low, high)` likho:",
+     "    `pivot = arr[low]`, `i = low`, `j = high` banao.",
+     "    Jab tak `i < j`:",
+     "        Jab tak `i <= high−1` aur `arr[i] <= pivot` → `i++`.",
+     "        Jab tak `j >= low+1` aur `arr[j] > pivot` → `j--`.",
+     "        `i < j` ho to `arr[i]`, `arr[j]` swap.",
+     "    `arr[low]` aur `arr[j]` swap; `j` return."
     ]
    },
    "oneLiner": {

@@ -42,16 +42,22 @@
    },
    "algo": {
     "en": [
-     "`top = 0`, `bottom = n−1`, `left = 0`, `right = m−1`.",
-     "Loop while the box is valid: top row →, `top++`; right col ↓, `right--`.",
-     "If `top <= bottom`: bottom row ←, `bottom--`.",
-     "If `left <= right`: left col ↑, `left++`."
+     "Make an empty list `ans`, `top = 0`, `bottom = n − 1`, `left = 0`, `right = m − 1`.",
+     "While `top <= bottom` and `left <= right`:",
+     "    Loop j = left..right: add `matrix[top][j]`; then `top++`.",
+     "    Loop i = top..bottom: add `matrix[i][right]`; then `right--`.",
+     "    If `top <= bottom`: loop j = right..left (down): add `matrix[bottom][j]`; `bottom--`.",
+     "    If `left <= right`: loop i = bottom..top (up): add `matrix[i][left]`; `left++`.",
+     "Return `ans`."
     ],
     "hi": [
-     "`top = 0`, `bottom = n−1`, `left = 0`, `right = m−1`.",
-     "Box valid rahe tab tak: top row →, `top++`; right col ↓, `right--`.",
-     "`top <= bottom` ho to: bottom row ←, `bottom--`.",
-     "`left <= right` ho to: left col ↑, `left++`."
+     "Khali list `ans`, `top = 0`, `bottom = n − 1`, `left = 0`, `right = m − 1` banao.",
+     "Jab tak `top <= bottom` aur `left <= right`:",
+     "    Loop j = left..right: `matrix[top][j]` add; phir `top++`.",
+     "    Loop i = top..bottom: `matrix[i][right]` add; phir `right--`.",
+     "    `top <= bottom` ho to: loop j = right..left (ulta): `matrix[bottom][j]` add; `bottom--`.",
+     "    `left <= right` ho to: loop i = bottom..top (ulta): `matrix[i][left]` add; `left++`.",
+     "`ans` return."
     ]
    },
    "oneLiner": {

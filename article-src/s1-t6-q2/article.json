@@ -42,16 +42,22 @@
    },
    "algo": {
     "en": [
-     "`visited` = all false.",
-     "For each `i` not visited: `cnt = 1`.",
-     "For `j > i`: if `arr[j] == arr[i]`, mark visited, `cnt++`.",
-     "Record `(arr[i], cnt)`."
+     "Make a boolean array `visited` of size n and an empty result list.",
+     "Loop `i` from 0 to n−1:",
+     "    If `visited[i]` → skip (continue).",
+     "    Make `cnt = 1`.",
+     "    Loop `j` from i+1 to n−1: if `arr[j] == arr[i]` → `visited[j] = true`, `cnt++`.",
+     "    Add `(arr[i], cnt)` to the result.",
+     "Return the result."
     ],
     "hi": [
-     "`visited` = sab false.",
-     "Har `i` jo visited nahi: `cnt = 1`.",
-     "`j > i` ke liye: `arr[j] == arr[i]` ho to visited mark, `cnt++`.",
-     "`(arr[i], cnt)` record karo."
+     "Size n ka boolean array `visited` aur khali result list banao.",
+     "Loop `i` 0 se n−1:",
+     "    `visited[i]` ho to skip (continue).",
+     "    `cnt = 1` banao.",
+     "    Loop `j` i+1 se n−1: `arr[j] == arr[i]` ho to `visited[j] = true`, `cnt++`.",
+     "    `(arr[i], cnt)` result me add.",
+     "Result return."
     ]
    },
    "oneLiner": {
@@ -91,12 +97,16 @@
    },
    "algo": {
     "en": [
-     "For each `x`: `freq[x]++` (remember `x` the first time it appears).",
-     "Output each `(x, freq[x])` in that order."
+     "Make a `LinkedHashMap<Integer, Integer> freq` (keeps insertion order).",
+     "Loop over each `x` in arr: `freq[x] = freq.getOrDefault(x, 0) + 1`.",
+     "Make a result list; for each entry `(key, value)` add `[key, value]`.",
+     "Return the result."
     ],
     "hi": [
-     "Har `x` ke liye: `freq[x]++` (pehli baar aaye to `x` yaad rakho).",
-     "Usi order me har `(x, freq[x])` output."
+     "`LinkedHashMap<Integer, Integer> freq` banao (insertion order rakhta hai).",
+     "Har `x` pe: `freq[x] = freq.getOrDefault(x, 0) + 1`.",
+     "Result list banao; har entry `(key, value)` ke liye `[key, value]` add.",
+     "Result return."
     ]
    },
    "oneLiner": {

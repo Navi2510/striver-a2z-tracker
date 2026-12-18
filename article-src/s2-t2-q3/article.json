@@ -42,14 +42,18 @@
    },
    "algo": {
     "en": [
-     "`insert(i)`: if `i == n` return.",
-     "`j = i`; while `j > 0` and `arr[j−1] > arr[j]`: swap, `j--`.",
-     "Call `insert(i + 1)`."
+     "Write `insert(arr, i, n)`:",
+     "    If `i == n` → return.",
+     "    Make `j = i`; while `j > 0` and `arr[j−1] > arr[j]`: swap them, `j--`.",
+     "    Call `insert(arr, i + 1, n)`.",
+     "Call `insert(arr, 0, n)`."
     ],
     "hi": [
-     "`insert(i)`: `i == n` ho to return.",
-     "`j = i`; jab tak `j > 0` aur `arr[j−1] > arr[j]`: swap, `j--`.",
-     "`insert(i + 1)` call."
+     "`insert(arr, i, n)` likho:",
+     "    `i == n` ho to return.",
+     "    `j = i`; jab tak `j > 0` aur `arr[j−1] > arr[j]`: swap, `j--`.",
+     "    `insert(arr, i + 1, n)` call.",
+     "`insert(arr, 0, n)` call."
     ]
    },
    "oneLiner": {

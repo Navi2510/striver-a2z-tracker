@@ -58,16 +58,22 @@
    },
    "algo": {
     "en": [
-     "Build `t` = lowercase alphanumerics of `s`.",
-     "`check(i)`: if `i >= n/2` return true.",
-     "If `t[i] != t[n − i − 1]` return false.",
-     "Return `check(i + 1)`."
+     "Make a StringBuilder `t`.",
+     "Loop over each char `c` of `s`: if it is a letter/digit, append `lowercase(c)` to `t`.",
+     "Write `check(t, i)` with `n = t.length`:",
+     "    If `i >= n / 2` → return true.",
+     "    If `t[i] != t[n - i - 1]` → return false.",
+     "    Return `check(t, i + 1)`.",
+     "Return `check(t, 0)`."
     ],
     "hi": [
-     "`t` = `s` ke lowercase alphanumerics.",
-     "`check(i)`: `i >= n/2` ho to true.",
-     "`t[i] != t[n − i − 1]` ho to false.",
-     "`check(i + 1)` return."
+     "StringBuilder `t` banao.",
+     "`s` ke har char `c` pe: letter/digit ho to `lowercase(c)` ko `t` me jodo.",
+     "`check(t, i)` likho, `n = t.length`:",
+     "    `i >= n / 2` ho to true return.",
+     "    `t[i] != t[n - i - 1]` ho to false return.",
+     "    `check(t, i + 1)` return.",
+     "`check(t, 0)` return."
     ]
    },
    "oneLiner": {
@@ -107,17 +113,21 @@
    },
    "algo": {
     "en": [
-     "`l = 0`, `r = n − 1`.",
-     "While `l < r`: skip non-alphanumerics from both sides.",
-     "If lowercase `s[l] != s[r]` return false.",
-     "`l++`, `r--`.",
+     "Make `l = 0`, `r = s.length - 1`.",
+     "Loop while `l < r`:",
+     "    While `l < r` and `s[l]` is not a letter/digit → `l++`.",
+     "    While `l < r` and `s[r]` is not a letter/digit → `r--`.",
+     "    If `lower(s[l]) != lower(s[r])` → return false.",
+     "    `l++`, `r--`.",
      "Return true."
     ],
     "hi": [
-     "`l = 0`, `r = n − 1`.",
-     "Jab tak `l < r`: dono taraf non-alphanumerics skip.",
-     "Lowercase `s[l] != s[r]` ho to false.",
-     "`l++`, `r--`.",
+     "`l = 0`, `r = s.length - 1` banao.",
+     "Loop jab tak `l < r`:",
+     "    Jab tak `l < r` aur `s[l]` letter/digit nahi → `l++`.",
+     "    Jab tak `l < r` aur `s[r]` letter/digit nahi → `r--`.",
+     "    `lower(s[l]) != lower(s[r])` ho to false return.",
+     "    `l++`, `r--`.",
      "true return."
     ]
    },

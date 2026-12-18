@@ -42,16 +42,18 @@
    },
    "algo": {
     "en": [
-     "`f(l, r)`: if `l >= r` return.",
-     "Swap `arr[l]`, `arr[r]`.",
-     "Call `f(l + 1, r − 1)`.",
-     "Start `f(0, n − 1)`."
+     "Write `solve(arr, l, r)`:",
+     "    If `l >= r` → return.",
+     "    Swap `arr[l]` and `arr[r]` (use a temp variable).",
+     "    Call `solve(arr, l + 1, r - 1)`.",
+     "Call `solve(arr, 0, n - 1)`."
     ],
     "hi": [
-     "`f(l, r)`: `l >= r` ho to return.",
-     "`arr[l]`, `arr[r]` swap.",
-     "`f(l + 1, r − 1)` call.",
-     "`f(0, n − 1)` se shuru."
+     "`solve(arr, l, r)` likho:",
+     "    `l >= r` ho to return.",
+     "    `arr[l]` aur `arr[r]` swap (temp variable se).",
+     "    `solve(arr, l + 1, r - 1)` call.",
+     "`solve(arr, 0, n - 1)` call."
     ]
    },
    "oneLiner": {
@@ -91,14 +93,18 @@
    },
    "algo": {
     "en": [
-     "`f(i)`: if `i >= n / 2` return.",
-     "Swap `arr[i]` and `arr[n − i − 1]`.",
-     "Call `f(i + 1)`."
+     "Write `solve(arr, i)` with `n = arr.length`:",
+     "    If `i >= n / 2` → return.",
+     "    Swap `arr[i]` with `arr[n - i - 1]`.",
+     "    Call `solve(arr, i + 1)`.",
+     "Call `solve(arr, 0)`."
     ],
     "hi": [
-     "`f(i)`: `i >= n / 2` ho to return.",
-     "`arr[i]` aur `arr[n − i − 1]` swap.",
-     "`f(i + 1)` call."
+     "`solve(arr, i)` likho, `n = arr.length`:",
+     "    `i >= n / 2` ho to return.",
+     "    `arr[i]` ko `arr[n - i - 1]` se swap.",
+     "    `solve(arr, i + 1)` call.",
+     "`solve(arr, 0)` call."
     ]
    },
    "oneLiner": {

@@ -50,12 +50,16 @@
    },
    "algo": {
     "en": [
-     "For `i` from 0 to n−1, for `j` from i+1 to n−1:",
-     "If `nums[i] + nums[j] == target`, return `[i, j]`."
+     "Loop `i` from 0 to n−1:",
+     "    Loop `j` from i+1 to n−1:",
+     "        If `nums[i] + nums[j] == target` → return `[i, j]`.",
+     "Return `[−1, −1]`."
     ],
     "hi": [
-     "`i` 0 se n−1, `j` i+1 se n−1:",
-     "`nums[i] + nums[j] == target` ho to `[i, j]` return."
+     "Loop `i` 0 se n−1:",
+     "    Loop `j` i+1 se n−1:",
+     "        `nums[i] + nums[j] == target` ho to `[i, j]` return.",
+     "`[−1, −1]` return."
     ]
    },
    "oneLiner": {
@@ -95,14 +99,20 @@
    },
    "algo": {
     "en": [
-     "For each `i`: `need = target − nums[i]`.",
-     "If `need` is in the map, return `[map[need], i]`.",
-     "Else store `map[nums[i]] = i`."
+     "Make a `HashMap<Integer, Integer> seen` (value → index).",
+     "Loop `i` from 0 to n−1:",
+     "    `need = target − nums[i]`.",
+     "    If `seen` contains `need` → return `[seen.get(need), i]`.",
+     "    Else → `seen.put(nums[i], i)`.",
+     "Return `[−1, −1]`."
     ],
     "hi": [
-     "Har `i`: `need = target − nums[i]`.",
-     "`need` map me ho to `[map[need], i]` return.",
-     "Warna `map[nums[i]] = i` store."
+     "`HashMap<Integer, Integer> seen` banao (value → index).",
+     "Loop `i` 0 se n−1:",
+     "    `need = target − nums[i]`.",
+     "    `seen` me `need` ho to `[seen.get(need), i]` return.",
+     "    Warna → `seen.put(nums[i], i)`.",
+     "`[−1, −1]` return."
     ]
    },
    "oneLiner": {
@@ -142,16 +152,22 @@
    },
    "algo": {
     "en": [
-     "Sort indices by value.",
-     "`left = 0`, `right = n − 1`.",
-     "While `left < right`: sum = value(left) + value(right).",
-     "Equal → return the two original indices (smaller first). Less → `left++`. More → `right--`."
+     "Make an index array `idx = [0, 1, …, n−1]` and sort it by `nums[idx]`.",
+     "Make `left = 0`, `right = n − 1`.",
+     "While `left < right`:",
+     "    `sum = nums[idx[left]] + nums[idx[right]]`.",
+     "    If `sum == target` → return the two original indices (smaller first).",
+     "    Else if `sum < target` → `left++`, else → `right--`.",
+     "Return `[−1, −1]`."
     ],
     "hi": [
-     "Indices ko value ke hisaab se sort.",
-     "`left = 0`, `right = n − 1`.",
-     "Jab tak `left < right`: sum = value(left) + value(right).",
-     "Barabar → dono original indices (chhota pehle). Kam → `left++`. Zyada → `right--`."
+     "Index array `idx = [0, 1, …, n−1]` banao aur `nums[idx]` ke hisaab se sort.",
+     "`left = 0`, `right = n − 1` banao.",
+     "Jab tak `left < right`:",
+     "    `sum = nums[idx[left]] + nums[idx[right]]`.",
+     "    `sum == target` ho to dono original indices return (chhota pehle).",
+     "    Warna `sum < target` → `left++`, warna → `right--`.",
+     "`[−1, −1]` return."
     ]
    },
    "oneLiner": {

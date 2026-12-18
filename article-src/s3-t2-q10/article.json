@@ -46,14 +46,22 @@
    },
    "algo": {
     "en": [
-     "For each `x`: `cnt = 1`, `cur = x`.",
-     "While `cur + 1` is in the array (linear search): `cur++`, `cnt++`.",
-     "Track the max `cnt`."
+     "Write `linearSearch(a, x)` that returns true if `x` is in `a`.",
+     "Make `longest = 0`.",
+     "Loop over each `x` in nums:",
+     "    Make `cur = x`, `cnt = 1`.",
+     "    While `linearSearch(nums, cur + 1)` → `cur++`, `cnt++`.",
+     "    `longest = max(longest, cnt)`.",
+     "Return `longest`."
     ],
     "hi": [
-     "Har `x`: `cnt = 1`, `cur = x`.",
-     "Jab tak `cur + 1` array me hai (linear search): `cur++`, `cnt++`.",
-     "Max `cnt` rakho."
+     "`linearSearch(a, x)` likho jo `x` `a` me ho to true de.",
+     "`longest = 0` banao.",
+     "nums ke har `x` pe loop:",
+     "    `cur = x`, `cnt = 1` banao.",
+     "    Jab tak `linearSearch(nums, cur + 1)` → `cur++`, `cnt++`.",
+     "    `longest = max(longest, cnt)`.",
+     "`longest` return."
     ]
    },
    "oneLiner": {
@@ -93,16 +101,22 @@
    },
    "algo": {
     "en": [
-     "Sort.",
-     "`lastSmaller = −∞`, `cnt = 0`.",
-     "For each `x`: if `x − 1 == lastSmaller` → `cnt++`; else if `x != lastSmaller` → `cnt = 1`. Set `lastSmaller = x`.",
-     "Track the max `cnt`."
+     "If empty return 0. Sort a copy `a` of nums.",
+     "Make `lastSmaller = LONG_MIN`, `cnt = 0`, `longest = 1`.",
+     "Loop over each `x` in `a`:",
+     "    If `x − 1 == lastSmaller` → `cnt++`, `lastSmaller = x`.",
+     "    Else if `x != lastSmaller` → `cnt = 1`, `lastSmaller = x`.",
+     "    `longest = max(longest, cnt)`.",
+     "Return `longest`."
     ],
     "hi": [
-     "Sort.",
-     "`lastSmaller = −∞`, `cnt = 0`.",
-     "Har `x`: `x − 1 == lastSmaller` → `cnt++`; warna `x != lastSmaller` → `cnt = 1`. `lastSmaller = x`.",
-     "Max `cnt` rakho."
+     "Khali ho to 0. nums ki copy `a` sort karo.",
+     "`lastSmaller = LONG_MIN`, `cnt = 0`, `longest = 1` banao.",
+     "`a` ke har `x` pe loop:",
+     "    `x − 1 == lastSmaller` ho to `cnt++`, `lastSmaller = x`.",
+     "    Warna agar `x != lastSmaller` → `cnt = 1`, `lastSmaller = x`.",
+     "    `longest = max(longest, cnt)`.",
+     "`longest` return."
     ]
    },
    "oneLiner": {
@@ -142,14 +156,22 @@
    },
    "algo": {
     "en": [
-     "Insert all elements into a set.",
-     "For each `x` in the set: if `x − 1` is not in the set, count `x, x+1, …` while present.",
-     "Track the max count."
+     "Make a `HashSet<Integer> st` and add every element.",
+     "Make `longest = 0`.",
+     "Loop over each `x` in `st`:",
+     "    If `st` does not contain `x − 1` (x starts a run):",
+     "        Make `cur = x`, `cnt = 1`; while `st` contains `cur + 1` → `cur++`, `cnt++`.",
+     "        `longest = max(longest, cnt)`.",
+     "Return `longest`."
     ],
     "hi": [
-     "Saare elements set me.",
-     "Set ke har `x`: `x − 1` set me nahi ho to `x, x+1, …` gino jab tak hain.",
-     "Max count rakho."
+     "`HashSet<Integer> st` banao aur har element add.",
+     "`longest = 0` banao.",
+     "`st` ke har `x` pe loop:",
+     "    `st` me `x − 1` nahi hai (x run shuru karta hai):",
+     "        `cur = x`, `cnt = 1`; jab tak `st` me `cur + 1` hai → `cur++`, `cnt++`.",
+     "        `longest = max(longest, cnt)`.",
+     "`longest` return."
     ]
    },
    "oneLiner": {

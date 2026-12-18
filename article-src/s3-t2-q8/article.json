@@ -50,14 +50,18 @@
    },
    "algo": {
     "en": [
-     "Generate all permutations into a sorted set.",
-     "Find the first permutation greater than `nums`.",
-     "If none, use the smallest one."
+     "Write a recursive `gen` that builds every permutation using a `used[]` array and a current list.",
+     "Store all permutations in a sorted set (`TreeSet` with a lexicographic comparator / `set<vector<int>>`).",
+     "Find `next` = the first permutation greater than `nums` (`higher` / `upper_bound`).",
+     "If none → `next` = the first (smallest) permutation.",
+     "Copy `next` into `nums`."
     ],
     "hi": [
-     "Saari permutations sorted set me.",
-     "`nums` se badi pehli permutation dhoondo.",
-     "Na mile to sabse chhoti."
+     "Recursive `gen` likho jo `used[]` array aur current list se har permutation banaye.",
+     "Saari permutations sorted set me rakho (lexicographic comparator wala `TreeSet` / `set<vector<int>>`).",
+     "`next` = `nums` se badi pehli permutation (`higher` / `upper_bound`).",
+     "Na mile → `next` = pehli (sabse chhoti) permutation.",
+     "`next` ko `nums` me copy."
     ]
    },
    "oneLiner": {
@@ -97,15 +101,19 @@
    },
    "algo": {
     "en": [
-     "Find `ind` = largest i with `nums[i] < nums[i+1]`.",
-     "If none: reverse all, return.",
-     "From the right, find the first `nums[j] > nums[ind]`; swap.",
+     "Make `ind = −1`.",
+     "Loop `i` from n−2 down to 0: if `nums[i] < nums[i+1]` → `ind = i`, break.",
+     "If `ind == −1` → reverse the whole array, return.",
+     "Loop `i` from n−1 down to ind+1:",
+     "    If `nums[i] > nums[ind]` → swap `nums[i]`, `nums[ind]`, break.",
      "Reverse `nums[ind+1 .. n−1]`."
     ],
     "hi": [
-     "`ind` = sabse bada i jahan `nums[i] < nums[i+1]`.",
-     "Na mile: sab reverse, return.",
-     "Right se pehla `nums[j] > nums[ind]`; swap.",
+     "`ind = −1` banao.",
+     "Loop `i` n−2 se 0: `nums[i] < nums[i+1]` ho to `ind = i`, break.",
+     "`ind == −1` ho to poora array reverse, return.",
+     "Loop `i` n−1 se ind+1:",
+     "    `nums[i] > nums[ind]` ho to `nums[i]`, `nums[ind]` swap, break.",
      "`nums[ind+1 .. n−1]` reverse."
     ]
    },

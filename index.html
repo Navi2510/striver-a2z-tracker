@@ -370,7 +370,7 @@ function dryHtml(d){
 function approachHtml(a,i){
   const id='ap'+i;let h=`<h2 id="${id}"><span class="apphd"><span class="tag ${esc(a.level||a.key)}">${esc(a.level||a.key)}</span>${esc(T(a.name))}</span></h2>`;
   h+=`<h3>💡 ${L('Intuition / Thought Process','Intuition / Soch kya hai')}</h3>${md(a.intuition)}`;
-  h+=`<h3>🧭 ${L('Simple Algorithm','Simple Algo')}</h3>`+pre(T(a.algo).map((x,i)=>`${i+1}. `+x.replace(/[`*]/g,'')).join('\n'),'');
+  h+=`<h3>🧭 ${L('Simple Algorithm','Simple Algo')}</h3>`+pre(T(a.algo).map((x,i)=>{const ind=x.match(/^ */)[0];return ind+`${String(i+1).padStart(2)}. `+x.trim().replace(/[`*]/g,'')}).join('\n'),'');
   if(a.oneLiner)h+=`<div class="oneliner">🔥 ${L('One-liner','Ek line me')}: ${esc(T(a.oneLiner))}</div>`;
   h+=`<h3>📝 ${L('Pseudocode','Pseudo Code')}</h3>${pre(a.pseudo,'')}`;
   h+=`<h3>💻 ${L('Code','Code')}</h3><div class="codetabs">`+['java','cpp'].filter(l=>a.code[l]).map(l=>`<button type="button" data-cl="${l}" aria-pressed="${codeLang===l}">${l==='java'?'Java':'C++'}</button>`).join('')+'</div>';

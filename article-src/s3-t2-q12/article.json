@@ -38,12 +38,14 @@
    },
    "algo": {
     "en": [
-     "`ans[j][n−1−i] = matrix[i][j]` for all i, j.",
-     "Copy `ans` into `matrix`."
+     "Make a new n × n matrix `ans`.",
+     "Loop over every (i, j): `ans[j][n − 1 − i] = matrix[i][j]`.",
+     "Copy `ans` back into `matrix`."
     ],
     "hi": [
-     "Saare i, j: `ans[j][n−1−i] = matrix[i][j]`.",
-     "`ans` ko `matrix` me copy."
+     "Naya n × n matrix `ans` banao.",
+     "Har (i, j) pe: `ans[j][n − 1 − i] = matrix[i][j]`.",
+     "`ans` ko `matrix` me wapas copy."
     ]
    },
    "oneLiner": {
@@ -83,12 +85,14 @@
    },
    "algo": {
     "en": [
-     "For i < j: swap `matrix[i][j]` and `matrix[j][i]` (transpose).",
-     "Reverse every row."
+     "Loop `i` from 0 to n−1, `j` from i+1 to n−1:",
+     "    Swap `matrix[i][j]` and `matrix[j][i]` (transpose).",
+     "Loop over every row: reverse it (two pointers l, r)."
     ],
     "hi": [
-     "i < j: `matrix[i][j]` aur `matrix[j][i]` swap (transpose).",
-     "Har row reverse."
+     "Loop `i` 0 se n−1, `j` i+1 se n−1:",
+     "    `matrix[i][j]` aur `matrix[j][i]` swap (transpose).",
+     "Har row pe loop: use reverse karo (do pointers l, r)."
     ]
    },
    "oneLiner": {

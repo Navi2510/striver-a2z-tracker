@@ -46,12 +46,18 @@
    },
    "algo": {
     "en": [
-     "For each `i`: `sum = 0`.",
-     "For `j ≥ i`: `sum += nums[j]`; if `sum == k`, `cnt++`."
+     "Make `cnt = 0`.",
+     "Loop `i` from 0 to n−1:",
+     "    Make `sum = 0`.",
+     "    Loop `j` from i to n−1: `sum += nums[j]`; if `sum == k` → `cnt++`.",
+     "Return `cnt`."
     ],
     "hi": [
-     "Har `i`: `sum = 0`.",
-     "`j ≥ i`: `sum += nums[j]`; `sum == k` ho to `cnt++`."
+     "`cnt = 0` banao.",
+     "Loop `i` 0 se n−1:",
+     "    `sum = 0` banao.",
+     "    Loop `j` i se n−1: `sum += nums[j]`; `sum == k` ho to `cnt++`.",
+     "`cnt` return."
     ]
    },
    "oneLiner": {
@@ -91,17 +97,21 @@
    },
    "algo": {
     "en": [
-     "`freq = {0: 1}`, `preSum = 0`, `cnt = 0`.",
-     "For each `x`: `preSum += x`.",
-     "`cnt += freq[preSum − k]` (0 if absent).",
-     "`freq[preSum]++`.",
+     "Make a `HashMap<Integer, Integer> freq` and put `freq[0] = 1`.",
+     "Make `preSum = 0`, `cnt = 0`.",
+     "Loop over each `x` in nums:",
+     "    `preSum += x`.",
+     "    `cnt += freq.getOrDefault(preSum − k, 0)`.",
+     "    `freq[preSum] = freq.getOrDefault(preSum, 0) + 1`.",
      "Return `cnt`."
     ],
     "hi": [
-     "`freq = {0: 1}`, `preSum = 0`, `cnt = 0`.",
-     "Har `x`: `preSum += x`.",
-     "`cnt += freq[preSum − k]` (na ho to 0).",
-     "`freq[preSum]++`.",
+     "`HashMap<Integer, Integer> freq` banao aur `freq[0] = 1` daalo.",
+     "`preSum = 0`, `cnt = 0` banao.",
+     "nums ke har `x` pe loop:",
+     "    `preSum += x`.",
+     "    `cnt += freq.getOrDefault(preSum − k, 0)`.",
+     "    `freq[preSum] = freq.getOrDefault(preSum, 0) + 1`.",
      "`cnt` return."
     ]
    },

@@ -19,10 +19,11 @@ Question ids: `s<step>-t<sub-topic>-q<question>`, the same ids used for progress
 ### Adding an article
 
 1. Create `article-src/<id>/article.json` (copy an existing one).
-2. Add one code file per approach: `<key>.java` and `<key>.cpp`.
-3. Optional `dry.py` builds the dry runs from a real simulation (`tools/dryhelp.py`).
-4. Run `python3 tools/build_articles.py` → writes `articles/<id>.json` and `articles/index.json`.
-5. Commit `article-src/`, `articles/` and push.
+2. Write each approach's `algo` as detailed, code-like steps (variables, data structures, loops, conditions, return). Indent a step with 4 spaces to nest it under a loop/if.
+3. Add one code file per approach: `<key>.java` and `<key>.cpp`.
+4. Optional `dry.py` builds the dry runs from a real simulation (`tools/dryhelp.py`).
+5. Run `python3 tools/build_articles.py` → writes `articles/<id>.json` and `articles/index.json`.
+6. Commit `article-src/`, `articles/` and push.
 
 Theory topics use `"type": "topic"` with `sections` (heading, body, optional `codeKey`, `output`, `dry`).
 

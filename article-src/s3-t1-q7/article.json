@@ -1,62 +1,176 @@
 {
-  "title": "Move Zeros to End",
-  "links": [{"name": "LeetCode 283", "url": "https://leetcode.com/problems/move-zeroes/"}],
-  "problem": {
-    "en": "Given an array `nums`, move all `0`s to the end **in place**, keeping the relative order of the non-zero elements.",
-    "hi": "Array `nums` ke saare `0` ko end me bhejo, **in place**, aur non-zero elements ka aapas ka order same rehna chahiye."
-  },
-  "examples": [
-    {"input": "nums = [0, 1, 0, 3, 12]", "output": "[1, 3, 12, 0, 0]", "explain": {"en": "1, 3, 12 keep their order; two zeros go to the back.", "hi": "1, 3, 12 ka order same; do zeros peeche."}},
-    {"input": "nums = [0]", "output": "[0]"}
-  ],
-  "understand": {
-    "en": "Two requirements: (1) zeros at the end, (2) non-zeros in their **original order** — so sorting descending won't work (`[3, 1]` would stay `[3, 1]` but `[1, 3]` would flip).\n\nIntuition example: `nums = [1, 0, 2, 3, 0, 4]` → `[1, 2, 3, 4, 0, 0]`.",
-    "hi": "Do conditions: (1) zeros end me, (2) non-zeros ka **original order** same — isliye descending sort nahi chalega (`[1, 3]` ulta ho jayega).\n\nIntuition example: `nums = [1, 0, 2, 3, 0, 4]` → `[1, 2, 3, 4, 0, 0]`."
-  },
-  "approaches": [
-    {
-      "key": "brute", "level": "brute",
-      "name": {"en": "Brute Force — Collect non-zeros in a temp list", "hi": "Brute Force — Non-zeros ko temp list me collect karo"},
-      "short": {"en": "Temp list", "hi": "Temp list"},
-      "intuition": {
-        "en": "Separate first, rebuild later. Walk the array and collect the non-zeros in order: `[1, 2, 3, 4]`. Their count tells us where the zeros start. Write them back at the front and fill the remaining slots with 0.",
-        "hi": "Pehle alag karo, phir dobara banao. Array pe chalo aur non-zeros order me collect karo: `[1, 2, 3, 4]`. Inki ginti batati hai zeros kahan se shuru honge. Inhe aage likho aur baaki slots 0 se bhar do."
-      },
-      "algo": {
-        "en": ["Make an empty list `temp`.", "For each element: if non-zero, append to `temp`.", "Copy `temp` into `nums[0 .. size-1]`.", "Fill `nums[size .. n-1]` with 0."],
-        "hi": ["Khali list `temp` banao.", "Har element ke liye: non-zero hai to `temp` me daalo.", "`temp` ko `nums[0 .. size-1]` me copy karo.", "`nums[size .. n-1]` ko 0 se bharo."]
-      },
-      "oneLiner": {"en": "Pull non-zeros out, put them back in front, pad with zeros.", "hi": "Non-zeros nikalo, aage rakho, baaki zeros."},
-      "pseudo": "function moveZeroes(nums, n):\n    temp = []\n    for x in nums:\n        if x != 0: temp.append(x)\n    for i = 0 to size(temp) - 1:\n        nums[i] = temp[i]\n    for i = size(temp) to n - 1:\n        nums[i] = 0",
-      "tc": {"v": "O(2N)", "why": {"en": "One pass to collect, one pass to write back.", "hi": "Ek loop collect, ek loop wapas likhna."}},
-      "sc": {"v": "O(N)", "why": {"en": "temp can hold all elements.", "hi": "temp me saare elements aa sakte hain."}}
-    },
-    {
-      "key": "optimal", "level": "optimal",
-      "name": {"en": "Optimal — Two pointers (j = first zero, i = scanner)", "hi": "Optimal — Two pointers (j = pehla zero, i = scanner)"},
-      "short": {"en": "Two pointers", "hi": "Two pointers"},
-      "intuition": {
-        "en": "Find the **first zero** and park pointer `j` there — it's the first \"hole\" a non-zero should fill. Then `i` scans everything after it. Whenever `i` finds a non-zero, swap it into the hole at `j`; the zero moves to `i`, and `j++` points to the next hole (which is always a zero, because everything between `j` and `i` is zeros).\n\n`[1, 0, 2, 3, 0, 4]`: `j = 1`.\ni=2 (2) → swap → `[1, 2, 0, 3, 0, 4]`, j=2.\ni=3 (3) → swap → `[1, 2, 3, 0, 0, 4]`, j=3.\ni=4 (0) → skip.\ni=5 (4) → swap → `[1, 2, 3, 4, 0, 0]`, j=4. Done ✅",
-        "hi": "**Pehla zero** dhoondo aur pointer `j` wahan rakho — ye pehla \"gaddha\" hai jise non-zero ko bharna hai. Phir `i` uske baad sab scan karta hai. Jab bhi `i` ko non-zero mile, use `j` wale gaddhe me swap karo; zero `i` pe chala jaata hai, aur `j++` agle gaddhe ko point karta hai (wo hamesha zero hi hoga, kyunki `j` aur `i` ke beech sirf zeros hain).\n\n`[1, 0, 2, 3, 0, 4]`: `j = 1`.\ni=2 (2) → swap → `[1, 2, 0, 3, 0, 4]`, j=2.\ni=3 (3) → swap → `[1, 2, 3, 0, 0, 4]`, j=3.\ni=4 (0) → skip.\ni=5 (4) → swap → `[1, 2, 3, 4, 0, 0]`, j=4. Ho gaya ✅"
-      },
-      "algo": {
-        "en": ["Find the first index `j` where `nums[j] == 0`. If none, return.", "For `i` from `j+1` to `n-1`:", "If `nums[i] != 0`: swap `nums[i]` and `nums[j]`, then `j++`."],
-        "hi": ["Pehla index `j` dhoondo jahan `nums[j] == 0`. Na mile to return.", "`i` ko `j+1` se `n-1` tak chalao:", "Agar `nums[i] != 0`: `nums[i]` aur `nums[j]` swap, phir `j++`."]
-      },
-      "oneLiner": {"en": "j sits on the first zero; every non-zero i finds gets swapped into j.", "hi": "j pehle zero pe baitha hai; i ko jo non-zero mile, j pe swap."},
-      "pseudo": "function moveZeroes(nums, n):\n    j = -1\n    for i = 0 to n - 1:\n        if nums[i] == 0:\n            j = i\n            break\n    if j == -1: return\n    for i = j + 1 to n - 1:\n        if nums[i] != 0:\n            swap(nums[i], nums[j])\n            j = j + 1",
-      "tc": {"v": "O(N)", "why": {"en": "Finding j + the scan together touch each index once.", "hi": "j dhoondhna + scan milke har index ek baar."}},
-      "sc": {"v": "O(1)", "why": {"en": "Only swaps.", "hi": "Sirf swaps."}}
-    }
-  ],
-  "compare": true,
-  "gotchas": [
-    {"m": {"en": "Shifting elements one by one when a zero is found", "hi": "Zero milne pe ek ek element shift karna"}, "f": {"en": "Becomes O(N²) for many zeros. Use the swap-into-hole trick.", "hi": "Zyada zeros pe O(N²). Gaddhe me swap wali trick lagao."}},
-    {"m": {"en": "Forgetting the \"no zero at all\" case", "hi": "\"Ek bhi zero nahi\" wala case bhoolna"}, "f": {"en": "`j` stays -1 → `nums[-1]` crash. Return early.", "hi": "`j` -1 rehta hai → `nums[-1]` crash. Pehle hi return karo."}},
-    {"m": {"en": "Sorting to push zeros back", "hi": "Zeros peeche bhejne ke liye sort karna"}, "f": {"en": "Breaks the relative order of non-zeros.", "hi": "Non-zeros ka order bigad deta hai."}}
-  ],
-  "keyPoints": {
-    "en": ["Same \"slow pointer writes, fast pointer reads\" pattern as Remove Duplicates.", "Elements between j and i are always zeros — that's why the swap is safe.", "Optimal: O(N) time, O(1) space."],
-    "hi": ["Remove Duplicates wala hi \"slow pointer likhta, fast pointer padhta\" pattern.", "j aur i ke beech hamesha zeros hote hain — isliye swap safe hai.", "Optimal: O(N) time, O(1) space."]
+ "title": "Move Zeros to End",
+ "links": [
+  {
+   "name": "LeetCode 283",
+   "url": "https://leetcode.com/problems/move-zeroes/"
   }
+ ],
+ "problem": {
+  "en": "Given an array `nums`, move all `0`s to the end **in place**, keeping the relative order of the non-zero elements.",
+  "hi": "Array `nums` ke saare `0` ko end me bhejo, **in place**, aur non-zero elements ka aapas ka order same rehna chahiye."
+ },
+ "examples": [
+  {
+   "input": "nums = [0, 1, 0, 3, 12]",
+   "output": "[1, 3, 12, 0, 0]",
+   "explain": {
+    "en": "1, 3, 12 keep their order; two zeros go to the back.",
+    "hi": "1, 3, 12 ka order same; do zeros peeche."
+   }
+  },
+  {
+   "input": "nums = [0]",
+   "output": "[0]"
+  }
+ ],
+ "understand": {
+  "en": "Two requirements: (1) zeros at the end, (2) non-zeros in their **original order** — so sorting descending won't work (`[3, 1]` would stay `[3, 1]` but `[1, 3]` would flip).\n\nIntuition example: `nums = [1, 0, 2, 3, 0, 4]` → `[1, 2, 3, 4, 0, 0]`.",
+  "hi": "Do conditions: (1) zeros end me, (2) non-zeros ka **original order** same — isliye descending sort nahi chalega (`[1, 3]` ulta ho jayega).\n\nIntuition example: `nums = [1, 0, 2, 3, 0, 4]` → `[1, 2, 3, 4, 0, 0]`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Collect non-zeros in a temp list",
+    "hi": "Brute Force — Non-zeros ko temp list me collect karo"
+   },
+   "short": {
+    "en": "Temp list",
+    "hi": "Temp list"
+   },
+   "intuition": {
+    "en": "Separate first, rebuild later. Walk the array and collect the non-zeros in order: `[1, 2, 3, 4]`. Their count tells us where the zeros start. Write them back at the front and fill the remaining slots with 0.",
+    "hi": "Pehle alag karo, phir dobara banao. Array pe chalo aur non-zeros order me collect karo: `[1, 2, 3, 4]`. Inki ginti batati hai zeros kahan se shuru honge. Inhe aage likho aur baaki slots 0 se bhar do."
+   },
+   "algo": {
+    "en": [
+     "Make an empty list `temp`.",
+     "Loop over `nums`: if `x != 0` → add to `temp`.",
+     "Loop `i` from 0 to temp.size−1: `nums[i] = temp[i]`.",
+     "Loop `i` from temp.size to n−1: `nums[i] = 0`."
+    ],
+    "hi": [
+     "Khali list `temp` banao.",
+     "`nums` pe loop: `x != 0` ho to `temp` me add.",
+     "Loop `i` 0 se temp.size−1: `nums[i] = temp[i]`.",
+     "Loop `i` temp.size se n−1: `nums[i] = 0`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pull non-zeros out, put them back in front, pad with zeros.",
+    "hi": "Non-zeros nikalo, aage rakho, baaki zeros."
+   },
+   "pseudo": "function moveZeroes(nums, n):\n    temp = []\n    for x in nums:\n        if x != 0: temp.append(x)\n    for i = 0 to size(temp) - 1:\n        nums[i] = temp[i]\n    for i = size(temp) to n - 1:\n        nums[i] = 0",
+   "tc": {
+    "v": "O(2N)",
+    "why": {
+     "en": "One pass to collect, one pass to write back.",
+     "hi": "Ek loop collect, ek loop wapas likhna."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "temp can hold all elements.",
+     "hi": "temp me saare elements aa sakte hain."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Two pointers (j = first zero, i = scanner)",
+    "hi": "Optimal — Two pointers (j = pehla zero, i = scanner)"
+   },
+   "short": {
+    "en": "Two pointers",
+    "hi": "Two pointers"
+   },
+   "intuition": {
+    "en": "Find the **first zero** and park pointer `j` there — it's the first \"hole\" a non-zero should fill. Then `i` scans everything after it. Whenever `i` finds a non-zero, swap it into the hole at `j`; the zero moves to `i`, and `j++` points to the next hole (which is always a zero, because everything between `j` and `i` is zeros).\n\n`[1, 0, 2, 3, 0, 4]`: `j = 1`.\ni=2 (2) → swap → `[1, 2, 0, 3, 0, 4]`, j=2.\ni=3 (3) → swap → `[1, 2, 3, 0, 0, 4]`, j=3.\ni=4 (0) → skip.\ni=5 (4) → swap → `[1, 2, 3, 4, 0, 0]`, j=4. Done ✅",
+    "hi": "**Pehla zero** dhoondo aur pointer `j` wahan rakho — ye pehla \"gaddha\" hai jise non-zero ko bharna hai. Phir `i` uske baad sab scan karta hai. Jab bhi `i` ko non-zero mile, use `j` wale gaddhe me swap karo; zero `i` pe chala jaata hai, aur `j++` agle gaddhe ko point karta hai (wo hamesha zero hi hoga, kyunki `j` aur `i` ke beech sirf zeros hain).\n\n`[1, 0, 2, 3, 0, 4]`: `j = 1`.\ni=2 (2) → swap → `[1, 2, 0, 3, 0, 4]`, j=2.\ni=3 (3) → swap → `[1, 2, 3, 0, 0, 4]`, j=3.\ni=4 (0) → skip.\ni=5 (4) → swap → `[1, 2, 3, 4, 0, 0]`, j=4. Ho gaya ✅"
+   },
+   "algo": {
+    "en": [
+     "Make `j = −1`. Loop `i` 0..n−1: at the first `nums[i] == 0` set `j = i` and break.",
+     "If `j == −1` → return (no zeros).",
+     "Loop `i` from j+1 to n−1:",
+     "    If `nums[i] != 0` → swap `nums[i]`, `nums[j]`, then `j++`."
+    ],
+    "hi": [
+     "`j = −1`. Loop `i` 0..n−1: pehle `nums[i] == 0` pe `j = i` aur break.",
+     "`j == −1` ho to return (zero nahi).",
+     "Loop `i` j+1 se n−1:",
+     "    `nums[i] != 0` ho to `nums[i]`, `nums[j]` swap, phir `j++`."
+    ]
+   },
+   "oneLiner": {
+    "en": "j sits on the first zero; every non-zero i finds gets swapped into j.",
+    "hi": "j pehle zero pe baitha hai; i ko jo non-zero mile, j pe swap."
+   },
+   "pseudo": "function moveZeroes(nums, n):\n    j = -1\n    for i = 0 to n - 1:\n        if nums[i] == 0:\n            j = i\n            break\n    if j == -1: return\n    for i = j + 1 to n - 1:\n        if nums[i] != 0:\n            swap(nums[i], nums[j])\n            j = j + 1",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Finding j + the scan together touch each index once.",
+     "hi": "j dhoondhna + scan milke har index ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Only swaps.",
+     "hi": "Sirf swaps."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Shifting elements one by one when a zero is found",
+    "hi": "Zero milne pe ek ek element shift karna"
+   },
+   "f": {
+    "en": "Becomes O(N²) for many zeros. Use the swap-into-hole trick.",
+    "hi": "Zyada zeros pe O(N²). Gaddhe me swap wali trick lagao."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting the \"no zero at all\" case",
+    "hi": "\"Ek bhi zero nahi\" wala case bhoolna"
+   },
+   "f": {
+    "en": "`j` stays -1 → `nums[-1]` crash. Return early.",
+    "hi": "`j` -1 rehta hai → `nums[-1]` crash. Pehle hi return karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting to push zeros back",
+    "hi": "Zeros peeche bhejne ke liye sort karna"
+   },
+   "f": {
+    "en": "Breaks the relative order of non-zeros.",
+    "hi": "Non-zeros ka order bigad deta hai."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Same \"slow pointer writes, fast pointer reads\" pattern as Remove Duplicates.",
+   "Elements between j and i are always zeros — that's why the swap is safe.",
+   "Optimal: O(N) time, O(1) space."
+  ],
+  "hi": [
+   "Remove Duplicates wala hi \"slow pointer likhta, fast pointer padhta\" pattern.",
+   "j aur i ke beech hamesha zeros hote hain — isliye swap safe hai.",
+   "Optimal: O(N) time, O(1) space."
+  ]
+ }
 }

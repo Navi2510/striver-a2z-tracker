@@ -42,12 +42,14 @@
    },
    "algo": {
     "en": [
-     "For `i` from n−1 down to 1 (last index of the unsorted part):",
-     "For `j` from 0 to i−1: if `arr[j] > arr[j+1]`, swap them."
+     "Loop `i` from n−1 down to 1 (last unsorted index):",
+     "    Loop `j` from 0 to i−1:",
+     "        If `arr[j] > arr[j+1]` → swap them."
     ],
     "hi": [
-     "`i` n−1 se 1 tak (unsorted hisse ka last index):",
-     "`j` 0 se i−1: `arr[j] > arr[j+1]` ho to swap."
+     "Loop `i` n−1 se 1 tak (last unsorted index):",
+     "    Loop `j` 0 se i−1:",
+     "        `arr[j] > arr[j+1]` ho to dono swap."
     ]
    },
    "oneLiner": {
@@ -87,14 +89,16 @@
    },
    "algo": {
     "en": [
-     "Same loops as plain bubble sort.",
-     "Set `swapped = false` at the start of each pass; set it true on any swap.",
-     "After the pass, if `swapped` is false, break."
+     "Loop `i` from n−1 down to 1:",
+     "    Make `swapped = false`.",
+     "    Loop `j` from 0 to i−1: if `arr[j] > arr[j+1]` → swap, `swapped = true`.",
+     "    If `swapped` is still false → break (already sorted)."
     ],
     "hi": [
-     "Plain bubble sort wale hi loops.",
-     "Har pass ke shuru me `swapped = false`; koi swap ho to true.",
-     "Pass ke baad `swapped` false ho to break."
+     "Loop `i` n−1 se 1 tak:",
+     "    `swapped = false` banao.",
+     "    Loop `j` 0 se i−1: `arr[j] > arr[j+1]` ho to swap, `swapped = true`.",
+     "    `swapped` ab bhi false → break (sorted ho chuka)."
     ]
    },
    "oneLiner": {

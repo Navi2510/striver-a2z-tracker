@@ -42,16 +42,28 @@
    },
    "algo": {
     "en": [
-     "`sort(low, high)`: if `low >= high` return.",
-     "`mid = (low + high) / 2`.",
-     "`sort(low, mid)`, `sort(mid + 1, high)`.",
-     "`merge(low, mid, high)`: two pointers on the halves, always take the smaller into `temp`, copy leftovers, copy `temp` back to `arr[low..high]`."
+     "Write `mergeSort(arr, low, high)`:",
+     "    If `low >= high` → return.",
+     "    `mid = (low + high) / 2`.",
+     "    Call `mergeSort(arr, low, mid)` and `mergeSort(arr, mid+1, high)`.",
+     "    Call `merge(arr, low, mid, high)`.",
+     "Write `merge(arr, low, mid, high)`:",
+     "    Make a list `temp`, `left = low`, `right = mid + 1`.",
+     "    While `left <= mid` and `right <= high`: add the smaller of `arr[left]`, `arr[right]` to `temp` and move that pointer.",
+     "    Add the leftovers of both halves to `temp`.",
+     "    Copy `temp[k]` back into `arr[low + k]`."
     ],
     "hi": [
-     "`sort(low, high)`: `low >= high` ho to return.",
-     "`mid = (low + high) / 2`.",
-     "`sort(low, mid)`, `sort(mid + 1, high)`.",
-     "`merge(low, mid, high)`: dono halves pe do pointers, hamesha chhota `temp` me, bache hue copy, `temp` ko `arr[low..high]` me wapas."
+     "`mergeSort(arr, low, high)` likho:",
+     "    `low >= high` ho to return.",
+     "    `mid = (low + high) / 2`.",
+     "    `mergeSort(arr, low, mid)` aur `mergeSort(arr, mid+1, high)` call.",
+     "    `merge(arr, low, mid, high)` call.",
+     "`merge(arr, low, mid, high)` likho:",
+     "    List `temp`, `left = low`, `right = mid + 1` banao.",
+     "    Jab tak `left <= mid` aur `right <= high`: `arr[left]`, `arr[right]` me chhota `temp` me daalo, wo pointer aage.",
+     "    Dono halves ke bache hue `temp` me daalo.",
+     "    `temp[k]` ko `arr[low + k]` me wapas copy."
     ]
    },
    "oneLiner": {

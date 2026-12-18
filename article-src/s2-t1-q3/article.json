@@ -42,12 +42,16 @@
    },
    "algo": {
     "en": [
-     "For `i` from 1 to n−1:",
-     "`j = i`; while `j > 0` and `arr[j−1] > arr[j]`: swap them, `j--`."
+     "Loop `i` from 1 to n−1:",
+     "    Make `j = i`.",
+     "    While `j > 0` and `arr[j−1] > arr[j]`:",
+     "        Swap `arr[j−1]` and `arr[j]`, then `j--`."
     ],
     "hi": [
-     "`i` 1 se n−1:",
-     "`j = i`; jab tak `j > 0` aur `arr[j−1] > arr[j]`: swap, `j--`."
+     "Loop `i` 1 se n−1:",
+     "    `j = i` banao.",
+     "    Jab tak `j > 0` aur `arr[j−1] > arr[j]`:",
+     "        `arr[j−1]` aur `arr[j]` swap, phir `j--`."
     ]
    },
    "oneLiner": {

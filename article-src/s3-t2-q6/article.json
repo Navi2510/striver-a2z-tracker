@@ -50,12 +50,16 @@
    },
    "algo": {
     "en": [
-     "For `i < j`: `best = max(best, prices[j] − prices[i])`.",
-     "Return `best` (starts at 0)."
+     "Make `best = 0`.",
+     "Loop `i` from 0 to n−1 (buy day):",
+     "    Loop `j` from i+1 to n−1 (sell day): `best = max(best, prices[j] − prices[i])`.",
+     "Return `best`."
     ],
     "hi": [
-     "`i < j`: `best = max(best, prices[j] − prices[i])`.",
-     "`best` return (0 se start)."
+     "`best = 0` banao.",
+     "Loop `i` 0 se n−1 (buy din):",
+     "    Loop `j` i+1 se n−1 (sell din): `best = max(best, prices[j] − prices[i])`.",
+     "`best` return."
     ]
    },
    "oneLiner": {
@@ -95,13 +99,17 @@
    },
    "algo": {
     "en": [
-     "`mini = prices[0]`, `best = 0`.",
-     "For each later day: `best = max(best, prices[i] − mini)`, then `mini = min(mini, prices[i])`.",
+     "Make `mini = prices[0]`, `best = 0`.",
+     "Loop `i` from 1 to n−1:",
+     "    `best = max(best, prices[i] − mini)`.",
+     "    `mini = min(mini, prices[i])`.",
      "Return `best`."
     ],
     "hi": [
-     "`mini = prices[0]`, `best = 0`.",
-     "Baad ke har din: `best = max(best, prices[i] − mini)`, phir `mini = min(mini, prices[i])`.",
+     "`mini = prices[0]`, `best = 0` banao.",
+     "Loop `i` 1 se n−1:",
+     "    `best = max(best, prices[i] − mini)`.",
+     "    `mini = min(mini, prices[i])`.",
      "`best` return."
     ]
    },

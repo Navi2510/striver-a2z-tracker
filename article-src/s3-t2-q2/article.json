@@ -42,10 +42,10 @@
    },
    "algo": {
     "en": [
-     "Sort the array."
+     "Sort the array with the library sort."
     ],
     "hi": [
-     "Array sort karo."
+     "Library sort se array sort."
     ]
    },
    "oneLiner": {
@@ -85,12 +85,16 @@
    },
    "algo": {
     "en": [
-     "Count `c0`, `c1`, `c2`.",
-     "Overwrite: c0 zeros, then c1 ones, then c2 twos."
+     "Make `c0 = c1 = c2 = 0`.",
+     "Loop over nums: increase `c0`, `c1` or `c2` for 0, 1, 2.",
+     "Make `k = 0`.",
+     "Write `c0` zeros: `nums[k++] = 0`; then `c1` ones; then `c2` twos."
     ],
     "hi": [
-     "`c0`, `c1`, `c2` gino.",
-     "Overwrite: c0 zeros, phir c1 ones, phir c2 twos."
+     "`c0 = c1 = c2 = 0` banao.",
+     "nums pe loop: 0, 1, 2 ke liye `c0`, `c1` ya `c2` badhao.",
+     "`k = 0` banao.",
+     "`c0` zeros likho: `nums[k++] = 0`; phir `c1` ones; phir `c2` twos."
     ]
    },
    "oneLiner": {
@@ -130,18 +134,18 @@
    },
    "algo": {
     "en": [
-     "`low = mid = 0`, `high = n − 1`.",
+     "Make `low = 0`, `mid = 0`, `high = n − 1`.",
      "While `mid <= high`:",
-     "0 → swap(low, mid), low++, mid++.",
-     "1 → mid++.",
-     "2 → swap(mid, high), high--."
+     "    If `nums[mid] == 0` → swap `nums[low]`, `nums[mid]`; `low++`, `mid++`.",
+     "    Else if `nums[mid] == 1` → `mid++`.",
+     "    Else (it's 2) → swap `nums[mid]`, `nums[high]`; `high--` (mid stays)."
     ],
     "hi": [
-     "`low = mid = 0`, `high = n − 1`.",
+     "`low = 0`, `mid = 0`, `high = n − 1` banao.",
      "Jab tak `mid <= high`:",
-     "0 → swap(low, mid), low++, mid++.",
-     "1 → mid++.",
-     "2 → swap(mid, high), high--."
+     "    `nums[mid] == 0` → `nums[low]`, `nums[mid]` swap; `low++`, `mid++`.",
+     "    Warna agar `nums[mid] == 1` → `mid++`.",
+     "    Warna (2 hai) → `nums[mid]`, `nums[high]` swap; `high--` (mid wahin)."
     ]
    },
    "oneLiner": {

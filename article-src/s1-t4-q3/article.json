@@ -55,14 +55,18 @@
    "algo": {
     "en": [
      "If `x < 0` return false.",
-     "`dup = x`, `rev = 0` (long).",
-     "While `dup > 0`: `rev = rev × 10 + dup % 10`, `dup /= 10`.",
+     "Make `dup = x` and `rev = 0` (long).",
+     "Loop while `dup > 0`:",
+     "    `rev = rev * 10 + dup % 10` (add the last digit).",
+     "    `dup = dup / 10`.",
      "Return `rev == x`."
     ],
     "hi": [
-     "`x < 0` ho to false.",
-     "`dup = x`, `rev = 0` (long).",
-     "Jab tak `dup > 0`: `rev = rev × 10 + dup % 10`, `dup /= 10`.",
+     "`x < 0` ho to false return.",
+     "`dup = x` aur `rev = 0` (long) banao.",
+     "Loop chalao jab tak `dup > 0`:",
+     "    `rev = rev * 10 + dup % 10` (last digit jodo).",
+     "    `dup = dup / 10`.",
      "`rev == x` return karo."
     ]
    },
@@ -103,16 +107,20 @@
    },
    "algo": {
     "en": [
-     "If `x < 0` or (`x % 10 == 0` and `x != 0`) return false.",
-     "`rev = 0`.",
-     "While `x > rev`: `rev = rev × 10 + x % 10`, `x /= 10`.",
-     "Return `x == rev` or `x == rev / 10`."
+     "If `x < 0`, or `x % 10 == 0` while `x != 0` → return false.",
+     "Make `rev = 0`.",
+     "Loop while `x > rev` (until the middle):",
+     "    `rev = rev * 10 + x % 10`.",
+     "    `x = x / 10`.",
+     "Return `x == rev` (even length) or `x == rev / 10` (odd length)."
     ],
     "hi": [
-     "`x < 0` ya (`x % 10 == 0` aur `x != 0`) ho to false.",
-     "`rev = 0`.",
-     "Jab tak `x > rev`: `rev = rev × 10 + x % 10`, `x /= 10`.",
-     "`x == rev` ya `x == rev / 10` return karo."
+     "Agar `x < 0`, ya `x % 10 == 0` aur `x != 0` → false return.",
+     "`rev = 0` banao.",
+     "Loop jab tak `x > rev` (middle tak):",
+     "    `rev = rev * 10 + x % 10`.",
+     "    `x = x / 10`.",
+     "`x == rev` (even length) ya `x == rev / 10` (odd length) return."
     ]
    },
    "oneLiner": {

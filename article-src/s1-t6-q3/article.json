@@ -46,14 +46,20 @@
    },
    "algo": {
     "en": [
-     "For each unvisited `i`: count `arr[i]` by scanning ahead (mark visited).",
-     "If `cnt > maxFreq`: update max. If `cnt < minFreq`: update min.",
-     "Return `(maxEle, minEle)`."
+     "Make `visited[n]`, `maxFreq = 0`, `minFreq = n + 1`, `maxEle`, `minEle`.",
+     "Loop `i` from 0 to n−1 (skip visited):",
+     "    Count `arr[i]` with an inner loop `j > i`, marking matches visited → `cnt`.",
+     "    If `cnt > maxFreq` → `maxFreq = cnt`, `maxEle = arr[i]`.",
+     "    If `cnt < minFreq` → `minFreq = cnt`, `minEle = arr[i]`.",
+     "Return `[maxEle, minEle]`."
     ],
     "hi": [
-     "Har unvisited `i`: aage scan karke `arr[i]` gino (visited mark).",
-     "`cnt > maxFreq` ho to max update. `cnt < minFreq` ho to min update.",
-     "`(maxEle, minEle)` return."
+     "`visited[n]`, `maxFreq = 0`, `minFreq = n + 1`, `maxEle`, `minEle` banao.",
+     "Loop `i` 0 se n−1 (visited skip):",
+     "    Inner loop `j > i` se `arr[i]` gino, match ko visited mark → `cnt`.",
+     "    `cnt > maxFreq` ho to `maxFreq = cnt`, `maxEle = arr[i]`.",
+     "    `cnt < minFreq` ho to `minFreq = cnt`, `minEle = arr[i]`.",
+     "`[maxEle, minEle]` return."
     ]
    },
    "oneLiner": {
@@ -93,14 +99,20 @@
    },
    "algo": {
     "en": [
-     "Build `freq` (insertion-ordered).",
-     "Walk the entries: update max on `>`, min on `<`.",
-     "Return `(maxEle, minEle)`."
+     "Make a `LinkedHashMap freq` and count every element.",
+     "Make `maxFreq = 0`, `minFreq = INT_MAX`, `maxEle`, `minEle`.",
+     "Loop over each entry `(key, cnt)`:",
+     "    If `cnt > maxFreq` → update `maxFreq`, `maxEle = key`.",
+     "    If `cnt < minFreq` → update `minFreq`, `minEle = key`.",
+     "Return `[maxEle, minEle]`."
     ],
     "hi": [
-     "`freq` banao (insertion-ordered).",
-     "Entries pe chalo: `>` pe max, `<` pe min update.",
-     "`(maxEle, minEle)` return."
+     "`LinkedHashMap freq` banao aur har element gino.",
+     "`maxFreq = 0`, `minFreq = INT_MAX`, `maxEle`, `minEle` banao.",
+     "Har entry `(key, cnt)` pe loop:",
+     "    `cnt > maxFreq` ho to `maxFreq`, `maxEle = key` update.",
+     "    `cnt < minFreq` ho to `minFreq`, `minEle = key` update.",
+     "`[maxEle, minEle]` return."
     ]
    },
    "oneLiner": {

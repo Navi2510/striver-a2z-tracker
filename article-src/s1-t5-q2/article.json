@@ -46,16 +46,20 @@
    },
    "algo": {
     "en": [
-     "`f(i, n)`: if `i > n` return.",
-     "Print the name.",
-     "Call `f(i + 1, n)`.",
-     "Start with `f(1, n)`."
+     "Make an empty list `out` (instead of printing).",
+     "Write `solve(i, n)`:",
+     "    Base case: if `i > n` → return.",
+     "    Add `name` to `out`.",
+     "    Call `solve(i + 1, n)`.",
+     "Call `solve(1, n)` and return `out`."
     ],
     "hi": [
-     "`f(i, n)`: `i > n` ho to return.",
-     "Naam print karo.",
-     "`f(i + 1, n)` call karo.",
-     "`f(1, n)` se shuru."
+     "Khali list `out` banao (print ki jagah).",
+     "`solve(i, n)` likho:",
+     "    Base case: `i > n` ho to return.",
+     "    `name` ko `out` me add.",
+     "    `solve(i + 1, n)` call.",
+     "`solve(1, n)` call karke `out` return."
     ]
    },
    "oneLiner": {

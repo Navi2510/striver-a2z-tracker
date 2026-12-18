@@ -50,14 +50,16 @@
    },
    "algo": {
     "en": [
-     "`g = 1`.",
-     "For `i` from 1 to `min(a, b)`: if `a % i == 0` and `b % i == 0`, `g = i`.",
-     "Return `g`."
+     "Make `g = 1`.",
+     "Loop `i` from 1 to `min(a, b)`:",
+     "    If `a % i == 0` and `b % i == 0` → `g = i`.",
+     "Return `g` (the last common divisor found)."
     ],
     "hi": [
-     "`g = 1`.",
-     "`i` 1 se `min(a, b)` tak: agar `a % i == 0` aur `b % i == 0` to `g = i`.",
-     "`g` return karo."
+     "`g = 1` banao.",
+     "Loop `i` 1 se `min(a, b)` tak:",
+     "    Agar `a % i == 0` aur `b % i == 0` → `g = i`.",
+     "`g` return (aakhri common divisor)."
     ]
    },
    "oneLiner": {
@@ -97,10 +99,14 @@
    },
    "algo": {
     "en": [
-     "For `i` from `min(a, b)` down to 1: if `i` divides both, return `i`."
+     "Loop `i` from `min(a, b)` down to 1:",
+     "    If `a % i == 0` and `b % i == 0` → return `i` (first hit is the greatest).",
+     "Return 1."
     ],
     "hi": [
-     "`i` ko `min(a, b)` se 1 tak: dono ko divide kare to `i` return."
+     "Loop `i` ko `min(a, b)` se 1 tak (neeche):",
+     "    Agar `a % i == 0` aur `b % i == 0` → `i` return (pehla hit hi sabse bada).",
+     "1 return."
     ]
    },
    "oneLiner": {
@@ -140,12 +146,16 @@
    },
    "algo": {
     "en": [
-     "While `a > 0` and `b > 0`: if `a > b`, `a = a % b`; else `b = b % a`.",
-     "Return whichever is non-zero."
+     "Loop while `a > 0` and `b > 0`:",
+     "    If `a > b` → `a = a % b`.",
+     "    Else → `b = b % a`.",
+     "If `a == 0` return `b`, else return `a`."
     ],
     "hi": [
-     "Jab tak `a > 0` aur `b > 0`: `a > b` ho to `a = a % b`; warna `b = b % a`.",
-     "Jo non-zero hai wo return karo."
+     "Loop jab tak `a > 0` aur `b > 0`:",
+     "    Agar `a > b` → `a = a % b`.",
+     "    Warna → `b = b % a`.",
+     "`a == 0` ho to `b` return, warna `a`."
     ]
    },
    "oneLiner": {

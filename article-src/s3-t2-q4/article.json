@@ -50,12 +50,18 @@
    },
    "algo": {
     "en": [
-     "For every `i ≤ j`: sum `nums[i..j]` with a loop.",
-     "Track the maximum sum."
+     "Make `maxi = INT_MIN`.",
+     "Loop `i` from 0 to n−1, loop `j` from i to n−1:",
+     "    Make `sum = 0`; loop `k` from i to j: `sum += nums[k]`.",
+     "    `maxi = max(maxi, sum)`.",
+     "Return `maxi`."
     ],
     "hi": [
-     "Har `i ≤ j`: loop se `nums[i..j]` ka sum.",
-     "Maximum track karo."
+     "`maxi = INT_MIN` banao.",
+     "Loop `i` 0 se n−1, loop `j` i se n−1:",
+     "    `sum = 0`; loop `k` i se j: `sum += nums[k]`.",
+     "    `maxi = max(maxi, sum)`.",
+     "`maxi` return."
     ]
    },
    "oneLiner": {
@@ -95,12 +101,18 @@
    },
    "algo": {
     "en": [
-     "For each `i`: `sum = 0`.",
-     "For `j ≥ i`: `sum += nums[j]`, `maxi = max(maxi, sum)`."
+     "Make `maxi = INT_MIN`.",
+     "Loop `i` from 0 to n−1:",
+     "    Make `sum = 0`.",
+     "    Loop `j` from i to n−1: `sum += nums[j]`, `maxi = max(maxi, sum)`.",
+     "Return `maxi`."
     ],
     "hi": [
-     "Har `i`: `sum = 0`.",
-     "`j ≥ i`: `sum += nums[j]`, `maxi = max(maxi, sum)`."
+     "`maxi = INT_MIN` banao.",
+     "Loop `i` 0 se n−1:",
+     "    `sum = 0` banao.",
+     "    Loop `j` i se n−1: `sum += nums[j]`, `maxi = max(maxi, sum)`.",
+     "`maxi` return."
     ]
    },
    "oneLiner": {
@@ -140,15 +152,19 @@
    },
    "algo": {
     "en": [
-     "`sum = 0`, `maxi = −∞`.",
-     "For each `x`: `sum += x`; `maxi = max(maxi, sum)`.",
-     "If `sum < 0`: `sum = 0`.",
+     "Make `sum = 0`, `maxi = LONG_MIN`.",
+     "Loop over each `x` in nums:",
+     "    `sum += x`.",
+     "    `maxi = max(maxi, sum)`.",
+     "    If `sum < 0` → `sum = 0`.",
      "Return `maxi`."
     ],
     "hi": [
-     "`sum = 0`, `maxi = −∞`.",
-     "Har `x`: `sum += x`; `maxi = max(maxi, sum)`.",
-     "`sum < 0` ho to `sum = 0`.",
+     "`sum = 0`, `maxi = LONG_MIN` banao.",
+     "nums ke har `x` pe loop:",
+     "    `sum += x`.",
+     "    `maxi = max(maxi, sum)`.",
+     "    `sum < 0` ho to `sum = 0`.",
      "`maxi` return."
     ]
    },

@@ -42,16 +42,22 @@
    },
    "algo": {
     "en": [
-     "`bubble(n)`: if `n == 1` return.",
-     "For `j` from 0 to n−2: swap `arr[j]`, `arr[j+1]` if out of order (note if any swap happened).",
-     "If no swap happened, return.",
-     "Call `bubble(n − 1)`."
+     "Write `bubble(arr, n)`:",
+     "    If `n == 1` → return.",
+     "    Make `swapped = false`.",
+     "    Loop `j` from 0 to n−2: if `arr[j] > arr[j+1]` → swap, `swapped = true`.",
+     "    If not `swapped` → return.",
+     "    Call `bubble(arr, n − 1)`.",
+     "Call `bubble(arr, arr.length)` (if not empty)."
     ],
     "hi": [
-     "`bubble(n)`: `n == 1` ho to return.",
-     "`j` 0 se n−2: galat order ho to `arr[j]`, `arr[j+1]` swap (swap hua ya nahi note karo).",
-     "Swap nahi hua to return.",
-     "`bubble(n − 1)` call."
+     "`bubble(arr, n)` likho:",
+     "    `n == 1` ho to return.",
+     "    `swapped = false` banao.",
+     "    Loop `j` 0 se n−2: `arr[j] > arr[j+1]` ho to swap, `swapped = true`.",
+     "    `swapped` false ho to return.",
+     "    `bubble(arr, n − 1)` call.",
+     "`bubble(arr, arr.length)` call (khali na ho to)."
     ]
    },
    "oneLiner": {

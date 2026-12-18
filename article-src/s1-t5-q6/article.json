@@ -46,12 +46,14 @@
    },
    "algo": {
     "en": [
-     "If `n ≤ 1` return 1.",
-     "Return `n × fact(n − 1)`."
+     "Write `factorial(n)`:",
+     "    If `n <= 1` → return 1.",
+     "    Return `n * factorial(n - 1)` (long)."
     ],
     "hi": [
-     "`n ≤ 1` ho to 1 return.",
-     "`n × fact(n − 1)` return."
+     "`factorial(n)` likho:",
+     "    `n <= 1` ho to 1 return.",
+     "    `n * factorial(n - 1)` return (long)."
     ]
    },
    "oneLiner": {
@@ -91,13 +93,15 @@
    },
    "algo": {
     "en": [
-     "`fact = 1`.",
-     "For `i` from 2 to n: `fact *= i`.",
+     "Make `fact = 1` (long).",
+     "Loop `i` from 2 to n:",
+     "    `fact = fact * i`.",
      "Return `fact`."
     ],
     "hi": [
-     "`fact = 1`.",
-     "`i` 2 se n: `fact *= i`.",
+     "`fact = 1` (long) banao.",
+     "Loop `i` 2 se n tak:",
+     "    `fact = fact * i`.",
      "`fact` return."
     ]
    },

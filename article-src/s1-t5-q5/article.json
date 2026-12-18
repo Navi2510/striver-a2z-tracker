@@ -42,14 +42,18 @@
    },
    "algo": {
     "en": [
-     "`f(i, sum)`: if `i < 1`, the answer is `sum`; return.",
-     "Call `f(i − 1, sum + i)`.",
-     "Start with `f(n, 0)`."
+     "Make a variable `ans` to hold the result.",
+     "Write `solve(i, sum)`:",
+     "    If `i < 1` → `ans = sum`, return.",
+     "    Call `solve(i - 1, sum + i)`.",
+     "Call `solve(n, 0)` and return `ans`."
     ],
     "hi": [
-     "`f(i, sum)`: `i < 1` ho to answer `sum`; return.",
-     "`f(i − 1, sum + i)` call.",
-     "`f(n, 0)` se shuru."
+     "Result ke liye variable `ans` banao.",
+     "`solve(i, sum)` likho:",
+     "    `i < 1` ho to `ans = sum`, return.",
+     "    `solve(i - 1, sum + i)` call.",
+     "`solve(n, 0)` call karke `ans` return."
     ]
    },
    "oneLiner": {
@@ -89,12 +93,14 @@
    },
    "algo": {
     "en": [
-     "If `n == 0` return 0.",
-     "Return `n + sum(n − 1)`."
+     "Write `sumOfN(n)`:",
+     "    If `n == 0` → return 0.",
+     "    Return `n + sumOfN(n - 1)`."
     ],
     "hi": [
-     "`n == 0` ho to 0 return.",
-     "`n + sum(n − 1)` return."
+     "`sumOfN(n)` likho:",
+     "    `n == 0` ho to 0 return.",
+     "    `n + sumOfN(n - 1)` return."
     ]
    },
    "oneLiner": {
@@ -134,10 +140,12 @@
    },
    "algo": {
     "en": [
-     "Return `n × (n + 1) / 2` (in long)."
+     "Compute `n * (n + 1) / 2` in long.",
+     "Return it."
     ],
     "hi": [
-     "`n × (n + 1) / 2` return karo (long me)."
+     "Long me `n * (n + 1) / 2` nikalo.",
+     "Return karo."
     ]
    },
    "oneLiner": {

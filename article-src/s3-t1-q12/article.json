@@ -1,79 +1,223 @@
 {
-  "title": "Find the Number that Appears Once (others appear twice)",
-  "links": [{"name": "LeetCode 136", "url": "https://leetcode.com/problems/single-number/"}],
-  "problem": {
-    "en": "Given a non-empty array `nums` where **every element appears exactly twice except one**, find that single element.",
-    "hi": "Non-empty array `nums` diya hai jisme **ek element ko chhod ke har element bilkul do baar** aata hai. Wo akela element dhoondo."
-  },
-  "examples": [
-    {"input": "nums = [2, 2, 1]", "output": "1"},
-    {"input": "nums = [4, 1, 2, 1, 2]", "output": "4", "explain": {"en": "1 and 2 have partners; 4 is alone. The pairs need not be adjacent.", "hi": "1 aur 2 ki jodi hai; 4 akela hai. Jodiyan paas paas hona zaroori nahi."}}
-  ],
-  "understand": {
-    "en": "Think of a dance floor where everybody has a partner except one person. We need to find who is dancing alone. The pairs can be anywhere in the array, and values may be negative.\n\nIntuition example for all approaches: `nums = [4, 1, 2, 1, 2]` → **4**.",
-    "hi": "Socho dance floor pe sabki jodi hai, bas ek insaan akela hai. Humein dhoondhna hai kaun akela nach raha hai. Jodiyan array me kahin bhi ho sakti hain, aur values negative bhi ho sakti hain.\n\nSab approaches ke liye intuition example: `nums = [4, 1, 2, 1, 2]` → **4**."
-  },
-  "approaches": [
-    {
-      "key": "brute", "level": "brute",
-      "name": {"en": "Brute Force — Count each element by scanning", "hi": "Brute Force — Har element ko scan karke gino"},
-      "short": {"en": "Count by scan", "hi": "Count by scan"},
-      "intuition": {
-        "en": "Pick an element and count how many times it appears by scanning the whole array. If the count is 1, that's our answer.\n\n`nums[0] = 4` → scan → count 1 → answer **4** (found immediately here; in the worst case the single one is last). The dry run below uses `[1, 2, 1, 4, 2]` so you can watch the scan.",
-        "hi": "Ek element uthao aur poora array scan karke gino kitni baar aata hai. Count 1 hai to wahi answer.\n\n`nums[0] = 4` → scan → count 1 → answer **4** (yahan turant mil gaya; worst case me akela wala last me hoga). Neeche dry run `[1, 2, 1, 4, 2]` pe hai taaki scan dikhe."
-      },
-      "algo": {
-        "en": ["For each index `i`:", "`cnt = 0`; for each `j`, if `nums[j] == nums[i]`, `cnt++`.", "If `cnt == 1`, return `nums[i]`."],
-        "hi": ["Har index `i` ke liye:", "`cnt = 0`; har `j` ke liye, agar `nums[j] == nums[i]` to `cnt++`.", "Agar `cnt == 1` to `nums[i]` return karo."]
-      },
-      "oneLiner": {"en": "Count each value by brute scan; return the one with count 1.", "hi": "Har value scan karke gino; count 1 wala return."},
-      "pseudo": "function single(nums, n):\n    for i = 0 to n - 1:\n        cnt = 0\n        for j = 0 to n - 1:\n            if nums[j] == nums[i]: cnt = cnt + 1\n        if cnt == 1:\n            return nums[i]",
-      "tc": {"v": "O(N²)", "why": {"en": "A full scan for each element.", "hi": "Har element ke liye poora scan."}},
-      "sc": {"v": "O(1)", "why": {"en": "One counter.", "hi": "Ek counter."}}
-    },
-    {
-      "key": "better", "level": "better",
-      "name": {"en": "Better — Frequency map", "hi": "Better — Frequency map"},
-      "short": {"en": "Hash map", "hi": "Hash map"},
-      "intuition": {
-        "en": "Count everything in **one** pass using a map `value → count`, then look for the key with count 1. A map (not an array) because values can be negative or huge.\n\n`[4, 1, 2, 1, 2]` → `{4: 1, 1: 2, 2: 2}` → 4.",
-        "hi": "**Ek** hi pass me sab gin lo map `value → count` se, phir count 1 wali key dhoondo. Array ki jagah map, kyunki values negative ya bahut badi ho sakti hain.\n\n`[4, 1, 2, 1, 2]` → `{4: 1, 1: 2, 2: 2}` → 4."
-      },
-      "algo": {
-        "en": ["For each `x`: `freq[x]++`.", "For each `(key, count)` in the map: if `count == 1`, return `key`."],
-        "hi": ["Har `x` ke liye: `freq[x]++`.", "Map ke har `(key, count)` ke liye: `count == 1` ho to `key` return."]
-      },
-      "oneLiner": {"en": "Count with a map, return the key with count 1.", "hi": "Map se gino, count 1 wali key return."},
-      "pseudo": "function single(nums):\n    freq = empty map\n    for x in nums:\n        freq[x] = freq[x] + 1\n    for (key, cnt) in freq:\n        if cnt == 1:\n            return key",
-      "tc": {"v": "O(N)", "why": {"en": "N map updates (O(1) average for a hash map; O(log M) for an ordered map) + one pass over M = N/2+1 keys.", "hi": "N map updates (hash map me average O(1); ordered map me O(log M)) + M = N/2+1 keys pe ek loop."}},
-      "sc": {"v": "O(N/2 + 1)", "why": {"en": "One entry per distinct value.", "hi": "Har distinct value ki ek entry."}}
-    },
-    {
-      "key": "optimal", "level": "optimal",
-      "name": {"en": "Optimal — XOR everything", "hi": "Optimal — Sab ka XOR"},
-      "short": {"en": "XOR", "hi": "XOR"},
-      "intuition": {
-        "en": "XOR facts: `a ^ a = 0`, `a ^ 0 = a`, and XOR is commutative — so order doesn't matter. XOR all elements together: each pair cancels to 0, and the lonely element is left.\n\n`4 ^ 1 ^ 2 ^ 1 ^ 2` = `4 ^ (1 ^ 1) ^ (2 ^ 2)` = `4 ^ 0 ^ 0` = **4**.\n\nIn binary: 4 = 100, 1 = 001, 2 = 010. Running XOR: 100 → 101 → 111 → 110 → 100 = 4.",
-        "hi": "XOR facts: `a ^ a = 0`, `a ^ 0 = a`, aur XOR commutative hai — order se farak nahi. Saare elements ka XOR lo: har jodi 0 ho jaati hai, akela element bach jaata hai.\n\n`4 ^ 1 ^ 2 ^ 1 ^ 2` = `4 ^ (1 ^ 1) ^ (2 ^ 2)` = `4 ^ 0 ^ 0` = **4**.\n\nBinary me: 4 = 100, 1 = 001, 2 = 010. Running XOR: 100 → 101 → 111 → 110 → 100 = 4."
-      },
-      "algo": {
-        "en": ["`xr = 0`.", "For each `x`: `xr = xr ^ x`.", "Return `xr`."],
-        "hi": ["`xr = 0`.", "Har `x` ke liye: `xr = xr ^ x`.", "`xr` return karo."]
-      },
-      "oneLiner": {"en": "XOR all — pairs vanish, the single stays.", "hi": "Sab ka XOR — jodiyan gayab, akela bachta hai."},
-      "pseudo": "function single(nums):\n    xr = 0\n    for x in nums:\n        xr = xr ^ x\n    return xr",
-      "tc": {"v": "O(N)", "why": {"en": "One pass.", "hi": "Ek loop."}},
-      "sc": {"v": "O(1)", "why": {"en": "One variable.", "hi": "Ek variable."}}
-    }
-  ],
-  "compare": true,
-  "gotchas": [
-    {"m": {"en": "Using a hash **array** indexed by value", "hi": "Value se index hone wala hash **array** use karna"}, "f": {"en": "Breaks for negative or very large values. Use a map.", "hi": "Negative ya bahut badi values pe toot jaata hai. Map use karo."}},
-    {"m": {"en": "Starting the XOR at 1 or at `nums[0]` and then XOR-ing from index 0", "hi": "XOR 1 se, ya `nums[0]` se start karke phir index 0 se XOR karna"}, "f": {"en": "Start at 0 (XOR's identity) and include every element exactly once.", "hi": "0 se start karo (XOR ki identity) aur har element bilkul ek baar."}},
-    {"m": {"en": "Assuming pairs are adjacent", "hi": "Ye maan lena ki jodiyan paas paas hain"}, "f": {"en": "They're not (array is unsorted). XOR doesn't care about order.", "hi": "Nahi hoti (array unsorted hai). XOR ko order se farak nahi padta."}}
-  ],
-  "keyPoints": {
-    "en": ["`a ^ a = 0`, `a ^ 0 = a`, order doesn't matter → pairs cancel.", "Same trick as Missing Number (XOR variant).", "Optimal: O(N) time, O(1) space. Variants in Step 8: two numbers appearing once, numbers appearing thrice."],
-    "hi": ["`a ^ a = 0`, `a ^ 0 = a`, order se farak nahi → jodiyan cancel.", "Missing Number (XOR wala) jaisi hi trick.", "Optimal: O(N) time, O(1) space. Step 8 me variants: do numbers ek baar, numbers teen baar."]
+ "title": "Find the Number that Appears Once (others appear twice)",
+ "links": [
+  {
+   "name": "LeetCode 136",
+   "url": "https://leetcode.com/problems/single-number/"
   }
+ ],
+ "problem": {
+  "en": "Given a non-empty array `nums` where **every element appears exactly twice except one**, find that single element.",
+  "hi": "Non-empty array `nums` diya hai jisme **ek element ko chhod ke har element bilkul do baar** aata hai. Wo akela element dhoondo."
+ },
+ "examples": [
+  {
+   "input": "nums = [2, 2, 1]",
+   "output": "1"
+  },
+  {
+   "input": "nums = [4, 1, 2, 1, 2]",
+   "output": "4",
+   "explain": {
+    "en": "1 and 2 have partners; 4 is alone. The pairs need not be adjacent.",
+    "hi": "1 aur 2 ki jodi hai; 4 akela hai. Jodiyan paas paas hona zaroori nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Think of a dance floor where everybody has a partner except one person. We need to find who is dancing alone. The pairs can be anywhere in the array, and values may be negative.\n\nIntuition example for all approaches: `nums = [4, 1, 2, 1, 2]` → **4**.",
+  "hi": "Socho dance floor pe sabki jodi hai, bas ek insaan akela hai. Humein dhoondhna hai kaun akela nach raha hai. Jodiyan array me kahin bhi ho sakti hain, aur values negative bhi ho sakti hain.\n\nSab approaches ke liye intuition example: `nums = [4, 1, 2, 1, 2]` → **4**."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Count each element by scanning",
+    "hi": "Brute Force — Har element ko scan karke gino"
+   },
+   "short": {
+    "en": "Count by scan",
+    "hi": "Count by scan"
+   },
+   "intuition": {
+    "en": "Pick an element and count how many times it appears by scanning the whole array. If the count is 1, that's our answer.\n\n`nums[0] = 4` → scan → count 1 → answer **4** (found immediately here; in the worst case the single one is last). The dry run below uses `[1, 2, 1, 4, 2]` so you can watch the scan.",
+    "hi": "Ek element uthao aur poora array scan karke gino kitni baar aata hai. Count 1 hai to wahi answer.\n\n`nums[0] = 4` → scan → count 1 → answer **4** (yahan turant mil gaya; worst case me akela wala last me hoga). Neeche dry run `[1, 2, 1, 4, 2]` pe hai taaki scan dikhe."
+   },
+   "algo": {
+    "en": [
+     "Loop `i` from 0 to n−1:",
+     "    Make `cnt = 0`; loop `j` 0..n−1: if `nums[j] == nums[i]` → `cnt++`.",
+     "    If `cnt == 1` → return `nums[i]`.",
+     "Return −1."
+    ],
+    "hi": [
+     "Loop `i` 0 se n−1:",
+     "    `cnt = 0`; loop `j` 0..n−1: `nums[j] == nums[i]` ho to `cnt++`.",
+     "    `cnt == 1` ho to `nums[i]` return.",
+     "−1 return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count each value by brute scan; return the one with count 1.",
+    "hi": "Har value scan karke gino; count 1 wala return."
+   },
+   "pseudo": "function single(nums, n):\n    for i = 0 to n - 1:\n        cnt = 0\n        for j = 0 to n - 1:\n            if nums[j] == nums[i]: cnt = cnt + 1\n        if cnt == 1:\n            return nums[i]",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "A full scan for each element.",
+     "hi": "Har element ke liye poora scan."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One counter.",
+     "hi": "Ek counter."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — Frequency map",
+    "hi": "Better — Frequency map"
+   },
+   "short": {
+    "en": "Hash map",
+    "hi": "Hash map"
+   },
+   "intuition": {
+    "en": "Count everything in **one** pass using a map `value → count`, then look for the key with count 1. A map (not an array) because values can be negative or huge.\n\n`[4, 1, 2, 1, 2]` → `{4: 1, 1: 2, 2: 2}` → 4.",
+    "hi": "**Ek** hi pass me sab gin lo map `value → count` se, phir count 1 wali key dhoondo. Array ki jagah map, kyunki values negative ya bahut badi ho sakti hain.\n\n`[4, 1, 2, 1, 2]` → `{4: 1, 1: 2, 2: 2}` → 4."
+   },
+   "algo": {
+    "en": [
+     "Make a `HashMap<Integer, Integer> freq`.",
+     "Loop over nums: `freq[x] = freq.getOrDefault(x, 0) + 1`.",
+     "Loop over the map entries: if value == 1 → return the key.",
+     "Return −1."
+    ],
+    "hi": [
+     "`HashMap<Integer, Integer> freq` banao.",
+     "nums pe loop: `freq[x] = freq.getOrDefault(x, 0) + 1`.",
+     "Map entries pe loop: value == 1 ho to key return.",
+     "−1 return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count with a map, return the key with count 1.",
+    "hi": "Map se gino, count 1 wali key return."
+   },
+   "pseudo": "function single(nums):\n    freq = empty map\n    for x in nums:\n        freq[x] = freq[x] + 1\n    for (key, cnt) in freq:\n        if cnt == 1:\n            return key",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "N map updates (O(1) average for a hash map; O(log M) for an ordered map) + one pass over M = N/2+1 keys.",
+     "hi": "N map updates (hash map me average O(1); ordered map me O(log M)) + M = N/2+1 keys pe ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(N/2 + 1)",
+    "why": {
+     "en": "One entry per distinct value.",
+     "hi": "Har distinct value ki ek entry."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — XOR everything",
+    "hi": "Optimal — Sab ka XOR"
+   },
+   "short": {
+    "en": "XOR",
+    "hi": "XOR"
+   },
+   "intuition": {
+    "en": "XOR facts: `a ^ a = 0`, `a ^ 0 = a`, and XOR is commutative — so order doesn't matter. XOR all elements together: each pair cancels to 0, and the lonely element is left.\n\n`4 ^ 1 ^ 2 ^ 1 ^ 2` = `4 ^ (1 ^ 1) ^ (2 ^ 2)` = `4 ^ 0 ^ 0` = **4**.\n\nIn binary: 4 = 100, 1 = 001, 2 = 010. Running XOR: 100 → 101 → 111 → 110 → 100 = 4.",
+    "hi": "XOR facts: `a ^ a = 0`, `a ^ 0 = a`, aur XOR commutative hai — order se farak nahi. Saare elements ka XOR lo: har jodi 0 ho jaati hai, akela element bach jaata hai.\n\n`4 ^ 1 ^ 2 ^ 1 ^ 2` = `4 ^ (1 ^ 1) ^ (2 ^ 2)` = `4 ^ 0 ^ 0` = **4**.\n\nBinary me: 4 = 100, 1 = 001, 2 = 010. Running XOR: 100 → 101 → 111 → 110 → 100 = 4."
+   },
+   "algo": {
+    "en": [
+     "Make `xr = 0`.",
+     "Loop over nums: `xr = xr ^ x`.",
+     "Return `xr`."
+    ],
+    "hi": [
+     "`xr = 0` banao.",
+     "nums pe loop: `xr = xr ^ x`.",
+     "`xr` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "XOR all — pairs vanish, the single stays.",
+    "hi": "Sab ka XOR — jodiyan gayab, akela bachta hai."
+   },
+   "pseudo": "function single(nums):\n    xr = 0\n    for x in nums:\n        xr = xr ^ x\n    return xr",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One variable.",
+     "hi": "Ek variable."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using a hash **array** indexed by value",
+    "hi": "Value se index hone wala hash **array** use karna"
+   },
+   "f": {
+    "en": "Breaks for negative or very large values. Use a map.",
+    "hi": "Negative ya bahut badi values pe toot jaata hai. Map use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Starting the XOR at 1 or at `nums[0]` and then XOR-ing from index 0",
+    "hi": "XOR 1 se, ya `nums[0]` se start karke phir index 0 se XOR karna"
+   },
+   "f": {
+    "en": "Start at 0 (XOR's identity) and include every element exactly once.",
+    "hi": "0 se start karo (XOR ki identity) aur har element bilkul ek baar."
+   }
+  },
+  {
+   "m": {
+    "en": "Assuming pairs are adjacent",
+    "hi": "Ye maan lena ki jodiyan paas paas hain"
+   },
+   "f": {
+    "en": "They're not (array is unsorted). XOR doesn't care about order.",
+    "hi": "Nahi hoti (array unsorted hai). XOR ko order se farak nahi padta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "`a ^ a = 0`, `a ^ 0 = a`, order doesn't matter → pairs cancel.",
+   "Same trick as Missing Number (XOR variant).",
+   "Optimal: O(N) time, O(1) space. Variants in Step 8: two numbers appearing once, numbers appearing thrice."
+  ],
+  "hi": [
+   "`a ^ a = 0`, `a ^ 0 = a`, order se farak nahi → jodiyan cancel.",
+   "Missing Number (XOR wala) jaisi hi trick.",
+   "Optimal: O(N) time, O(1) space. Step 8 me variants: do numbers ek baar, numbers teen baar."
+  ]
+ }
 }

@@ -42,14 +42,20 @@
    },
    "algo": {
     "en": [
-     "`f(i)`: if `i < 1` return.",
-     "Print `i`.",
-     "Call `f(i − 1)`."
+     "Make an empty list `out`.",
+     "Write `solve(i)`:",
+     "    If `i < 1` → return.",
+     "    Add `i` to `out`.",
+     "    Call `solve(i - 1)`.",
+     "Call `solve(n)`, return `out`."
     ],
     "hi": [
-     "`f(i)`: `i < 1` ho to return.",
-     "`i` print.",
-     "`f(i − 1)` call."
+     "Khali list `out` banao.",
+     "`solve(i)` likho:",
+     "    `i < 1` ho to return.",
+     "    `i` ko `out` me add.",
+     "    `solve(i - 1)` call.",
+     "`solve(n)` call, `out` return."
     ]
    },
    "oneLiner": {
@@ -89,16 +95,20 @@
    },
    "algo": {
     "en": [
-     "`f(i, n)`: if `i > n` return.",
-     "Call `f(i + 1, n)` first.",
-     "Then print `i`.",
-     "Start with `f(1, n)`."
+     "Make an empty list `out`.",
+     "Write `solve(i, n)`:",
+     "    If `i > n` → return.",
+     "    Call `solve(i + 1, n)` first.",
+     "    Then add `i` to `out`.",
+     "Call `solve(1, n)`, return `out`."
     ],
     "hi": [
-     "`f(i, n)`: `i > n` ho to return.",
-     "Pehle `f(i + 1, n)` call.",
-     "Phir `i` print.",
-     "`f(1, n)` se shuru."
+     "Khali list `out` banao.",
+     "`solve(i, n)` likho:",
+     "    `i > n` ho to return.",
+     "    Pehle `solve(i + 1, n)` call.",
+     "    Phir `i` ko `out` me add.",
+     "`solve(1, n)` call, `out` return."
     ]
    },
    "oneLiner": {

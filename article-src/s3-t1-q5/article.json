@@ -1,61 +1,168 @@
 {
-  "title": "Left Rotate an Array by One Place",
-  "links": [{"name": "GFG", "url": "https://www.geeksforgeeks.org/problems/left-rotate-an-array-by-one-place/1"}],
-  "problem": {
-    "en": "Given an array `arr`, rotate it **left by one place** in place: every element moves one index to the left, and the first element goes to the last position.",
-    "hi": "Array `arr` ko **left me ek jagah rotate** karo (in place): har element ek index left jaata hai, aur pehla element last position pe chala jaata hai."
-  },
-  "examples": [
-    {"input": "arr = [1, 2, 3, 4, 5]", "output": "[2, 3, 4, 5, 1]", "explain": {"en": "1 leaves the front and joins at the back.", "hi": "1 aage se nikal ke peeche lag gaya."}},
-    {"input": "arr = [3]", "output": "[3]", "explain": {"en": "A single element stays where it is.", "hi": "Ek element apni jagah hi rehta hai."}}
-  ],
-  "understand": {
-    "en": "Picture a queue of people: the first person walks to the back of the line, everybody else takes one step forward. Index-wise: `new[i] = old[i+1]` for `i < n-1`, and `new[n-1] = old[0]`.\n\nIntuition example: `arr = [1, 2, 3, 4, 5]` → `[2, 3, 4, 5, 1]`.",
-    "hi": "Line me khade log socho: sabse aage wala insaan line ke end me chala jaata hai, baaki sab ek kadam aage. Index ke hisaab se: `new[i] = old[i+1]` jab `i < n-1`, aur `new[n-1] = old[0]`.\n\nIntuition example: `arr = [1, 2, 3, 4, 5]` → `[2, 3, 4, 5, 1]`."
-  },
-  "approaches": [
-    {
-      "key": "brute", "level": "brute",
-      "name": {"en": "Brute Force — Build the result in a temp array", "hi": "Brute Force — Temp array me result banao"},
-      "short": {"en": "Temp array", "hi": "Temp array"},
-      "intuition": {
-        "en": "The safest way to avoid overwriting anything is to write the answer somewhere else first. Make `temp` of size n, put `arr[i]` at `temp[i-1]` for every `i ≥ 1`, put `arr[0]` at the end, then copy `temp` back.\n\n`[1, 2, 3, 4, 5]` → temp `[2, 3, 4, 5, _]` → temp `[2, 3, 4, 5, 1]` → copy back.",
-        "hi": "Kuch overwrite na ho, iska sabse safe tareeka — answer pehle kahin aur likho. Size n ka `temp` banao, har `i ≥ 1` ke liye `arr[i]` ko `temp[i-1]` pe rakho, `arr[0]` ko end pe, phir `temp` wapas copy karo.\n\n`[1, 2, 3, 4, 5]` → temp `[2, 3, 4, 5, _]` → temp `[2, 3, 4, 5, 1]` → copy back."
-      },
-      "algo": {
-        "en": ["Create `temp` of size n.", "For `i` from 1 to n-1: `temp[i-1] = arr[i]`.", "`temp[n-1] = arr[0]`.", "Copy `temp` back into `arr`."],
-        "hi": ["Size n ka `temp` banao.", "`i` 1 se n-1 tak: `temp[i-1] = arr[i]`.", "`temp[n-1] = arr[0]`.", "`temp` ko wapas `arr` me copy karo."]
-      },
-      "oneLiner": {"en": "Write the shifted copy elsewhere, then copy it back.", "hi": "Shift kiya hua copy alag banao, phir wapas daal do."},
-      "pseudo": "function rotateByOne(arr, n):\n    temp = new array(n)\n    for i = 1 to n - 1:\n        temp[i - 1] = arr[i]\n    temp[n - 1] = arr[0]\n    for i = 0 to n - 1:\n        arr[i] = temp[i]",
-      "tc": {"v": "O(2N)", "why": {"en": "One pass to fill temp, one to copy back.", "hi": "Ek loop temp bharne ka, ek copy back ka."}},
-      "sc": {"v": "O(N)", "why": {"en": "The temp array.", "hi": "Temp array."}}
-    },
-    {
-      "key": "optimal", "level": "optimal",
-      "name": {"en": "Optimal — Save the first, shift, put it at the end", "hi": "Optimal — Pehla save karo, shift karo, end me rakho"},
-      "short": {"en": "In place", "hi": "In place"},
-      "intuition": {
-        "en": "Only **one** value is in danger of being lost: `arr[0]`, because `arr[0]` is the first slot we overwrite. Everything else is read before it is overwritten when we shift left-to-right. So save just that one value in a variable, shift, and drop it at the end.\n\n`first = 1` → shift `[2, 3, 4, 5, 5]` → `arr[4] = first` → `[2, 3, 4, 5, 1]`.",
-        "hi": "Sirf **ek** value khone ka darr hai: `arr[0]`, kyunki sabse pehle wahi slot overwrite hota hai. Left-to-right shift karte waqt baaki sab overwrite hone se pehle padh liye jaate hain. To bas us ek value ko variable me save karo, shift karo, aur end me rakh do.\n\n`first = 1` → shift `[2, 3, 4, 5, 5]` → `arr[4] = first` → `[2, 3, 4, 5, 1]`."
-      },
-      "algo": {
-        "en": ["`first = arr[0]`.", "For `i` from 1 to n-1: `arr[i-1] = arr[i]`.", "`arr[n-1] = first`."],
-        "hi": ["`first = arr[0]`.", "`i` 1 se n-1 tak: `arr[i-1] = arr[i]`.", "`arr[n-1] = first`."]
-      },
-      "oneLiner": {"en": "Only arr[0] would be lost — save it, shift, put it back at the end.", "hi": "Sirf arr[0] khota — usko save karo, shift karo, end me rakh do."},
-      "pseudo": "function rotateByOne(arr, n):\n    first = arr[0]\n    for i = 1 to n - 1:\n        arr[i - 1] = arr[i]\n    arr[n - 1] = first",
-      "tc": {"v": "O(N)", "why": {"en": "One shifting pass.", "hi": "Ek shift loop."}},
-      "sc": {"v": "O(1)", "why": {"en": "One variable (the array itself is the output, not extra space).", "hi": "Ek variable (array khud output hai, extra space nahi)."}}
-    }
-  ],
-  "compare": true,
-  "gotchas": [
-    {"m": {"en": "Shifting right-to-left (`for i = n-1 down to 1: arr[i-1] = arr[i]`)", "hi": "Right-to-left shift karna (`for i = n-1 down to 1: arr[i-1] = arr[i]`)"}, "f": {"en": "Overwrites values before they are moved — everything becomes `arr[n-1]`. Shift left-to-right.", "hi": "Values move hone se pehle overwrite — sab `arr[n-1]` ban jayega. Left-to-right shift karo."}},
-    {"m": {"en": "Forgetting to save `arr[0]`", "hi": "`arr[0]` save karna bhool jana"}, "f": {"en": "After the shift it's gone forever.", "hi": "Shift ke baad wo hamesha ke liye gaya."}}
-  ],
-  "keyPoints": {
-    "en": ["Before overwriting in place, ask: which value gets destroyed first? Save exactly that.", "Shift direction must match: moving left → loop left-to-right.", "Optimal: O(N) time, O(1) space."],
-    "hi": ["In place overwrite se pehle poocho: sabse pehle kaun sa value mitega? Bas wahi save karo.", "Direction match honi chahiye: left shift → loop left-to-right.", "Optimal: O(N) time, O(1) space."]
+ "title": "Left Rotate an Array by One Place",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/left-rotate-an-array-by-one-place/1"
   }
+ ],
+ "problem": {
+  "en": "Given an array `arr`, rotate it **left by one place** in place: every element moves one index to the left, and the first element goes to the last position.",
+  "hi": "Array `arr` ko **left me ek jagah rotate** karo (in place): har element ek index left jaata hai, aur pehla element last position pe chala jaata hai."
+ },
+ "examples": [
+  {
+   "input": "arr = [1, 2, 3, 4, 5]",
+   "output": "[2, 3, 4, 5, 1]",
+   "explain": {
+    "en": "1 leaves the front and joins at the back.",
+    "hi": "1 aage se nikal ke peeche lag gaya."
+   }
+  },
+  {
+   "input": "arr = [3]",
+   "output": "[3]",
+   "explain": {
+    "en": "A single element stays where it is.",
+    "hi": "Ek element apni jagah hi rehta hai."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Picture a queue of people: the first person walks to the back of the line, everybody else takes one step forward. Index-wise: `new[i] = old[i+1]` for `i < n-1`, and `new[n-1] = old[0]`.\n\nIntuition example: `arr = [1, 2, 3, 4, 5]` → `[2, 3, 4, 5, 1]`.",
+  "hi": "Line me khade log socho: sabse aage wala insaan line ke end me chala jaata hai, baaki sab ek kadam aage. Index ke hisaab se: `new[i] = old[i+1]` jab `i < n-1`, aur `new[n-1] = old[0]`.\n\nIntuition example: `arr = [1, 2, 3, 4, 5]` → `[2, 3, 4, 5, 1]`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Build the result in a temp array",
+    "hi": "Brute Force — Temp array me result banao"
+   },
+   "short": {
+    "en": "Temp array",
+    "hi": "Temp array"
+   },
+   "intuition": {
+    "en": "The safest way to avoid overwriting anything is to write the answer somewhere else first. Make `temp` of size n, put `arr[i]` at `temp[i-1]` for every `i ≥ 1`, put `arr[0]` at the end, then copy `temp` back.\n\n`[1, 2, 3, 4, 5]` → temp `[2, 3, 4, 5, _]` → temp `[2, 3, 4, 5, 1]` → copy back.",
+    "hi": "Kuch overwrite na ho, iska sabse safe tareeka — answer pehle kahin aur likho. Size n ka `temp` banao, har `i ≥ 1` ke liye `arr[i]` ko `temp[i-1]` pe rakho, `arr[0]` ko end pe, phir `temp` wapas copy karo.\n\n`[1, 2, 3, 4, 5]` → temp `[2, 3, 4, 5, _]` → temp `[2, 3, 4, 5, 1]` → copy back."
+   },
+   "algo": {
+    "en": [
+     "Make an array `temp` of size n.",
+     "Loop `i` from 1 to n−1: `temp[i − 1] = arr[i]`.",
+     "`temp[n − 1] = arr[0]`.",
+     "Loop `i` from 0 to n−1: `arr[i] = temp[i]`."
+    ],
+    "hi": [
+     "Size n ka array `temp` banao.",
+     "Loop `i` 1 se n−1: `temp[i − 1] = arr[i]`.",
+     "`temp[n − 1] = arr[0]`.",
+     "Loop `i` 0 se n−1: `arr[i] = temp[i]`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Write the shifted copy elsewhere, then copy it back.",
+    "hi": "Shift kiya hua copy alag banao, phir wapas daal do."
+   },
+   "pseudo": "function rotateByOne(arr, n):\n    temp = new array(n)\n    for i = 1 to n - 1:\n        temp[i - 1] = arr[i]\n    temp[n - 1] = arr[0]\n    for i = 0 to n - 1:\n        arr[i] = temp[i]",
+   "tc": {
+    "v": "O(2N)",
+    "why": {
+     "en": "One pass to fill temp, one to copy back.",
+     "hi": "Ek loop temp bharne ka, ek copy back ka."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The temp array.",
+     "hi": "Temp array."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Save the first, shift, put it at the end",
+    "hi": "Optimal — Pehla save karo, shift karo, end me rakho"
+   },
+   "short": {
+    "en": "In place",
+    "hi": "In place"
+   },
+   "intuition": {
+    "en": "Only **one** value is in danger of being lost: `arr[0]`, because `arr[0]` is the first slot we overwrite. Everything else is read before it is overwritten when we shift left-to-right. So save just that one value in a variable, shift, and drop it at the end.\n\n`first = 1` → shift `[2, 3, 4, 5, 5]` → `arr[4] = first` → `[2, 3, 4, 5, 1]`.",
+    "hi": "Sirf **ek** value khone ka darr hai: `arr[0]`, kyunki sabse pehle wahi slot overwrite hota hai. Left-to-right shift karte waqt baaki sab overwrite hone se pehle padh liye jaate hain. To bas us ek value ko variable me save karo, shift karo, aur end me rakh do.\n\n`first = 1` → shift `[2, 3, 4, 5, 5]` → `arr[4] = first` → `[2, 3, 4, 5, 1]`."
+   },
+   "algo": {
+    "en": [
+     "Make `first = arr[0]`.",
+     "Loop `i` from 1 to n−1: `arr[i − 1] = arr[i]`.",
+     "`arr[n − 1] = first`."
+    ],
+    "hi": [
+     "`first = arr[0]` banao.",
+     "Loop `i` 1 se n−1: `arr[i − 1] = arr[i]`.",
+     "`arr[n − 1] = first`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Only arr[0] would be lost — save it, shift, put it back at the end.",
+    "hi": "Sirf arr[0] khota — usko save karo, shift karo, end me rakh do."
+   },
+   "pseudo": "function rotateByOne(arr, n):\n    first = arr[0]\n    for i = 1 to n - 1:\n        arr[i - 1] = arr[i]\n    arr[n - 1] = first",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One shifting pass.",
+     "hi": "Ek shift loop."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One variable (the array itself is the output, not extra space).",
+     "hi": "Ek variable (array khud output hai, extra space nahi)."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Shifting right-to-left (`for i = n-1 down to 1: arr[i-1] = arr[i]`)",
+    "hi": "Right-to-left shift karna (`for i = n-1 down to 1: arr[i-1] = arr[i]`)"
+   },
+   "f": {
+    "en": "Overwrites values before they are moved — everything becomes `arr[n-1]`. Shift left-to-right.",
+    "hi": "Values move hone se pehle overwrite — sab `arr[n-1]` ban jayega. Left-to-right shift karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to save `arr[0]`",
+    "hi": "`arr[0]` save karna bhool jana"
+   },
+   "f": {
+    "en": "After the shift it's gone forever.",
+    "hi": "Shift ke baad wo hamesha ke liye gaya."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Before overwriting in place, ask: which value gets destroyed first? Save exactly that.",
+   "Shift direction must match: moving left → loop left-to-right.",
+   "Optimal: O(N) time, O(1) space."
+  ],
+  "hi": [
+   "In place overwrite se pehle poocho: sabse pehle kaun sa value mitega? Bas wahi save karo.",
+   "Direction match honi chahiye: left shift → loop left-to-right.",
+   "Optimal: O(N) time, O(1) space."
+  ]
+ }
 }

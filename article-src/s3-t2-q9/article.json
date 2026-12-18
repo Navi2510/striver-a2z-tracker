@@ -42,14 +42,20 @@
    },
    "algo": {
     "en": [
-     "For each `i`: `leader = true`.",
-     "For `j > i`: if `arr[j] > arr[i]`, `leader = false`, break.",
-     "If leader, add `arr[i]`."
+     "Make an empty list `res`.",
+     "Loop `i` from 0 to n−1:",
+     "    Make `leader = true`.",
+     "    Loop `j` from i+1 to n−1: if `arr[j] > arr[i]` → `leader = false`, break.",
+     "    If `leader` → add `arr[i]` to `res`.",
+     "Return `res`."
     ],
     "hi": [
-     "Har `i`: `leader = true`.",
-     "`j > i`: `arr[j] > arr[i]` ho to `leader = false`, break.",
-     "Leader hai to `arr[i]` add."
+     "Khali list `res` banao.",
+     "Loop `i` 0 se n−1:",
+     "    `leader = true` banao.",
+     "    Loop `j` i+1 se n−1: `arr[j] > arr[i]` ho to `leader = false`, break.",
+     "    `leader` true ho to `arr[i]` ko `res` me add.",
+     "`res` return."
     ]
    },
    "oneLiner": {
@@ -89,14 +95,18 @@
    },
    "algo": {
     "en": [
-     "`maxi = −∞`.",
-     "For `i` from n−1 down to 0: if `arr[i] >= maxi`, add it; `maxi = max(maxi, arr[i])`.",
-     "Reverse the collected list."
+     "Make an empty list `res` and `maxi = INT_MIN`.",
+     "Loop `i` from n−1 down to 0:",
+     "    If `arr[i] >= maxi` → add `arr[i]` to `res`.",
+     "    `maxi = max(maxi, arr[i])`.",
+     "Reverse `res` and return it."
     ],
     "hi": [
-     "`maxi = −∞`.",
-     "`i` n−1 se 0: `arr[i] >= maxi` ho to add; `maxi = max(maxi, arr[i])`.",
-     "Jama list reverse."
+     "Khali list `res` aur `maxi = INT_MIN` banao.",
+     "Loop `i` n−1 se 0:",
+     "    `arr[i] >= maxi` ho to `arr[i]` ko `res` me add.",
+     "    `maxi = max(maxi, arr[i])`.",
+     "`res` reverse karke return."
     ]
    },
    "oneLiner": {

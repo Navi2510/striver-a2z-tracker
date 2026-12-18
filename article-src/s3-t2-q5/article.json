@@ -42,18 +42,22 @@
    },
    "algo": {
     "en": [
-     "`sum = 0`, `maxi = −∞`, `start = 0`.",
-     "For each `i`: if `sum == 0`, `start = i`.",
-     "`sum += nums[i]`; if `sum > maxi`: `maxi = sum`, `ansStart = start`, `ansEnd = i`.",
-     "If `sum < 0`, `sum = 0`.",
-     "Return `nums[ansStart..ansEnd]`."
+     "Make `sum = 0`, `maxi = LONG_MIN`, `start = 0`, `ansStart = −1`, `ansEnd = −1`.",
+     "Loop `i` from 0 to n−1:",
+     "    If `sum == 0` → `start = i`.",
+     "    `sum += nums[i]`.",
+     "    If `sum > maxi` → `maxi = sum`, `ansStart = start`, `ansEnd = i`.",
+     "    If `sum < 0` → `sum = 0`.",
+     "Return the elements `nums[ansStart .. ansEnd]` as a list."
     ],
     "hi": [
-     "`sum = 0`, `maxi = −∞`, `start = 0`.",
-     "Har `i`: `sum == 0` ho to `start = i`.",
-     "`sum += nums[i]`; `sum > maxi` ho to `maxi = sum`, `ansStart = start`, `ansEnd = i`.",
-     "`sum < 0` ho to `sum = 0`.",
-     "`nums[ansStart..ansEnd]` return."
+     "`sum = 0`, `maxi = LONG_MIN`, `start = 0`, `ansStart = −1`, `ansEnd = −1` banao.",
+     "Loop `i` 0 se n−1:",
+     "    `sum == 0` ho to `start = i`.",
+     "    `sum += nums[i]`.",
+     "    `sum > maxi` ho to `maxi = sum`, `ansStart = start`, `ansEnd = i`.",
+     "    `sum < 0` ho to `sum = 0`.",
+     "`nums[ansStart .. ansEnd]` ko list me return."
     ]
    },
    "oneLiner": {

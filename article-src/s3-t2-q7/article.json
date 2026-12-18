@@ -42,12 +42,18 @@
    },
    "algo": {
     "en": [
-     "Collect positives and negatives separately (in order).",
-     "For `i` < n/2: `nums[2i] = pos[i]`, `nums[2i+1] = neg[i]`."
+     "Make two lists `pos` and `neg`.",
+     "Loop over nums: `x > 0` → add to `pos`, else add to `neg`.",
+     "Loop `i` from 0 to n/2 − 1:",
+     "    `nums[2i] = pos[i]`, `nums[2i + 1] = neg[i]`.",
+     "Return `nums`."
     ],
     "hi": [
-     "Positives aur negatives alag collect (order me).",
-     "`i` < n/2: `nums[2i] = pos[i]`, `nums[2i+1] = neg[i]`."
+     "Do lists `pos` aur `neg` banao.",
+     "nums pe loop: `x > 0` → `pos` me, warna `neg` me add.",
+     "Loop `i` 0 se n/2 − 1:",
+     "    `nums[2i] = pos[i]`, `nums[2i + 1] = neg[i]`.",
+     "`nums` return."
     ]
    },
    "oneLiner": {
@@ -87,12 +93,18 @@
    },
    "algo": {
     "en": [
-     "`ans` of size n, `posIndex = 0`, `negIndex = 1`.",
-     "For each `x`: positive → `ans[posIndex] = x`, `posIndex += 2`; negative → `ans[negIndex] = x`, `negIndex += 2`."
+     "Make an array `ans` of size n, `posIndex = 0`, `negIndex = 1`.",
+     "Loop over each `x` in nums:",
+     "    If `x > 0` → `ans[posIndex] = x`, `posIndex += 2`.",
+     "    Else → `ans[negIndex] = x`, `negIndex += 2`.",
+     "Return `ans`."
     ],
     "hi": [
-     "Size n ka `ans`, `posIndex = 0`, `negIndex = 1`.",
-     "Har `x`: positive → `ans[posIndex] = x`, `posIndex += 2`; negative → `ans[negIndex] = x`, `negIndex += 2`."
+     "Size n ka array `ans`, `posIndex = 0`, `negIndex = 1` banao.",
+     "nums ke har `x` pe loop:",
+     "    `x > 0` → `ans[posIndex] = x`, `posIndex += 2`.",
+     "    Warna → `ans[negIndex] = x`, `negIndex += 2`.",
+     "`ans` return."
     ]
    },
    "oneLiner": {

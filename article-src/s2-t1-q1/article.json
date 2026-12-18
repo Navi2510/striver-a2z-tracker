@@ -42,14 +42,16 @@
    },
    "algo": {
     "en": [
-     "For `i` from 0 to n−2:",
-     "Find `mini` = index of the smallest element in `arr[i..n−1]`.",
-     "Swap `arr[i]` and `arr[mini]`."
+     "Loop `i` from 0 to n−2 (position to fill):",
+     "    Make `mini = i` (index of the smallest so far).",
+     "    Loop `j` from i+1 to n−1: if `arr[j] < arr[mini]` → `mini = j`.",
+     "    Swap `arr[i]` and `arr[mini]` (via a temp variable)."
     ],
     "hi": [
-     "`i` 0 se n−2 tak:",
-     "`mini` = `arr[i..n−1]` ke sabse chhote element ka index.",
-     "`arr[i]` aur `arr[mini]` swap."
+     "Loop `i` 0 se n−2 (bharne wali position):",
+     "    `mini = i` banao (ab tak ke sabse chhote ka index).",
+     "    Loop `j` i+1 se n−1: `arr[j] < arr[mini]` ho to `mini = j`.",
+     "    `arr[i]` aur `arr[mini]` swap (temp variable se)."
     ]
    },
    "oneLiner": {

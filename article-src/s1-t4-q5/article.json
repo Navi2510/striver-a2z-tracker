@@ -58,16 +58,22 @@
    },
    "algo": {
     "en": [
-     "`k` = number of digits of n.",
-     "`sum = 0`, `dup = n`.",
-     "While `dup > 0`: `d = dup % 10`, `sum += d^k`, `dup /= 10`.",
+     "Find `k` = number of digits of n (e.g. `String.valueOf(n).length()`).",
+     "Make `sum = 0` and `dup = n`.",
+     "Loop while `dup > 0`:",
+     "    `d = dup % 10` (last digit).",
+     "    `sum += d^k` (power loop or Math.pow).",
+     "    `dup = dup / 10`.",
      "Return `sum == n`."
     ],
     "hi": [
-     "`k` = n ke digits.",
-     "`sum = 0`, `dup = n`.",
-     "Jab tak `dup > 0`: `d = dup % 10`, `sum += d^k`, `dup /= 10`.",
-     "`sum == n` return karo."
+     "`k` = n ke digits nikalo (jaise `String.valueOf(n).length()`).",
+     "`sum = 0` aur `dup = n` banao.",
+     "Loop jab tak `dup > 0`:",
+     "    `d = dup % 10` (last digit).",
+     "    `sum += d^k` (power loop ya Math.pow).",
+     "    `dup = dup / 10`.",
+     "`sum == n` return."
     ]
    },
    "oneLiner": {

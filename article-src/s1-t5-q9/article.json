@@ -46,12 +46,14 @@
    },
    "algo": {
     "en": [
-     "If `n <= 1` return n.",
-     "Return `f(n − 1) + f(n − 2)`."
+     "Write `fib(n)`:",
+     "    If `n <= 1` → return n.",
+     "    Return `fib(n - 1) + fib(n - 2)`."
     ],
     "hi": [
-     "`n <= 1` ho to n return.",
-     "`f(n − 1) + f(n − 2)` return."
+     "`fib(n)` likho:",
+     "    `n <= 1` ho to n return.",
+     "    `fib(n - 1) + fib(n - 2)` return."
     ]
    },
    "oneLiner": {
@@ -92,14 +94,18 @@
    "algo": {
     "en": [
      "If `n <= 1` return n.",
-     "`prev2 = 0`, `prev = 1`.",
-     "For `i` from 2 to n: `cur = prev + prev2`, `prev2 = prev`, `prev = cur`.",
+     "Make `prev2 = 0` (F(0)) and `prev = 1` (F(1)).",
+     "Loop `i` from 2 to n:",
+     "    `cur = prev + prev2`.",
+     "    `prev2 = prev`, `prev = cur`.",
      "Return `prev`."
     ],
     "hi": [
-     "`n <= 1` ho to n.",
-     "`prev2 = 0`, `prev = 1`.",
-     "`i` 2 se n: `cur = prev + prev2`, `prev2 = prev`, `prev = cur`.",
+     "`n <= 1` ho to n return.",
+     "`prev2 = 0` (F(0)) aur `prev = 1` (F(1)) banao.",
+     "Loop `i` 2 se n tak:",
+     "    `cur = prev + prev2`.",
+     "    `prev2 = prev`, `prev = cur`.",
      "`prev` return."
     ]
    },

@@ -54,16 +54,20 @@
    },
    "algo": {
     "en": [
-     "Remember if `x` is negative.",
-     "Convert `|x|` to a string and reverse it.",
-     "Parse it as `long`, apply the sign.",
-     "If it's outside the int range return 0, else return it."
+     "Make `neg = (x < 0)` to remember the sign.",
+     "Convert `|x|` (as long) into a string `s`.",
+     "Reverse `s` using a StringBuilder / reverse().",
+     "Parse it into a long `val`; if `neg`, make `val = -val`.",
+     "If `val` is outside [INT_MIN, INT_MAX] return 0.",
+     "Else return `(int) val`."
     ],
     "hi": [
-     "Yaad rakho `x` negative hai ya nahi.",
-     "`|x|` ko string banake ulta karo.",
-     "`long` me parse karo, sign lagao.",
-     "Int range se bahar ho to 0, warna wahi return."
+     "Sign yaad rakhne ke liye `neg = (x < 0)` banao.",
+     "`|x|` (long me) ko string `s` banao.",
+     "StringBuilder / reverse() se `s` ulta karo.",
+     "Usko long `val` me parse karo; `neg` ho to `val = -val`.",
+     "Agar `val` [INT_MIN, INT_MAX] se bahar ho to 0 return.",
+     "Warna `(int) val` return karo."
     ]
    },
    "oneLiner": {
@@ -103,19 +107,21 @@
    },
    "algo": {
     "en": [
-     "`rev = 0`.",
-     "While `x != 0`: `digit = x % 10`, `x = x / 10`.",
-     "If `rev > MAX/10` or (`rev == MAX/10` and `digit > 7`) → return 0.",
-     "If `rev < MIN/10` or (`rev == MIN/10` and `digit < −8`) → return 0.",
-     "`rev = rev × 10 + digit`.",
+     "Make `rev = 0`.",
+     "Loop while `x != 0`:",
+     "    Take the last digit: `digit = x % 10`, then `x = x / 10`.",
+     "    If `rev > INT_MAX/10` or (`rev == INT_MAX/10` and `digit > 7`) → return 0.",
+     "    If `rev < INT_MIN/10` or (`rev == INT_MIN/10` and `digit < -8`) → return 0.",
+     "    Append the digit: `rev = rev * 10 + digit`.",
      "Return `rev`."
     ],
     "hi": [
-     "`rev = 0`.",
-     "Jab tak `x != 0`: `digit = x % 10`, `x = x / 10`.",
-     "Agar `rev > MAX/10` ya (`rev == MAX/10` aur `digit > 7`) → 0 return.",
-     "Agar `rev < MIN/10` ya (`rev == MIN/10` aur `digit < −8`) → 0 return.",
-     "`rev = rev × 10 + digit`.",
+     "`rev = 0` banao.",
+     "Loop chalao jab tak `x != 0`:",
+     "    Last digit lo: `digit = x % 10`, phir `x = x / 10`.",
+     "    Agar `rev > INT_MAX/10` ya (`rev == INT_MAX/10` aur `digit > 7`) → 0 return.",
+     "    Agar `rev < INT_MIN/10` ya (`rev == INT_MIN/10` aur `digit < -8`) → 0 return.",
+     "    Digit jodo: `rev = rev * 10 + digit`.",
      "`rev` return karo."
     ]
    },

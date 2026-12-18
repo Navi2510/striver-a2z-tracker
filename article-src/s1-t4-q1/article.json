@@ -46,13 +46,17 @@
    },
    "algo": {
     "en": [
-     "`cnt = 0`.",
-     "While `n > 0`: `cnt++`, `n = n / 10`.",
+     "Make a counter `cnt = 0`.",
+     "Loop while `n > 0`:",
+     "    Increase `cnt` by 1 (one digit found).",
+     "    Remove the last digit: `n = n / 10`.",
      "Return `cnt`."
     ],
     "hi": [
-     "`cnt = 0`.",
-     "Jab tak `n > 0`: `cnt++`, `n = n / 10`.",
+     "Ek counter `cnt = 0` banao.",
+     "Loop chalao jab tak `n > 0`:",
+     "    `cnt` ko 1 badhao (ek digit mila).",
+     "    Last digit hatao: `n = n / 10`.",
      "`cnt` return karo."
     ]
    },
@@ -93,10 +97,14 @@
    },
    "algo": {
     "en": [
-     "Return `floor(log10(n)) + 1`."
+     "Compute `log10(n)` (a decimal like 3.89 for 7789).",
+     "Take its floor (3) and add 1.",
+     "Cast to int and return it (handle n = 0 separately: answer 1)."
     ],
     "hi": [
-     "`floor(log10(n)) + 1` return karo."
+     "`log10(n)` nikalo (7789 ke liye 3.89 jaisa decimal).",
+     "Uska floor lo (3) aur 1 jodo.",
+     "Int me cast karke return karo (n = 0 alag se: answer 1)."
     ]
    },
    "oneLiner": {

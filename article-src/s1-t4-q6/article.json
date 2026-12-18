@@ -46,10 +46,16 @@
    },
    "algo": {
     "en": [
-     "For `i` from 1 to n: if `n % i == 0`, add `i`."
+     "Make an empty list `res`.",
+     "Loop `i` from 1 to n:",
+     "    If `n % i == 0` → add `i` to `res`.",
+     "Return `res` (already sorted)."
     ],
     "hi": [
-     "`i` 1 se n tak: `n % i == 0` ho to `i` add."
+     "Khali list `res` banao.",
+     "Loop `i` 1 se n tak:",
+     "    Agar `n % i == 0` → `i` ko `res` me add.",
+     "`res` return (pehle se sorted)."
     ]
    },
    "oneLiner": {
@@ -89,14 +95,20 @@
    },
    "algo": {
     "en": [
-     "For `i = 1` while `i × i ≤ n`:",
-     "If `n % i == 0`: add `i`; if `n / i != i`, add `n / i`.",
-     "Sort the list and return it."
+     "Make an empty list `res`.",
+     "Loop `i = 1` while `i * i <= n` (use long for i*i):",
+     "    If `n % i == 0`:",
+     "        Add `i` to `res`.",
+     "        If `n / i != i` → also add `n / i` (its partner).",
+     "Sort `res` and return it."
     ],
     "hi": [
-     "`i = 1` se, jab tak `i × i ≤ n`:",
-     "`n % i == 0` ho to `i` add; agar `n / i != i` to `n / i` bhi add.",
-     "List sort karke return karo."
+     "Khali list `res` banao.",
+     "Loop `i = 1` se jab tak `i * i <= n` (i*i long me):",
+     "    Agar `n % i == 0`:",
+     "        `i` ko `res` me add.",
+     "        Agar `n / i != i` → `n / i` bhi add (partner).",
+     "`res` sort karke return."
     ]
    },
    "oneLiner": {

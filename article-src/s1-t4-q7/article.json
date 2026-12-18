@@ -54,14 +54,16 @@
    },
    "algo": {
     "en": [
-     "`cnt = 0`.",
-     "For `i` from 1 to n: if `n % i == 0`, `cnt++`.",
+     "Make `cnt = 0`.",
+     "Loop `i` from 1 to n:",
+     "    If `n % i == 0` → `cnt++`.",
      "Return `cnt == 2`."
     ],
     "hi": [
-     "`cnt = 0`.",
-     "`i` 1 se n tak: `n % i == 0` ho to `cnt++`.",
-     "`cnt == 2` return karo."
+     "`cnt = 0` banao.",
+     "Loop `i` 1 se n tak:",
+     "    Agar `n % i == 0` → `cnt++`.",
+     "`cnt == 2` return."
     ]
    },
    "oneLiner": {
@@ -102,13 +104,15 @@
    "algo": {
     "en": [
      "If `n < 2` return false.",
-     "For `i = 2` while `i × i ≤ n`: if `n % i == 0` return false.",
+     "Loop `i = 2` while `i * i <= n`:",
+     "    If `n % i == 0` → return false (found a divisor).",
      "Return true."
     ],
     "hi": [
-     "`n < 2` ho to false.",
-     "`i = 2` se jab tak `i × i ≤ n`: `n % i == 0` ho to false.",
-     "true return karo."
+     "`n < 2` ho to false return.",
+     "Loop `i = 2` se jab tak `i * i <= n`:",
+     "    Agar `n % i == 0` → false return (divisor mil gaya).",
+     "true return."
     ]
    },
    "oneLiner": {
