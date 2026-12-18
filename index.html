@@ -55,7 +55,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 .body{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
 .sub{background:var(--surface2);color:var(--accentInk);font-weight:600;padding:8px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
 .sub span:last-child{font-family:var(--mono);font-weight:500;font-size:12px;white-space:nowrap}
-.q{display:grid;grid-template-columns:28px 1fr 74px 48px 44px 44px;align-items:center;gap:8px;padding:7px 14px;border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:28px 1fr 60px 74px 48px 44px 44px;align-items:center;gap:8px;padding:7px 14px;border-top:1px solid var(--line)}
 .q .n{color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
 .q .nm{line-height:1.35}
 .q a{font-weight:600;text-decoration:none;text-align:center;font-size:13px}
@@ -66,7 +66,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 .q label{display:flex;justify-content:center;cursor:pointer;padding:4px}
 .q input{width:18px;height:18px;accent-color:var(--done);cursor:pointer}
 .q input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.colhd{display:grid;grid-template-columns:28px 1fr 74px 48px 44px 44px;gap:8px;padding:6px 14px;background:var(--head);color:var(--headInk);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.colhd{display:grid;grid-template-columns:28px 1fr 60px 74px 48px 44px 44px;gap:8px;padding:6px 14px;background:var(--head);color:var(--headInk);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .colhd span{text-align:center}.colhd span:nth-child(2){text-align:left}
 .star{background:none;border:0;cursor:pointer;font-size:20px;line-height:1;color:var(--muted);opacity:.55;padding:4px;justify-self:center}
 .star[aria-pressed=true]{color:#f5b301;opacity:1}
@@ -81,9 +81,10 @@ header p{margin:4px 0 0;color:var(--muted)}
 .auth button.gh{background:#24292f;border-color:#24292f;display:inline-flex;align-items:center;gap:6px}
 .auth .or{font-size:12px}
 .empty{padding:24px;text-align:center;color:var(--muted)}
-@media (max-width:480px){.colhd{grid-template-columns:22px 1fr 54px 34px 32px 32px;padding:6px 10px;font-size:10px}.q{grid-template-columns:22px 1fr 54px 34px 32px 32px;padding:7px 10px}.minibar{display:none}}
+@media (max-width:480px){.colhd{grid-template-columns:22px 1fr 40px 54px 34px 32px 32px;padding:6px 10px;font-size:10px}.q{grid-template-columns:22px 1fr 40px 54px 34px 32px 32px;padding:7px 10px}.minibar{display:none}}
 
 /* ===== Article viewer ===== */
+.q a.art-ic{display:flex;justify-content:center;padding:4px;color:var(--accent)}.q a.art-ic:hover{opacity:.75}
 .artpill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accentInk)!important;font-size:11px!important;font-weight:600;text-decoration:none!important;white-space:nowrap;vertical-align:1px}
 .artpill:hover{background:var(--accent);color:#fff!important}
 .art{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;overscroll-behavior:contain}
@@ -198,14 +199,14 @@ function render(){
       const td=t.qs.filter(q=>done.has(q[3])).length;
       inner+=`<div class="sub"><span>${esc(t.title.replace(/\s*\(\d+\)$/,''))}</span><span>${td}/${t.qs.length}</span></div>`;
       rows.forEach(([q,qi])=>{const d=done.has(q[3]);
-        inner+=`<div class="q${d?' done':''}"><span class="n">${qi+1}</span><span class="nm">${esc(q[0])}${ARTS.has(q[3])?`<a class="artpill" href="#a/${q[3]}" title="Read the full article">📖 Article</a>`:''}</span>`+
+        inner+=`<div class="q${d?' done':''}"><span class="n">${qi+1}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
         (q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Striver ka video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
         `<label><input type="checkbox" data-id="${q[3]}" ${d?'checked':''} ${readOnly?'disabled':''} aria-label="${esc(q[0])} done"></label><button class="star" data-rev="${q[3]}" aria-pressed="${rev.has(q[3])}" ${readOnly?'disabled':''} aria-label="${esc(q[0])} revision">${rev.has(q[3])?'★':'☆'}</button></div>`});
     });
     if(!inner&&(ql||onlyPending||onlyRev))return;
     const rc=all.filter(q=>rev.has(q[3])).length;
     const open=ql||openSteps.has(si);
-    html+=`<section class="step${open?'':' closed'}"><button class="stephd" data-step="${si}" aria-expanded="${!!open}"><span class="chev">▾</span><span class="t">${esc(s.title)}</span><span class="minibar"><i style="width:${all.length?dn/all.length*100:0}%"></i></span><span class="c">${rc?'★'+rc+' · ':''}${dn}/${all.length}</span></button><div class="body"><div class="colhd"><span>#</span><span>Problem</span><span>Link</span><span>Video</span><span>Done</span><span>Rev</span></div>${inner||'<div class="empty">All done 🔥</div>'}</div></section>`;
+    html+=`<section class="step${open?'':' closed'}"><button class="stephd" data-step="${si}" aria-expanded="${!!open}"><span class="chev">▾</span><span class="t">${esc(s.title)}</span><span class="minibar"><i style="width:${all.length?dn/all.length*100:0}%"></i></span><span class="c">${rc?'★'+rc+' · ':''}${dn}/${all.length}</span></button><div class="body"><div class="colhd"><span>#</span><span>Problem</span><span>Article</span><span>Link</span><span>Video</span><span>Done</span><span>Rev</span></div>${inner||'<div class="empty">All done 🔥</div>'}</div></section>`;
   });
   $('list').innerHTML=html||'<div class="empty">Nothing found.</div>';
   const n=done.size;$('doneN').textContent=n;$('pct').textContent=Math.round(n/453*100)+'%';$('barI').style.width=(n/453*100)+'%';$('revN').textContent='★ '+rev.size+(rev.size===1?' question':' questions')+' to revise';
