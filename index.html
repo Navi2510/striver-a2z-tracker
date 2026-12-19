@@ -337,7 +337,7 @@ function svgArrays(arrs){
     y+=12;
     if(a.name)body+=`<text class="an" x="${LW-8}" y="${y+H/2}">${esc(a.name)}</text>`;
     v.forEach((x,i)=>{const cx=LW+i*(C+G);
-      body+=`<text class="ix" x="${cx+C/2}" y="${y-3}">${i}</text><rect class="cell${hlS.has(i)?' hl':ok.has(i)?' ok':''}${dim.has(i)?' dim':''}" x="${cx}" y="${y}" width="${C}" height="${H}" rx="6"/><text class="cv" x="${cx+C/2}" y="${y+H/2}">${esc(String(x))}</text>`});
+      body+=`${a.noix?'':`<text class="ix" x="${cx+C/2}" y="${y-3}">${i}</text>`}<rect class="cell${hlS.has(i)?' hl':ok.has(i)?' ok':''}${dim.has(i)?' dim':''}" x="${cx}" y="${y}" width="${C}" height="${H}" rx="6"/><text class="cv" x="${cx+C/2}" y="${y+H/2}">${esc(String(x))}</text>`});
     y+=H;
     const ps={};Object.entries(ptr).forEach(([k,i])=>{(ps[i]=ps[i]||[]).push(k)});
     const ks=Object.keys(ps);
@@ -365,7 +365,7 @@ function dryTable(d){
   const hasC=st.some(x=>x.check),hasV=st.some(x=>x.vars);
   let h=`<div style="overflow-x:auto"><table class="tbl dryt"><tr><th>#</th>`+(hasP?`<th>${L('Pointers','Pointers')}</th>`:'')+(arrCh?`<th>${L('Array','Array')}</th>`:'')+(hasC?`<th>${L('Check','Check')}</th>`:'')+(hasV?`<th>${L('State','State')}</th>`:'')+`<th>${L('What happens','Kya hua')}</th></tr>`;
   st.forEach((x,k)=>{const ar=x.arrays||[];
-    const ps=ar.flatMap(a=>Object.entries(a.ptr||{}).map(([n,i])=>`${n}=${i}`)).join(', ');
+    const ps=ar.flatMap(a=>Object.entries(a.ptr||{}).map(([n,i])=>`${n}=${a.noix?a.vals[i]:i}`)).join(', ');
     h+=`<tr${x.final?' class="fin"':''}><td>${x.final?'✅':k+1}</td>`+(hasP?`<td><code>${esc(ps||'—')}</code></td>`:'')+(arrCh?`<td><code>${esc(ar.map(a=>(ar.length>1&&a.name?a.name+'=':'')+'['+a.vals.join(', ')+']').join(' '))}</code></td>`:'')+(hasC?`<td><code>${esc(x.check||'—')}</code></td>`:'')+(hasV?`<td><code>${esc(Object.entries(x.vars||{}).map(([a,b])=>a+'='+b).join(', ')||'—')}</code></td>`:'')+`<td>${md(x.note||'')}</td></tr>`});
   return h+'</table></div>';
 }

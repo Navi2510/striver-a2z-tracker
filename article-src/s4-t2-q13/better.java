@@ -1,0 +1,18 @@
+class Solution {
+    public double findMedianSortedArrays(int[] a, int[] b) {
+        int n1 = a.length, n2 = b.length, n = n1 + n2;
+        int ind2 = n / 2, ind1 = ind2 - 1;            // the two middle positions
+        int cnt = 0, el1 = -1, el2 = -1;
+        int i = 0, j = 0;
+        while (i < n1 || j < n2) {
+            int v;
+            if (j == n2 || (i < n1 && a[i] <= b[j])) v = a[i++];
+            else v = b[j++];
+            if (cnt == ind1) el1 = v;
+            if (cnt == ind2) { el2 = v; break; }
+            cnt++;
+        }
+        if (n % 2 == 1) return el2;
+        return (el1 + (double) el2) / 2.0;
+    }
+}

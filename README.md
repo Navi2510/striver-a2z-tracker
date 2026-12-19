@@ -32,4 +32,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 - Step 1 → Learn the Basics (31/31)
 - Step 2 → Sorting (7/7)
 - Step 3 → Arrays → Easy (14/14), Medium (14/14), Hard (12/12)
-- Step 4 → Binary Search → BS on 1D Arrays (13/13) — every question also has a "First Principles" section
+- Step 4 → Binary Search → BS on 1D Arrays (13/13), BS on Answers (14/14) — every question also has a "First Principles" section

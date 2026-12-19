@@ -1,0 +1,204 @@
+{
+ "title": "Book Allocation Problem",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1"
+  }
+ ],
+ "problem": {
+  "en": "`arr[i]` = pages in book i. Allocate all books to k students so that each student gets **at least one** book, books given to a student are **contiguous**, and the **maximum** pages assigned to a student is **minimised**. Return that value, or −1 if allocation is impossible.",
+  "hi": "`arr[i]` = book i ke pages. Saari books k students ko do: har student ko **kam se kam ek** book, ek student ki books **contiguous**, aur kisi student ke **maximum** pages **minimise** ho. Wo value return karo, impossible ho to −1."
+ },
+ "examples": [
+  {
+   "input": "arr = [25, 46, 28, 49, 24], k = 4",
+   "output": "71",
+   "explain": {
+    "en": "[25, 46] [28] [49] [24] → max 71.",
+    "hi": "[25, 46] [28] [49] [24] → max 71."
+   }
+  },
+  {
+   "input": "arr = [12, 34, 67, 90], k = 5",
+   "output": "-1",
+   "explain": {
+    "en": "More students than books.",
+    "hi": "Books se zyada students."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n L            : 49 … 70  71  72 …\n parts(L) ≤ 4 : F  …  F   T   T …\n                          ^ first T = 71\n```\n\nIntuition example: `arr = [25, 46, 28, 49, 24]`, `k = 4`.",
+  "hi": "```\n L            : 49 … 70  71  72 …\n parts(L) ≤ 4 : F  …  F   T   T …\n                          ^ pehla T = 71\n```\n\nIntuition example: `arr = [25, 46, 28, 49, 24]`, `k = 4`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Try every limit from max",
+    "hi": "Brute Force — max se har limit try"
+   },
+   "short": {
+    "en": "O((sum − max) · N)",
+    "hi": "O((sum − max) · N)"
+   },
+   "intuition": {
+    "en": "For L = max, max+1, …, sum: the first L whose greedy part count ≤ k is the answer.",
+    "hi": "L = max, max+1, …, sum: pehla L jiska greedy part count ≤ k wahi answer."
+   },
+   "algo": {
+    "en": [
+     "If `k > n` → return −1 (someone would get no book).",
+     "Find `maxi = max`, `sum = sum`.",
+     "Write `parts(L)`: `cnt = 1`, `cur = 0`; for each v: if `cur + v <= L` → `cur += v`, else → `cnt++`, `cur = v`; return `cnt`.",
+     "Loop `L` from maxi to sum: if `parts(L) <= k` → return `L`."
+    ],
+    "hi": [
+     "`k > n` → −1 return (kisi ko book nahi milegi).",
+     "`maxi = max`, `sum = sum` nikaalo.",
+     "`parts(L)` likho: `cnt = 1`, `cur = 0`; har v: `cur + v <= L` → `cur += v`, warna → `cnt++`, `cur = v`; `cnt` return.",
+     "Loop `L` maxi se sum: `parts(L) <= k` → `L` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "First limit that needs at most k parts.",
+    "hi": "Pehli limit jise zyada se zyada k parts chahiye."
+   },
+   "pseudo": "function findPages(arr, k):\n    if k > n: return -1\n    for L = max(arr) to sum(arr):\n        if parts(arr, L) <= k: return L",
+   "tc": {
+    "v": "O((sum − max + 1) · N)",
+    "why": {
+     "en": "Every limit × one pass.",
+     "hi": "Har limit × ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Few variables.",
+     "hi": "Kuch variables."
+    }
+   },
+   "formula": {
+    "en": "**Range `[max..sum]`, derived:** a book cannot be split, so the student holding the thickest book has at least `max(arr)` pages → answer ≥ max. If one student took everything, the load is `sum(arr)` → answer ≤ sum.\n\n**Greedy count for a limit L:** `parts = 1`, `cur = 0`; for each value v: if `cur + v <= L` → `cur += v`; else → `parts++`, `cur = v`. (L ≥ max, so v alone always fits a new part.)\n\n**Why returning `low` is right:** the row \"parts(L) ≤ k?\" is `F F … F T T …` over L. We move `low` right on F and `high` left on T. At the end `low` stands on the **first T** — the smallest feasible limit.\n\n**Why \"≤ k\" and not \"== k\":** if a limit works with fewer than k parts, we can break any part into smaller ones (sums only drop) until there are exactly k parts — possible whenever k ≤ n. So \"≤ k\" is exactly feasibility.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71.",
+    "hi": "**Range `[max..sum]`, derive karke:** book toot nahi sakti, to sabse moti book wale ke paas kam se kam `max(arr)` pages → answer ≥ max. Ek hi student sab le to load `sum(arr)` → answer ≤ sum.\n\n**Limit L ke liye greedy count:** `parts = 1`, `cur = 0`; har value v: `cur + v <= L` → `cur += v`; warna → `parts++`, `cur = v`. (L ≥ max, to v akela naye part me hamesha fit.)\n\n**`low` return karna sahi kyun:** \"parts(L) ≤ k?\" row L pe `F F … F T T …`. F pe `low` right, T pe `high` left. End me `low` **pehle T** pe — sabse chhoti feasible limit.\n\n**\"== k\" nahi \"≤ k\" kyun:** koi limit k se kam parts me chal gayi to kisi part ko aur tod sakte (sum sirf kam) jab tak exactly k na ho — jab tak k ≤ n. To \"≤ k\" hi feasibility hai.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71."
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Binary search on the limit",
+    "hi": "Optimal — Limit pe binary search"
+   },
+   "short": {
+    "en": "O(N log(sum))",
+    "hi": "O(N log(sum))"
+   },
+   "intuition": {
+    "en": "Search `[max..sum]`: if `parts(mid) > k` the limit is too small → `low = mid + 1`; else → `high = mid − 1`. Return `low`.",
+    "hi": "`[max..sum]` search: `parts(mid) > k` → limit chhoti → `low = mid + 1`; warna → `high = mid − 1`. `low` return."
+   },
+   "algo": {
+    "en": [
+     "If `k > n` → return −1 (someone would get no book).",
+     "Find `maxi = max`, `sum = sum`.",
+     "Write `parts(L)`: `cnt = 1`, `cur = 0`; for each v: if `cur + v <= L` → `cur += v`, else → `cnt++`, `cur = v`; return `cnt`.",
+     "Make `low = maxi`, `high = sum`.",
+     "While `low <= high`:",
+     "    `mid = low + (high − low) / 2`.",
+     "    If `parts(mid) > k` → `low = mid + 1` (too many parts: allow more per part).",
+     "    Else → `high = mid − 1` (fits: try a smaller limit).",
+     "Return `low` (first limit that fits)."
+    ],
+    "hi": [
+     "`k > n` → −1 return (kisi ko book nahi milegi).",
+     "`maxi = max`, `sum = sum` nikaalo.",
+     "`parts(L)` likho: `cnt = 1`, `cur = 0`; har v: `cur + v <= L` → `cur += v`, warna → `cnt++`, `cur = v`; `cnt` return.",
+     "`low = maxi`, `high = sum` banao.",
+     "Jab tak `low <= high`:",
+     "    `mid = low + (high − low) / 2`.",
+     "    `parts(mid) > k` → `low = mid + 1` (bahut parts: har part me zyada allow).",
+     "    Warna → `high = mid − 1` (fit: chhoti limit try).",
+     "`low` return (pehli fit limit)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Smallest limit whose greedy split uses ≤ k parts.",
+    "hi": "Sabse chhoti limit jiska greedy split ≤ k parts."
+   },
+   "pseudo": "function findPages(arr, k):\n    if k > n: return -1\n    low = max(arr), high = sum(arr)\n    while low <= high:\n        mid = low + (high - low) / 2\n        if parts(arr, mid) > k: low = mid + 1\n        else: high = mid - 1\n    return low",
+   "tc": {
+    "v": "O(N · log(sum − max))",
+    "why": {
+     "en": "log steps × one pass.",
+     "hi": "log steps × ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Few variables.",
+     "hi": "Kuch variables."
+    }
+   },
+   "formula": {
+    "en": "**Range `[max..sum]`, derived:** a book cannot be split, so the student holding the thickest book has at least `max(arr)` pages → answer ≥ max. If one student took everything, the load is `sum(arr)` → answer ≤ sum.\n\n**Greedy count for a limit L:** `parts = 1`, `cur = 0`; for each value v: if `cur + v <= L` → `cur += v`; else → `parts++`, `cur = v`. (L ≥ max, so v alone always fits a new part.)\n\n**Why returning `low` is right:** the row \"parts(L) ≤ k?\" is `F F … F T T …` over L. We move `low` right on F and `high` left on T. At the end `low` stands on the **first T** — the smallest feasible limit.\n\n**Why \"≤ k\" and not \"== k\":** if a limit works with fewer than k parts, we can break any part into smaller ones (sums only drop) until there are exactly k parts — possible whenever k ≤ n. So \"≤ k\" is exactly feasibility.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71.",
+    "hi": "**Range `[max..sum]`, derive karke:** book toot nahi sakti, to sabse moti book wale ke paas kam se kam `max(arr)` pages → answer ≥ max. Ek hi student sab le to load `sum(arr)` → answer ≤ sum.\n\n**Limit L ke liye greedy count:** `parts = 1`, `cur = 0`; har value v: `cur + v <= L` → `cur += v`; warna → `parts++`, `cur = v`. (L ≥ max, to v akela naye part me hamesha fit.)\n\n**`low` return karna sahi kyun:** \"parts(L) ≤ k?\" row L pe `F F … F T T …`. F pe `low` right, T pe `high` left. End me `low` **pehle T** pe — sabse chhoti feasible limit.\n\n**\"== k\" nahi \"≤ k\" kyun:** koi limit k se kam parts me chal gayi to kisi part ko aur tod sakte (sum sirf kam) jab tak exactly k na ho — jab tak k ≤ n. To \"≤ k\" hi feasibility hai.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "low = 0 or 1",
+    "hi": "low = 0 ya 1"
+   },
+   "f": {
+    "en": "Limits below max(arr) can't hold the biggest element; the greedy breaks.",
+    "hi": "max(arr) se chhoti limit sabse bada element nahi rakh sakti; greedy toot jaata."
+   }
+  },
+  {
+   "m": {
+    "en": "Checking `parts == k`",
+    "hi": "`parts == k` check"
+   },
+   "f": {
+    "en": "Feasibility is `parts <= k` (see derivation).",
+    "hi": "Feasibility `parts <= k` hai (derivation dekho)."
+   }
+  },
+  {
+   "m": {
+    "en": "Missing the k > n check",
+    "hi": "k > n check bhoolna"
+   },
+   "f": {
+    "en": "Each student needs a book → −1.",
+    "hi": "Har student ko book chahiye → −1."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "\"Min of max\" over contiguous splits → binary search on the limit.",
+   "Range [max..sum]; F…F T…T → answer = low.",
+   "Book Allocation = Split Array Largest Sum = Painter's Partition.",
+   "O(N log sum)."
+  ],
+  "hi": [
+   "Contiguous splits me \"min of max\" → limit pe binary search.",
+   "Range [max..sum]; F…F T…T → answer = low.",
+   "Book Allocation = Split Array Largest Sum = Painter's Partition.",
+   "O(N log sum)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** split the array into k **contiguous** groups (every element used, order kept); minimise the **largest group sum**. Here: books with pages, k students, each student gets a contiguous run of books and at least one book (so if k > n → −1).\n2. **\"Minimise the maximum\"** → guess a limit L and ask \"can we split so that no group exceeds L, using at most k groups?\"\n3. **Check for L:** walk left to right, keep adding to the current group while the sum stays ≤ L; otherwise start a new group. Count groups; ≤ k?\n4. **Why \"at most k\" is enough:** if we can do it with fewer groups, we can split a group further (it only lowers sums) until there are exactly k — as long as k ≤ n.\n5. **Range of L:** at least `max(arr)` (the biggest element sits in some group); at most `sum(arr)` (one group).\n6. **Monotonic?** A bigger L needs the same or fewer groups → \"groups ≤ k?\" is `F…F T…T`. Want the **first T** → answer ends up in `low`.\n7. **The BS-on-answers recipe (used in this whole section):** (1) find the range in which the answer must lie, (2) write a `check(x)` that says whether value x works, (3) see that `check` is monotonic (F…F T…T or T…T F…F), (4) binary search for the boundary.\n8. **Plan:** brute L = max, max+1, … → binary search on `[max..sum]`.",
+  "hi": "1. **Diya / maanga:** array ko k **contiguous** groups me baanto (har element use, order same); **sabse bade group ka sum** minimise karo. Yahan: pages wali books, k students, har student ko contiguous books aur kam se kam ek book (to k > n → −1).\n2. **\"Maximum ko minimise karo\"** → limit L guess karo aur poochho \"kya aise baant sakte ki koi group L se zyada na ho, aur zyada se zyada k groups lagein?\"\n3. **L ka check:** left se right chalo, current group me jodte raho jab tak sum ≤ L; warna naya group. Groups gino; ≤ k?\n4. **\"Zyada se zyada k\" kaafi kyun:** kam groups me ho gaya to kisi group ko aur tod sakte hain (sum sirf kam hoga) jab tak exactly k na ho jayein — jab tak k ≤ n.\n5. **L ki range:** kam se kam `max(arr)` (sabse bada element kisi group me hai); zyada se zyada `sum(arr)` (ek group).\n6. **Monotonic?** Bada L → utne ya kam groups → \"groups ≤ k?\" = `F…F T…T`. **Pehla T** → answer `low` me.\n7. **BS-on-answers recipe (poore section me yahi):** (1) answer kis range me hoga wo nikaalo, (2) `check(x)` likho jo bataye value x chalegi ya nahi, (3) dekho `check` monotonic hai (F…F T…T ya T…T F…F), (4) boundary ke liye binary search.\n8. **Plan:** brute L = max, max+1, … → `[max..sum]` pe binary search."
+ }
+}

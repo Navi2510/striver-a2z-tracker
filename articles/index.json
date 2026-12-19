@@ -90,7 +90,21 @@
   "s4-t1-q10",
   "s4-t1-q11",
   "s4-t1-q12",
-  "s4-t1-q13"
+  "s4-t1-q13",
+  "s4-t2-q1",
+  "s4-t2-q2",
+  "s4-t2-q3",
+  "s4-t2-q4",
+  "s4-t2-q5",
+  "s4-t2-q6",
+  "s4-t2-q7",
+  "s4-t2-q8",
+  "s4-t2-q9",
+  "s4-t2-q10",
+  "s4-t2-q11",
+  "s4-t2-q12",
+  "s4-t2-q13",
+  "s4-t2-q14"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -183,6 +197,20 @@
   "s4-t1-q10": "Find minimum in Rotated Sorted Array",
   "s4-t1-q11": "Find out how many times the array has been rotated",
   "s4-t1-q12": "Single element in a Sorted Array",
-  "s4-t1-q13": "Find Peak Element"
+  "s4-t1-q13": "Find Peak Element",
+  "s4-t2-q1": "Find square root of a number in log n",
+  "s4-t2-q2": "Find the Nth root of a number using binary search",
+  "s4-t2-q3": "Koko Eating Bananas",
+  "s4-t2-q4": "Minimum days to make M bouquets",
+  "s4-t2-q5": "Find the smallest Divisor",
+  "s4-t2-q6": "Capacity to Ship Packages within D Days",
+  "s4-t2-q7": "Kth Missing Positive Number",
+  "s4-t2-q8": "Aggressive Cows",
+  "s4-t2-q9": "Book Allocation Problem",
+  "s4-t2-q10": "Split Array - Largest Sum",
+  "s4-t2-q11": "Painter's Partition",
+  "s4-t2-q12": "Minimize Max Distance to Gas Station",
+  "s4-t2-q13": "Median of 2 sorted arrays",
+  "s4-t2-q14": "Kth element of 2 sorted arrays"
  }
 }
