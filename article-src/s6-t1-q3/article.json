@@ -1,0 +1,341 @@
+{
+ "title": "Deleting a node in LinkedList",
+ "links": [
+  {
+   "name": "LeetCode 237",
+   "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/delete-last-node-of-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Delete one node from a singly linked list and return the (possibly new) head. Five variations:\n1. **delete the head**,\n2. **delete the tail** (last node),\n3. **delete the k-th node** (1-based; if k > length, nothing changes),\n4. **delete the first node with value x**,\n5. **LeetCode 237 — only the node itself is given**, not the head (and it is guaranteed not to be the tail).\n\n**The core idea:** a node is deleted when the node before it skips over it: `prev.next = prev.next.next`. In C++ we also `delete` the removed node to free memory; Java's garbage collector does that automatically.\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Singly linked list se ek node delete karo aur (shayad naya) head return karo. Paanch variations:\n1. **head delete**,\n2. **tail delete** (last node),\n3. **k-th node delete** (1-based; k > length ho to kuch nahi badalta),\n4. **value x wala pehla node delete**,\n5. **LeetCode 237 — sirf wo node diya hai**, head nahi (aur guarantee hai ki wo tail nahi).\n\n**Core idea:** node tab delete hota hai jab usse pehle wala node uske upar se skip kare: `prev.next = prev.next.next`. C++ me hata hua node `delete` bhi karte hain taaki memory free ho; Java ka garbage collector ye khud karta hai.\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "head = 1 → 2 → 3 → 4, delete k = 3",
+   "output": "1 → 2 → 4",
+   "explain": {
+    "en": "Node 2 now points to node 4.",
+    "hi": "Node 2 ab node 4 ko point karta."
+   }
+  },
+  {
+   "input": "head = 1 → 2 → 3 → 4, delete tail",
+   "output": "1 → 2 → 3",
+   "explain": {
+    "en": "The second-last node's next becomes null.",
+    "hi": "Second-last node ka next null ho jaata."
+   }
+  },
+  {
+   "input": "list = 4 → 5 → 1 → 9, node = 5 (LeetCode 237)",
+   "output": "4 → 1 → 9",
+   "explain": {
+    "en": "Copy 1 into node 5's place, then remove the old 1 node.",
+    "hi": "Node 5 ki jagah 1 copy karo, phir purana 1 wala node hatao."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n before:  prev → target → next\n after :  prev ─────────→ next     (prev.next = target.next)\n```\nThe only hard part is **reaching `prev`**: for the head there is no prev (the head just moves), and in LeetCode 237 we are not given access to prev at all.\n\nIntuition example: `1 → 2 → 3 → 4`.",
+  "hi": "```\n before:  prev → target → next\n after :  prev ─────────→ next     (prev.next = target.next)\n```\nMushkil bas **`prev` tak pahunchna** hai: head ka koi prev nahi (head bas aage khisakta), aur LeetCode 237 me prev ka access hi nahi milta.\n\nIntuition example: `1 → 2 → 3 → 4`."
+ },
+ "approaches": [
+  {
+   "key": "head",
+   "level": "optimal",
+   "name": {
+    "en": "Delete the head",
+    "hi": "Head delete"
+   },
+   "short": {
+    "en": "Head",
+    "hi": "Head"
+   },
+   "intuition": {
+    "en": "Return `head.next` as the new head (free the old head in C++).",
+    "hi": "`head.next` ko naya head bana ke return karo (C++ me purana head free karo)."
+   },
+   "algo": {
+    "en": [
+     "If head is null → return null.",
+     "`newHead = head.next`.",
+     "(C++) `delete head`.",
+     "Return `newHead`."
+    ],
+    "hi": [
+     "Head null → null return.",
+     "`newHead = head.next`.",
+     "(C++) `delete head`.",
+     "`newHead` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Head moves one step.",
+    "hi": "Head ek step aage."
+   },
+   "pseudo": "function deleteHead(head):\n    if head == null: return null\n    return head.next",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No traversal.",
+     "hi": "Traversal nahi."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Nothing extra.",
+     "hi": "Kuch extra nahi."
+    }
+   }
+  },
+  {
+   "key": "tail",
+   "level": "optimal",
+   "name": {
+    "en": "Delete the tail",
+    "hi": "Tail delete"
+   },
+   "short": {
+    "en": "Tail",
+    "hi": "Tail"
+   },
+   "intuition": {
+    "en": "Walk to the **second-last** node (`temp.next.next == null`) and set its `next` to null. Lists with 0 or 1 node become empty.",
+    "hi": "**Second-last** node tak chalo (`temp.next.next == null`) aur uska `next` null karo. 0 ya 1 node wali list empty ho jaati."
+   },
+   "algo": {
+    "en": [
+     "If head is null or `head.next` is null → return null.",
+     "`temp = head`; while `temp.next.next != null` → `temp = temp.next`.",
+     "`temp.next = null` (free the last node in C++); return head."
+    ],
+    "hi": [
+     "Head null ya `head.next` null → null return.",
+     "`temp = head`; jab tak `temp.next.next != null` → `temp = temp.next`.",
+     "`temp.next = null` (C++ me last node free); head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Stop at the second-last node and cut.",
+    "hi": "Second-last pe ruk ke kaat do."
+   },
+   "pseudo": "function deleteTail(head):\n    if head == null or head.next == null: return null\n    temp = head\n    while temp.next.next != null: temp = temp.next\n    temp.next = null\n    return head",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Walk to the end.",
+     "hi": "End tak chalna."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Nothing extra.",
+     "hi": "Kuch extra nahi."
+    }
+   }
+  },
+  {
+   "key": "position",
+   "level": "optimal",
+   "name": {
+    "en": "Delete the k-th node",
+    "hi": "k-th node delete"
+   },
+   "short": {
+    "en": "k-th node",
+    "hi": "k-th node"
+   },
+   "intuition": {
+    "en": "k = 1 is delete-head. Otherwise walk with `prev` one step behind `temp`, counting; when the count reaches k, do `prev.next = temp.next`.",
+    "hi": "k = 1 matlab delete-head. Warna `prev` ko `temp` se ek step peeche rakh ke count karte hue chalo; count k ho jaaye to `prev.next = temp.next`."
+   },
+   "algo": {
+    "en": [
+     "If head is null → null. If `k == 1` → return `head.next`.",
+     "`cnt = 0`, `prev = null`, `temp = head`; while `temp != null`:",
+     "    `cnt++`; if `cnt == k` → `prev.next = temp.next`, break.",
+     "    `prev = temp`, `temp = temp.next`.",
+     "Return head."
+    ],
+    "hi": [
+     "Head null → null. `k == 1` → `head.next` return.",
+     "`cnt = 0`, `prev = null`, `temp = head`; jab tak `temp != null`:",
+     "    `cnt++`; `cnt == k` → `prev.next = temp.next`, break.",
+     "    `prev = temp`, `temp = temp.next`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "prev skips over the k-th node.",
+    "hi": "prev k-th node ke upar se skip karta."
+   },
+   "pseudo": "function deleteK(head, k):\n    if head == null: return null\n    if k == 1: return head.next\n    cnt = 0, prev = null, temp = head\n    while temp != null:\n        cnt++\n        if cnt == k: prev.next = temp.next; break\n        prev = temp; temp = temp.next\n    return head",
+   "tc": {
+    "v": "O(k)",
+    "why": {
+     "en": "Walk k nodes.",
+     "hi": "k nodes chalna."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Nothing extra.",
+     "hi": "Kuch extra nahi."
+    }
+   }
+  },
+  {
+   "key": "value",
+   "level": "optimal",
+   "name": {
+    "en": "Delete the first node with value x",
+    "hi": "Value x wala pehla node delete"
+   },
+   "short": {
+    "en": "Value x",
+    "hi": "Value x"
+   },
+   "intuition": {
+    "en": "Same walk as deleteK, but the stop condition is `temp.val == x` instead of a count.",
+    "hi": "deleteK jaisa hi walk, bas stop condition count ki jagah `temp.val == x`."
+   },
+   "algo": {
+    "en": [
+     "If head is null → null. If `head.val == x` → return `head.next`.",
+     "`prev = null`, `temp = head`; while `temp != null`:",
+     "    If `temp.val == x` → `prev.next = temp.next`, break.",
+     "    `prev = temp`, `temp = temp.next`.",
+     "Return head."
+    ],
+    "hi": [
+     "Head null → null. `head.val == x` → `head.next` return.",
+     "`prev = null`, `temp = head`; jab tak `temp != null`:",
+     "    `temp.val == x` → `prev.next = temp.next`, break.",
+     "    `prev = temp`, `temp = temp.next`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Find x with prev behind it; skip it.",
+    "hi": "prev ko peeche rakh ke x dhoondo; skip karo."
+   },
+   "pseudo": "function deleteValue(head, x):\n    if head == null: return null\n    if head.val == x: return head.next\n    prev = null, temp = head\n    while temp != null:\n        if temp.val == x: prev.next = temp.next; break\n        prev = temp; temp = temp.next\n    return head",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "x may be at the end.",
+     "hi": "x end me ho sakta."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Nothing extra.",
+     "hi": "Kuch extra nahi."
+    }
+   }
+  },
+  {
+   "key": "givenNode",
+   "level": "optimal",
+   "name": {
+    "en": "LeetCode 237 — only the node is given",
+    "hi": "LeetCode 237 — sirf node diya hai"
+   },
+   "short": {
+    "en": "Given node",
+    "hi": "Given node"
+   },
+   "intuition": {
+    "en": "We cannot reach the previous node, so we cannot unlink this node. Trick: **become the next node** — copy `node.next.val` into `node`, then delete `node.next` (whose previous node is `node`, which we do have). Works because the node is never the tail.",
+    "hi": "Pichle node tak nahi pahunch sakte, to is node ko unlink nahi kar sakte. Trick: **next node ban jao** — `node.next.val` ko `node` me copy karo, phir `node.next` delete karo (jiska previous node `node` hi hai, jo hamare paas hai). Chalta hai kyunki node kabhi tail nahi hota."
+   },
+   "algo": {
+    "en": [
+     "`node.val = node.next.val` (copy the next value here).",
+     "`node.next = node.next.next` (remove the next node; free it in C++)."
+    ],
+    "hi": [
+     "`node.val = node.next.val` (next value yahan copy).",
+     "`node.next = node.next.next` (next node hatao; C++ me free)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Copy the next node, delete the next node.",
+    "hi": "Next node copy, next node delete."
+   },
+   "pseudo": "function deleteNode(node):\n    node.val = node.next.val\n    node.next = node.next.next",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two assignments.",
+     "hi": "Do assignments."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Nothing extra.",
+     "hi": "Kuch extra nahi."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Deleting the tail with `temp.next != null`",
+    "hi": "`temp.next != null` se tail delete"
+   },
+   "f": {
+    "en": "That stops at the tail itself — you need the second-last node: `temp.next.next != null`.",
+    "hi": "Wo tail pe hi rukta — second-last chahiye: `temp.next.next != null`."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting the head case",
+    "hi": "Head case bhoolna"
+   },
+   "f": {
+    "en": "When the head is deleted there is no `prev`; return `head.next`.",
+    "hi": "Head delete ho to `prev` nahi; `head.next` return karo."
+   }
+  },
+  {
+   "m": {
+    "en": "LeetCode 237 on the tail",
+    "hi": "Tail pe LeetCode 237"
+   },
+   "f": {
+    "en": "The copy trick needs a next node — that is why the problem guarantees the node is not the tail.",
+    "hi": "Copy trick ko next node chahiye — isliye problem guarantee deta ki node tail nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Delete = `prev.next = prev.next.next`.",
+   "Head: return head.next. Tail: stop at the second-last node.",
+   "Only the node given → copy next and delete next."
+  ],
+  "hi": [
+   "Delete = `prev.next = prev.next.next`.",
+   "Head: head.next return. Tail: second-last pe ruko.",
+   "Sirf node diya → next copy karke next delete."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** remove one node; return the head.\n2. **What does \"remove\" mean in a linked list?** Nobody points to that node any more: its predecessor must point to its successor.\n3. **So we need the predecessor.** Walk with two pointers (`prev`, `temp`) so that when `temp` is the target, `prev` is right behind it.\n4. **Special cases:** the head has no predecessor → the head simply moves (`head.next`). The tail's predecessor must get `next = null`.\n5. **No access to the predecessor at all (LeetCode 237)?** We can't change who points to this node — but we can change what this node **contains**: copy the next node into it and delete the next node instead.\n6. **Plan:** one approach per variation.",
+  "hi": "1. **Given kya hai, kya chahiye:** ek node hatao; head return karo.\n2. **Linked list me \"hatana\" kya hai?** Ab koi us node ko point na kare: uska predecessor uske successor ko point kare.\n3. **To predecessor chahiye.** Do pointers (`prev`, `temp`) ke saath chalo taaki jab `temp` target ho, `prev` theek uske peeche ho.\n4. **Special cases:** head ka predecessor nahi → head bas aage khisakta (`head.next`). Tail ke predecessor ka `next = null` hona chahiye.\n5. **Predecessor ka access hi nahi (LeetCode 237)?** Kaun is node ko point karta ye nahi badal sakte — par ye node kya **rakhta** hai wo badal sakte: next node ko isme copy karo aur uski jagah next node delete karo.\n6. **Plan:** har variation ka ek approach."
+ }
+}

@@ -43,3 +43,13 @@ def mstep(grid, name=None, hl=None, ok=None, dim=None, **kw):
     if dim: m["dim"] = [list(x) for x in dim]
     s["mat"] = m
     return s
+
+
+def ll(vals, name="list", ptr=None, hl=None, ok=None, dim=None, link="s", cycle=None, end=None):
+    """Linked list drawn as boxes with arrows. link='s' (singly, →) or 'd' (doubly, ⇄).
+    cycle = index the tail points back to; end = text after the tail (default 'null')."""
+    a = arr(vals, name, ptr, hl, ok, dim)
+    a["link"] = link
+    if cycle is not None and cycle >= 0: a["cycle"] = cycle
+    if end: a["end"] = end
+    return a

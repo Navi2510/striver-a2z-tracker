@@ -155,6 +155,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 .tag.brute{background:#c2410c}.tag.better{background:#2563eb}.tag.optimal{background:#15803d}
 .drylbl{font-weight:700;margin:14px 0 4px;font-size:14px}.dryt td,.dryt th{font-size:13.5px;padding:6px 8px}.dryt tr.fin td{background:var(--doneBg)}
 .ascii{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;line-height:1.4}
+.lk{stroke:#64748b;stroke-width:1.6;fill:none}.lk.cy{stroke:#dc2626;stroke-dasharray:4 3}.nl{font:12px ui-monospace,monospace;fill:#94a3b8;dominant-baseline:middle}
 .fp li .ascii{margin:6px 0}
 .fp{border-left:4px solid #7c3aed;background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px;border-radius:10px;margin:10px 0}
 .formula{border-left:4px solid #2563eb}
@@ -335,20 +336,27 @@ const pre=(code,lang)=>`<div class="pre"><button class="cp" type="button">Copy</
 function svgArrays(arrs){
   const H=34,G=4,LW=arrs.some(a=>a.name)?Math.max(46,8+7*Math.max(...arrs.map(a=>(a.name||'').length))):6;let y=0,body='',w=0;
   arrs.forEach(a=>{
-    const C=Math.max(H,12+9*Math.max(...a.vals.map(x=>String(x).length)));
+    const C=Math.max(H,12+9*Math.max(1,...a.vals.map(x=>String(x).length)));
     const v=a.vals,ptr=a.ptr||{},hlS=new Set(a.hl||[]),ok=new Set(a.ok||[]),dim=new Set(a.dim||[]);
-    w=Math.max(w,LW+v.length*(C+G));
+    const lk=a.link,G2=lk?30:G,cyc=(a.cycle!=null&&a.cycle>=0)?a.cycle:-1,endTxt=lk?(cyc>=0?'':(a.end||'null')):'';
+    w=Math.max(w,LW+v.length*(C+G2)+(endTxt?40:0));
     y+=12;
     if(a.name)body+=`<text class="an" x="${LW-8}" y="${y+H/2}">${esc(a.name)}</text>`;
-    v.forEach((x,i)=>{const cx=LW+i*(C+G);
+    if(lk){v.forEach((x,i)=>{const x1=LW+i*(C+G2)+C,x2=x1+G2;
+        if(i<v.length-1){ if(lk==='d'){body+=`<line class="lk" x1="${x1+2}" y1="${y+H/2-5}" x2="${x2-3}" y2="${y+H/2-5}" marker-end="url(#ah)"/><line class="lk" x1="${x2-2}" y1="${y+H/2+5}" x2="${x1+3}" y2="${y+H/2+5}" marker-end="url(#ah)"/>`}
+          else body+=`<line class="lk" x1="${x1+2}" y1="${y+H/2}" x2="${x2-3}" y2="${y+H/2}" marker-end="url(#ah)"/>`}});
+      if(v.length&&endTxt){const x1=LW+(v.length-1)*(C+G2)+C;body+=`<line class="lk" x1="${x1+2}" y1="${y+H/2}" x2="${x1+12}" y2="${y+H/2}" marker-end="url(#ah)"/><text class="nl" x="${x1+16}" y="${y+H/2}">${esc(endTxt)}</text>`}
+      if(!v.length)body+=`<text class="nl" x="${LW}" y="${y+H/2}">${esc(a.end||'null')}</text>`;
+      if(cyc>=0&&v.length){const xa=LW+(v.length-1)*(C+G2)+C/2,xb=LW+cyc*(C+G2)+C/2,yb=y+H;body+=`<path class="lk cy" d="M${xa} ${yb} L${xa} ${yb+12} L${xb} ${yb+12} L${xb} ${yb+3}" marker-end="url(#ah)"/>`}}
+    v.forEach((x,i)=>{const cx=LW+i*(C+G2);
       body+=`${a.noix?'':`<text class="ix" x="${cx+C/2}" y="${y-3}">${i}</text>`}<rect class="cell${hlS.has(i)?' hl':ok.has(i)?' ok':''}${dim.has(i)?' dim':''}" x="${cx}" y="${y}" width="${C}" height="${H}" rx="6"/><text class="cv" x="${cx+C/2}" y="${y+H/2}">${esc(String(x))}</text>`});
-    y+=H;
+    y+=H+(cyc>=0?14:0);
     const ps={};Object.entries(ptr).forEach(([k,i])=>{(ps[i]=ps[i]||[]).push(k)});
     const ks=Object.keys(ps);
-    ks.forEach(i=>{const cx=LW+(+i)*(C+G)+C/2;body+=`<text class="pt" x="${cx}" y="${y+12}">▲</text><text class="pt" x="${cx}" y="${y+25}">${esc(ps[i].join(','))}</text>`});
+    ks.forEach(i=>{const cx=LW+(+i)*(C+G2)+C/2;body+=`<text class="pt" x="${cx}" y="${y+12}">▲</text><text class="pt" x="${cx}" y="${y+25}">${esc(ps[i].join(','))}</text>`});
     y+=ks.length?30:6;
   });
-  const W=Math.max(w,120);return `<svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" role="img" aria-label="array state">${body}</svg>`;
+  const W=Math.max(w,120),defs=arrs.some(a=>a.link)?'<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>':'';return `<svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" role="img" aria-label="array state">${defs}${body}</svg>`;
 }
 // matrix drawn as a square grid with row/column numbers
 function svgMatrix(m){
@@ -370,7 +378,7 @@ function dryTable(d){
   let h=`<div style="overflow-x:auto"><table class="tbl dryt"><tr><th>#</th>`+(hasP?`<th>${L('Pointers','Pointers')}</th>`:'')+(arrCh?`<th>${L('Array','Array')}</th>`:'')+(hasC?`<th>${L('Check','Check')}</th>`:'')+(hasV?`<th>${L('State','State')}</th>`:'')+`<th>${L('What happens','Kya hua')}</th></tr>`;
   st.forEach((x,k)=>{const ar=x.arrays||[];
     const ps=ar.flatMap(a=>Object.entries(a.ptr||{}).map(([n,i])=>`${n}=${a.noix?a.vals[i]:i}`)).join(', ');
-    h+=`<tr${x.final?' class="fin"':''}><td>${x.final?'✅':k+1}</td>`+(hasP?`<td><code>${esc(ps||'—')}</code></td>`:'')+(arrCh?`<td><code>${esc(ar.map(a=>(ar.length>1&&a.name?a.name+'=':'')+'['+a.vals.join(', ')+']').join(' '))}</code></td>`:'')+(hasC?`<td><code>${esc(x.check||'—')}</code></td>`:'')+(hasV?`<td><code>${esc(Object.entries(x.vars||{}).map(([a,b])=>a+'='+b).join(', ')||'—')}</code></td>`:'')+`<td>${md(x.note||'')}</td></tr>`});
+    h+=`<tr${x.final?' class="fin"':''}><td>${x.final?'✅':k+1}</td>`+(hasP?`<td><code>${esc(ps||'—')}</code></td>`:'')+(arrCh?`<td><code>${esc(ar.map(a=>(ar.length>1&&a.name?a.name+'=':'')+(a.link?(a.vals.length?a.vals.join(a.link==='d'?' ⇄ ':' → ')+(a.cycle!=null?' ↺(back to index '+a.cycle+')':' → '+(a.end||'null')):(a.end||'null')):'['+a.vals.join(', ')+']')).join(' '))}</code></td>`:'')+(hasC?`<td><code>${esc(x.check||'—')}</code></td>`:'')+(hasV?`<td><code>${esc(Object.entries(x.vars||{}).map(([a,b])=>a+'='+b).join(', ')||'—')}</code></td>`:'')+`<td>${md(x.note||'')}</td></tr>`});
   return h+'</table></div>';
 }
 function dryHtml(d){

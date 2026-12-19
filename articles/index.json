@@ -124,7 +124,12 @@
   "s5-t2-q5",
   "s5-t2-q6",
   "s5-t2-q7",
-  "s5-t2-q8"
+  "s5-t2-q8",
+  "s6-t1-q1",
+  "s6-t1-q2",
+  "s6-t1-q3",
+  "s6-t1-q4",
+  "s6-t1-q5"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -251,6 +256,11 @@
   "s5-t2-q5": "Count Number of Substrings",
   "s5-t2-q6": "Longest Palindromic Substring [without DP]",
   "s5-t2-q7": "Sum of Beauty of all substrings",
-  "s5-t2-q8": "Reverse Every Word in A String"
+  "s5-t2-q8": "Reverse Every Word in A String",
+  "s6-t1-q1": "Introduction to LinkedList (struct, node representation)",
+  "s6-t1-q2": "Inserting a node in LinkedList",
+  "s6-t1-q3": "Deleting a node in LinkedList",
+  "s6-t1-q4": "Find the length of the LinkedList [learn traversal]",
+  "s6-t1-q5": "Search an element in the LL"
  }
 }

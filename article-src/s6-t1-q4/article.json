@@ -1,0 +1,166 @@
+{
+ "title": "Find the length of the LinkedList [learn traversal]",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/linked-list/find-the-length-of-a-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Given the `head` of a linked list, return the **number of nodes** in it. An empty list (head = null) has length 0.\n\n**Why it is a separate problem:** a linked list has no `size` field and no indices — the only way to know its length is to **walk it from head to null**. This walk (traversal) is the pattern behind almost every linked-list problem.\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Linked list ka `head` diya hai; usme **kitne nodes** hain return karo. Empty list (head = null) ki length 0.\n\n**Alag problem kyun:** linked list me koi `size` field aur indices nahi hote — length jaanne ka ek hi tareeka hai **head se null tak chalna**. Yahi walk (traversal) lagbhag har linked-list problem ke peeche ka pattern hai.\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "head = 3 → 7 → 1 → 9",
+   "output": "4",
+   "explain": {
+    "en": "Four nodes before reaching null.",
+    "hi": "null aane se pehle chaar nodes."
+   }
+  },
+  {
+   "input": "head = null",
+   "output": "0",
+   "explain": {
+    "en": "Empty list.",
+    "hi": "Empty list."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n temp: 3 → 7 → 1 → 9 → null\n cnt : 1   2   3   4   (stop at null)\n```\nIntuition example: `3 → 7 → 1 → 9`.",
+  "hi": "```\n temp: 3 → 7 → 1 → 9 → null\n cnt : 1   2   3   4   (null pe stop)\n```\nIntuition example: `3 → 7 → 1 → 9`."
+ },
+ "approaches": [
+  {
+   "key": "iterative",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal 1 — Iterative traversal",
+    "hi": "Optimal 1 — Iterative traversal"
+   },
+   "short": {
+    "en": "O(n), O(1)",
+    "hi": "O(n), O(1)"
+   },
+   "intuition": {
+    "en": "Move a `temp` pointer from head to null, adding 1 for each node.",
+    "hi": "`temp` pointer ko head se null tak le jao, har node pe 1 add karo."
+   },
+   "algo": {
+    "en": [
+     "`cnt = 0`, `temp = head`.",
+     "While `temp != null`: `cnt++`, `temp = temp.next`.",
+     "Return `cnt`."
+    ],
+    "hi": [
+     "`cnt = 0`, `temp = head`.",
+     "Jab tak `temp != null`: `cnt++`, `temp = temp.next`.",
+     "`cnt` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count nodes until null.",
+    "hi": "null tak nodes count karo."
+   },
+   "pseudo": "function getLength(head):\n    cnt = 0, temp = head\n    while temp != null:\n        cnt++\n        temp = temp.next\n    return cnt",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Every node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two variables.",
+     "hi": "Do variables."
+    }
+   }
+  },
+  {
+   "key": "recursive",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal 2 — Recursive",
+    "hi": "Optimal 2 — Recursive"
+   },
+   "short": {
+    "en": "O(n), O(n) stack",
+    "hi": "O(n), O(n) stack"
+   },
+   "intuition": {
+    "en": "Length of a list = 1 (this node) + length of the rest; the empty list has length 0.",
+    "hi": "List ki length = 1 (ye node) + baaki ki length; empty list ki length 0."
+   },
+   "algo": {
+    "en": [
+     "If `head == null` → return 0.",
+     "Return `1 + getLength(head.next)`."
+    ],
+    "hi": [
+     "`head == null` → 0 return.",
+     "`1 + getLength(head.next)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "1 + length of the rest.",
+    "hi": "1 + baaki ki length."
+   },
+   "pseudo": "function getLength(head):\n    if head == null: return 0\n    return 1 + getLength(head.next)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One call per node.",
+     "hi": "Har node ek call."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion stack.",
+     "hi": "Recursion stack."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Moving head",
+    "hi": "Head move karna"
+   },
+   "f": {
+    "en": "Use a separate temp pointer.",
+    "hi": "Alag temp pointer use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Loop on `temp.next != null`",
+    "hi": "`temp.next != null` pe loop"
+   },
+   "f": {
+    "en": "Misses the last node (and crashes on an empty list).",
+    "hi": "Last node chhoot jaata (aur empty list pe crash)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Traverse with temp until null.",
+   "Iterative O(1) space; recursive uses the stack."
+  ],
+  "hi": [
+   "null tak temp se traverse.",
+   "Iterative O(1) space; recursive stack use karta."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** number of nodes.\n2. **What do we have?** Only the head and `next` links — no size, no index.\n3. **So:** follow `next` from the head until null and count. Every node must be visited once → O(n) is optimal.\n4. **Two ways to write the same walk:** a loop (O(1) space) or recursion `1 + len(rest)` (O(n) stack).\n5. **Plan:** iterative → recursive.",
+  "hi": "1. **Given kya hai, kya chahiye:** nodes ki count.\n2. **Hamare paas kya hai?** Sirf head aur `next` links — na size, na index.\n3. **To:** head se null tak `next` follow karo aur count karo. Har node ek baar visit karna hi padega → O(n) optimal.\n4. **Same walk ke do tareeke:** loop (O(1) space) ya recursion `1 + len(rest)` (O(n) stack).\n5. **Plan:** iterative → recursive."
+ }
+}
