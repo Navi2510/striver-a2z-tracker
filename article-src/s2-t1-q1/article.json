@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array of `n` integers, sort it in **ascending** order using **Selection Sort**.",
-  "hi": "`n` integers ka array diya hai; use **Selection Sort** se **ascending** order me sort karo."
+  "en": "Given an array of `n` integers, sort it in **ascending** order (smallest first) using **Selection Sort**.\n\n**The idea in one line:** in each round, **select** the smallest element of the unsorted part and put it at the front of that part.\n\n**Facts to know for interviews:**\n- **In place:** only swaps inside the same array, O(1) extra space.\n- **Not stable:** equal elements can change their relative order (a long-distance swap can jump one over the other).\n- **Always O(n²) comparisons**, even if the array is already sorted — it never stops early.",
+  "hi": "`n` integers ka array diya hai; use **Selection Sort** se **ascending** order (chhota pehle) me sort karo.\n\n**Idea ek line me:** har round me unsorted part ka sabse chhota element **select** karo aur use us part ke front pe rakho.\n\n**Interview ke liye facts:**\n- **In place:** sirf same array ke andar swaps, O(1) extra space.\n- **Stable nahi:** equal elements ka relative order badal sakta hai (door ka swap ek ko doosre ke upar se jump kara deta hai).\n- **Hamesha O(n²) comparisons**, array already sorted ho tab bhi — ye kabhi early stop nahi karta."
  },
  "examples": [
   {
    "input": "arr = [13, 46, 24, 52, 20, 9]",
-   "output": "[9, 13, 20, 24, 46, 52]"
+   "output": "[9, 13, 20, 24, 46, 52]",
+   "explain": {
+    "en": "Round 1 picks 9 and swaps it with 13 → [9, 46, 24, 52, 20, 13]. Round 2 picks 13 (from the rest) → [9, 13, 24, 52, 20, 46]. And so on — after round i, the first i elements are final.",
+    "hi": "Round 1 me 9 select hota, 13 se swap → [9, 46, 24, 52, 20, 13]. Round 2 me baaki me se 13 → [9, 13, 24, 52, 20, 46]. Aise hi — round i ke baad pehle i elements final ho jaate hain."
+   }
   },
   {
    "input": "arr = [5, 4, 3, 2, 1]",
-   "output": "[1, 2, 3, 4, 5]"
+   "output": "[1, 2, 3, 4, 5]",
+   "explain": {
+    "en": "Reverse-sorted input still needs the same number of comparisons as any other input.",
+    "hi": "Reverse-sorted input me bhi utne hi comparisons lagte hain jitne kisi aur input me."
+   }
   }
  ],
  "understand": {
@@ -109,5 +117,9 @@
    "Hamesha O(N²) comparisons, par max N−1 swaps.",
    "Stable nahi (barabar elements ka order badal sakta hai)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** arrange the numbers from smallest to largest.\n2. **How would you do it by hand?** Look through everything, find the smallest, put it first. Then find the smallest of what is left, put it second, and so on.\n3. **Turn that into array steps:** for position i, scan `i … n−1` for the index of the minimum, then swap it into position i. The part before i is always sorted and final.\n4. **Cost:** the scan is n−1, n−2, …, 1 comparisons → n(n−1)/2 = O(n²); at most n−1 swaps (useful when swaps are expensive).\n5. **Plan:** one approach — this is the algorithm itself.",
+  "hi": "1. **Given kya hai, kya chahiye:** numbers ko chhote se bade order me lagana.\n2. **Haath se kaise karoge?** Sab dekho, sabse chhota find karo, pehle rakho. Phir bache hue me sabse chhota, doosre number pe, aise hi.\n3. **Array steps me badlo:** position i ke liye `i … n−1` scan karke minimum ka index nikaalo, phir use position i pe swap karo. i se pehle ka part hamesha sorted aur final hai.\n4. **Cost:** scan n−1, n−2, …, 1 comparisons → n(n−1)/2 = O(n²); zyada se zyada n−1 swaps (kaam aata hai jab swap costly ho).\n5. **Plan:** ek approach — ye khud algorithm hai."
  }
 }

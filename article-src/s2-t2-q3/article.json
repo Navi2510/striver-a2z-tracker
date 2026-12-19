@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array of `n` integers, sort it in **ascending** order using **recursive Insertion Sort**.",
-  "hi": "`n` integers ka array diya hai; use **recursive Insertion Sort** se **ascending** order me sort karo."
+  "en": "Sort the array in ascending order using **Insertion Sort written recursively**.\n\n**What changes:** the outer loop \"for i = 1 … n−1\" becomes a function `sort(i)` that inserts `arr[i]` into the sorted prefix `arr[0 … i−1]` and then calls `sort(i + 1)`.",
+  "hi": "Array ko **recursive Insertion Sort** se ascending order me sort karo.\n\n**Kya badla:** outer loop \"for i = 1 … n−1\" ek function `sort(i)` ban jaata hai jo `arr[i]` ko sorted prefix `arr[0 … i−1]` me insert karta hai aur phir `sort(i + 1)` call karta hai."
  },
  "examples": [
   {
    "input": "arr = [13, 46, 24, 52, 20, 9]",
-   "output": "[9, 13, 20, 24, 46, 52]"
+   "output": "[9, 13, 20, 24, 46, 52]",
+   "explain": {
+    "en": "sort(1) inserts 46, sort(2) inserts 24, … sort(5) inserts 9; sort(6) hits the base case.",
+    "hi": "sort(1) 46 insert karta, sort(2) 24, … sort(5) 9; sort(6) base case."
+   }
   },
   {
    "input": "arr = [5, 4, 3, 2, 1]",
-   "output": "[1, 2, 3, 4, 5]"
+   "output": "[1, 2, 3, 4, 5]",
+   "explain": {
+    "en": "Each call moves its element all the way to the front.",
+    "hi": "Har call apne element ko sabse aage tak le jaati hai."
+   }
   }
  ],
  "understand": {
@@ -99,5 +107,9 @@
    "Outer loop → i + 1 pe recursion.",
    "Iterative jaisa O(N²)/O(N), plus O(N) stack."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** insertion sort via recursion.\n2. **Repeating unit:** \"insert element i into the sorted prefix\" — the same step for i = 1, 2, …, n−1.\n3. **So:** `sort(i)`: if `i == n` return; slide `arr[i]` left into place; call `sort(i + 1)`.\n4. **Same costs as normal insertion sort**, plus O(n) recursion stack.\n5. **Plan:** one approach — insert, then recurse on i + 1.",
+  "hi": "1. **Given kya hai, kya chahiye:** recursion se insertion sort.\n2. **Repeat hone wala unit:** \"element i ko sorted prefix me insert karo\" — i = 1, 2, …, n−1 ke liye same step.\n3. **To:** `sort(i)`: `i == n` ho to return; `arr[i]` ko left slide karke sahi jagah; `sort(i + 1)` call.\n4. **Cost normal insertion sort jaisi**, plus O(n) recursion stack.\n5. **Plan:** ek approach — insert, phir i + 1 pe recurse."
  }
 }

@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array of `n` integers, sort it in **ascending** order using **Merge Sort**.",
-  "hi": "`n` integers ka array diya hai; use **Merge Sort** se **ascending** order me sort karo."
+  "en": "Given an array of `n` integers, sort it in ascending order using **Merge Sort**.\n\n**The idea in one line:** **divide** the array into two halves, sort each half (recursively), then **merge** the two sorted halves into one sorted array.\n\n**Facts to know:**\n- **O(n log n) always** — best, average and worst case.\n- **Stable** (when merging, take from the left half on ties).\n- **Not in place:** merging needs a temporary array → O(n) extra space.",
+  "hi": "`n` integers ka array diya hai; **Merge Sort** se ascending order me sort karo.\n\n**Idea ek line me:** array ko do halves me **divide** karo, har half ko (recursively) sort karo, phir do sorted halves ko **merge** karke ek sorted array banao.\n\n**Facts:**\n- **Hamesha O(n log n)** — best, average aur worst case teeno.\n- **Stable** (merge karte waqt tie pe left half se lo).\n- **In place nahi:** merge ke liye temporary array chahiye → O(n) extra space."
  },
  "examples": [
   {
    "input": "arr = [13, 46, 24, 52, 20, 9]",
-   "output": "[9, 13, 20, 24, 46, 52]"
+   "output": "[9, 13, 20, 24, 46, 52]",
+   "explain": {
+    "en": "Split → [13, 46, 24] and [52, 20, 9]. These become [13, 24, 46] and [9, 20, 52]. Merging compares the fronts: 9, 13, 20, 24, 46, 52.",
+    "hi": "Split → [13, 46, 24] aur [52, 20, 9]. Ye ban jaate hain [13, 24, 46] aur [9, 20, 52]. Merge me fronts compare: 9, 13, 20, 24, 46, 52."
+   }
   },
   {
    "input": "arr = [5, 4, 3, 2, 1]",
-   "output": "[1, 2, 3, 4, 5]"
+   "output": "[1, 2, 3, 4, 5]",
+   "explain": {
+    "en": "Same O(n log n) work whatever the input order.",
+    "hi": "Input kaisa bhi ho, same O(n log n) kaam."
+   }
   }
  ],
  "understand": {
@@ -131,5 +139,9 @@
    "Hamesha O(N log N); O(N) extra space.",
    "Stable. Merge step Count Inversions aur Reverse Pairs me phir aayega."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sort in better than O(n²).\n2. **Key fact:** merging two **already sorted** lists into one sorted list is easy and linear — just keep taking the smaller front element.\n3. **So make sorted lists:** an array of size 1 is already sorted. Split the array in halves again and again until pieces have size 1, then merge pieces back pairwise.\n4. **Cost:** there are log₂ n levels of halving, and each level merges n elements in total → O(n log n). The merge needs a temp array → O(n) space.\n5. **Plan:** one approach — divide, sort halves, merge.",
+  "hi": "1. **Given kya hai, kya chahiye:** O(n²) se better me sort.\n2. **Key fact:** do **already sorted** lists ko ek sorted list me merge karna easy aur linear hai — bas chhota front element lete raho.\n3. **To sorted lists banao:** size 1 ka array already sorted hai. Array ko baar-baar half karo jab tak pieces size 1 ke na ho jaayein, phir pieces ko pair me merge karte hue wapas jodo.\n4. **Cost:** halving ke log₂ n levels hain, aur har level pe total n elements merge hote → O(n log n). Merge ko temp array chahiye → O(n) space.\n5. **Plan:** ek approach — divide, halves sort, merge."
  }
 }

@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array of `n` integers, sort it in **ascending** order using **Bubble Sort**.",
-  "hi": "`n` integers ka array diya hai; use **Bubble Sort** se **ascending** order me sort karo."
+  "en": "Given an array of `n` integers, sort it in ascending order using **Bubble Sort**.\n\n**The idea in one line:** walk through the array comparing **adjacent** pairs and swap them if they are in the wrong order. After one full pass, the **largest** element has \"bubbled up\" to the end.\n\n**Facts to know:**\n- **In place** and **stable** (only adjacent equal elements are never swapped).\n- O(n²) in the worst case; with the \"no swap → stop\" optimisation, an already sorted array takes only **one pass → O(n)**.",
+  "hi": "`n` integers ka array diya hai; **Bubble Sort** se ascending order me sort karo.\n\n**Idea ek line me:** array me chalte hue **adjacent** pairs compare karo aur galat order me hon to swap karo. Ek full pass ke baad **sabse bada** element end tak \"bubble up\" ho jaata hai.\n\n**Facts:**\n- **In place** aur **stable** (adjacent equal elements kabhi swap nahi hote).\n- Worst case O(n²); \"koi swap nahi → stop\" optimisation ke saath already sorted array sirf **ek pass → O(n)** leta hai."
  },
  "examples": [
   {
    "input": "arr = [13, 46, 24, 52, 20, 9]",
-   "output": "[9, 13, 20, 24, 46, 52]"
+   "output": "[9, 13, 20, 24, 46, 52]",
+   "explain": {
+    "en": "Pass 1 carries 52 to the end: [13, 24, 46, 20, 9, 52]. Pass 2 carries 46 next to it, and so on.",
+    "hi": "Pass 1 me 52 end tak pahunchta hai: [13, 24, 46, 20, 9, 52]. Pass 2 me 46 uske pass, aise hi."
+   }
   },
   {
-   "input": "arr = [5, 4, 3, 2, 1]",
-   "output": "[1, 2, 3, 4, 5]"
+   "input": "arr = [1, 2, 3, 4, 5]",
+   "output": "[1, 2, 3, 4, 5]",
+   "explain": {
+    "en": "Already sorted: the first pass makes zero swaps, so the optimised version stops after one pass.",
+    "hi": "Already sorted: pehle pass me zero swaps, to optimised version ek pass ke baad stop."
+   }
   }
  ],
  "understand": {
@@ -156,5 +164,9 @@
    "Early-exit flag se sorted input pe O(N).",
    "Stable."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sort ascending using only neighbour comparisons.\n2. **Smallest possible fix:** if two neighbours are in the wrong order, swap them. Repeat until no wrong pair is left.\n3. **What does one left-to-right pass achieve?** The largest element gets swapped at every step until it reaches the last index — so each pass fixes one more element at the end. After pass k, the last k elements are final, so the next pass can stop k positions earlier.\n4. **Free speed-up:** if a pass makes **no swap**, the array is already sorted → stop.\n5. **Plan:** plain bubble sort → stop early when a pass makes no swap.",
+  "hi": "1. **Given kya hai, kya chahiye:** sirf neighbours compare karke ascending sort.\n2. **Sabse chhota fix:** do neighbours galat order me hon to swap karo. Jab tak koi galat pair na bache, repeat.\n3. **Ek left-to-right pass kya karta hai?** Sabse bada element har step pe swap hote hote last index tak pahunch jaata hai — to har pass end me ek aur element fix karta hai. Pass k ke baad last k elements final, isliye agla pass k positions pehle stop ho sakta hai.\n4. **Free speed-up:** agar kisi pass me **koi swap nahi** hua, array already sorted hai → stop.\n5. **Plan:** plain bubble sort → jab pass me swap na ho to early stop."
  }
 }

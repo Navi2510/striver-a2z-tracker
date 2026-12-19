@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array of `n` integers, sort it in **ascending** order using **Insertion Sort**.",
-  "hi": "`n` integers ka array diya hai; use **Insertion Sort** se **ascending** order me sort karo."
+  "en": "Given an array of `n` integers, sort it in ascending order using **Insertion Sort**.\n\n**The idea in one line:** like sorting playing cards in your hand — take the next card and **insert** it into its correct place among the cards already sorted on the left.\n\n**Facts to know:**\n- **In place** and **stable**.\n- Worst case O(n²) (reverse-sorted input), but **O(n) when the array is already (or almost) sorted** — each element moves only a little. That is why it is used for small or nearly-sorted data.",
+  "hi": "`n` integers ka array diya hai; **Insertion Sort** se ascending order me sort karo.\n\n**Idea ek line me:** jaise haath me taash ke patte sort karte ho — agla patta lo aur left me already sorted patton ke beech uski sahi jagah pe **insert** karo.\n\n**Facts:**\n- **In place** aur **stable**.\n- Worst case O(n²) (reverse-sorted input), par **array already (ya almost) sorted ho to O(n)** — har element thoda hi move karta hai. Isliye chhote ya nearly-sorted data ke liye use hota hai."
  },
  "examples": [
   {
    "input": "arr = [13, 46, 24, 52, 20, 9]",
-   "output": "[9, 13, 20, 24, 46, 52]"
+   "output": "[9, 13, 20, 24, 46, 52]",
+   "explain": {
+    "en": "13 alone is sorted. 46 stays. 24 slides left past 46 → [13, 24, 46, …]. 52 stays. 20 slides past 52, 46, 24 → [13, 20, 24, 46, 52, 9]. 9 slides all the way to the front.",
+    "hi": "13 akela sorted. 46 wahi. 24, 46 ke left jaata → [13, 24, 46, …]. 52 wahi. 20, 52, 46, 24 ke left → [13, 20, 24, 46, 52, 9]. 9 sabse aage tak jaata hai."
+   }
   },
   {
    "input": "arr = [5, 4, 3, 2, 1]",
-   "output": "[1, 2, 3, 4, 5]"
+   "output": "[1, 2, 3, 4, 5]",
+   "explain": {
+    "en": "Worst case: every new element has to move all the way to the front.",
+    "hi": "Worst case: har naya element sabse aage tak move karta hai."
+   }
   }
  ],
  "understand": {
@@ -109,5 +117,9 @@
    "Lagbhag sorted data pe badhiya (O(N) ke kareeb).",
    "Stable, in place."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sort ascending.\n2. **Keep a sorted prefix:** `arr[0 … i−1]` is sorted. Take `arr[i]` and put it where it belongs inside that prefix; now `arr[0 … i]` is sorted.\n3. **How to put it there in place:** compare it with its left neighbour; while the neighbour is bigger, swap (or shift) left. Stop at the first neighbour that is ≤ it — that also keeps equal elements in order (stable).\n4. **Cost:** an element moves left only past bigger elements. Sorted input → zero moves → O(n). Reverse input → i moves for element i → O(n²).\n5. **Plan:** one approach — insert each element into the sorted prefix.",
+  "hi": "1. **Given kya hai, kya chahiye:** ascending sort.\n2. **Sorted prefix rakho:** `arr[0 … i−1]` sorted hai. `arr[i]` lo aur prefix ke andar uski sahi jagah pe rakho; ab `arr[0 … i]` sorted.\n3. **In place kaise rakhein:** left neighbour se compare karo; jab tak neighbour bada hai, left swap (ya shift) karo. Pehle ≤ neighbour pe stop — isse equal elements ka order bhi same rehta hai (stable).\n4. **Cost:** element sirf bade elements ke paar left jaata hai. Sorted input → zero moves → O(n). Reverse input → element i ke liye i moves → O(n²).\n5. **Plan:** ek approach — har element ko sorted prefix me insert."
  }
 }

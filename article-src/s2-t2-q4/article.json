@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array of `n` integers, sort it in **ascending** order using **Quick Sort**.",
-  "hi": "`n` integers ka array diya hai; use **Quick Sort** se **ascending** order me sort karo."
+  "en": "Given an array of `n` integers, sort it in ascending order using **Quick Sort**.\n\n**The idea in one line:** pick a **pivot**, rearrange the array so that everything ≤ pivot is on its left and everything > pivot is on its right (**partition**) — now the pivot is in its final place — then sort the left and right parts recursively.\n\n**Facts to know:**\n- **In place** (only the recursion stack, O(log n) on average).\n- **Average O(n log n)**; **worst case O(n²)** when the pivot is always the smallest/largest (e.g. sorted input with the first element as pivot). A random pivot avoids that in practice.\n- **Not stable.**",
+  "hi": "`n` integers ka array diya hai; **Quick Sort** se ascending order me sort karo.\n\n**Idea ek line me:** ek **pivot** choose karo, array ko aise rearrange karo ki pivot se ≤ sab uske left aur > sab uske right aa jaayein (**partition**) — ab pivot apni final jagah pe hai — phir left aur right parts ko recursively sort karo.\n\n**Facts:**\n- **In place** (sirf recursion stack, average O(log n)).\n- **Average O(n log n)**; **worst case O(n²)** jab pivot hamesha sabse chhota/bada ho (jaise sorted input me first element pivot). Random pivot se practically ye avoid hota hai.\n- **Stable nahi.**"
  },
  "examples": [
   {
    "input": "arr = [13, 46, 24, 52, 20, 9]",
-   "output": "[9, 13, 20, 24, 46, 52]"
+   "output": "[9, 13, 20, 24, 46, 52]",
+   "explain": {
+    "en": "Pivot 13 (first element): elements ≤ 13 go left → [9, 13, 24, 52, 20, 46]; 13 is final at index 1. Then sort [9] and [24, 52, 20, 46] the same way.",
+    "hi": "Pivot 13 (first element): ≤ 13 wale left → [9, 13, 24, 52, 20, 46]; 13 index 1 pe final. Phir [9] aur [24, 52, 20, 46] ko aise hi sort."
+   }
   },
   {
    "input": "arr = [5, 4, 3, 2, 1]",
-   "output": "[1, 2, 3, 4, 5]"
+   "output": "[1, 2, 3, 4, 5]",
+   "explain": {
+    "en": "With the first element as pivot, each partition peels off only one element — this is the O(n²) worst case.",
+    "hi": "First element pivot hone se har partition sirf ek element alag karta — yahi O(n²) worst case hai."
+   }
   }
  ],
  "understand": {
@@ -123,5 +131,9 @@
    "Average O(N log N), in place; worst O(N²).",
    "Stable nahi. Yahi partition Kth largest (quick-select) me kaam aata hai."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sort fast, ideally without extra arrays.\n2. **Merge sort needed a temp array because it combined halves at the end.** What if we make the halves \"already in the right place\" **before** recursing, so no combining is needed?\n3. **Partition:** choose a pivot; move smaller elements left and bigger ones right with two pointers. After that, the pivot sits exactly where it will be in the sorted array.\n4. **Recurse on both sides;** nothing to merge afterwards → in place.\n5. **Cost:** good pivots split roughly in half → log n levels × n work = O(n log n). Bad pivots (always an extreme) → n levels → O(n²).\n6. **Plan:** one approach — pivot, partition, recurse on both sides.",
+  "hi": "1. **Given kya hai, kya chahiye:** fast sort, ho sake to extra array ke bina.\n2. **Merge sort ko temp array isliye chahiye tha kyunki wo end me halves combine karta tha.** Agar recurse karne se **pehle** hi halves ko \"sahi jagah\" pe kar dein, to combine ki zaroorat hi nahi?\n3. **Partition:** pivot choose karo; two pointers se chhote elements left aur bade right le jao. Uske baad pivot exactly wahin hai jahan sorted array me hoga.\n4. **Dono sides pe recurse;** baad me merge kuch nahi → in place.\n5. **Cost:** achhe pivots lagbhag aadha split karte → log n levels × n kaam = O(n log n). Kharab pivots (hamesha extreme) → n levels → O(n²).\n6. **Plan:** ek approach — pivot, partition, dono sides pe recurse."
  }
 }
