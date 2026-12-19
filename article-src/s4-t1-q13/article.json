@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "A peak is an element strictly greater than its neighbours. Given `nums` with `nums[i] != nums[i + 1]`, return the index of **any** peak; imagine `nums[-1] = nums[n] = −∞`. O(log N) required.",
-  "hi": "Peak wo element jo apne padosiyon se strictly bada ho. `nums` (jahan `nums[i] != nums[i + 1]`) me **koi bhi** peak ka index return karo; maano `nums[-1] = nums[n] = −∞`. O(log N) chahiye."
+  "en": "A **peak** is an element that is **strictly greater than its neighbours**. Given `nums` where no two adjacent values are equal, return the index of **any** peak. Imagine `nums[−1] = nums[n] = −∞`, so the first or last element can also be a peak. Required: O(log N).\n\n**Points to notice:**\n- There can be several peaks — returning any one is correct.\n- A peak always exists (with −∞ outside, walking uphill must stop somewhere).\n- The array is **not** sorted, yet binary search still works.",
+  "hi": "**Peak** wo element hai jo **apne neighbours se strictly bada** ho. `nums` diya hai jisme koi do adjacent values equal nahi; **koi bhi** peak ka index return karo. Maano `nums[−1] = nums[n] = −∞`, to pehla ya last element bhi peak ho sakta hai. O(log N) chahiye.\n\n**Dhyan dene wali baatein:**\n- Kayi peaks ho sakte hain — koi bhi ek return karna sahi hai.\n- Peak hamesha exist karta hai (bahar −∞ hai, to uphill chalna kahin to rukega).\n- Array sorted **nahi** hai, phir bhi binary search chalta hai."
  },
  "examples": [
   {
    "input": "nums = [1, 2, 3, 1]",
-   "output": "2"
+   "output": "2",
+   "explain": {
+    "en": "3 is bigger than 2 and 1.",
+    "hi": "3, 2 aur 1 dono se bada."
+   }
   },
   {
    "input": "nums = [1, 2, 1, 3, 5, 6, 4]",
    "output": "1 or 5",
    "explain": {
-    "en": "Both 2 (index 1) and 6 (index 5) are peaks; either is accepted.",
-    "hi": "2 (index 1) aur 6 (index 5) dono peaks; koi bhi chalega."
+    "en": "2 (index 1) and 6 (index 5) are both peaks.",
+    "hi": "2 (index 1) aur 6 (index 5) dono peaks."
+   }
+  },
+  {
+   "input": "nums = [1, 2, 3, 4]",
+   "output": "3",
+   "explain": {
+    "en": "Strictly increasing → the last element is the peak (its right side is −∞).",
+    "hi": "Strictly increasing → last element peak (uske right me −∞)."
    }
   }
  ],

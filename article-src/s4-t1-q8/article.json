@@ -7,17 +7,33 @@
   }
  ],
  "problem": {
-  "en": "An ascending array of **distinct** integers was rotated at an unknown pivot (e.g. `[0, 1, 2, 4, 5, 6, 7]` → `[4, 5, 6, 7, 0, 1, 2]`). Given `target`, return its index or `-1`, in O(log N).",
-  "hi": "**Distinct** integers ka ascending array kisi unknown pivot pe rotate hua (jaise `[0, 1, 2, 4, 5, 6, 7]` → `[4, 5, 6, 7, 0, 1, 2]`). `target` ka index return karo ya `-1`, O(log N) me."
+  "en": "A sorted array of **distinct** values was **rotated** at some unknown index: a prefix was cut off and moved to the end. For example `[0, 1, 2, 4, 5, 6, 7]` rotated at index 4 becomes `[4, 5, 6, 7, 0, 1, 2]`. Given this rotated array and a `target`, return the index of `target`, or `-1`. Required: O(log N).\n\n**What the rotated array looks like:** two sorted pieces glued together, where every value of the second piece is smaller than every value of the first. Plain binary search fails because the whole array is no longer sorted.",
+  "hi": "**Distinct** values ka sorted array kisi unknown index pe **rotate** hua hai: ek prefix kaat ke end me laga diya. Jaise `[0, 1, 2, 4, 5, 6, 7]` index 4 pe rotate → `[4, 5, 6, 7, 0, 1, 2]`. Ye rotated array aur `target` diya hai; `target` ka index return karo, ya `-1`. O(log N) chahiye.\n\n**Rotated array kaisa dikhta hai:** do sorted pieces jude hue, jahan doosre piece ki har value pehle piece ki har value se chhoti hai. Plain binary search fail hota hai kyunki poora array ab sorted nahi."
  },
  "examples": [
   {
    "input": "nums = [4, 5, 6, 7, 0, 1, 2], target = 0",
-   "output": "4"
+   "output": "4",
+   "explain": {
+    "en": "0 is in the second piece, at index 4.",
+    "hi": "0 doosre piece me, index 4 pe."
+   }
   },
   {
    "input": "nums = [4, 5, 6, 7, 0, 1, 2], target = 3",
-   "output": "-1"
+   "output": "-1",
+   "explain": {
+    "en": "3 would be between 2 and 4 — it is not there.",
+    "hi": "3, 2 aur 4 ke beech hota — hai nahi."
+   }
+  },
+  {
+   "input": "nums = [1], target = 1",
+   "output": "0",
+   "explain": {
+    "en": "Rotation of a single element changes nothing.",
+    "hi": "Ek element rotate karne se kuch nahi badalta."
+   }
   }
  ],
  "understand": {

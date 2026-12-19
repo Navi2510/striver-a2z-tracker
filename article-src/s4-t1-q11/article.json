@@ -7,21 +7,33 @@
   }
  ],
  "problem": {
-  "en": "A sorted array of **distinct** integers was rotated to the right `k` times. Find `k`.",
-  "hi": "**Distinct** integers ka sorted array `k` baar right rotate hua. `k` nikaalo."
+  "en": "A sorted array of **distinct** integers was rotated **to the right** `k` times (each right rotation moves the last element to the front). Given the rotated array, find `k`.\n\n**Translation:** after k right rotations, the original first element — the **minimum** — sits at index k. So the answer is simply **the index of the minimum**.",
+  "hi": "**Distinct** integers ka sorted array **right** me `k` baar rotate hua (har right rotation last element ko front pe laata hai). Rotated array diya hai; `k` nikaalo.\n\n**Translation:** k right rotations ke baad original pehla element — **minimum** — index k pe hota hai. To answer bas **minimum ka index** hai."
  },
  "examples": [
   {
    "input": "arr = [4, 5, 6, 7, 0, 1, 2, 3]",
    "output": "4",
    "explain": {
-    "en": "Minimum 0 is at index 4.",
-    "hi": "Minimum 0 index 4 pe."
+    "en": "The minimum 0 is at index 4 → rotated 4 times.",
+    "hi": "Minimum 0 index 4 pe → 4 baar rotate hua."
    }
   },
   {
    "input": "arr = [3, 4, 5, 1, 2]",
-   "output": "3"
+   "output": "3",
+   "explain": {
+    "en": "Minimum 1 at index 3.",
+    "hi": "Minimum 1 index 3 pe."
+   }
+  },
+  {
+   "input": "arr = [1, 2, 3]",
+   "output": "0",
+   "explain": {
+    "en": "Not rotated (or rotated n times).",
+    "hi": "Rotate nahi hua (ya n baar hua)."
+   }
   }
  ],
  "understand": {

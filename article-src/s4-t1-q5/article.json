@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given a sorted array `arr` and `x`, return `[floor, ceil]` where floor = largest element `<= x` and ceil = smallest element `>= x`. Use `-1` when one does not exist.",
-  "hi": "Sorted array `arr` aur `x` diya hai; `[floor, ceil]` return karo jahan floor = sabse bada element `<= x`, ceil = sabse chhota element `>= x`. Na ho to `-1`."
+  "en": "Given a sorted array `arr` and a value `x`, return `[floor, ceil]`:\n- **floor** = the **largest element ≤ x**,\n- **ceil** = the **smallest element ≥ x**.\nIf one of them does not exist, use `-1` for it. If x itself is in the array, floor = ceil = x.\n\n**Note:** these are **values**, not indices.",
+  "hi": "Sorted array `arr` aur value `x` diya hai; `[floor, ceil]` return karo:\n- **floor** = **sabse bada element ≤ x**,\n- **ceil** = **sabse chhota element ≥ x**.\nInme se koi exist na kare to uske liye `-1`. Agar x khud array me hai, to floor = ceil = x.\n\n**Note:** ye **values** hain, indices nahi."
  },
  "examples": [
   {
    "input": "arr = [10, 20, 30, 40, 50], x = 25",
-   "output": "[20, 30]"
+   "output": "[20, 30]",
+   "explain": {
+    "en": "25 is between 20 and 30.",
+    "hi": "25, 20 aur 30 ke beech hai."
+   }
   },
   {
    "input": "arr = [3, 4, 4, 7, 8, 10], x = 2",
    "output": "[-1, 3]",
    "explain": {
-    "en": "Nothing <= 2, so floor = -1.",
-    "hi": "Kuch <= 2 nahi, to floor = -1."
+    "en": "Nothing is ≤ 2 → floor −1; the first value ≥ 2 is 3.",
+    "hi": "Kuch bhi ≤ 2 nahi → floor −1; pehli value ≥ 2 hai 3."
+   }
+  },
+  {
+   "input": "arr = [3, 4, 4, 7, 8, 10], x = 4",
+   "output": "[4, 4]",
+   "explain": {
+    "en": "x is present → both are x.",
+    "hi": "x present hai → dono x."
    }
   }
  ],

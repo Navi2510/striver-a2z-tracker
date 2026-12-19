@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "A sorted array of **distinct** values was rotated between 1 and n times. Return its minimum element in O(log N).",
-  "hi": "**Distinct** values ka sorted array 1 se n baar rotate hua. Uska minimum element O(log N) me return karo."
+  "en": "A sorted array of **distinct** values was rotated between 1 and n times. Return its **minimum** element in O(log N).\n\n**Where is the minimum?** Exactly at the point where the rotation \"broke\" the order — the first element of the second sorted piece. If the array was rotated n times it is fully sorted again and the minimum is the first element.",
+  "hi": "**Distinct** values ka sorted array 1 se n baar rotate hua hai. Uska **minimum** element O(log N) me return karo.\n\n**Minimum kahan hai?** Exactly us point pe jahan rotation ne order \"toda\" — doosre sorted piece ka pehla element. Agar array n baar rotate hua to wo phir se poora sorted hai aur minimum pehla element hai."
  },
  "examples": [
   {
    "input": "nums = [4, 5, 6, 7, 0, 1, 2]",
-   "output": "0"
+   "output": "0",
+   "explain": {
+    "en": "The second piece starts with 0.",
+    "hi": "Doosra piece 0 se start hota hai."
+   }
   },
   {
    "input": "nums = [11, 13, 15, 17]",
    "output": "11",
    "explain": {
-    "en": "Rotated n times = not rotated; already sorted.",
-    "hi": "n baar rotate = rotate hi nahi; pehle se sorted."
+    "en": "Rotated n times → sorted → minimum is the first element.",
+    "hi": "n baar rotate → sorted → minimum pehla element."
+   }
+  },
+  {
+   "input": "nums = [3, 4, 5, 1, 2]",
+   "output": "1",
+   "explain": {
+    "en": "Break between 5 and 1.",
+    "hi": "5 aur 1 ke beech break."
    }
   }
  ],

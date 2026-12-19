@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given a sorted (ascending) array `nums` of **distinct** integers and a `target`, return the index of `target`, or `-1` if it is not present. Must run in O(log N).",
-  "hi": "Sorted (ascending) array `nums` (**distinct** integers) aur `target` diya hai; `target` ka index return karo, na ho to `-1`. O(log N) me chahiye."
+  "en": "Given an array `nums` sorted in **ascending** order with **distinct** values, and a value `target`, return the **index** of `target`, or `-1` if it is not in the array. The solution must run in **O(log N)**.\n\n**What O(log N) forces:** you cannot look at every element (that is O(N)). You must use the sorted order to throw away large parts of the array without looking at them — that is binary search.",
+  "hi": "**Ascending** order me sorted, **distinct** values wala array `nums` aur ek value `target` diya hai; `target` ka **index** return karo, ya `-1` agar array me nahi hai. Solution **O(log N)** me chalna chahiye.\n\n**O(log N) kya force karta hai:** har element dekh nahi sakte (wo O(N) hai). Sorted order ka use karke array ke bade parts bina dekhe hatane padenge — yahi binary search hai."
  },
  "examples": [
   {
    "input": "nums = [-1, 0, 3, 5, 9, 12], target = 9",
    "output": "4",
    "explain": {
-    "en": "nums[4] = 9.",
-    "hi": "nums[4] = 9."
+    "en": "mid = 2 (value 3) < 9 → look right; mid = 4 (value 9) → found at index 4.",
+    "hi": "mid = 2 (value 3) < 9 → right dekho; mid = 4 (value 9) → index 4 pe mila."
    }
   },
   {
    "input": "nums = [-1, 0, 3, 5, 9, 12], target = 2",
    "output": "-1",
    "explain": {
-    "en": "2 is not in the array.",
-    "hi": "2 array me nahi hai."
+    "en": "2 would sit between 0 and 3, but it is not there; the search range becomes empty.",
+    "hi": "2, 0 aur 3 ke beech hota, par hai nahi; search range empty ho jaati hai."
    }
   }
  ],

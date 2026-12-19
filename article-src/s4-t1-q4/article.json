@@ -7,24 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given a sorted array `arr` and a value `x`, return the index where `x` is found, or where it would be inserted to keep the array sorted — which is exactly the **lower bound** of x. If no such index exists, return `n` (the array size).",
-  "hi": "Sorted array `arr` aur value `x` diya hai; return karo wo index jahan `x` mila, ya jahan insert karne pe array sorted rahe — jo exactly x ka **lower bound** hai. Aisa index na ho to `n` (array size) return karo."
+  "en": "Given a sorted array `nums` of **distinct** values and a `target`, return the index of `target` if it is present; otherwise return the index where it **would be inserted** to keep the array sorted. O(log N).\n\n**Key realisation:** both cases have the same answer — the first index whose value is ≥ target, i.e. the **lower bound** of target.",
+  "hi": "**Distinct** values wala sorted array `nums` aur `target` diya hai; agar `target` present hai to uska index return karo; warna wo index jahan use **insert karne** pe array sorted rahe. O(log N).\n\n**Key baat:** dono cases ka answer same hai — pehla index jiska value ≥ target, yaani target ka **lower bound**."
  },
  "examples": [
   {
    "input": "nums = [1, 3, 5, 6], target = 5",
    "output": "2",
    "explain": {
-    "en": "5 is at index 2.",
-    "hi": "5 index 2 pe hai."
+    "en": "5 is present at index 2.",
+    "hi": "5 index 2 pe present."
    }
   },
   {
    "input": "nums = [1, 3, 5, 6], target = 2",
    "output": "1",
    "explain": {
-    "en": "2 goes between 1 and 3.",
-    "hi": "2, 1 aur 3 ke beech jaayega."
+    "en": "2 is missing; it fits between 1 and 3 → index 1.",
+    "hi": "2 nahi hai; 1 aur 3 ke beech aayega → index 1."
+   }
+  },
+  {
+   "input": "nums = [1, 3, 5, 6], target = 7",
+   "output": "4",
+   "explain": {
+    "en": "Bigger than everything → insert at the end, index n = 4.",
+    "hi": "Sabse bada → end me insert, index n = 4."
    }
   }
  ],

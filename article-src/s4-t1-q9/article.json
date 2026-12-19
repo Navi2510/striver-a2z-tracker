@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Same as Rotated Sorted Array I, but `nums` may contain **duplicates**. Return `true` if `target` exists, else `false`.",
-  "hi": "Rotated Sorted Array I jaisa hi, par `nums` me **duplicates** ho sakte hain. `target` ho to `true`, warna `false`."
+  "en": "Same as *Search in Rotated Sorted Array I*, but now the array may contain **duplicates**. Return `true` if `target` is present, otherwise `false`.\n\n**What duplicates break:** in version I we decided which half is sorted by comparing `nums[low]` with `nums[mid]`. With duplicates, `nums[low] == nums[mid] == nums[high]` can happen while one half is **not** sorted — the comparison tells us nothing. That one case needs special handling.",
+  "hi": "*Search in Rotated Sorted Array I* jaisa hi, par ab array me **duplicates** ho sakte hain. `target` present ho to `true`, warna `false` return karo.\n\n**Duplicates kya todte hain:** version I me `nums[low]` ko `nums[mid]` se compare karke decide karte the kaunsa half sorted hai. Duplicates ke saath `nums[low] == nums[mid] == nums[high]` ho sakta hai jab ek half sorted **nahi** hota — comparison kuch nahi batata. Bas us ek case ko alag handle karna hai."
  },
  "examples": [
   {
    "input": "nums = [2, 5, 6, 0, 0, 1, 2], target = 0",
-   "output": "true"
+   "output": "true",
+   "explain": {
+    "en": "0 appears (twice) in the second piece.",
+    "hi": "0 doosre piece me (do baar) hai."
+   }
   },
   {
    "input": "nums = [3, 1, 2, 3, 3, 3, 3], target = 2",
    "output": "true",
    "explain": {
-    "en": "The tricky case: first and last equal mid.",
-    "hi": "Tricky case: pehla aur aakhri mid ke barabar."
+    "en": "Here low, mid and high all hold 3 — the tricky case.",
+    "hi": "Yahan low, mid aur high teeno pe 3 — tricky case."
+   }
+  },
+  {
+   "input": "nums = [2, 5, 6, 0, 0, 1, 2], target = 3",
+   "output": "false",
+   "explain": {
+    "en": "3 is not present.",
+    "hi": "3 present nahi."
    }
   }
  ],

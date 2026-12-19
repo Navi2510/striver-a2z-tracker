@@ -7,17 +7,33 @@
   }
  ],
  "problem": {
-  "en": "Sorted array where every element appears exactly twice except one that appears once. Return that single element in O(log N) time and O(1) space.",
-  "hi": "Sorted array jisme har element exactly do baar hai, ek ko chhod ke jo ek baar hai. Wo single element O(log N) time aur O(1) space me return karo."
+  "en": "In a sorted array, **every value appears exactly twice except one value that appears once**. Return that single value in **O(log N)** time and O(1) space.\n\n**Why sorted helps:** the two copies of each value sit side by side. The single element disturbs the pattern of where pairs start — and binary search can detect on which side the disturbance is.",
+  "hi": "Sorted array me **har value exactly do baar hai, sirf ek value ek baar** aati hai. Wo single value **O(log N)** time aur O(1) space me return karo.\n\n**Sorted hone se fayda:** har value ki do copies saath-saath hoti hain. Single element pairs ke start hone ka pattern bigaad deta hai — aur binary search pata laga sakta hai ki gadbad kis side hai."
  },
  "examples": [
   {
    "input": "nums = [1, 1, 2, 2, 3, 4, 4, 5, 5]",
-   "output": "3"
+   "output": "3",
+   "explain": {
+    "en": "Pairs (1,1), (2,2), then 3 alone, then (4,4), (5,5).",
+    "hi": "Pairs (1,1), (2,2), phir akela 3, phir (4,4), (5,5)."
+   }
   },
   {
    "input": "nums = [3, 3, 7, 7, 10, 11, 11]",
-   "output": "10"
+   "output": "10",
+   "explain": {
+    "en": "10 has no partner.",
+    "hi": "10 ka koi partner nahi."
+   }
+  },
+  {
+   "input": "nums = [1, 2, 2]",
+   "output": "1",
+   "explain": {
+    "en": "The single element can be at an edge.",
+    "hi": "Single element edge pe bhi ho sakta hai."
+   }
   }
  ],
  "understand": {

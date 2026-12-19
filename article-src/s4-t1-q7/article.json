@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given a sorted array `arr` and `x`, return how many times `x` occurs. O(log N) expected.",
-  "hi": "Sorted array `arr` aur `x`; batao `x` kitni baar aata hai. O(log N) chahiye."
+  "en": "Given a sorted array `arr` and a value `x`, return **how many times x occurs**. Expected O(log N) — so you cannot walk through all the copies one by one.\n\n**Idea in short:** in a sorted array all copies of x are next to each other, so the count is just the width of that block: `last − first + 1`.",
+  "hi": "Sorted array `arr` aur value `x` diya hai; **x kitni baar aata hai** wo return karo. O(log N) expected — to saari copies ek-ek karke nahi gin sakte.\n\n**Idea short me:** sorted array me x ki saari copies saath-saath hoti hain, to count bas us block ki width hai: `last − first + 1`."
  },
  "examples": [
   {
    "input": "arr = [2, 2, 3, 3, 3, 3, 4], x = 3",
-   "output": "4"
+   "output": "4",
+   "explain": {
+    "en": "3 occupies indices 2..5 → 5 − 2 + 1 = 4.",
+    "hi": "3 indices 2..5 pe → 5 − 2 + 1 = 4."
+   }
   },
   {
    "input": "arr = [1, 1, 2, 2, 2, 2, 2, 3], x = 4",
-   "output": "0"
+   "output": "0",
+   "explain": {
+    "en": "4 is absent.",
+    "hi": "4 nahi hai."
+   }
   }
  ],
  "understand": {

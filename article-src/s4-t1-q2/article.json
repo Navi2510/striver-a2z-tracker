@@ -7,24 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given a sorted array `arr` and a value `x`, return the **smallest index `i` with `arr[i] >= x`**. If no such index exists, return `n` (the array size).",
-  "hi": "Sorted array `arr` aur value `x` diya hai; return karo **sabse chhota index `i` jahan `arr[i] >= x`**. Aisa index na ho to `n` (array size) return karo."
+  "en": "Given a sorted array `arr` and a value `x`, return the **lower bound** of x: the **smallest index `i` such that `arr[i] >= x`**. If every element is smaller than x, return `n` (the array size — \"just past the end\").\n\n**Why it is useful:** it is the position where x is (its first copy) or where x would have to be inserted. C++ has `std::lower_bound`; in Java you write it yourself.",
+  "hi": "Sorted array `arr` aur value `x` diya hai; x ka **lower bound** return karo: **sabse chhota index `i` jahan `arr[i] >= x`**. Agar har element x se chhota hai, to `n` return karo (array size — \"end ke just baad\").\n\n**Kaam ka kyun:** ye wo position hai jahan x hai (uski pehli copy) ya jahan x insert karna padega. C++ me `std::lower_bound` hai; Java me khud likhna padta hai."
  },
  "examples": [
   {
    "input": "arr = [1, 2, 2, 3, 3, 5], x = 3",
    "output": "3",
    "explain": {
-    "en": "arr[3] = 3 is the first element >= 3.",
-    "hi": "arr[3] = 3 pehla element jo >= 3."
+    "en": "arr[3] = 3 is the first value ≥ 3 (the earlier values 1, 2, 2 are smaller).",
+    "hi": "arr[3] = 3 pehli value hai jo ≥ 3 (pehle wale 1, 2, 2 chhote hain)."
    }
   },
   {
    "input": "arr = [1, 2, 2, 3], x = 7",
    "output": "4",
    "explain": {
-    "en": "No element >= 7, so answer = n = 4.",
-    "hi": "Koi element >= 7 nahi, to answer = n = 4."
+    "en": "No value is ≥ 7, so the answer is n = 4.",
+    "hi": "Koi value ≥ 7 nahi, to answer n = 4."
+   }
+  },
+  {
+   "input": "arr = [1, 2, 2, 3], x = 2",
+   "output": "1",
+   "explain": {
+    "en": "Duplicates: the **first** 2 is at index 1.",
+    "hi": "Duplicates: **pehla** 2 index 1 pe."
    }
   }
  ],
