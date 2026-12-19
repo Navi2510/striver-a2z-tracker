@@ -9,6 +9,8 @@ so dry runs come from a real simulation instead of being typed by hand.
 Run from the repo root:  python3 tools/build_articles.py
 """
 import json, pathlib, runpy, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from hinglish import walk as hinglish_walk
 root = pathlib.Path(__file__).resolve().parent.parent
 src, out = root / "article-src", root / "articles"
 sys.path.insert(0, str(root / "tools"))
@@ -39,6 +41,7 @@ for d in sorted((p for p in src.iterdir() if p.is_dir()), key=lambda p: [int(x) 
             it["code"] = code_for(d, key)
             if key in dry and "dry" not in it:
                 it["dry"] = dry[key]
+    hinglish_walk(a)                                   # natural spoken Hinglish
     (out / f"{d.name}.json").write_text(json.dumps(a, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     ids.append(d.name); titles[d.name] = a["title"]
 (out / "index.json").write_text(json.dumps({"ids": ids, "titles": titles}, ensure_ascii=False, indent=1), encoding="utf-8")
