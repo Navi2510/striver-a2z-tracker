@@ -11,24 +11,24 @@
   }
  ],
  "problem": {
-  "en": "Given an integer `N` and an array `a` of size `N-1` containing **distinct** numbers from `1` to `N`, exactly one number is missing. Return it.",
-  "hi": "Ek integer `N` aur size `N-1` ka array `a` diya hai jisme `1` se `N` tak ke **distinct** numbers hain — bilkul ek number missing hai. Wo return karo."
+  "en": "You are given `N` and an array `a` of size `N − 1` that contains **distinct** numbers from `1` to `N` — exactly **one** number from that range is missing. Return the missing number.\n\n**Example:** N = 5 means the numbers should be 1, 2, 3, 4, 5. If `a = [1, 2, 4, 5]`, the missing one is 3. The array need not be sorted.",
+  "hi": "`N` aur size `N − 1` ka array `a` diya hai jisme `1` se `N` tak ke **distinct** numbers hain — us range ka exactly **ek** number missing hai. Wo missing number return karo.\n\n**Example:** N = 5 matlab numbers 1, 2, 3, 4, 5 hone chahiye. Agar `a = [1, 2, 4, 5]`, to missing 3 hai. Array sorted hona zaroori nahi."
  },
  "examples": [
   {
    "input": "N = 5, a = [1, 2, 4, 5]",
    "output": "3",
    "explain": {
-    "en": "1..5 should be there; 3 is absent.",
-    "hi": "1..5 hone chahiye; 3 nahi hai."
+    "en": "1 + 2 + 3 + 4 + 5 = 15; the array sums to 12 → 15 − 12 = 3.",
+    "hi": "1 + 2 + 3 + 4 + 5 = 15; array ka sum 12 → 15 − 12 = 3."
    }
   },
   {
    "input": "N = 3, a = [3, 1]",
    "output": "2",
    "explain": {
-    "en": "The array need not be sorted.",
-    "hi": "Array sorted hona zaroori nahi."
+    "en": "Unsorted input is fine: 6 − 4 = 2.",
+    "hi": "Unsorted input bhi chalega: 6 − 4 = 2."
    }
   }
  ],
@@ -278,5 +278,9 @@
    "XOR: `a ^ a = 0`, `a ^ 0 = a` — jodiyan cancel. Single Number me phir aayega.",
    "Dono optimal: O(N) time, O(1) space; XOR overflow-proof hai."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** which number of 1..N is absent?\n2. **Simplest idea:** for each number 1..N, search the array for it. O(N²).\n3. **Better:** mark which numbers are present in a boolean/hash array, then find the unmarked one. O(N) time, O(N) space.\n4. **Use arithmetic:** we know the total of 1..N is `N(N + 1)/2`; subtract the array's sum → the missing number. O(1) space (watch for overflow → use long).\n5. **Overflow-free alternative — XOR:** `x ^ x = 0` and `x ^ 0 = x`. XOR all of 1..N and all array elements; every present number cancels with itself, only the missing one remains.\n6. **Plan:** search each → hash array → sum formula → XOR.",
+  "hi": "1. **Given kya hai, kya chahiye:** 1..N me se kaunsa number gayab hai?\n2. **Simple approach:** 1..N ke har number ko array me dhoondo. O(N²).\n3. **Better:** boolean/hash array me mark karo kaun present hai, phir unmarked dhoondo. O(N) time, O(N) space.\n4. **Arithmetic use karo:** 1..N ka total `N(N + 1)/2` pata hai; array ka sum minus karo → missing number. O(1) space (overflow ka dhyan → long lo).\n5. **Overflow-free alternative — XOR:** `x ^ x = 0` aur `x ^ 0 = x`. 1..N aur saare array elements ka XOR lo; har present number apne aap se cancel ho jaata hai, sirf missing bachta hai.\n6. **Plan:** har ek search → hash array → sum formula → XOR."
  }
 }

@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given a non-empty array `nums` where **every element appears exactly twice except one**, find that single element.",
-  "hi": "Non-empty array `nums` diya hai jisme **ek element ko chhod ke har element bilkul do baar** aata hai. Wo akela element dhoondo."
+  "en": "Given a non-empty array `nums` where **every element appears exactly twice except one**, which appears once, return that single element.\n\nThe order is random — the two copies of a value need not be next to each other.",
+  "hi": "Non-empty array `nums` diya hai jisme **har element exactly do baar aata hai, ek ko chhod ke**, jo ek baar aata hai; wo single element return karo.\n\nOrder random hai — kisi value ki do copies saath-saath hon ye zaroori nahi."
  },
  "examples": [
   {
    "input": "nums = [2, 2, 1]",
-   "output": "1"
+   "output": "1",
+   "explain": {
+    "en": "2 appears twice, 1 once.",
+    "hi": "2 do baar, 1 ek baar."
+   }
   },
   {
    "input": "nums = [4, 1, 2, 1, 2]",
    "output": "4",
    "explain": {
-    "en": "1 and 2 have partners; 4 is alone. The pairs need not be adjacent.",
-    "hi": "1 aur 2 ki jodi hai; 4 akela hai. Jodiyan paas paas hona zaroori nahi."
+    "en": "1 and 2 come in pairs (not adjacent); 4 is alone.",
+    "hi": "1 aur 2 pairs me (saath nahi); 4 akela."
    }
   }
  ],
@@ -219,5 +223,9 @@
    "Missing Number (XOR wala) jaisi hi trick.",
    "Optimal: O(N) time, O(1) space. Step 8 me variants: do numbers ek baar, numbers teen baar."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the only value with count 1; all others have count 2.\n2. **Simplest idea:** for each element count its occurrences by scanning the whole array. O(n²).\n3. **Better:** count everything once with a hash map, then pick the key with count 1. O(n) time, O(n) space.\n4. **Use the \"exactly twice\" structure — XOR:** `x ^ x = 0`, `x ^ 0 = x`, and XOR is order-independent. XOR of the whole array = every pair cancels → only the single value is left. O(n) time, O(1) space.\n5. **Plan:** nested count → hash map → XOR.",
+  "hi": "1. **Given kya hai, kya chahiye:** wo akeli value jiska count 1 hai; baaki sabka count 2.\n2. **Simple approach:** har element ke liye poora array scan karke uski occurrences count karo. O(n²).\n3. **Better:** hash map se sab ek baar count karo, phir count 1 wali key. O(n) time, O(n) space.\n4. **\"Exactly do baar\" structure ka fayda — XOR:** `x ^ x = 0`, `x ^ 0 = x`, aur XOR me order matter nahi karta. Poore array ka XOR = har pair cancel → sirf single value bachti hai. O(n) time, O(1) space.\n5. **Plan:** nested count → hash map → XOR."
  }
 }

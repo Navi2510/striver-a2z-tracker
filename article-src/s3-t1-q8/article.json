@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given an array `arr` and a value `target`, return the **index of the first occurrence** of `target`, or `-1` if it isn't present.",
-  "hi": "Array `arr` aur ek value `target` diya hai. `target` ki **pehli occurrence ka index** return karo, ya `-1` agar wo hai hi nahi."
+  "en": "Given an array `arr` and a value `target`, return the **index of the first occurrence** of `target`, or `-1` if it is not present.\n\nThe array is **not** sorted, so there is no shortcut — this is the basic search every other search improves on.",
+  "hi": "Array `arr` aur value `target` diya hai; `target` ki **pehli occurrence ka index** return karo, na ho to `-1`.\n\nArray sorted **nahi** hai, to koi shortcut nahi — ye basic search hai jise baaki searches improve karte hain."
  },
  "examples": [
   {
    "input": "arr = [6, 7, 8, 4, 1], target = 4",
    "output": "3",
    "explain": {
-    "en": "4 sits at index 3.",
-    "hi": "4 index 3 pe hai."
+    "en": "4 is found at index 3.",
+    "hi": "4 index 3 pe mila."
    }
   },
   {
    "input": "arr = [5, 4, 3, 2, 1], target = 9",
    "output": "-1",
    "explain": {
-    "en": "9 never appears.",
-    "hi": "9 kahin nahi hai."
+    "en": "Every element was checked; none is 9.",
+    "hi": "Har element check kiya; koi 9 nahi."
    }
   }
  ],
@@ -114,5 +114,9 @@
    "Sorted data → binary search O(log N) (Step 4).",
    "Pehle match pe early return."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** where does target first appear in an unsorted array?\n2. **No order to exploit:** any element could be the target, so in the worst case we must look at all n elements — O(n) is the best possible.\n3. **So:** check from left to right and return the first matching index; return −1 after the loop.\n4. **Plan:** one approach — linear scan.",
+  "hi": "1. **Given kya hai, kya chahiye:** unsorted array me target pehli baar kahan aata hai?\n2. **Koi order nahi jiska fayda lein:** koi bhi element target ho sakta hai, to worst case me saare n elements dekhne padenge — O(n) hi best possible hai.\n3. **To:** left se right check karo aur pehla matching index return karo; loop ke baad −1.\n4. **Plan:** ek approach — linear scan."
  }
 }

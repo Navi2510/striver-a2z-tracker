@@ -7,32 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given an array `arr` of **non-negative** integers, return the **second largest distinct element**. If it doesn't exist (all elements equal, or only one element), return `-1`.",
-  "hi": "Ek array `arr` diya hai jisme **non-negative** integers hain. **Second largest distinct element** return karo. Agar wo exist hi nahi karta (saare elements same hain, ya sirf ek element hai) to `-1` return karo."
+  "en": "Given an array `arr` of **non-negative** integers, return the **second largest distinct** element — the biggest value that is **strictly smaller** than the maximum. If no such value exists (all elements equal, or only one element), return `-1`.\n\n**The trap — \"distinct\":** in `[10, 5, 10]` the largest is 10, and the second 10 does **not** count as second largest; the answer is 5.",
+  "hi": "**Non-negative** integers ka array `arr` diya hai; **second largest distinct** element return karo — sabse badi value jo maximum se **strictly chhoti** ho. Aisi value na ho (sab elements equal, ya sirf ek element) to `-1` return karo.\n\n**Trap — \"distinct\":** `[10, 5, 10]` me largest 10 hai, aur doosra 10 second largest **nahi** maana jaayega; answer 5 hai."
  },
  "examples": [
   {
    "input": "arr = [12, 35, 1, 10, 34, 1]",
    "output": "34",
    "explain": {
-    "en": "Largest is 35, the next biggest value is 34.",
-    "hi": "Sabse bada 35 hai, uske baad sabse bada 34."
+    "en": "Largest is 35; the biggest value below 35 is 34.",
+    "hi": "Largest 35 hai; 35 se chhoti sabse badi value 34."
    }
   },
   {
    "input": "arr = [10, 5, 10]",
    "output": "5",
    "explain": {
-    "en": "10 appears twice but it is still the largest. Second largest must be **different** from it, so the answer is 5, not 10.",
-    "hi": "10 do baar hai par wo largest hi hai. Second largest usse **alag** hona chahiye, isliye answer 5 hai, 10 nahi."
+    "en": "The repeated 10 is the same value as the maximum, so it is skipped.",
+    "hi": "Repeat hua 10 maximum jaisa hi value hai, isliye skip."
    }
   },
   {
    "input": "arr = [7, 7, 7]",
    "output": "-1",
    "explain": {
-    "en": "No value is smaller than 7, so there is no second largest.",
-    "hi": "7 se chhota koi value hi nahi, to second largest exist nahi karta."
+    "en": "No value is strictly smaller than 7.",
+    "hi": "7 se strictly chhoti koi value nahi."
    }
   }
  ],
@@ -251,5 +251,9 @@
    "Second smallest ke liye bhi same idea (comparisons ulte kar do).",
    "Optimal: O(N) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the largest value strictly less than the maximum.\n2. **Simplest idea:** sort, then walk back from the end skipping values equal to the last one; the first different value is the answer. O(n log n).\n3. **Without sorting — two passes:** pass 1 finds `largest`; pass 2 finds the biggest value that is `< largest`. O(n), two scans.\n4. **One pass:** keep `largest` and `second` together. New value bigger than largest → old largest becomes second. Value between second and largest (and not equal to largest) → it becomes second.\n5. **Plan:** sort → two passes → one pass.",
+  "hi": "1. **Given kya hai, kya chahiye:** maximum se strictly chhoti sabse badi value.\n2. **Simple approach:** sort karo, phir end se peeche chalo aur last jaisi values skip karo; pehli alag value answer. O(n log n).\n3. **Sort ke bina — do passes:** pass 1 me `largest`; pass 2 me sabse badi value jo `< largest` ho. O(n), do scans.\n4. **Ek pass:** `largest` aur `second` saath rakho. Naya value largest se bada → purana largest second ban jaata. Value second aur largest ke beech (aur largest ke equal nahi) → wo second ban jaati.\n5. **Plan:** sort → do passes → ek pass."
  }
 }

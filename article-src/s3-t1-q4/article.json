@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given an integer array `nums` sorted in **non-decreasing** order, remove the duplicates **in place** so each unique element appears only once, keeping the relative order. Return `k`, the number of unique elements. The first `k` positions of `nums` must hold those unique elements; what is after them doesn't matter.",
-  "hi": "Ek integer array `nums` diya hai jo **non-decreasing** order me sorted hai. Duplicates ko **in place** hatao taaki har unique element ek hi baar aaye, order same rahe. `k` return karo — unique elements ki ginti. `nums` ki pehli `k` positions me wahi unique elements hone chahiye; uske baad kya hai usse farak nahi padta."
+  "en": "Given an array `nums` sorted in **non-decreasing** order, remove the duplicates **in place** so that every unique value appears once, in the same order. Return `k` = the number of unique values.\n\n**What \"in place\" means here:** you do not shrink the array. You rewrite its **first k positions** with the unique values; whatever is left after index k−1 does not matter (shown as `_`).\n\n**Why sorted helps:** equal values are always next to each other, so a duplicate can be detected by comparing with the last unique value kept.",
+  "hi": "**Non-decreasing** order me sorted array `nums` diya hai; duplicates **in place** remove karo taaki har unique value ek baar, same order me aaye. Return karo `k` = unique values ka count.\n\n**Yahan \"in place\" ka matlab:** array chhota nahi karna. Uski **pehli k positions** unique values se rewrite karni hain; index k−1 ke baad jo bhi bacha wo matter nahi karta (`_` dikhaya hai).\n\n**Sorted hone se fayda:** equal values hamesha saath-saath hoti hain, to duplicate pehchanne ke liye last rakhi unique value se compare karna kaafi hai."
  },
  "examples": [
   {
    "input": "nums = [1, 1, 2]",
    "output": "2, nums = [1, 2, _]",
    "explain": {
-    "en": "Two unique values, 1 and 2, sit in the first two slots.",
-    "hi": "Do unique values 1 aur 2 pehle do slots me aa gaye."
+    "en": "Unique values 1, 2 are written to the front; k = 2.",
+    "hi": "Unique values 1, 2 front pe likhi gayi; k = 2."
    }
   },
   {
    "input": "nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]",
    "output": "5, nums = [0, 1, 2, 3, 4, _, _, _, _, _]",
    "explain": {
-    "en": "`_` means any value — the judge only checks the first k.",
-    "hi": "`_` matlab kuch bhi — judge sirf pehle k check karta hai."
+    "en": "Five different values, so the first five slots get 0, 1, 2, 3, 4.",
+    "hi": "Paanch alag values, to pehle paanch slots me 0, 1, 2, 3, 4."
    }
   }
  ],
@@ -186,5 +186,9 @@
    "Pattern: \"slow pointer likhta hai, fast pointer padhta hai\" — Move Zeroes, Remove Element waghera me phir aayega.",
    "Optimal: O(N) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** compact the unique values to the front of a sorted array and return their count.\n2. **Simplest idea:** put all values into a sorted set (duplicates vanish), then copy the set back to the front. O(n log n) time, O(n) extra space.\n3. **Use sortedness:** a value is new exactly when it differs from the **last unique value written**. Keep a pointer `i` at the last written unique value and scan with `j`; when `nums[j] != nums[i]`, write it at `i + 1`.\n4. **Result:** O(n) time, O(1) space, and k = i + 1.\n5. **Plan:** set → two pointers.",
+  "hi": "1. **Given kya hai, kya chahiye:** sorted array ki unique values front pe compact karo aur unka count return karo.\n2. **Simple approach:** saari values sorted set me daalo (duplicates gayab), phir set ko front pe copy karo. O(n log n) time, O(n) extra space.\n3. **Sorted hone ka fayda:** value tabhi nayi hai jab wo **last likhi unique value** se alag ho. Pointer `i` last likhi unique value pe rakho aur `j` se scan karo; `nums[j] != nums[i]` ho to use `i + 1` pe likho.\n4. **Result:** O(n) time, O(1) space, aur k = i + 1.\n5. **Plan:** set → two pointers."
  }
 }

@@ -7,16 +7,16 @@
   }
  ],
  "problem": {
-  "en": "Given a binary array `nums` (only 0s and 1s), return the **maximum number of consecutive 1s**.",
-  "hi": "Binary array `nums` (sirf 0 aur 1) diya hai. **Lagataar 1s ki maximum ginti** return karo."
+  "en": "Given a binary array `nums` (only 0s and 1s), return the **maximum number of consecutive 1s** — the length of the longest unbroken run of 1s.\n\n**Consecutive** means next to each other with no 0 in between: in `[1, 1, 0, 1, 1, 1]` the runs are of length 2 and 3 → answer 3.",
+  "hi": "Binary array `nums` (sirf 0 aur 1) diya hai; **maximum consecutive 1s** return karo — 1s ki sabse lambi bina toote run ki length.\n\n**Consecutive** matlab saath-saath, beech me koi 0 nahi: `[1, 1, 0, 1, 1, 1]` me runs ki length 2 aur 3 → answer 3."
  },
  "examples": [
   {
    "input": "nums = [1, 1, 0, 1, 1, 1]",
    "output": "3",
    "explain": {
-    "en": "The last three 1s form the longest run.",
-    "hi": "Aakhri teen 1s sabse lamba run hai."
+    "en": "Runs: 2 (before the 0) and 3 (after) → 3.",
+    "hi": "Runs: 2 (0 se pehle) aur 3 (baad me) → 3."
    }
   },
   {
@@ -118,5 +118,9 @@
    "Todne wale element pe reset, har growth pe best update.",
    "Follow-up: Max Consecutive Ones III (k zeros flip) → sliding window, Step 10."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** longest block of 1s.\n2. **What happens while scanning?** Each 1 extends the current run by one; each 0 ends it (reset to 0).\n3. **So:** keep `cnt` (current run) and `maxi` (best run seen). Update maxi after every 1. One pass, O(n), O(1) — and every element must be seen, so this is optimal.\n4. **Plan:** one approach — running counter.",
+  "hi": "1. **Given kya hai, kya chahiye:** 1s ka sabse lamba block.\n2. **Scan karte waqt kya hota hai?** Har 1 current run ko ek se badhata hai; har 0 use khatam kar deta hai (0 pe reset).\n3. **To:** `cnt` (current run) aur `maxi` (ab tak ka best run) rakho. Har 1 ke baad maxi update. Ek pass, O(n), O(1) — aur har element dekhna hi padega, to ye optimal hai.\n4. **Plan:** ek approach — running counter."
  }
 }

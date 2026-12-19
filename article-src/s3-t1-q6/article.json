@@ -11,24 +11,24 @@
   }
  ],
  "problem": {
-  "en": "Given an array `arr` of size `n` and an integer `d`, rotate the array **left by `d` places** in place.",
-  "hi": "Size `n` ka array `arr` aur ek integer `d` diya hai. Array ko **left me `d` jagah rotate** karo, in place."
+  "en": "Given an array `arr` of size `n` and an integer `d`, rotate the array **left by `d` places**, in place. The first `d` elements move to the end, in their original order.\n\n**Trap — d can be bigger than n:** rotating n times brings the array back to where it started, so only `d % n` rotations matter. For n = 6, d = 8 → rotate by 2.",
+  "hi": "Size `n` ka array `arr` aur integer `d` diya hai; array ko **left me `d` jagah rotate** karo, in place. Pehle `d` elements end me chale jaate hain, apne original order me.\n\n**Trap — d, n se bada ho sakta hai:** n baar rotate karne pe array wapas wahi ban jaata hai, to sirf `d % n` rotations matter karte hain. n = 6, d = 8 → 2 se rotate."
  },
  "examples": [
   {
    "input": "arr = [1, 2, 3, 4, 5, 6, 7], d = 3",
    "output": "[4, 5, 6, 7, 1, 2, 3]",
    "explain": {
-    "en": "The first 3 elements move to the back, the rest slide forward.",
-    "hi": "Pehle 3 elements peeche chale gaye, baaki aage aa gaye."
+    "en": "The block [1, 2, 3] moves behind [4, 5, 6, 7].",
+    "hi": "Block [1, 2, 3], [4, 5, 6, 7] ke peeche chala gaya."
    }
   },
   {
    "input": "arr = [3, 7, 8, 9, 10, 11], d = 8",
    "output": "[8, 9, 10, 11, 3, 7]",
    "explain": {
-    "en": "Rotating 6 times brings the array back, so d = 8 is the same as d = 8 % 6 = 2.",
-    "hi": "6 baar rotate karo to array wapas waisa hi, isliye d = 8 aur d = 8 % 6 = 2 same hain."
+    "en": "8 % 6 = 2, so only [3, 7] moves to the end.",
+    "hi": "8 % 6 = 2, to sirf [3, 7] end me jaata hai."
    }
   }
  ],
@@ -233,5 +233,9 @@
    "Reversal trick: rev(A), rev(B), rev(all) → [B | A]. String rotation problems me phir kaam aayegi.",
    "Optimal: O(N) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** left-rotate by d places in place.\n2. **First reduce d:** `d = d % n`.\n3. **Simplest idea:** we already know how to rotate by one — do it d times. O(n · d).\n4. **Better:** copy the first d elements to a temp array, shift the remaining n − d to the front, then put temp at the end. O(n) time, O(d) space.\n5. **Optimal (reversal trick):** reverse the first d, reverse the rest, then reverse the whole array. Reversing twice puts each block back in its own order, but the blocks have swapped places. O(n) time, O(1) space.\n6. **Plan:** rotate one-by-one → temp array → three reversals.",
+  "hi": "1. **Given kya hai, kya chahiye:** d jagah left rotate, in place.\n2. **Pehle d chhota karo:** `d = d % n`.\n3. **Simple approach:** ek jagah rotate karna aata hai — use d baar karo. O(n · d).\n4. **Better:** pehle d elements temp array me copy, baaki n − d ko front pe shift, phir temp end me. O(n) time, O(d) space.\n5. **Optimal (reversal trick):** pehle d reverse, baaki reverse, phir poora array reverse. Do baar reverse hone se har block apne order me wapas aa jaata hai, par blocks ki jagah exchange ho jaati hai. O(n) time, O(1) space.\n6. **Plan:** ek-ek rotate → temp array → teen reversals."
  }
 }

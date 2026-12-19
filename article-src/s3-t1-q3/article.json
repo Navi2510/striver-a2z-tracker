@@ -11,24 +11,24 @@
   }
  ],
  "problem": {
-  "en": "Given an array `arr` of size `N`, return `true` if it is sorted in **non-decreasing** order (each element is ≤ the next), otherwise `false`.",
-  "hi": "Size `N` ka array `arr` diya hai. Agar wo **non-decreasing** order me sorted hai (har element agle se ≤ hai) to `true` return karo, warna `false`."
+  "en": "Given an array `arr` of size `N`, return `true` if it is sorted in **non-decreasing** order, otherwise `false`.\n\n**Non-decreasing** means every element is **≤** the next one — equal neighbours are allowed. `[1, 2, 2, 4]` is sorted; `[1, 3, 2]` is not because 3 > 2.",
+  "hi": "Size `N` ka array `arr` diya hai; agar wo **non-decreasing** order me sorted hai to `true`, warna `false`.\n\n**Non-decreasing** matlab har element next se **≤** — equal neighbours allowed. `[1, 2, 2, 4]` sorted hai; `[1, 3, 2]` nahi kyunki 3 > 2."
  },
  "examples": [
   {
    "input": "arr = [1, 2, 2, 4, 5]",
    "output": "true",
    "explain": {
-    "en": "Equal neighbours (2, 2) are allowed in non-decreasing order.",
-    "hi": "Barabar padosi (2, 2) non-decreasing order me allowed hain."
+    "en": "Every neighbour pair is in order (2 ≤ 2 is fine).",
+    "hi": "Har neighbour pair order me hai (2 ≤ 2 chalega)."
    }
   },
   {
    "input": "arr = [1, 3, 2, 4]",
    "output": "false",
    "explain": {
-    "en": "3 is followed by the smaller 2.",
-    "hi": "3 ke baad chhota 2 aa gaya."
+    "en": "The pair (3, 2) breaks the order.",
+    "hi": "Pair (3, 2) order todta hai."
    }
   }
  ],
@@ -176,5 +176,9 @@
    "Pehle drop pe hi return kar do.",
    "Optimal: O(N) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** is every element ≤ every element after it?\n2. **Simplest idea:** check that literally for all pairs (i, j) with i < j. O(n²).\n3. **Is every pair needed?** If each element is ≤ its **next** neighbour, then by chaining (a ≤ b ≤ c …) every earlier element is ≤ every later one. So checking only neighbours is enough. O(n).\n4. **Plan:** all pairs → neighbours only.",
+  "hi": "1. **Given kya hai, kya chahiye:** kya har element apne baad wale har element se ≤ hai?\n2. **Simple approach:** literally saare pairs (i, j), i < j, check karo. O(n²).\n3. **Har pair chahiye?** Agar har element apne **next** neighbour se ≤ hai, to chain (a ≤ b ≤ c …) se har pehla element har baad wale se ≤ hoga. To sirf neighbours check karna kaafi. O(n).\n4. **Plan:** saare pairs → sirf neighbours."
  }
 }

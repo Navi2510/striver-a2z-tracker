@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Same as the previous problem, but the array may contain **negative numbers and zeros**: given `a` and `k`, return the length of the longest **contiguous** subarray whose sum is `k` (0 if none).",
-  "hi": "Pichle problem jaisa hi, par array me **negative numbers aur zeros** bhi ho sakte hain: `a` aur `k` diye hain, sum `k` wala sabse lamba **contiguous** subarray ki length return karo (na mile to 0)."
+  "en": "Same task as the previous problem, but now the array may contain **negative numbers and zeros**: return the length of the longest **contiguous** subarray whose sum is exactly `k` (0 if none).\n\n**Why the previous optimal breaks:** with negatives, shrinking a window can **increase** its sum (removing a −2 adds 2), and extending can decrease it. So \"shrink while sum > k\" no longer finds every answer. We need prefix sums.",
+  "hi": "Pichle problem jaisa hi kaam, par ab array me **negative numbers aur zeros** ho sakte hain: sabse lambe **contiguous** subarray ki length return karo jiska sum exactly `k` ho (na ho to 0).\n\n**Pichla optimal kyun toot jaata hai:** negatives ke saath window chhoti karne pe sum **badh** sakta hai (−2 hatane se 2 badhta hai), aur lambi karne pe kam ho sakta hai. To \"sum > k ho to shrink\" har answer nahi dhoondta. Prefix sums chahiye."
  },
  "examples": [
   {
    "input": "a = [1, -1, 5, -2, 3], k = 3",
    "output": "4",
    "explain": {
-    "en": "[1, -1, 5, -2] sums to 3 (length 4). [5, -2] and [3] also sum to 3 but are shorter.",
-    "hi": "[1, -1, 5, -2] ka sum 3 (length 4). [5, -2] aur [3] ka sum bhi 3 hai par chhote hain."
+    "en": "[1, −1, 5, −2] sums to 3 (length 4); [3] alone is shorter.",
+    "hi": "[1, −1, 5, −2] ka sum 3 (length 4); akela [3] chhota hai."
    }
   },
   {
    "input": "a = [2, 0, 0, 3], k = 3",
    "output": "3",
    "explain": {
-    "en": "[0, 0, 3] has length 3. Zeros make the answer longer — a trap for the map approach (see gotchas).",
-    "hi": "[0, 0, 3] ki length 3. Zeros answer ko lamba karte hain — map approach ka trap (gotchas dekho)."
+    "en": "[0, 0, 3] has sum 3 and length 3; zeros make the window longer without changing the sum.",
+    "hi": "[0, 0, 3] ka sum 3, length 3; zeros sum badle bina window lambi karte hain."
    }
   }
  ],
@@ -196,5 +196,9 @@
    "Subarrays ki ginti (next level) → index ki jagah **frequency** store karo.",
    "O(N) time, O(N) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** longest contiguous sum-k block, numbers can be negative.\n2. **Simplest idea:** every start, extend with a running sum. O(n²).\n3. **Sliding window no longer valid** (see above), so look for a different handle on \"sum of a block\".\n4. **Prefix sums:** sum of `a[i+1..j]` = `pre[j] − pre[i]`. It equals k ⇔ some earlier prefix equals `pre[j] − k`. A hash map from prefix sum → **first** index where it occurred gives the longest block ending at j in O(1).\n5. **Why \"first\" index:** the earlier the start, the longer the block — so never overwrite an existing entry. Also store `pre = 0` at index −1 (a block starting at 0).\n6. **Plan:** all subarrays → prefix sum + hash map.",
+  "hi": "1. **Given kya hai, kya chahiye:** sabse lamba contiguous sum-k block, numbers negative ho sakte.\n2. **Simple approach:** har start se running sum ke saath extend. O(n²).\n3. **Sliding window ab valid nahi** (upar dekho), to \"block ka sum\" pakadne ka doosra tareeka chahiye.\n4. **Prefix sums:** `a[i+1..j]` ka sum = `pre[j] − pre[i]`. Ye k hai ⇔ koi pehle wala prefix `pre[j] − k` ke equal hai. Hash map prefix sum → **pehla** index jahan aaya, j pe khatam hone wala sabse lamba block O(1) me deta hai.\n5. **\"Pehla\" index kyun:** start jitna pehle, block utna lamba — isliye existing entry kabhi overwrite mat karo. Aur `pre = 0` index −1 pe store karo (index 0 se start hone wala block).\n6. **Plan:** saare subarrays → prefix sum + hash map."
  }
 }
