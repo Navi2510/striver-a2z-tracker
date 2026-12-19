@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Reverse the characters of every word in `s` while keeping the words in their original order and the single spaces where they are. (Reversing the **order** of words is solved in *Reverse words in a given string*.)",
-  "hi": "`s` ke har word ke characters ulte karo, words ka order aur unke beech ke single spaces wahi rakhte hue. (Words ka **order** ulatna *Reverse words in a given string* me hai.)"
+  "en": "Given a sentence `s` (words separated by single spaces), **reverse the characters of every word** while keeping the words in their original order and the spaces where they are.\n\n**Not to be confused with** *Reverse words in a given string*, which reverses the **order of words** but not their letters:\n- this problem: \"Let's take\" → \"s'teL ekat\"\n- that problem: \"Let's take\" → \"take Let's\"",
+  "hi": "Sentence `s` di hai (words single spaces se alag); **har word ke characters reverse** karo, words ka original order aur spaces apni jagah rakhte hue.\n\n**Isse confuse mat karna** *Reverse words in a given string* ke saath, jo **words ka order** reverse karta hai, letters nahi:\n- ye problem: \"Let's take\" → \"s'teL ekat\"\n- wo problem: \"Let's take\" → \"take Let's\""
  },
  "examples": [
   {
    "input": "s = \"Let's take LeetCode contest\"",
-   "output": "\"s'teL ekat edoCteeL tsetnoc\""
+   "output": "\"s'teL ekat edoCteeL tsetnoc\"",
+   "explain": {
+    "en": "Each word flipped on its own; word order unchanged.",
+    "hi": "Har word akela palta; words ka order same."
+   }
   },
   {
    "input": "s = \"Mr Ding\"",
-   "output": "\"rM gniD\""
+   "output": "\"rM gniD\"",
+   "explain": {
+    "en": "Two words, each reversed.",
+    "hi": "Do words, dono reverse."
+   }
   }
  ],
  "understand": {

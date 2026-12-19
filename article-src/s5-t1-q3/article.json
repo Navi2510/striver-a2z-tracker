@@ -7,21 +7,33 @@
   }
  ],
  "problem": {
-  "en": "`num` is a string of digits representing a large integer (no leading zeros). Return the largest-valued **odd** integer that is a non-empty substring of `num`, as a string, or `\"\"` if none exists.",
-  "hi": "`num` digits ki string hai jo bada integer dikhati (leading zeros nahi). `num` ka sabse bada **odd** integer jo non-empty substring ho, string me return karo, na ho to `\"\"`."
+  "en": "`num` is a string of digits representing a (possibly huge) integer with no leading zeros. Return the **largest odd number** that is a **non-empty substring** of `num` (as a string), or `\"\"` if there is no odd digit at all.\n\n**Substring = contiguous digits.** \"35427\" has substrings like \"354\", \"42\", \"7\", \"35427\".\n\n**Why we can't convert to a number:** `num` can have up to 10⁵ digits — far beyond any integer type. The answer must come from looking at the digits.",
+  "hi": "`num` digits ki string hai jo ek (shayad bahut bada) integer dikhati hai, leading zeros ke bina. `num` ka **non-empty substring** jo **sabse bada odd number** ho, use string me return karo, ya `\"\"` agar ek bhi odd digit nahi.\n\n**Substring = contiguous digits.** \"35427\" ke substrings jaise \"354\", \"42\", \"7\", \"35427\".\n\n**Number me convert kyun nahi kar sakte:** `num` me 10⁵ tak digits ho sakte — kisi bhi integer type se bahut bada. Answer digits dekh ke hi nikaalna hai."
  },
  "examples": [
   {
    "input": "num = \"52\"",
-   "output": "\"5\""
+   "output": "\"5\"",
+   "explain": {
+    "en": "Substrings: \"5\", \"2\", \"52\" — only \"5\" is odd.",
+    "hi": "Substrings: \"5\", \"2\", \"52\" — sirf \"5\" odd."
+   }
   },
   {
    "input": "num = \"35427\"",
-   "output": "\"35427\""
+   "output": "\"35427\"",
+   "explain": {
+    "en": "It already ends in 7 (odd), so the whole number is the answer.",
+    "hi": "Ye already 7 (odd) pe end hota, to poora number answer."
+   }
   },
   {
    "input": "num = \"4206\"",
-   "output": "\"\""
+   "output": "\"\"",
+   "explain": {
+    "en": "All digits are even → no odd substring.",
+    "hi": "Saare digits even → koi odd substring nahi."
+   }
   }
  ],
  "understand": {

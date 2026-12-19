@@ -7,17 +7,33 @@
   }
  ],
  "problem": {
-  "en": "Return true if t is an anagram of s (same letters with the same counts, any order). Both contain lowercase English letters.",
-  "hi": "true return karo agar t, s ka anagram ho (same letters, same counts, koi bhi order). Dono me lowercase English letters."
+  "en": "Given two strings `s` and `t` (lowercase letters), return `true` if `t` is an **anagram** of `s` — it uses **exactly the same letters, the same number of times**, just possibly in a different order.\n\n**Example:** \"listen\" and \"silent\" are anagrams. \"rat\" and \"car\" are not (t and c differ). Strings of different lengths can never be anagrams.",
+  "hi": "Do strings `s` aur `t` (lowercase letters) di hain; `true` return karo agar `t`, `s` ka **anagram** hai — **exactly same letters, same number of times**, bas order alag ho sakta.\n\n**Example:** \"listen\" aur \"silent\" anagrams hain. \"rat\" aur \"car\" nahi (t aur c alag). Alag length ki strings kabhi anagram nahi ho sakti."
  },
  "examples": [
   {
    "input": "s = \"anagram\", t = \"nagaram\"",
-   "output": "true"
+   "output": "true",
+   "explain": {
+    "en": "Both have a×3, n, g, r, m.",
+    "hi": "Dono me a×3, n, g, r, m."
+   }
   },
   {
    "input": "s = \"rat\", t = \"car\"",
-   "output": "false"
+   "output": "false",
+   "explain": {
+    "en": "s has t, t has c.",
+    "hi": "s me t hai, t me c."
+   }
+  },
+  {
+   "input": "s = \"aab\", t = \"abb\"",
+   "output": "false",
+   "explain": {
+    "en": "Same letters but different counts.",
+    "hi": "Letters same par counts alag."
+   }
   }
  ],
  "understand": {

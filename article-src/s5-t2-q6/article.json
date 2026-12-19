@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Return the longest substring of `s` that reads the same forwards and backwards. If several have the same maximum length, any one is accepted.",
-  "hi": "`s` ka sabse lamba substring jo aage-peeche se same padhe, return karo. Barabar max length ke kayi hon to koi bhi chalega."
+  "en": "Given a string `s`, return its **longest palindromic substring** — the longest contiguous piece that reads the same forwards and backwards. If several have the maximum length, any one is accepted. Solve it **without dynamic programming**.\n\n**Palindromes come in two shapes:** odd length with a middle character (\"aba\") and even length with a middle gap (\"abba\"). Both must be found.",
+  "hi": "String `s` di hai; uska **longest palindromic substring** return karo — sabse lamba contiguous piece jo aage-peeche se same padha jaaye. Max length ke kayi hon to koi bhi chalega. **Dynamic programming ke bina** solve karo.\n\n**Palindromes do shapes me aate:** odd length jisme beech me character (\"aba\") aur even length jisme beech me gap (\"abba\"). Dono dhoondne hain."
  },
  "examples": [
   {
    "input": "s = \"babad\"",
-   "output": "\"bab\" (or \"aba\")"
+   "output": "\"bab\" (or \"aba\")",
+   "explain": {
+    "en": "Both have length 3.",
+    "hi": "Dono ki length 3."
+   }
   },
   {
    "input": "s = \"cbbd\"",
    "output": "\"bb\"",
    "explain": {
-    "en": "Even-length palindrome — centre between the two b's.",
-    "hi": "Even-length palindrome — centre do b ke beech."
+    "en": "Even-length palindrome around the gap between the two b's.",
+    "hi": "Do b ke beech ke gap ke around even-length palindrome."
+   }
+  },
+  {
+   "input": "s = \"a\"",
+   "output": "\"a\"",
+   "explain": {
+    "en": "A single character is a palindrome.",
+    "hi": "Single character palindrome hai."
    }
   }
  ],

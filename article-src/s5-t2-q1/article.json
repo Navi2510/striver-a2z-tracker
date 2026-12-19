@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Sort the characters of `s` in decreasing order of how often they occur. Characters with equal frequency may be in any order, but each character's copies must be together.",
-  "hi": "`s` ke characters ko unki frequency ke ghatte order me sort karo. Barabar frequency wale kisi bhi order me, par ek character ki copies saath honi chahiye."
+  "en": "Given a string `s`, rearrange its characters so that they appear in **decreasing order of frequency** — the most frequent character first. All copies of one character must be **together**. Characters with the same frequency can appear in any order.\n\n**Case matters:** 'A' and 'a' are different characters. Digits and other ASCII characters can appear too.",
+  "hi": "String `s` di hai; uske characters ko aise rearrange karo ki wo **frequency ke ghatte order** me aayein — sabse zyada frequent character pehle. Ek character ki saari copies **saath** honi chahiye. Same frequency wale characters kisi bhi order me aa sakte.\n\n**Case matter karta hai:** 'A' aur 'a' alag characters hain. Digits aur doosre ASCII characters bhi aa sakte."
  },
  "examples": [
   {
    "input": "s = \"tree\"",
-   "output": "\"eert\" (or \"eetr\")"
+   "output": "\"eert\" (or \"eetr\")",
+   "explain": {
+    "en": "e appears twice → first; r and t once each → any order.",
+    "hi": "e do baar → pehle; r aur t ek-ek baar → kisi bhi order me."
+   }
+  },
+  {
+   "input": "s = \"cccaaa\"",
+   "output": "\"cccaaa\" (or \"aaaccc\")",
+   "explain": {
+    "en": "Tie at 3 each; \"cacaca\" is wrong because copies must stay together.",
+    "hi": "Dono 3-3 baar; \"cacaca\" galat kyunki copies saath rehni chahiye."
+   }
   },
   {
    "input": "s = \"Aabb\"",
    "output": "\"bbAa\" (or \"bbaA\")",
    "explain": {
-    "en": "'A' and 'a' are different characters.",
-    "hi": "'A' aur 'a' alag characters."
+    "en": "'A' and 'a' are counted separately.",
+    "hi": "'A' aur 'a' alag count hote."
    }
   }
  ],

@@ -7,23 +7,23 @@
   }
  ],
  "problem": {
-  "en": "Two strings s and t (same length) are isomorphic if the characters of s can be replaced to get t, with every occurrence of a character replaced by the same character and no two characters mapping to the same character. Return whether they are isomorphic.",
-  "hi": "Do strings s aur t (same length) isomorphic hain agar s ke characters badal ke t mil sake, jahan ek character ki har occurrence ek hi character se badle aur do characters ek hi character pe map na hon. Batao isomorphic hain ya nahi."
+  "en": "Two strings `s` and `t` of the same length are **isomorphic** if you can replace characters in `s` to get `t` such that:\n- every occurrence of a character is replaced by the **same** character, and\n- **no two different characters** map to the same character (a character may map to itself).\nReturn `true` if they are isomorphic.\n\n**In other words:** the \"pattern of repeats\" must be the same. \"egg\" has the pattern A B B; \"add\" also has A B B → isomorphic.",
+  "hi": "Same length ki do strings `s` aur `t` **isomorphic** hain agar `s` ke characters replace karke `t` ban sake aise ki:\n- kisi character ki har occurrence **same** character se replace ho, aur\n- **do alag characters** same character pe map na hon (character khud pe map ho sakta).\nIsomorphic hon to `true` return karo.\n\n**Doosre shabdon me:** \"repeats ka pattern\" same hona chahiye. \"egg\" ka pattern A B B; \"add\" ka bhi A B B → isomorphic."
  },
  "examples": [
   {
    "input": "s = \"egg\", t = \"add\"",
    "output": "true",
    "explain": {
-    "en": "e→a, g→d.",
-    "hi": "e→a, g→d."
+    "en": "e→a, g→d works everywhere.",
+    "hi": "e→a, g→d har jagah chalta."
    }
   },
   {
    "input": "s = \"foo\", t = \"bar\"",
    "output": "false",
    "explain": {
-    "en": "o would need to become both a and r.",
+    "en": "o would have to become both a and r.",
     "hi": "o ko a aur r dono banna padega."
    }
   },
@@ -31,8 +31,8 @@
    "input": "s = \"badc\", t = \"baba\"",
    "output": "false",
    "explain": {
-    "en": "b→b and d→b: two chars to one.",
-    "hi": "b→b aur d→b: do chars ek pe."
+    "en": "b→b and d→b: two different characters would map to the same one.",
+    "hi": "b→b aur d→b: do alag characters same pe map honge."
    }
   }
  ],

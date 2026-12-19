@@ -7,21 +7,33 @@
   }
  ],
  "problem": {
-  "en": "Given a valid parentheses string `s` (it may contain digits and operators), return the maximum nesting depth — the largest number of brackets that are open at the same time.",
-  "hi": "Valid parentheses string `s` (digits aur operators bhi ho sakte) di hai; maximum nesting depth return karo — ek saath sabse zyada khule brackets ki ginti."
+  "en": "Given a **valid** parentheses string `s` that may also contain digits and operators (like `\"(1+(2*3)+((8)/4))+1\"`), return its **maximum nesting depth** — the largest number of brackets that are open **at the same time** at any point.\n\n**Depth at a position** = how many `(` have been opened and not yet closed there. Non-bracket characters do not change it.",
+  "hi": "**Valid** parentheses string `s` di hai jisme digits aur operators bhi ho sakte (jaise `\"(1+(2*3)+((8)/4))+1\"`); uski **maximum nesting depth** return karo — kisi bhi point pe **ek saath** khule brackets ki sabse badi count.\n\n**Kisi position pe depth** = wahan tak kitne `(` khule aur abhi band nahi hue. Bracket ke alawa characters isse nahi badalte."
  },
  "examples": [
   {
    "input": "s = \"(1+(2*3)+((8)/4))+1\"",
    "output": "3",
    "explain": {
-    "en": "8 is inside three brackets.",
-    "hi": "8 teen brackets ke andar."
+    "en": "8 sits inside three brackets.",
+    "hi": "8 teen brackets ke andar hai."
    }
   },
   {
    "input": "s = \"(1)+((2))+(((3)))\"",
-   "output": "3"
+   "output": "3",
+   "explain": {
+    "en": "3 is inside three brackets.",
+    "hi": "3 teen brackets ke andar."
+   }
+  },
+  {
+   "input": "s = \"1+2\"",
+   "output": "0",
+   "explain": {
+    "en": "No brackets at all.",
+    "hi": "Ek bhi bracket nahi."
+   }
   }
  ],
  "understand": {

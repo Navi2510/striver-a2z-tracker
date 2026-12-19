@@ -7,17 +7,33 @@
   }
  ],
  "problem": {
-  "en": "Return true if `goal` can be obtained from `s` by some number of shifts, where one shift moves the leftmost character of s to the end.",
-  "hi": "true return karo agar `s` ko kuch shifts karke `goal` mil sake; ek shift me s ka sabse left character end me jaata hai."
+  "en": "Given strings `s` and `goal`, return `true` if `goal` can be obtained from `s` by some number of **shifts**. One shift moves the **leftmost** character of `s` to the **end**: \"abcde\" → \"bcdea\".\n\n**Equivalent question:** is `goal` a **rotation** of `s`? Strings of different length can never be rotations of each other.",
+  "hi": "Strings `s` aur `goal` di hain; `true` return karo agar `s` pe kuch **shifts** karke `goal` mil sake. Ek shift `s` ka **sabse left** character **end** me le jaata: \"abcde\" → \"bcdea\".\n\n**Same sawal:** kya `goal`, `s` ka **rotation** hai? Alag length ki strings kabhi ek doosre ka rotation nahi ho sakti."
  },
  "examples": [
   {
    "input": "s = \"abcde\", goal = \"cdeab\"",
-   "output": "true"
+   "output": "true",
+   "explain": {
+    "en": "Two shifts: abcde → bcdea → cdeab.",
+    "hi": "Do shifts: abcde → bcdea → cdeab."
+   }
   },
   {
    "input": "s = \"abcde\", goal = \"abced\"",
-   "output": "false"
+   "output": "false",
+   "explain": {
+    "en": "No rotation of abcde ends with \"ed\".",
+    "hi": "abcde ka koi rotation \"ed\" pe end nahi hota."
+   }
+  },
+  {
+   "input": "s = \"aa\", goal = \"a\"",
+   "output": "false",
+   "explain": {
+    "en": "Different lengths.",
+    "hi": "Lengths alag."
+   }
   }
  ],
  "understand": {

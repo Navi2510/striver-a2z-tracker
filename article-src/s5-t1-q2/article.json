@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Return the words of `s` in reverse order, separated by a single space. `s` may have leading/trailing spaces and multiple spaces between words; the output must not.",
-  "hi": "`s` ke words ulte order me, ek space se alag karke return karo. `s` me shuru/end ke spaces aur words ke beech multiple spaces ho sakte; output me nahi hone chahiye."
+  "en": "Given a string `s` of words separated by spaces, return the **words in reverse order**, joined by **a single space**.\n\n**Messy spacing is allowed in the input:** leading spaces, trailing spaces, and several spaces between words. The output must have none of that — words separated by exactly one space, no spaces at the ends.\n\n**Only the order of words changes**, not the letters inside each word (that is a different problem, *Reverse Every Word*).",
+  "hi": "Spaces se alag words wali string `s` di hai; **words ko reverse order me** return karo, **ek single space** se jode hue.\n\n**Input me gande spaces allowed hain:** shuru me spaces, end me spaces, aur words ke beech kayi spaces. Output me ye sab nahi hona chahiye — words ke beech exactly ek space, dono ends pe koi space nahi.\n\n**Sirf words ka order badalta hai**, har word ke andar ke letters nahi (wo alag problem hai, *Reverse Every Word*)."
  },
  "examples": [
   {
    "input": "s = \"the sky is blue\"",
-   "output": "\"blue is sky the\""
+   "output": "\"blue is sky the\"",
+   "explain": {
+    "en": "Four words, last to first.",
+    "hi": "Chaar words, last se first."
+   }
   },
   {
    "input": "s = \"  hello   world  \"",
    "output": "\"world hello\"",
    "explain": {
-    "en": "Extra spaces are removed.",
-    "hi": "Extra spaces hat gaye."
+    "en": "Extra spaces at the ends and in the middle are dropped.",
+    "hi": "Ends aur beech ke extra spaces hat jaate."
+   }
+  },
+  {
+   "input": "s = \"a good   example\"",
+   "output": "\"example good a\"",
+   "explain": {
+    "en": "Three spaces between good and example become one.",
+    "hi": "good aur example ke beech teen spaces ek ban jaate."
    }
   }
  ],

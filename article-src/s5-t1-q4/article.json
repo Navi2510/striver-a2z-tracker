@@ -7,17 +7,33 @@
   }
  ],
  "problem": {
-  "en": "Return the longest common prefix of all strings in `strs`, or `\"\"` if there is none.",
-  "hi": "`strs` ki saari strings ka longest common prefix return karo, na ho to `\"\"`."
+  "en": "Given an array of strings `strs`, return the **longest common prefix** — the longest string that **every** string in the array starts with. If they share nothing at the start, return `\"\"`.\n\n**Prefix = starting part:** \"fl\" is a prefix of \"flower\", \"flow\" and \"flight\". The answer can never be longer than the shortest string.",
+  "hi": "Strings ka array `strs` diya hai; **longest common prefix** return karo — sabse lambi string jisse array ki **har** string start hoti hai. Shuru me kuch common na ho to `\"\"`.\n\n**Prefix = shuru ka hissa:** \"fl\", \"flower\", \"flow\" aur \"flight\" teeno ka prefix hai. Answer sabse chhoti string se lamba kabhi nahi ho sakta."
  },
  "examples": [
   {
    "input": "strs = [\"flower\", \"flow\", \"flight\"]",
-   "output": "\"fl\""
+   "output": "\"fl\"",
+   "explain": {
+    "en": "Column 0: f f f ✅, column 1: l l l ✅, column 2: o o i ❌ → \"fl\".",
+    "hi": "Column 0: f f f ✅, column 1: l l l ✅, column 2: o o i ❌ → \"fl\"."
+   }
   },
   {
    "input": "strs = [\"dog\", \"racecar\", \"car\"]",
-   "output": "\"\""
+   "output": "\"\"",
+   "explain": {
+    "en": "First letters d, r, c already differ.",
+    "hi": "Pehle letters d, r, c hi alag."
+   }
+  },
+  {
+   "input": "strs = [\"ab\", \"a\"]",
+   "output": "\"a\"",
+   "explain": {
+    "en": "Limited by the shorter string \"a\".",
+    "hi": "Chhoti string \"a\" limit karti hai."
+   }
   }
  ],
  "understand": {

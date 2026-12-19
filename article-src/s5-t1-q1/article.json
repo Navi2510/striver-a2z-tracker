@@ -7,24 +7,32 @@
   }
  ],
  "problem": {
-  "en": "A valid parentheses string `s` is split into **primitive** parts (non-empty valid strings that cannot be split further). Remove the outermost pair of brackets of every primitive part and return the result.",
-  "hi": "Valid parentheses string `s` ko **primitive** parts me baanto (non-empty valid strings jo aur na toote). Har primitive part ka outermost bracket pair hatao aur result return karo."
+  "en": "A valid parentheses string can be split into **primitive** parts: the smallest non-empty balanced pieces that cannot be split further. For example `(()())(())` = `(()())` + `(())`. Remove the **outermost pair of brackets of every primitive part** and return what is left.\n\n**How to spot a primitive part:** count `(` as +1 and `)` as −1 while scanning; every time the running total comes back to 0, one primitive part has just ended.",
+  "hi": "Valid parentheses string ko **primitive** parts me toda ja sakta hai: sabse chhote non-empty balanced pieces jo aur nahi toot sakte. Jaise `(()())(())` = `(()())` + `(())`. **Har primitive part ka outermost bracket pair hatao** aur jo bacha wo return karo.\n\n**Primitive part kaise pehchaanein:** scan karte hue `(` ko +1 aur `)` ko −1 gino; jab bhi running total wapas 0 ho, ek primitive part abhi khatam hua."
  },
  "examples": [
   {
    "input": "s = \"(()())(())\"",
    "output": "\"()()()\"",
    "explain": {
-    "en": "Primitives (()()) and (()) → ()() and ().",
-    "hi": "Primitives (()()) aur (()) → ()() aur ()."
+    "en": "Parts (()()) and (()) → remove their outer brackets → ()() and ().",
+    "hi": "Parts (()()) aur (()) → bahar ke brackets hatao → ()() aur ()."
+   }
+  },
+  {
+   "input": "s = \"(()())(())(()(()))\"",
+   "output": "\"()()()()(())\"",
+   "explain": {
+    "en": "Three parts; the last one (()(())) becomes ()(()).",
+    "hi": "Teen parts; last wala (()(())) ban jaata ()(())."
    }
   },
   {
    "input": "s = \"()()\"",
    "output": "\"\"",
    "explain": {
-    "en": "Each primitive is just () → nothing left.",
-    "hi": "Har primitive sirf () → kuch nahi bachta."
+    "en": "Each part is just () → nothing left.",
+    "hi": "Har part sirf () → kuch nahi bachta."
    }
   }
  ],

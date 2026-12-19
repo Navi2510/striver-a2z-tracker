@@ -7,8 +7,8 @@
   }
  ],
  "problem": {
-  "en": "Given a lowercase string `s` and k, count the substrings that contain **exactly k distinct** characters.",
-  "hi": "Lowercase string `s` aur k; wo substrings gino jinme **exactly k distinct** characters hon."
+  "en": "Given a string `s` of lowercase letters and an integer `k`, count how many **substrings** contain **exactly k distinct** characters.\n\n**Substring = contiguous**, and substrings at different positions count separately even if they look the same. In \"aba\" with k = 2: \"ab\" (0–1), \"ba\" (1–2) and \"aba\" (0–2) → 3.\n\n**Exactly vs at most:** \"ab\" has exactly 2 distinct; \"a\" has 1 (at most 2, but not exactly 2).",
+  "hi": "Lowercase letters ki string `s` aur integer `k` diya hai; gino kitne **substrings** me **exactly k distinct** characters hain.\n\n**Substring = contiguous**, aur alag positions ke substrings alag count hote, chahe same dikhein. \"aba\" me k = 2 ke liye: \"ab\" (0–1), \"ba\" (1–2) aur \"aba\" (0–2) → 3.\n\n**Exactly vs at most:** \"ab\" me exactly 2 distinct; \"a\" me 1 (at most 2 hai, par exactly 2 nahi)."
  },
  "examples": [
   {
@@ -21,7 +21,19 @@
   },
   {
    "input": "s = \"abaaca\", k = 1",
-   "output": "7"
+   "output": "7",
+   "explain": {
+    "en": "Single-letter blocks: a, b, a, a, aa, c, a → 7.",
+    "hi": "Single-letter blocks: a, b, a, a, aa, c, a → 7."
+   }
+  },
+  {
+   "input": "s = \"pqpqs\", k = 2",
+   "output": "7",
+   "explain": {
+    "en": "Used in the dry run below.",
+    "hi": "Neeche dry run me use hua."
+   }
   }
  ],
  "understand": {

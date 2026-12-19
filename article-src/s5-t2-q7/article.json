@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "The beauty of a string is (frequency of its most frequent character) − (frequency of its least frequent character that appears). Return the sum of beauties of all substrings of `s`.",
-  "hi": "String ki beauty = (sabse zyada aane wale character ki frequency) − (aane wale sabse kam frequent character ki frequency). `s` ke saare substrings ki beauty ka sum return karo."
+  "en": "The **beauty** of a string = (count of its most frequent character) − (count of its least frequent character **that appears**). Return the **sum of beauties of all substrings** of `s`.\n\n**Example of beauty:** \"aabcb\" → a: 2, b: 2, c: 1 → 2 − 1 = 1. \"aaa\" → 3 − 3 = 0. Letters that do not appear are ignored (otherwise the minimum would always be 0).",
+  "hi": "String ki **beauty** = (sabse zyada aane wale character ki count) − (sabse kam aane wale character ki count, **jo aata ho**). `s` ke **saare substrings ki beauty ka sum** return karo.\n\n**Beauty ka example:** \"aabcb\" → a: 2, b: 2, c: 1 → 2 − 1 = 1. \"aaa\" → 3 − 3 = 0. Jo letters nahi aate unhe ignore (warna minimum hamesha 0 hota)."
  },
  "examples": [
   {
    "input": "s = \"aabcb\"",
    "output": "5",
    "explain": {
-    "en": "Non-zero: \"aab\", \"aabc\", \"aabcb\", \"abcb\", \"bcb\" → 1 each.",
-    "hi": "Non-zero: \"aab\", \"aabc\", \"aabcb\", \"abcb\", \"bcb\" → har ek 1."
+    "en": "Substrings with beauty 1: \"aab\", \"aabc\", \"aabcb\", \"abcb\", \"bcb\"; all others 0.",
+    "hi": "Beauty 1 wale substrings: \"aab\", \"aabc\", \"aabcb\", \"abcb\", \"bcb\"; baaki sab 0."
    }
   },
   {
    "input": "s = \"aabcbaa\"",
-   "output": "17"
+   "output": "17",
+   "explain": {
+    "en": "More substrings with unequal counts.",
+    "hi": "Unequal counts wale zyada substrings."
+   }
   }
  ],
  "understand": {

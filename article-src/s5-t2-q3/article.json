@@ -11,25 +11,33 @@
   }
  ],
  "problem": {
-  "en": "Convert a Roman numeral (I=1, V=5, X=10, L=50, C=100, D=500, M=1000, with the subtractive forms IV, IX, XL, XC, CD, CM) to an integer — and the reverse, an integer 1..3999 to a Roman numeral.",
-  "hi": "Roman numeral (I=1, V=5, X=10, L=50, C=100, D=500, M=1000, subtractive forms IV, IX, XL, XC, CD, CM ke saath) ko integer me badlo — aur ulta, integer 1..3999 ko Roman numeral me."
+  "en": "Convert a **Roman numeral** to an integer, and an integer (1..3999) back to a Roman numeral.\n\n**Symbols:** I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Normally symbols are written from largest to smallest and **added**: \"LVIII\" = 50 + 5 + 3 = 58.\n\n**Six special pairs use subtraction** — a smaller symbol written **before** a bigger one: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900. So \"MCMXCIV\" = 1000 + 900 + 90 + 4 = 1994.",
+  "hi": "**Roman numeral** ko integer me badlo, aur integer (1..3999) ko wapas Roman numeral me.\n\n**Symbols:** I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Normally symbols bade se chhote order me likhe aur **add** kiye jaate: \"LVIII\" = 50 + 5 + 3 = 58.\n\n**Chhe special pairs subtraction use karte** — chhota symbol bade se **pehle** likha: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900. To \"MCMXCIV\" = 1000 + 900 + 90 + 4 = 1994."
  },
  "examples": [
   {
    "input": "s = \"LVIII\"",
    "output": "58",
    "explain": {
-    "en": "L + V + III = 50 + 5 + 3.",
-    "hi": "L + V + III = 50 + 5 + 3."
+    "en": "L + V + I + I + I = 50 + 5 + 3.",
+    "hi": "L + V + I + I + I = 50 + 5 + 3."
    }
   },
   {
    "input": "s = \"MCMXCIV\"",
-   "output": "1994"
+   "output": "1994",
+   "explain": {
+    "en": "M = 1000, CM = 900, XC = 90, IV = 4.",
+    "hi": "M = 1000, CM = 900, XC = 90, IV = 4."
+   }
   },
   {
    "input": "num = 1994 (reverse)",
-   "output": "\"MCMXCIV\""
+   "output": "\"MCMXCIV\"",
+   "explain": {
+    "en": "Take the biggest piece each time: M, CM, XC, IV.",
+    "hi": "Har baar sabse bada piece lo: M, CM, XC, IV."
+   }
   }
  ],
  "understand": {
