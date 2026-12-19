@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Reverse the array `arr` in place using recursion.",
-  "hi": "Array `arr` ko recursion se in place ulta karo."
+  "en": "Reverse the array `arr` **in place** (no new array) using recursion.\n\n**In place** means we swap elements inside the same array: the first with the last, the second with the second-last, and so on, until we reach the middle.",
+  "hi": "Array `arr` ko **in place** (naya array nahi) recursion se reverse karo.\n\n**In place** matlab same array ke andar elements swap karna: pehla aakhri ke saath, doosra second-last ke saath, aise hi middle tak."
  },
  "examples": [
   {
    "input": "arr = [1, 2, 3, 4, 5]",
-   "output": "[5, 4, 3, 2, 1]"
+   "output": "[5, 4, 3, 2, 1]",
+   "explain": {
+    "en": "Swap (0,4) and (1,3); index 2 is the middle and stays.",
+    "hi": "(0,4) aur (1,3) swap; index 2 middle hai, wahi rehta hai."
+   }
   },
   {
    "input": "arr = [7, 8]",
-   "output": "[8, 7]"
+   "output": "[8, 7]",
+   "explain": {
+    "en": "One swap (0,1).",
+    "hi": "Ek swap (0,1)."
+   }
   }
  ],
  "understand": {
@@ -162,5 +170,9 @@
    "i ka mirror n − i − 1.",
    "O(N) time, O(N) stack (iterative two-pointer O(1))."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** reverse the array without extra space, recursively.\n2. **What does one step do?** Swap the two ends `l` and `r`; the part in between is again \"an array to reverse\".\n3. **Two-pointer recursion:** `f(l, r)`: if `l >= r` stop; swap; call `f(l + 1, r − 1)`.\n4. **One pointer is enough:** the partner of index i is `n − 1 − i`. `f(i)`: if `i >= n/2` stop; swap `arr[i]` with `arr[n−1−i]`; call `f(i + 1)`.\n5. **Plan:** two pointers → single index.",
+  "hi": "1. **Given kya hai, kya chahiye:** array reverse karo, bina extra space ke, recursion se.\n2. **Ek step kya karta hai?** Dono ends `l` aur `r` swap; beech ka part phir se \"reverse karne wala array\" hai.\n3. **Two-pointer recursion:** `f(l, r)`: `l >= r` ho to stop; swap; `f(l + 1, r − 1)` call.\n4. **Ek pointer kaafi:** index i ka partner `n − 1 − i` hai. `f(i)`: `i >= n/2` ho to stop; `arr[i]` ko `arr[n−1−i]` se swap; `f(i + 1)` call.\n5. **Plan:** two pointers → single index."
  }
 }

@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Print a given name `n` times using recursion (no loops). Here the function returns the printed lines as a list.",
-  "hi": "Diya hua naam `n` baar recursion se print karo (loop nahi). Yahan function print hui lines list me return karta hai."
+  "en": "Print a given `name` exactly `n` times **using recursion** — no `for` / `while` loops allowed. (Here the function returns the printed lines as a list so the output can be checked.)\n\n**Why this problem exists:** it is the \"hello world\" of recursion — the function must call itself, and something must make it **stop** (the base case).",
+  "hi": "Diya hua `name` exactly `n` times print karo **recursion se** — `for` / `while` loop allowed nahi. (Yahan function printed lines ko list me return karta hai taaki output check ho sake.)\n\n**Ye problem kyun hai:** ye recursion ka \"hello world\" hai — function ko khud ko call karna hai, aur koi cheez use **stop** karegi (base case)."
  },
  "examples": [
   {
    "input": "name = \"Raj\", n = 3",
-   "output": "[\"Raj\", \"Raj\", \"Raj\"]"
+   "output": "[\"Raj\", \"Raj\", \"Raj\"]",
+   "explain": {
+    "en": "Three calls print once each; the 4th call sees count > n and stops.",
+    "hi": "Teen calls ek-ek baar print karti hain; 4th call dekhti hai count > n aur stop ho jaati hai."
+   }
   },
   {
    "input": "name = \"Raj\", n = 0",
    "output": "[]",
    "explain": {
-    "en": "Nothing to print.",
-    "hi": "Kuch print nahi karna."
+    "en": "The very first call is already the base case — nothing printed.",
+    "hi": "Pehli call hi base case hai — kuch print nahi hota."
    }
   }
  ],
@@ -107,5 +111,9 @@
    "Base case rokta hai; i+1 wali call usi taraf le jaati hai.",
    "Time O(N), stack space O(N)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** repeat an action n times without loops.\n2. **What replaces the loop?** A function that does the action once and then calls itself for \"the rest\" of the work.\n3. **What replaces the loop counter?** A parameter `i` passed along: `f(i)` prints and calls `f(i + 1)`.\n4. **What replaces the loop condition?** The **base case**: `if i > n: return`. Without it the calls never end → stack overflow.\n5. **Plan:** one recursive function with (counter, n) and a base case.",
+  "hi": "1. **Given kya hai, kya chahiye:** ek action n baar repeat karo, bina loop ke.\n2. **Loop ki jagah kya?** Ek function jo action ek baar kare aur phir \"baaki\" kaam ke liye khud ko call kare.\n3. **Loop counter ki jagah kya?** Ek parameter `i` jo aage pass hota hai: `f(i)` print karke `f(i + 1)` call karta hai.\n4. **Loop condition ki jagah kya?** **Base case**: `if i > n: return`. Iske bina calls kabhi khatam nahi hongi → stack overflow.\n5. **Plan:** ek recursive function (counter, n) ke saath aur ek base case."
  }
 }

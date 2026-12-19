@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array, return each distinct element with its frequency, in the order the elements first appear.",
-  "hi": "Array diya hai; har distinct element uski frequency ke saath return karo, usi order me jisme wo pehli baar aaye."
+  "en": "Given an array, return every **distinct** element together with its **frequency** (how many times it occurs), in the order the elements **first appear**.\n\n**Output format:** a list of pairs `[element, count]`. For `[10, 5, 10, 15, 10, 5]` → 10 appears first (3 times), then 5 (2 times), then 15 (1 time).",
+  "hi": "Array diya hai; har **distinct** element ko uski **frequency** (kitni baar aata hai) ke saath return karo, us order me jisme elements **pehli baar aate** hain.\n\n**Output format:** pairs `[element, count]` ki list. `[10, 5, 10, 15, 10, 5]` ke liye → pehle 10 (3 baar), phir 5 (2 baar), phir 15 (1 baar)."
  },
  "examples": [
   {
    "input": "arr = [10, 5, 10, 15, 10, 5]",
-   "output": "[[10, 3], [5, 2], [15, 1]]"
+   "output": "[[10, 3], [5, 2], [15, 1]]",
+   "explain": {
+    "en": "10 at indices 0, 2, 4; 5 at 1, 5; 15 at 3.",
+    "hi": "10 indices 0, 2, 4 pe; 5 indices 1, 5 pe; 15 index 3 pe."
+   }
   },
   {
    "input": "arr = [2, 2, 5, 5]",
-   "output": "[[2, 2], [5, 2]]"
+   "output": "[[2, 2], [5, 2]]",
+   "explain": {
+    "en": "Two distinct values, twice each.",
+    "hi": "Do distinct values, dono do-do baar."
+   }
   }
  ],
  "understand": {
@@ -162,5 +170,9 @@
    "Frequency ginna hashing ka #1 use.",
    "Map: O(N) time; output ko order chahiye to insertion order rakho."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** count of each distinct value, in first-appearance order.\n2. **Simplest idea:** for each index, if this value was not counted before, count it by scanning the rest. Use a `visited` array to avoid counting twice. O(n²).\n3. **Faster — remember counts while scanning:** a **hash map** value → count gives O(1) update per element. One pass, O(n).\n4. **Keeping the order:** a plain HashMap loses insertion order; use `LinkedHashMap` (Java) or record the first appearance in a separate list.\n5. **Plan:** nested loops + visited → hash map.",
+  "hi": "1. **Given kya hai, kya chahiye:** har distinct value ka count, first-appearance order me.\n2. **Simple approach:** har index pe, agar ye value pehle count nahi hui to baaki array scan karke count karo. Do baar count na ho isliye `visited` array. O(n²).\n3. **Fast — scan karte hue counts yaad rakho:** **hash map** value → count se har element pe O(1) update. Ek pass, O(n).\n4. **Order bachana:** normal HashMap insertion order kho deta hai; `LinkedHashMap` (Java) lo ya first appearance alag list me record karo.\n5. **Plan:** nested loops + visited → hash map."
  }
 }

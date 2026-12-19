@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Print the numbers from `n` down to 1 using recursion (returned as a list).",
-  "hi": "`n` se 1 tak numbers recursion se print karo (list me return)."
+  "en": "Print the numbers from **n down to 1** using recursion (returned as a list).\n\nThis is the mirror of *Print 1 to N*: again two ways — count down and print before the call, or count up and print after the call (backtracking).",
+  "hi": "Numbers **n se 1** tak (ghatte order me) recursion se print karo (list me return).\n\nYe *Print 1 to N* ka mirror hai: phir se do tareeke — counting down karke call se pehle print, ya counting up karke call ke baad print (backtracking)."
  },
  "examples": [
   {
    "input": "n = 5",
-   "output": "[5, 4, 3, 2, 1]"
+   "output": "[5, 4, 3, 2, 1]",
+   "explain": {
+    "en": "f(5) prints 5, then f(4) … f(0) stops.",
+    "hi": "f(5) 5 print karta, phir f(4) … f(0) stop."
+   }
   },
   {
    "input": "n = 1",
-   "output": "[1]"
+   "output": "[1]",
+   "explain": {
+    "en": "One print.",
+    "hi": "Ek print."
+   }
   }
  ],
  "understand": {
@@ -154,5 +162,9 @@
    "1..N wale do templates, direction ulti.",
    "O(N) time, O(N) stack."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** output n, n−1, …, 1 recursively.\n2. **Forward:** `f(i)`: print i, call `f(i − 1)`; stop at `i < 1`.\n3. **Backtracking:** `f(i)`: call `f(i + 1)` first, then print i; stop at `i > n`. The deepest call (i = n) prints first while returning.\n4. **Plan:** print-then-call going down → call-then-print going up.",
+  "hi": "1. **Given kya hai, kya chahiye:** recursion se n, n−1, …, 1 output.\n2. **Forward:** `f(i)`: i print, `f(i − 1)` call; `i < 1` pe stop.\n3. **Backtracking:** `f(i)`: pehle `f(i + 1)` call, phir i print; `i > n` pe stop. Sabse gehri call (i = n) return hote waqt sabse pehle print karti hai.\n4. **Plan:** neeche jaate hue print-phir-call → upar jaate hue call-phir-print."
  }
 }

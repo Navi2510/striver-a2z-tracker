@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given a positive integer `n`, return the number of digits in it.",
-  "hi": "Positive integer `n` diya hai, usme kitne digits hain return karo."
+  "en": "Given a positive integer `n`, return **how many digits** it has.\n\n**What counts as a digit:** every position of the number written in base 10. `7789` has the digits 7, 7, 8, 9 → 4 digits. A single-digit number like `5` has 1 digit.\n\n**Why it is a question at all:** we are not allowed to just look at the text — `n` is a number, so we have to get the count with arithmetic (or with a formula).",
+  "hi": "Ek positive integer `n` diya hai, return karna hai usme **kitne digits** hain.\n\n**Digit kya count hoga:** number ko base 10 me likhne pe har position ek digit hai. `7789` me digits hain 7, 7, 8, 9 → 4 digits. `5` jaisa single-digit number → 1 digit.\n\n**Question kyun hai:** `n` ek number hai, text nahi — to count arithmetic se (ya formula se) nikaalna padega."
  },
  "examples": [
   {
    "input": "n = 7789",
-   "output": "4"
+   "output": "4",
+   "explain": {
+    "en": "7789 → 778 → 77 → 7 → 0: four divisions by 10 before it becomes 0.",
+    "hi": "7789 → 778 → 77 → 7 → 0: 0 banne se pehle chaar baar 10 se divide hua."
+   }
   },
   {
    "input": "n = 5",
    "output": "1",
    "explain": {
-    "en": "A single digit.",
-    "hi": "Ek hi digit."
+    "en": "One division by 10 already gives 0.",
+    "hi": "Ek baar 10 se divide karte hi 0 ho gaya."
+   }
+  },
+  {
+   "input": "n = 1000",
+   "output": "4",
+   "explain": {
+    "en": "Zeros count too: 1000 → 100 → 10 → 1 → 0.",
+    "hi": "Zeros bhi count hote hain: 1000 → 100 → 10 → 1 → 0."
    }
   }
  ],
@@ -162,5 +174,9 @@
    "Loop har digit pe ek baar → O(log₁₀ N).",
    "Formula: floor(log10 n) + 1."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** a positive integer; the number of digits.\n2. **How do we \"remove\" a digit with arithmetic?** `n / 10` (integer division) drops the last digit: 7789 → 778.\n3. **Simplest idea:** keep dividing by 10 and count the steps until n becomes 0. Number of steps = number of digits. O(number of digits) = O(log₁₀ n).\n4. **Can maths give it directly?** A d-digit number lies in `[10^(d−1), 10^d)`. Taking log₁₀: `d − 1 ≤ log₁₀ n < d` → `d = ⌊log₁₀ n⌋ + 1`. One formula, O(1).\n5. **Plan:** loop with division → log formula.",
+  "hi": "1. **Given kya hai, kya chahiye:** ek positive integer; uske digits ka count.\n2. **Arithmetic se digit \"remove\" kaise karein?** `n / 10` (integer division) last digit hata deta hai: 7789 → 778.\n3. **Simple approach:** 10 se divide karte raho aur steps count karo jab tak n 0 na ho jaaye. Steps = digits. O(digits) = O(log₁₀ n).\n4. **Maths se seedha mil sakta hai?** d-digit number `[10^(d−1), 10^d)` range me hota hai. log₁₀ lo: `d − 1 ≤ log₁₀ n < d` → `d = ⌊log₁₀ n⌋ + 1`. Ek formula, O(1).\n5. **Plan:** division wala loop → log formula."
  }
 }

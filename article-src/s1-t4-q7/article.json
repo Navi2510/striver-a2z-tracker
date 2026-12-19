@@ -7,28 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given an integer `n`, return `true` if it is prime: greater than 1 and divisible only by 1 and itself.",
-  "hi": "Integer `n` diya hai; prime hai to `true` return karo: 1 se bada aur sirf 1 aur khud se divide hone wala."
+  "en": "Given an integer `n`, return `true` if it is **prime**, otherwise `false`.\n\n**Prime:** greater than 1 and divisible only by 1 and itself. 2, 3, 5, 7, 11, 13 … are prime; 4 = 2·2 and 15 = 3·5 are not.\n\n**Edge cases:** 1 is **not** prime (it has only one divisor). 2 is the only even prime.",
+  "hi": "Integer `n` diya hai; agar wo **prime** hai to `true`, warna `false`.\n\n**Prime:** 1 se bada aur sirf 1 aur khud se divisible. 2, 3, 5, 7, 11, 13 … prime hain; 4 = 2·2 aur 15 = 3·5 nahi.\n\n**Edge cases:** 1 prime **nahi** hai (uska sirf ek divisor hai). 2 akela even prime hai."
  },
  "examples": [
   {
    "input": "n = 13",
-   "output": "true"
+   "output": "true",
+   "explain": {
+    "en": "No number from 2 to 12 divides 13.",
+    "hi": "2 se 12 tak koi number 13 ko divide nahi karta."
+   }
   },
   {
    "input": "n = 15",
    "output": "false",
    "explain": {
-    "en": "15 = 3 × 5.",
-    "hi": "15 = 3 × 5."
+    "en": "3 divides 15 (15 = 3 · 5).",
+    "hi": "3, 15 ko divide karta hai (15 = 3 · 5)."
    }
   },
   {
    "input": "n = 1",
    "output": "false",
    "explain": {
-    "en": "1 is not prime by definition.",
-    "hi": "Definition se 1 prime nahi."
+    "en": "1 has only one divisor, so by definition it is not prime.",
+    "hi": "1 ka sirf ek divisor hai, isliye definition se prime nahi."
    }
   }
  ],
@@ -180,5 +184,9 @@
    "Har check O(√N); bahut numbers ke liye Sieve of Eratosthenes (Step 8).",
    "1 aur negatives prime nahi."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** does n have any divisor other than 1 and n?\n2. **Simplest idea:** count divisors from 1 to n; prime ⇔ exactly 2. O(n).\n3. **Same pair trick as Print All Divisors:** if n has a divisor bigger than √n, its partner is smaller than √n. So if nothing in `2 … √n` divides n, nothing else can either.\n4. **Loop condition without floating point:** `i * i <= n` instead of `i <= sqrt(n)` (use long for `i * i` when n is large).\n5. **Plan:** count all divisors → test only up to √n.",
+  "hi": "1. **Given kya hai, kya chahiye:** kya n ka 1 aur n ke alawa koi divisor hai?\n2. **Simple approach:** 1 se n tak divisors count karo; prime ⇔ exactly 2. O(n).\n3. **Print All Divisors wali pair trick:** agar n ka koi divisor √n se bada hai, to uska partner √n se chhota hoga. To agar `2 … √n` me koi n ko divide nahi karta, to aur koi bhi nahi karega.\n4. **Floating point ke bina loop condition:** `i <= sqrt(n)` ki jagah `i * i <= n` (n bada ho to `i * i` ke liye long lo).\n5. **Plan:** saare divisors count → sirf √n tak test."
  }
 }

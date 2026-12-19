@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given `n` (0 ≤ n ≤ 20), return `n! = 1 × 2 × … × n` (with `0! = 1`).",
-  "hi": "`n` diya hai (0 ≤ n ≤ 20), `n! = 1 × 2 × … × n` return karo (`0! = 1`)."
+  "en": "Given `n` (0 ≤ n ≤ 20), return **n factorial**: `n! = 1 × 2 × 3 × … × n`. By definition `0! = 1`.\n\n**Why n ≤ 20:** factorials grow extremely fast. 20! = 2,432,902,008,176,640,000 still fits in a 64-bit `long`; 21! does not. So use `long`, not `int` (13! already overflows int).",
+  "hi": "`n` (0 ≤ n ≤ 20) diya hai; **n factorial** return karo: `n! = 1 × 2 × 3 × … × n`. Definition se `0! = 1`.\n\n**n ≤ 20 kyun:** factorial bahut fast badhta hai. 20! = 2,432,902,008,176,640,000 abhi bhi 64-bit `long` me fit hota hai; 21! nahi. Isliye `long` use karo, `int` nahi (13! hi int ko overflow kar deta hai)."
  },
  "examples": [
   {
    "input": "n = 5",
-   "output": "120"
+   "output": "120",
+   "explain": {
+    "en": "1 × 2 × 3 × 4 × 5 = 120.",
+    "hi": "1 × 2 × 3 × 4 × 5 = 120."
+   }
   },
   {
    "input": "n = 0",
    "output": "1",
    "explain": {
-    "en": "By definition.",
-    "hi": "Definition se."
+    "en": "Empty product is 1 — that is why 0! = 1.",
+    "hi": "Empty product 1 hota hai — isliye 0! = 1."
    }
   }
  ],
@@ -160,5 +164,9 @@
    "Tez badhta hai: long me 20! tak. Usse aage problems n! mod 10⁹+7 maangte hain.",
    "Recursive: O(N) stack; iterative: O(1)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the product 1·2·…·n.\n2. **Smaller copy of itself:** `n! = n × (n − 1)!`, and `0! = 1` → functional recursion with base case n ≤ 1.\n3. **Same thing with a loop:** start `ans = 1`, multiply by 2, 3, …, n. No call stack needed.\n4. **Watch the type:** the result exceeds int at 13!, so use long.\n5. **Plan:** recursion → iteration.",
+  "hi": "1. **Given kya hai, kya chahiye:** product 1·2·…·n.\n2. **Usi ki chhoti copy:** `n! = n × (n − 1)!`, aur `0! = 1` → functional recursion, base case n ≤ 1.\n3. **Loop se bhi same:** `ans = 1` se start, 2, 3, …, n se multiply. Call stack ki zaroorat nahi.\n4. **Type ka dhyan:** result 13! pe int se bada ho jaata hai, to long lo.\n5. **Plan:** recursion → iteration."
  }
 }

@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array, return the element with the **highest** frequency and the element with the **lowest** frequency. If there is a tie, return the one that appears first in the array.",
-  "hi": "Array diya hai; **sabse zyada** frequency wala aur **sabse kam** frequency wala element return karo. Tie ho to jo array me pehle aaye wo."
+  "en": "Given an array, return two things: the element with the **highest frequency** and the element with the **lowest frequency**. If there is a tie, return the one that **appears first** in the array.\n\n**Example:** in `[10, 5, 10, 15, 10, 5]` the counts are 10 → 3, 5 → 2, 15 → 1. Highest is 10, lowest is 15.",
+  "hi": "Array diya hai; do cheezein return karo: **sabse zyada frequency** wala element aur **sabse kam frequency** wala element. Tie ho to wo jo array me **pehle aata** hai.\n\n**Example:** `[10, 5, 10, 15, 10, 5]` me counts hain 10 → 3, 5 → 2, 15 → 1. Highest 10, lowest 15."
  },
  "examples": [
   {
    "input": "arr = [10, 5, 10, 15, 10, 5]",
    "output": "[10, 15]",
    "explain": {
-    "en": "10 → 3 times, 5 → 2, 15 → 1.",
-    "hi": "10 → 3 baar, 5 → 2, 15 → 1."
+    "en": "Counts 3, 2, 1 → max at 10, min at 15.",
+    "hi": "Counts 3, 2, 1 → max 10 pe, min 15 pe."
    }
   },
   {
    "input": "arr = [2, 2, 3, 4, 4, 2]",
-   "output": "[2, 3]"
+   "output": "[2, 3]",
+   "explain": {
+    "en": "2 → 3 times; 3 → 1 and 4 → 2. Lowest is 3.",
+    "hi": "2 → 3 baar; 3 → 1 aur 4 → 2. Lowest 3 hai."
+   }
   }
  ],
  "understand": {
@@ -170,5 +174,9 @@
    "Strict > / < tie me pehla element rakhta hai.",
    "Map se O(N)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** among all counts, the value with the max count and the one with the min count (ties → first appearance).\n2. **First get the counts:** exactly the previous problem.\n3. **Then one more pass:** walk the values in first-appearance order and keep the best max and min. Using strict `>` / `<` keeps the earlier element on ties.\n4. **Simplest:** nested loops for counting, O(n²). **Better:** hash map counting, O(n).\n5. **Plan:** nested loops → hash map + one pass for max/min.",
+  "hi": "1. **Given kya hai, kya chahiye:** saare counts me max count wali value aur min count wali value (tie → pehle aane wali).\n2. **Pehle counts nikaalo:** bilkul pichla problem.\n3. **Phir ek aur pass:** values ko first-appearance order me chalo aur best max aur min rakho. Strict `>` / `<` lene se tie pe pehle wala element hi rehta hai.\n4. **Simple:** counting ke liye nested loops, O(n²). **Better:** hash map counting, O(n).\n5. **Plan:** nested loops → hash map + max/min ke liye ek pass."
  }
 }

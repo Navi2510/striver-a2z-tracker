@@ -7,24 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given two positive integers `a` and `b`, return their **GCD** (greatest common divisor, also called HCF): the largest number that divides both.",
-  "hi": "Do positive integers `a` aur `b` diye hain, unka **GCD** (greatest common divisor, ya HCF) return karo: sabse bada number jo dono ko divide kare."
+  "en": "Given two positive integers `a` and `b`, return their **GCD** (Greatest Common Divisor), also called **HCF** (Highest Common Factor): the largest number that divides **both** a and b with no remainder.\n\n**Example of the idea:** divisors of 12 are 1, 2, 3, 4, 6, 12; divisors of 18 are 1, 2, 3, 6, 9, 18. Common ones: 1, 2, 3, 6 → the largest is **6**.\n\nIf the only common divisor is 1, the numbers are called **co-prime** and the GCD is 1.",
+  "hi": "Do positive integers `a` aur `b` diye hain; unka **GCD** (Greatest Common Divisor) return karo, jise **HCF** (Highest Common Factor) bhi kehte hain: wo sabse bada number jo a aur b **dono** ko bina remainder divide kare.\n\n**Idea ka example:** 12 ke divisors 1, 2, 3, 4, 6, 12; 18 ke divisors 1, 2, 3, 6, 9, 18. Common: 1, 2, 3, 6 → sabse bada **6**.\n\nAgar sirf 1 common divisor ho to numbers **co-prime** kehlaate hain aur GCD 1 hota hai."
  },
  "examples": [
   {
    "input": "a = 12, b = 18",
    "output": "6",
    "explain": {
-    "en": "Divisors of 12: 1,2,3,4,6,12. Of 18: 1,2,3,6,9,18. Common: 1,2,3,6 → largest 6.",
-    "hi": "12 ke divisors: 1,2,3,4,6,12. 18 ke: 1,2,3,6,9,18. Common: 1,2,3,6 → sabse bada 6."
+    "en": "Common divisors 1, 2, 3, 6 → largest 6.",
+    "hi": "Common divisors 1, 2, 3, 6 → sabse bada 6."
    }
   },
   {
    "input": "a = 17, b = 5",
    "output": "1",
    "explain": {
-    "en": "No common divisor other than 1 (co-prime).",
-    "hi": "1 ke alawa koi common divisor nahi (co-prime)."
+    "en": "17 is prime and does not divide 5 → only 1 is common.",
+    "hi": "17 prime hai aur 5 ko divide nahi karta → sirf 1 common."
+   }
+  },
+  {
+   "input": "a = 20, b = 15",
+   "output": "5",
+   "explain": {
+    "en": "20 = 4·5, 15 = 3·5.",
+    "hi": "20 = 4·5, 15 = 3·5."
    }
   }
  ],
@@ -213,5 +221,9 @@
    "LCM = a × b / gcd(a, b) (overflow se bachne ke liye pehle divide: a / gcd × b).",
    "C++ me `__gcd` / `std::gcd`; Java me `BigInteger.gcd` hai par interview me Euclid likho."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the largest number dividing both a and b.\n2. **Where can the answer be?** It cannot exceed `min(a, b)` (a divisor of b is at most b). So candidates are `1 … min(a, b)`.\n3. **Simplest idea:** try every candidate from 1 up and remember the last one that divides both. O(min(a, b)).\n4. **Small improvement:** go from `min(a, b)` downwards and stop at the first common divisor — same worst case, but often faster.\n5. **Real speed-up (Euclid):** any common divisor of a and b also divides `a − b`, and hence `a % b`. So `gcd(a, b) = gcd(b, a % b)`, and the numbers shrink very fast. Stop when one becomes 0 — the other is the GCD. O(log min(a, b)).\n6. **Plan:** try all → try from the top → Euclidean algorithm.",
+  "hi": "1. **Given kya hai, kya chahiye:** sabse bada number jo a aur b dono ko divide kare.\n2. **Answer kahan ho sakta hai?** `min(a, b)` se bada nahi ho sakta (b ka divisor b tak hi hota hai). To candidates `1 … min(a, b)`.\n3. **Simple approach:** 1 se upar har candidate try karo, aur last wala jo dono ko divide kare use yaad rakho. O(min(a, b)).\n4. **Chhota improvement:** `min(a, b)` se neeche ki taraf jao aur pehle common divisor pe stop — worst case same, par aksar fast.\n5. **Asli speed-up (Euclid):** a aur b ka har common divisor `a − b` ko bhi divide karta hai, isliye `a % b` ko bhi. To `gcd(a, b) = gcd(b, a % b)`, aur numbers bahut jaldi chhote hote hain. Jab ek 0 ho jaaye — doosra hi GCD hai. O(log min(a, b)).\n6. **Plan:** sab try → upar se try → Euclidean algorithm."
  }
 }

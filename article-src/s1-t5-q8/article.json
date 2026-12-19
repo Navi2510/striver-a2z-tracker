@@ -7,32 +7,32 @@
   }
  ],
  "problem": {
-  "en": "A phrase is a palindrome if, after converting all uppercase letters to lowercase and **removing all non-alphanumeric characters**, it reads the same forwards and backwards. Given `s`, return `true` if it is a palindrome.",
-  "hi": "Ek phrase palindrome hai agar saare uppercase ko lowercase karke aur **saare non-alphanumeric characters hata ke** wo aage-peeche same padha jaye. `s` diya hai, palindrome ho to `true`."
+  "en": "A phrase is a palindrome if, after **converting uppercase letters to lowercase** and **removing every character that is not a letter or digit**, it reads the same forwards and backwards. Given `s`, return `true` if it is a palindrome.\n\n**What gets ignored:** spaces, commas, colons, any punctuation. Case does not matter: 'A' and 'a' are the same.\n\n**Edge case:** a string with only non-alphanumeric characters (like `\" \"`) becomes empty, and an empty string counts as a palindrome.",
+  "hi": "Ek phrase palindrome hai agar **uppercase letters ko lowercase** karke aur **har us character ko hata ke jo letter ya digit nahi hai**, wo aage aur peeche se same padha jaaye. `s` diya hai; palindrome ho to `true` return karo.\n\n**Kya ignore hota hai:** spaces, commas, colons, koi bhi punctuation. Case matter nahi karta: 'A' aur 'a' same hain.\n\n**Edge case:** sirf non-alphanumeric characters wali string (jaise `\" \"`) empty ban jaati hai, aur empty string palindrome maani jaati hai."
  },
  "examples": [
   {
    "input": "s = \"A man, a plan, a canal: Panama\"",
    "output": "true",
    "explain": {
-    "en": "Cleaned: \"amanaplanacanalpanama\".",
-    "hi": "Saaf karke: \"amanaplanacanalpanama\"."
+    "en": "Cleaned: \"amanaplanacanalpanama\" — same both ways.",
+    "hi": "Clean karne pe: \"amanaplanacanalpanama\" — dono taraf same."
    }
   },
   {
    "input": "s = \"race a car\"",
    "output": "false",
    "explain": {
-    "en": "\"raceacar\" reversed is \"racaecar\".",
-    "hi": "\"raceacar\" ulta \"racaecar\"."
+    "en": "Cleaned: \"raceacar\"; backwards \"racaecar\".",
+    "hi": "Clean karne pe: \"raceacar\"; ulta \"racaecar\"."
    }
   },
   {
    "input": "s = \" \"",
    "output": "true",
    "explain": {
-    "en": "Empty after cleaning → palindrome.",
-    "hi": "Saaf karne ke baad khali → palindrome."
+    "en": "Nothing is left after cleaning → empty → palindrome.",
+    "hi": "Clean karne ke baad kuch nahi bacha → empty → palindrome."
    }
   }
  ],
@@ -186,5 +186,9 @@
    "Saaf-phir-check simple; two pointers O(1) space me.",
    "Java: `Character.isLetterOrDigit`, C++: `isalnum`."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** compare the string with its reverse, ignoring case and non-alphanumeric characters.\n2. **Simplest picture:** clean the string into a new one, then check first vs last, second vs second-last … .\n3. **Without building a new string:** keep two pointers `l` and `r`; skip characters that are not letters/digits; compare lowercase versions; move inward.\n4. **Recursive version:** first build the cleaned lowercase string, then `f(l, r)` compares the mirrors and calls `f(l + 1, r − 1)`; base case `l >= r` → true.\n5. **Plan:** clean + recursive mirror check → in-place two pointers that skip junk (no extra string, no stack).",
+  "hi": "1. **Given kya hai, kya chahiye:** string ko uske reverse se compare karo, case aur non-alphanumeric characters ignore karke.\n2. **Simple picture:** string ko clean karke nayi banao, phir first vs last, second vs second-last … check.\n3. **Nayi string ke bina:** do pointers `l` aur `r`; jo letter/digit nahi hai use skip; lowercase version compare; andar ki taraf move.\n4. **Recursive version:** pehle cleaned lowercase string banao, phir `f(l, r)` mirrors compare karke `f(l + 1, r − 1)` call kare; base case `l >= r` → true.\n5. **Plan:** clean + recursive mirror check → in-place two pointers jo junk skip karein (extra string nahi, stack nahi)."
  }
 }

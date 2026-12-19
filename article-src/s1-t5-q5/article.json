@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given `n`, return `1 + 2 + … + n`. (Asked here to practise the two recursion styles: parameterised and functional.)",
-  "hi": "`n` diya hai, `1 + 2 + … + n` return karo. (Yahan recursion ke do style practice karne ke liye: parameterised aur functional.)"
+  "en": "Given `n`, return the sum `1 + 2 + … + n`.\n\n**Why it is in the recursion section:** it is the cleanest example of the two ways a recursive function can carry an answer:\n- **Parameterised:** pass the running sum down as an argument; the base case already holds the answer.\n- **Functional:** the function **returns** its result, and each call builds on the result of the smaller call: `sum(n) = n + sum(n − 1)`.\n\nA third approach, the formula `n(n + 1)/2`, gives the answer in O(1).",
+  "hi": "`n` diya hai; sum `1 + 2 + … + n` return karo.\n\n**Recursion section me kyun:** ye sabse clean example hai ki recursive function answer do tareeke se carry kar sakta hai:\n- **Parameterised:** running sum ko argument ki tarah neeche pass karo; base case pe answer already ready hota hai.\n- **Functional:** function apna result **return** karta hai, aur har call chhoti call ke result pe build karti hai: `sum(n) = n + sum(n − 1)`.\n\nTeesra approach, formula `n(n + 1)/2`, answer O(1) me deta hai."
  },
  "examples": [
   {
    "input": "n = 3",
-   "output": "6"
+   "output": "6",
+   "explain": {
+    "en": "1 + 2 + 3 = 6.",
+    "hi": "1 + 2 + 3 = 6."
+   }
   },
   {
    "input": "n = 5",
-   "output": "15"
+   "output": "15",
+   "explain": {
+    "en": "1 + 2 + 3 + 4 + 5 = 15 = 5·6/2.",
+    "hi": "1 + 2 + 3 + 4 + 5 = 15 = 5·6/2."
+   }
   }
  ],
  "understand": {
@@ -203,5 +211,9 @@
    "Functional: answer return values me — DP isi pe banti hai.",
    "Formula: O(1)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sum of the first n natural numbers.\n2. **Break it into a smaller copy of itself:** `sum(n) = n + sum(n − 1)`, with `sum(0) = 0`. That is the functional recursion.\n3. **Or carry the partial result:** `f(i, acc)` adds i to acc and calls `f(i − 1, acc + i)`; at `i = 0` acc is the answer. That is the parameterised style.\n4. **Maths shortcut:** write the sum forwards and backwards and add: every column is `n + 1`, there are n columns → `2·S = n(n + 1)` → `S = n(n + 1)/2`.\n5. **Plan:** parameterised → functional → formula.",
+  "hi": "1. **Given kya hai, kya chahiye:** pehle n natural numbers ka sum.\n2. **Usi problem ki chhoti copy me todo:** `sum(n) = n + sum(n − 1)`, aur `sum(0) = 0`. Ye functional recursion hai.\n3. **Ya partial result saath le jao:** `f(i, acc)` acc me i add karke `f(i − 1, acc + i)` call karta hai; `i = 0` pe acc hi answer hai. Ye parameterised style hai.\n4. **Maths shortcut:** sum ko aage se aur peeche se likh ke add karo: har column `n + 1`, n columns → `2·S = n(n + 1)` → `S = n(n + 1)/2`.\n5. **Plan:** parameterised → functional → formula."
  }
 }

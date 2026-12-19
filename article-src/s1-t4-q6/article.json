@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given a positive integer `n`, return all its divisors in increasing order.",
-  "hi": "Positive integer `n` diya hai; uske saare divisors increasing order me return karo."
+  "en": "Given a positive integer `n`, return **all its divisors** in increasing order. A divisor `d` is a number that divides `n` exactly (`n % d == 0`).\n\n**Example:** divisors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36. Both 1 and `n` itself are always divisors.",
+  "hi": "Positive integer `n` diya hai; uske **saare divisors** increasing order me return karo. Divisor `d` wo number hai jo `n` ko exactly divide kare (`n % d == 0`).\n\n**Example:** 36 ke divisors 1, 2, 3, 4, 6, 9, 12, 18, 36. 1 aur `n` khud hamesha divisors hote hain."
  },
  "examples": [
   {
    "input": "n = 36",
-   "output": "[1, 2, 3, 4, 6, 9, 12, 18, 36]"
+   "output": "[1, 2, 3, 4, 6, 9, 12, 18, 36]",
+   "explain": {
+    "en": "They come in pairs whose product is 36: (1,36), (2,18), (3,12), (4,9), (6,6).",
+    "hi": "Ye pairs me aate hain jinka product 36 hai: (1,36), (2,18), (3,12), (4,9), (6,6)."
+   }
   },
   {
    "input": "n = 97",
    "output": "[1, 97]",
    "explain": {
-    "en": "97 is prime.",
-    "hi": "97 prime hai."
+    "en": "97 is prime — only 1 and itself.",
+    "hi": "97 prime hai — sirf 1 aur khud."
    }
   }
  ],
@@ -176,5 +180,9 @@
    "Loop `i * i <= n` → O(√N).",
    "Yahi √n trick prime check me (agla problem)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** every d with `n % d == 0`, sorted.\n2. **Simplest idea:** test every d from 1 to n. O(n).\n3. **Observe pairs:** if d divides n, so does `n / d`, and one of the two is ≤ √n. So testing d from 1 to √n finds **both** members of every pair.\n4. **Careful with perfect squares:** when `d = n / d` (like 6 for 36), add it once.\n5. **Order:** the small partners come in increasing order; the big partners come in decreasing order → collect them separately (or sort at the end).\n6. **Plan:** check 1..n → check 1..√n and add pairs.",
+  "hi": "1. **Given kya hai, kya chahiye:** har d jahan `n % d == 0`, sorted.\n2. **Simple approach:** 1 se n tak har d test karo. O(n).\n3. **Pairs notice karo:** agar d, n ko divide karta hai to `n / d` bhi karta hai, aur dono me se ek ≤ √n hota hai. To 1 se √n tak test karne se har pair ke **dono** members mil jaate hain.\n4. **Perfect squares me dhyan:** jab `d = n / d` (jaise 36 ke liye 6), use ek hi baar add karo.\n5. **Order:** chhote partners increasing order me aate hain; bade partners decreasing me → alag collect karo (ya end me sort).\n6. **Plan:** 1..n check → 1..√n check karke pairs add."
  }
 }

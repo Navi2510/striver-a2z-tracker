@@ -7,28 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given an integer `x`, return `true` if it reads the same forwards and backwards.",
-  "hi": "Integer `x` diya hai; aage se aur peeche se same padha jaaye to `true` return karo."
+  "en": "Given an integer `x`, return `true` if it is a **palindrome** — it reads the same from left to right and from right to left — otherwise `false`.\n\n**Points to notice:**\n- **Negative numbers are never palindromes:** −121 read backwards is 121−, which is not the same.\n- **Numbers ending in 0 (except 0 itself) are not palindromes:** 10 backwards is 01; a number cannot start with 0.",
+  "hi": "Integer `x` diya hai; agar wo **palindrome** hai — left se right aur right se left same padha jaaye — to `true`, warna `false`.\n\n**Dhyan dene wali baatein:**\n- **Negative numbers kabhi palindrome nahi:** −121 ulta padho to 121−, jo same nahi hai.\n- **0 pe end hone wale numbers (0 ko chhod ke) palindrome nahi:** 10 ulta 01; koi number 0 se start nahi hota."
  },
  "examples": [
   {
    "input": "x = 121",
-   "output": "true"
+   "output": "true",
+   "explain": {
+    "en": "121 backwards is 121.",
+    "hi": "121 ulta bhi 121 hai."
+   }
   },
   {
    "input": "x = -121",
    "output": "false",
    "explain": {
-    "en": "Backwards it reads 121-.",
-    "hi": "Ulta padho to 121- banta hai."
+    "en": "Backwards it would be 121-; the minus sign breaks it.",
+    "hi": "Ulta 121- hoga; minus sign ki wajah se same nahi."
    }
   },
   {
    "input": "x = 10",
    "output": "false",
    "explain": {
-    "en": "Backwards it is 01.",
-    "hi": "Ulta 01 hai."
+    "en": "Backwards 01 = 1 ≠ 10.",
+    "hi": "Ulta 01 = 1 ≠ 10."
    }
   }
  ],
@@ -188,5 +192,9 @@
    "Half-reverse `rev >= x` pe rukta hai — overflow possible nahi.",
    "Odd length: middle ko `rev / 10` se hatao."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** is the number equal to its own reverse?\n2. **Reuse:** we already know how to reverse a number (`rev = rev·10 + x%10`).\n3. **Simplest idea:** reverse the whole number and compare with the original. Use long to be safe from overflow.\n4. **Can we do half the work?** A palindrome's second half reversed equals its first half. Reverse digits only until the reversed part is ≥ the remaining part; then compare (for odd length drop the middle digit with `rev/10`). No overflow possible.\n5. **Quick rejects:** negative numbers, and numbers ending in 0 (except 0).\n6. **Plan:** full reverse → half reverse.",
+  "hi": "1. **Given kya hai, kya chahiye:** kya number apne reverse ke equal hai?\n2. **Reuse:** number reverse karna aata hai (`rev = rev·10 + x%10`).\n3. **Simple approach:** poora number reverse karo aur original se compare karo. Overflow se bachne ke liye long lo.\n4. **Aadha kaam kaafi?** Palindrome ka second half reverse karo to first half ke equal hota hai. Digits tab tak reverse karo jab tak reversed part bache hue part se ≥ na ho jaaye; phir compare (odd length me beech wala digit `rev/10` se hatao). Overflow possible hi nahi.\n5. **Jaldi reject:** negative numbers, aur 0 pe end hone wale numbers (0 ke alawa).\n6. **Plan:** poora reverse → aadha reverse."
  }
 }

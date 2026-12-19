@@ -7,32 +7,32 @@
   }
  ],
  "problem": {
-  "en": "An integer `n` with `k` digits is an **Armstrong number** if the sum of each digit raised to the power `k` equals `n`. Return `true` if `n` is one.",
-  "hi": "`k` digits wala integer `n` **Armstrong number** hai agar har digit ki power `k` ka sum `n` ke barabar ho. Agar hai to `true` return karo."
+  "en": "An integer `n` with `k` digits is an **Armstrong number** if, when you raise **each digit to the power k** and add them up, you get `n` back. Return `true` if `n` is an Armstrong number.\n\n**Example:** 153 has k = 3 digits → 1³ + 5³ + 3³ = 1 + 125 + 27 = **153** ✅.\n\n**Note:** the power is the **number of digits**, not always 3. For 1634 (4 digits) we use power 4.",
+  "hi": "`k` digits wala integer `n` **Armstrong number** hai agar **har digit ki power k** leke sab add karne pe wapas `n` mile. Agar `n` Armstrong number hai to `true` return karo.\n\n**Example:** 153 me k = 3 digits → 1³ + 5³ + 3³ = 1 + 125 + 27 = **153** ✅.\n\n**Note:** power **digits ki count** hai, hamesha 3 nahi. 1634 (4 digits) ke liye power 4 lagegi."
  },
  "examples": [
   {
    "input": "n = 153",
    "output": "true",
    "explain": {
-    "en": "3 digits: 1³ + 5³ + 3³ = 1 + 125 + 27 = 153.",
-    "hi": "3 digits: 1³ + 5³ + 3³ = 1 + 125 + 27 = 153."
+    "en": "1³ + 5³ + 3³ = 153.",
+    "hi": "1³ + 5³ + 3³ = 153."
    }
   },
   {
    "input": "n = 123",
    "output": "false",
    "explain": {
-    "en": "1 + 8 + 27 = 36 ≠ 123.",
-    "hi": "1 + 8 + 27 = 36 ≠ 123."
+    "en": "1³ + 2³ + 3³ = 36 ≠ 123.",
+    "hi": "1³ + 2³ + 3³ = 36 ≠ 123."
    }
   },
   {
    "input": "n = 1634",
    "output": "true",
    "explain": {
-    "en": "4 digits: 1 + 1296 + 81 + 256 = 1634.",
-    "hi": "4 digits: 1 + 1296 + 81 + 256 = 1634."
+    "en": "4 digits: 1⁴ + 6⁴ + 3⁴ + 4⁴ = 1 + 1296 + 81 + 256 = 1634.",
+    "hi": "4 digits: 1⁴ + 6⁴ + 3⁴ + 4⁴ = 1 + 1296 + 81 + 256 = 1634."
    }
   }
  ],
@@ -141,5 +141,9 @@
    "Reuse: digits gino + digits nikalo.",
    "O(log N) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** does the sum of digit^k equal n (k = digit count)?\n2. **Two things are needed:** k (count digits — previous problem) and each digit (`% 10`, `/ 10`).\n3. **So:** first pass counts digits; second pass extracts each digit, adds `digit^k`. Compare the sum with the original n (keep a copy, because the loop destroys n).\n4. **There is no faster trick** — we have to look at every digit at least once; this is already optimal, O(number of digits).\n5. **Plan:** count digits → sum of powers → compare.",
+  "hi": "1. **Given kya hai, kya chahiye:** kya digit^k ka sum n ke equal hai (k = digits ka count)?\n2. **Do cheezein chahiye:** k (digits count karna — pichla problem) aur har digit (`% 10`, `/ 10`).\n3. **To:** pehle pass me digits count, doosre pass me har digit nikaal ke `digit^k` add. Sum ko original n se compare karo (copy rakho, kyunki loop n ko 0 kar deta hai).\n4. **Isse fast trick nahi hai** — har digit ko kam se kam ek baar dekhna hi padega; ye already optimal hai, O(digits).\n5. **Plan:** digits count → powers ka sum → compare."
  }
 }
