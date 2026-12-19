@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var t=localStorage.getItem('a2z-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -290,7 +291,7 @@ $('theme').addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'da
 // ================= Articles: Striver-style write-ups, opened at #a/<question-id> =================
 let artLang='en',codeLang='java',artCache={},hljsP=null;
 try{artLang=localStorage.getItem('a2z-lang')||'en';codeLang=localStorage.getItem('a2z-code')||'java'}catch(e){}
-fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){ARTS=new Set(j.ids);render();route()}}).catch(()=>{});
+fetch('articles/index.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){ARTS=new Set(j.ids);render();route()}}).catch(()=>{});
 const T=x=>x==null?'':(typeof x==='string'||Array.isArray(x))?x:(x[artLang]!=null?x[artLang]:x.en);
 const L=(en,hi)=>artLang==='hi'?hi:en;
 // tiny markdown: paragraphs, "- " lists, `code`, **bold**
@@ -442,7 +443,7 @@ function drawArt(keepScroll){
 async function openArt(id){
   const el=$('art');el.hidden=false;document.body.style.overflow='hidden';
   if(!(curArt&&curArt.id===id)){curArt=null;drawArt();el.scrollTop=0;
-    try{const A=artCache[id]||await fetch(`articles/${id}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});artCache[id]=A;curArt=A}
+    try{const A=artCache[id]||await fetch(`articles/${id}.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});artCache[id]=A;curArt=A}
     catch(e){el.querySelector('.artin').innerHTML=`<div class="artload">${L('No article for this question yet.','Is question ka article abhi nahi bana.')}</div>`;return}
   }
   drawArt();
