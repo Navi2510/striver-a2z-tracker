@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given n and m, return the integer x such that `xⁿ = m`. If no integer works, return −1.",
-  "hi": "n aur m diye hain; wo integer x return karo jahan `xⁿ = m`. Koi integer na ho to −1."
+  "en": "Given two integers `n` and `m`, find the integer `x` such that `xⁿ = m` (the n-th root of m). If no **integer** x satisfies it exactly, return `-1`.\n\n**Example:** n = 3, m = 27 → 3³ = 27 → answer 3. n = 4, m = 69 → 2⁴ = 16 and 3⁴ = 81, nothing gives exactly 69 → −1.\n\n**Overflow trap:** computing `midⁿ` fully can overflow badly (mid up to 10⁹, n up to 30). Multiply step by step and **stop as soon as the product exceeds m**.",
+  "hi": "Do integers `n` aur `m` diye hain; integer `x` dhoondo jahan `xⁿ = m` (m ka n-th root). Agar koi **integer** x exactly satisfy na kare to `-1` return karo.\n\n**Example:** n = 3, m = 27 → 3³ = 27 → answer 3. n = 4, m = 69 → 2⁴ = 16 aur 3⁴ = 81, koi exactly 69 nahi deta → −1.\n\n**Overflow trap:** `midⁿ` poora nikaalne se bahut overflow ho sakta (mid 10⁹ tak, n 30 tak). Step by step multiply karo aur **product m se bada hote hi stop**."
  },
  "examples": [
   {
    "input": "n = 3, m = 27",
-   "output": "3"
+   "output": "3",
+   "explain": {
+    "en": "3 · 3 · 3 = 27.",
+    "hi": "3 · 3 · 3 = 27."
+   }
   },
   {
    "input": "n = 4, m = 69",
    "output": "-1",
    "explain": {
-    "en": "2⁴ = 16, 3⁴ = 81 — 69 is skipped.",
-    "hi": "2⁴ = 16, 3⁴ = 81 — 69 beech me chhoot gaya."
+    "en": "69 lies between 2⁴ = 16 and 3⁴ = 81 — no exact integer root.",
+    "hi": "69, 2⁴ = 16 aur 3⁴ = 81 ke beech — koi exact integer root nahi."
+   }
+  },
+  {
+   "input": "n = 2, m = 1",
+   "output": "1",
+   "explain": {
+    "en": "1² = 1.",
+    "hi": "1² = 1."
    }
   }
  ],

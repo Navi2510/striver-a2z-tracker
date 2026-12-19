@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given a non-negative integer n, return ⌊√n⌋ — the largest integer x with `x · x ≤ n`. No library sqrt.",
-  "hi": "Non-negative integer n diya hai; ⌊√n⌋ return karo — sabse bada integer x jahan `x · x ≤ n`. Library sqrt nahi."
+  "en": "Given a non-negative integer `n`, return **⌊√n⌋** — the square root rounded **down** to an integer, i.e. the largest integer `x` with `x · x ≤ n`. Do not use a library `sqrt`.\n\n**Example of \"rounded down\":** √28 ≈ 5.29 → answer 5 (5² = 25 ≤ 28 but 6² = 36 > 28).\n\n**Overflow trap:** n can be as large as 10¹², so `mid · mid` can overflow — even a long, for large mid. Compare with `mid ≤ n / mid` instead.",
+  "hi": "Non-negative integer `n` diya hai; **⌊√n⌋** return karo — square root ko **neeche** round karke integer, yaani sabse bada integer `x` jahan `x · x ≤ n`. Library `sqrt` use nahi karna.\n\n**\"Neeche round\" ka example:** √28 ≈ 5.29 → answer 5 (5² = 25 ≤ 28 par 6² = 36 > 28).\n\n**Overflow trap:** n 10¹² tak ho sakta, to `mid · mid` overflow kar sakta — bade mid pe long bhi. Uski jagah `mid ≤ n / mid` compare karo."
  },
  "examples": [
   {
    "input": "n = 36",
-   "output": "6"
+   "output": "6",
+   "explain": {
+    "en": "Perfect square: 6 · 6 = 36.",
+    "hi": "Perfect square: 6 · 6 = 36."
+   }
   },
   {
    "input": "n = 28",
    "output": "5",
    "explain": {
-    "en": "5² = 25 ≤ 28 but 6² = 36 > 28.",
-    "hi": "5² = 25 ≤ 28 par 6² = 36 > 28."
+    "en": "5² = 25 ≤ 28, 6² = 36 > 28.",
+    "hi": "5² = 25 ≤ 28, 6² = 36 > 28."
+   }
+  },
+  {
+   "input": "n = 1",
+   "output": "1",
+   "explain": {
+    "en": "1 · 1 = 1.",
+    "hi": "1 · 1 = 1."
    }
   }
  ],

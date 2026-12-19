@@ -7,24 +7,32 @@
   }
  ],
  "problem": {
-  "en": "`arr[i]` = pages in book i. Allocate all books to k students so that each student gets **at least one** book, books given to a student are **contiguous**, and the **maximum** pages assigned to a student is **minimised**. Return that value, or −1 if allocation is impossible.",
-  "hi": "`arr[i]` = book i ke pages. Saari books k students ko do: har student ko **kam se kam ek** book, ek student ki books **contiguous**, aur kisi student ke **maximum** pages **minimise** ho. Wo value return karo, impossible ho to −1."
+  "en": "`arr[i]` is the number of pages in book i. Allocate **all** books to `k` students so that:\n- every student gets **at least one** book,\n- each student gets a **contiguous** block of books (in the given order),\n- the **maximum** number of pages given to any single student is as **small** as possible.\nReturn that minimum possible maximum. If k > n (not enough books), return `-1`.\n\n**Reading \"minimise the maximum\":** for every allocation, look at the student with the most pages — that is the allocation's load. Find the allocation whose heaviest load is the lightest.",
+  "hi": "`arr[i]` book i ke pages hain. **Saari** books `k` students ko aise do ki:\n- har student ko **kam se kam ek** book mile,\n- har student ko books ka **contiguous** block mile (diye order me),\n- kisi bhi ek student ko diye gaye **maximum** pages jitne ho sake **kam** hon.\nWo minimum possible maximum return karo. Agar k > n (books kam), to `-1`.\n\n**\"Minimise the maximum\" ka matlab:** har allocation me sabse zyada pages wala student dekho — wahi allocation ka load. Wo allocation dhoondo jiska sabse bhaari load sabse halka ho."
  },
  "examples": [
   {
    "input": "arr = [25, 46, 28, 49, 24], k = 4",
    "output": "71",
    "explain": {
-    "en": "[25, 46] [28] [49] [24] → max 71.",
-    "hi": "[25, 46] [28] [49] [24] → max 71."
+    "en": "[25, 46] [28] [49] [24] → loads 71, 28, 49, 24 → max 71. Every other split has a bigger max.",
+    "hi": "[25, 46] [28] [49] [24] → loads 71, 28, 49, 24 → max 71. Har doosre split ka max bada hai."
    }
   },
   {
    "input": "arr = [12, 34, 67, 90], k = 5",
    "output": "-1",
    "explain": {
-    "en": "More students than books.",
-    "hi": "Books se zyada students."
+    "en": "5 students, 4 books — someone gets nothing.",
+    "hi": "5 students, 4 books — kisi ko kuch nahi milega."
+   }
+  },
+  {
+   "input": "arr = [12, 34, 67, 90], k = 2",
+   "output": "113",
+   "explain": {
+    "en": "[12, 34, 67] = 113 and [90] → 113.",
+    "hi": "[12, 34, 67] = 113 aur [90] → 113."
    }
   }
  ],

@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Choose a positive integer divisor d, divide every element by it, round each result **up**, and sum. Return the smallest d whose sum ≤ `threshold` (an answer always exists).",
-  "hi": "Positive integer divisor d chuno, har element ko usse divide karo, har result **upar** round, sab jodo. Sabse chhota d return karo jiska sum ≤ `threshold` (answer hamesha hota hai)."
+  "en": "Given an array `nums` and a number `threshold`, choose a **positive integer divisor d**. Divide every element by d, **round each result up**, and add them. Return the **smallest d** for which this sum is ≤ `threshold`. (An answer always exists.)\n\n**Rounding up:** 7 / 3 = 2.33 → 3; 6 / 3 = 2 → 2.\n\n**Direction:** a bigger divisor makes each term smaller, so the sum goes down as d grows — we want the smallest d that brings it under the threshold.",
+  "hi": "Array `nums` aur number `threshold` diya hai; ek **positive integer divisor d** choose karo. Har element ko d se divide karo, **har result upar round karo**, aur sab add karo. **Sabse chhota d** return karo jiske liye ye sum ≤ `threshold` ho. (Answer hamesha exist karta hai.)\n\n**Upar round:** 7 / 3 = 2.33 → 3; 6 / 3 = 2 → 2.\n\n**Direction:** bada divisor har term chhota karta hai, to d badhne pe sum kam hota hai — humein sabse chhota d chahiye jo sum ko threshold ke neeche le aaye."
  },
  "examples": [
   {
    "input": "nums = [1, 2, 5, 9], threshold = 6",
    "output": "5",
    "explain": {
-    "en": "d = 5: 1 + 1 + 1 + 2 = 5 ≤ 6. d = 4: 1 + 1 + 2 + 3 = 7 > 6.",
-    "hi": "d = 5: 1 + 1 + 1 + 2 = 5 ≤ 6. d = 4: 1 + 1 + 2 + 3 = 7 > 6."
+    "en": "d = 5: 1 + 1 + 1 + 2 = 5 ≤ 6 ✅. d = 4: 1 + 1 + 2 + 3 = 7 > 6 ❌.",
+    "hi": "d = 5: 1 + 1 + 1 + 2 = 5 ≤ 6 ✅. d = 4: 1 + 1 + 2 + 3 = 7 > 6 ❌."
    }
   },
   {
    "input": "nums = [44, 22, 33, 11, 1], threshold = 5",
-   "output": "44"
+   "output": "44",
+   "explain": {
+    "en": "5 elements, threshold 5 → every term must be 1 → d ≥ 44.",
+    "hi": "5 elements, threshold 5 → har term 1 honi chahiye → d ≥ 44."
+   }
   }
  ],
  "understand": {

@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "An n × m matrix (n · m odd) has every row sorted. Return the median of all its elements, faster than O(n · m · log(n · m)).",
-  "hi": "n × m matrix (n · m odd) ki har row sorted. Saare elements ka median return karo, O(n · m · log(n · m)) se tez."
+  "en": "Given an n × m matrix where **every row is sorted** and the total number of cells `n · m` is **odd**, return the **median** of all its values — the value that would be in the middle if all `n · m` values were sorted.\n\n**What makes it hard:** the matrix as a whole is not sorted (only the rows), and the goal is to do better than putting all values into one list and sorting it.",
+  "hi": "n × m matrix diya hai jisme **har row sorted** hai aur total cells `n · m` **odd** hain; saari values ka **median** return karo — wo value jo saari `n · m` values sort karne pe beech me aati.\n\n**Mushkil kya hai:** poori matrix sorted nahi (sirf rows), aur goal hai saari values ek list me daal ke sort karne se better karna."
  },
  "examples": [
   {
    "input": "mat = [[1, 4, 9], [2, 5, 6], [3, 7, 8]]",
-   "output": "5"
+   "output": "5",
+   "explain": {
+    "en": "All 9 values sorted: 1 2 3 4 **5** 6 7 8 9 → the 5th.",
+    "hi": "Saari 9 values sorted: 1 2 3 4 **5** 6 7 8 9 → 5th."
+   }
   },
   {
    "input": "mat = [[1, 3, 5], [2, 6, 9], [3, 6, 9]]",
    "output": "5",
    "explain": {
-    "en": "Sorted: 1 2 3 3 5 6 6 9 9.",
-    "hi": "Sorted: 1 2 3 3 5 6 6 9 9."
+    "en": "Sorted: 1 2 3 3 **5** 6 6 9 9.",
+    "hi": "Sorted: 1 2 3 3 **5** 6 6 9 9."
    }
   }
  ],

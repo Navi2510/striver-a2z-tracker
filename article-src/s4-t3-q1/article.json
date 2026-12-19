@@ -7,21 +7,33 @@
   }
  ],
  "problem": {
-  "en": "A binary matrix `mat` (n × m) has every row sorted (0s then 1s). Return the index of the first row with the most 1s, or −1 if there are no 1s.",
-  "hi": "Binary matrix `mat` (n × m) ki har row sorted (pehle 0, phir 1). Sabse zyada 1s wali pehli row ka index return karo, koi 1 na ho to −1."
+  "en": "You are given an n × m matrix containing only 0s and 1s, where **every row is sorted** (all 0s first, then all 1s). Return the index of the row with the **most 1s**. If two rows tie, return the **smaller index**. If the matrix has no 1 at all, return `-1`.\n\n**Why sorted rows help:** in a row the 1s form one block at the end, so the number of 1s is decided by **where the first 1 is**.",
+  "hi": "n × m matrix diya hai jisme sirf 0 aur 1 hain, aur **har row sorted** hai (pehle saare 0, phir saare 1). **Sabse zyada 1s** wali row ka index return karo. Do rows tie hon to **chhota index**. Matrix me ek bhi 1 na ho to `-1`.\n\n**Sorted rows se fayda:** row me 1s end me ek block banate hain, to 1s ki count **pehla 1 kahan hai** usse decide hoti hai."
  },
  "examples": [
   {
    "input": "mat = [[0,0,0,1],[0,1,1,1],[0,0,1,1]]",
    "output": "1",
    "explain": {
-    "en": "Rows have 1, 3, 2 ones.",
-    "hi": "Rows me 1, 3, 2 ones."
+    "en": "Rows have 1, 3 and 2 ones → row 1.",
+    "hi": "Rows me 1, 3 aur 2 ones → row 1."
    }
   },
   {
    "input": "mat = [[0,0],[0,0]]",
-   "output": "-1"
+   "output": "-1",
+   "explain": {
+    "en": "No 1 anywhere.",
+    "hi": "Kahin 1 nahi."
+   }
+  },
+  {
+   "input": "mat = [[0,1],[0,1]]",
+   "output": "0",
+   "explain": {
+    "en": "Tie at 1 one each → the smaller index 0.",
+    "hi": "Dono me 1-1 one → chhota index 0."
+   }
   }
  ],
  "understand": {

@@ -7,20 +7,32 @@
   }
  ],
  "problem": {
-  "en": "`bloomDay[i]` is the day flower i blooms. A bouquet uses k **adjacent** bloomed flowers; each flower in at most one bouquet. Return the minimum number of days to make m bouquets, or −1 if impossible.",
-  "hi": "`bloomDay[i]` = flower i kis din khilega. Ek bouquet me k **adjacent** khile flowers; har flower zyada se zyada ek bouquet me. m bouquets banane ke minimum din return karo, ya −1 agar impossible."
+  "en": "`bloomDay[i]` is the **day** on which flower i blooms (once bloomed, it stays bloomed). To make **one bouquet** you need **k adjacent** bloomed flowers (neighbours in the array). Each flower can be used in at most one bouquet. Return the **minimum day** by which you can make **m bouquets**, or `-1` if it is impossible.\n\n**Adjacent matters:** on a given day, bloomed flowers that are separated by an unbloomed one cannot be in the same bouquet.\n\n**Impossible case:** you need `m · k` flowers in total; if `m · k > n`, no amount of waiting helps.",
+  "hi": "`bloomDay[i]` wo **day** hai jab flower i bloom hota hai (ek baar bloom hua to bloomed hi rehta). **Ek bouquet** ke liye **k adjacent** bloomed flowers chahiye (array me neighbours). Har flower zyada se zyada ek bouquet me. **m bouquets** banane ka **minimum day** return karo, ya `-1` agar impossible hai.\n\n**Adjacent matter karta hai:** kisi day pe, beech me ek unbloomed flower ho to dono taraf ke bloomed flowers same bouquet me nahi ja sakte.\n\n**Impossible case:** total `m · k` flowers chahiye; agar `m · k > n`, to kitna bhi wait karo kaam nahi banega."
  },
  "examples": [
   {
    "input": "bloomDay = [7, 7, 7, 7, 13, 11, 12, 7], m = 2, k = 3",
-   "output": "12"
+   "output": "12",
+   "explain": {
+    "en": "Day 12: blooms are Y Y Y Y N Y Y Y → one bouquet from the first four, one from the last three. Day 11: index 6 (12) has not bloomed → only one bouquet.",
+    "hi": "Day 12: blooms Y Y Y Y N Y Y Y → pehle chaar me se ek bouquet, last teen se ek. Day 11: index 6 (12) bloom nahi hua → sirf ek bouquet."
+   }
   },
   {
    "input": "bloomDay = [1, 10, 3, 10, 2], m = 3, k = 2",
    "output": "-1",
    "explain": {
-    "en": "Needs 6 flowers but there are only 5.",
-    "hi": "6 flowers chahiye par sirf 5 hain."
+    "en": "Need 3 · 2 = 6 flowers but there are only 5.",
+    "hi": "3 · 2 = 6 flowers chahiye par sirf 5 hain."
+   }
+  },
+  {
+   "input": "bloomDay = [1, 10, 3, 10, 2], m = 3, k = 1",
+   "output": "3",
+   "explain": {
+    "en": "k = 1: any 3 bloomed flowers; by day 3, flowers 1, 3, 2 have bloomed.",
+    "hi": "k = 1: koi bhi 3 bloomed flowers; day 3 tak 1, 3, 2 bloom ho gaye."
    }
   }
  ],

@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given a strictly increasing array of positive integers `arr` and k, return the k-th positive integer that is missing from `arr`.",
-  "hi": "Positive integers ka strictly increasing array `arr` aur k; `arr` se missing k-th positive integer return karo."
+  "en": "Given a **strictly increasing** array `arr` of positive integers and a number `k`, return the **k-th positive integer that is missing** from `arr`.\n\n**Example:** `arr = [2, 3, 4, 7, 11]`. Positive integers 1, 2, 3, … ; the ones not in arr are 1, 5, 6, 8, 9, 10, 12, … So the 1st missing is 1, the 5th missing is 9.\n\n**Note:** the answer may be larger than every element of arr (e.g. arr = [1, 2, 3, 4], k = 2 → 6).",
+  "hi": "**Strictly increasing** positive integers ka array `arr` aur number `k` diya hai; `arr` se **missing k-th positive integer** return karo.\n\n**Example:** `arr = [2, 3, 4, 7, 11]`. Positive integers 1, 2, 3, … ; jo arr me nahi: 1, 5, 6, 8, 9, 10, 12, … To 1st missing 1 hai, 5th missing 9.\n\n**Note:** answer arr ke har element se bada bhi ho sakta hai (jaise arr = [1, 2, 3, 4], k = 2 → 6)."
  },
  "examples": [
   {
    "input": "arr = [2, 3, 4, 7, 11], k = 5",
    "output": "9",
    "explain": {
-    "en": "Missing: 1, 5, 6, 8, 9, 10, 12 … → 5th is 9.",
-    "hi": "Missing: 1, 5, 6, 8, 9, 10, 12 … → 5th = 9."
+    "en": "Missing: 1, 5, 6, 8, **9** → the 5th is 9.",
+    "hi": "Missing: 1, 5, 6, 8, **9** → 5th 9 hai."
    }
   },
   {
    "input": "arr = [1, 2, 3, 4], k = 2",
-   "output": "6"
+   "output": "6",
+   "explain": {
+    "en": "Nothing is missing inside; after 4 the missing ones are 5, 6 → 6.",
+    "hi": "Andar kuch missing nahi; 4 ke baad missing 5, 6 → 6."
+   }
   }
  ],
  "understand": {

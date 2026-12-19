@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Split `nums` into k non-empty **contiguous** subarrays so that the largest subarray sum is minimised. Return that minimised largest sum.",
-  "hi": "`nums` ko k non-empty **contiguous** subarrays me baanto taaki sabse bade subarray ka sum minimise ho. Wo minimised largest sum return karo."
+  "en": "Split the array `nums` into exactly `k` **non-empty contiguous** subarrays so that the **largest subarray sum is as small as possible**. Return that minimised largest sum.\n\n**Same as Book Allocation** with different words: elements = books, subarrays = students, sum = pages. (Here k ≤ n is guaranteed.)",
+  "hi": "Array `nums` ko exactly `k` **non-empty contiguous** subarrays me aise baanto ki **sabse bade subarray ka sum jitna ho sake chhota** ho. Wo minimised largest sum return karo.\n\n**Book Allocation hi hai** alag words me: elements = books, subarrays = students, sum = pages. (Yahan k ≤ n guaranteed hai.)"
  },
  "examples": [
   {
    "input": "nums = [7, 2, 5, 10, 8], k = 2",
    "output": "18",
    "explain": {
-    "en": "[7, 2, 5] and [10, 8] → max(14, 18) = 18.",
-    "hi": "[7, 2, 5] aur [10, 8] → max(14, 18) = 18."
+    "en": "[7, 2, 5] = 14 and [10, 8] = 18 → 18. Splitting after 10 gives 24 and 8 → worse.",
+    "hi": "[7, 2, 5] = 14 aur [10, 8] = 18 → 18. 10 ke baad split karo to 24 aur 8 → kharab."
    }
   },
   {
    "input": "nums = [1, 2, 3, 4, 5], k = 2",
-   "output": "9"
+   "output": "9",
+   "explain": {
+    "en": "[1, 2, 3] = 6 and [4, 5] = 9.",
+    "hi": "[1, 2, 3] = 6 aur [4, 5] = 9."
+   }
   }
  ],
  "understand": {

@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Packages with `weights[i]` must be shipped **in the given order**. Each day the ship is loaded with consecutive packages whose total ≤ its capacity. Return the least capacity that ships all packages within `days` days.",
-  "hi": "`weights[i]` wale packages **diye order me** bhejne hain. Har din ship me lagataar packages bharte hain jinka total ≤ capacity. Sabse kam capacity return karo jo `days` din me sab bhej de."
+  "en": "Packages with weights `weights[i]` must be shipped **in the given order** within `days` days. Each day, the ship is loaded with **consecutive** packages (continuing from where the previous day stopped) as long as the total weight does not exceed its **capacity**. Return the **least capacity** that ships everything within `days` days.\n\n**Rules to notice:**\n- Packages cannot be reordered or split.\n- So the capacity must be at least the heaviest single package.",
+  "hi": "`weights[i]` weight wale packages **diye hue order me** `days` days ke andar bhejne hain. Har din ship me **consecutive** packages load hote hain (pichle din jahan ruke wahin se) jab tak total weight uski **capacity** se zyada na ho. **Sabse kam capacity** return karo jo saare packages `days` days me bhej de.\n\n**Rules notice karo:**\n- Packages ka order nahi badal sakte, na tod sakte.\n- To capacity kam se kam sabse bhaari single package jitni honi chahiye."
  },
  "examples": [
   {
    "input": "weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days = 5",
-   "output": "15"
+   "output": "15",
+   "explain": {
+    "en": "Capacity 15: [1–5] = 15, [6, 7] = 13, [8], [9], [10] → 5 days. Capacity 14 needs 6 days.",
+    "hi": "Capacity 15: [1–5] = 15, [6, 7] = 13, [8], [9], [10] → 5 days. Capacity 14 ko 6 days lagte."
+   }
   },
   {
    "input": "weights = [3, 2, 2, 4, 1, 4], days = 3",
    "output": "6",
    "explain": {
-    "en": "Days: [3, 2], [2, 4], [1, 4].",
-    "hi": "Din: [3, 2], [2, 4], [1, 4]."
+    "en": "[3, 2], [2, 4], [1, 4] — each ≤ 6.",
+    "hi": "[3, 2], [2, 4], [1, 4] — har ek ≤ 6."
    }
   }
  ],

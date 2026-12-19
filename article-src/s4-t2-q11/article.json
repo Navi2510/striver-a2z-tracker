@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "`arr[i]` = length of board i. k painters work in parallel; each paints a **contiguous** set of boards and takes 1 unit of time per unit of length. Return the minimum time to paint all boards.",
-  "hi": "`arr[i]` = board i ki length. k painters saath kaam karte hain; har ek **contiguous** boards paint karta hai, 1 length = 1 time. Saare boards paint karne ka minimum time return karo."
+  "en": "`arr[i]` is the length of board i. `k` painters work **at the same time**; each paints a **contiguous** group of boards and needs 1 unit of time per unit of length. Return the **minimum time** to paint all boards.\n\n**Why it is Book Allocation again:** all painters work in parallel, so the total time = the time of the **busiest** painter = the largest group sum. Minimising that is exactly \"minimise the maximum contiguous group sum\".",
+  "hi": "`arr[i]` board i ki length hai. `k` painters **ek saath** kaam karte hain; har painter boards ka **contiguous** group paint karta hai aur har unit length ke liye 1 unit time leta hai. Saare boards paint karne ka **minimum time** return karo.\n\n**Ye phir Book Allocation kyun hai:** saare painters parallel kaam karte hain, to total time = **sabse busy** painter ka time = sabse bada group sum. Use minimise karna exactly \"maximum contiguous group sum minimise karo\" hai."
  },
  "examples": [
   {
    "input": "arr = [10, 20, 30, 40], k = 2",
    "output": "60",
    "explain": {
-    "en": "[10, 20, 30] and [40] → max(60, 40) = 60.",
-    "hi": "[10, 20, 30] aur [40] → max(60, 40) = 60."
+    "en": "[10, 20, 30] = 60 and [40] → both painters finish by 60.",
+    "hi": "[10, 20, 30] = 60 aur [40] → dono painters 60 tak khatam."
    }
   },
   {
    "input": "arr = [5, 10, 30, 20, 15], k = 3",
    "output": "35",
    "explain": {
-    "en": "[5, 10] [30] [20, 15].",
-    "hi": "[5, 10] [30] [20, 15]."
+    "en": "[5, 10] = 15, [30], [20, 15] = 35 → 35.",
+    "hi": "[5, 10] = 15, [30], [20, 15] = 35 → 35."
    }
   }
  ],

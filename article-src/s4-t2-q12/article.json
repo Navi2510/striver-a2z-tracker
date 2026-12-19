@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "`stations` holds sorted positions on a line. Add exactly k new stations anywhere (real positions allowed). Minimise the maximum distance between adjacent stations and return it (answers within 10⁻⁶ are accepted).",
-  "hi": "`stations` me line pe sorted positions. Kahin bhi exactly k naye stations lagao (real positions allowed). Padosi stations ke beech ki maximum doori minimise karke return karo (10⁻⁶ tak sahi chalega)."
+  "en": "`stations` holds the sorted positions of gas stations on a straight road. You must add **exactly k** new stations, anywhere (positions need not be integers). After adding them, look at the **largest gap** between two adjacent stations — make it as **small** as possible and return it (answers within 10⁻⁶ are accepted).\n\n**Reading it:** each existing gap can receive some of the new stations; c new stations in a gap of length d split it into c + 1 pieces, best of length `d / (c + 1)`. The question is how to distribute the k stations.",
+  "hi": "`stations` me seedhi road pe gas stations ki sorted positions hain. **Exactly k** naye stations kahin bhi lagane hain (positions integer hon zaroori nahi). Lagane ke baad do adjacent stations ke beech ka **sabse bada gap** dekho — use jitna ho sake **chhota** karo aur return karo (10⁻⁶ tak sahi answer accept).\n\n**Kaise padhein:** har existing gap me kuch naye stations ja sakte; length d ke gap me c naye stations use c + 1 pieces me todte, best length `d / (c + 1)`. Sawal ye hai ki k stations kaise baantein."
  },
  "examples": [
   {
    "input": "stations = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], k = 9",
    "output": "0.5",
    "explain": {
-    "en": "One station in the middle of every gap.",
-    "hi": "Har gap ke beech ek station."
+    "en": "9 gaps of length 1, one new station in the middle of each → every gap 0.5.",
+    "hi": "Length 1 ke 9 gaps, har ek ke beech ek naya station → har gap 0.5."
    }
   },
   {
    "input": "stations = [1, 13, 17, 23], k = 5",
    "output": "3.0",
    "explain": {
-    "en": "Gaps 12, 4, 6 → 3 stations in the 12-gap (sections of 3), 1 in the 4-gap (2), 1 in the 6-gap (3) → max 3.",
-    "hi": "Gaps 12, 4, 6 → 12-gap me 3 stations (sections 3), 4-gap me 1 (2), 6-gap me 1 (3) → max 3."
+    "en": "Gaps 12, 4, 6. Put 3 stations in the 12-gap (pieces of 3), 1 in the 4-gap (2), 1 in the 6-gap (3) → largest 3.",
+    "hi": "Gaps 12, 4, 6. 12 wale gap me 3 stations (pieces 3), 4 wale me 1 (2), 6 wale me 1 (3) → sabse bada 3."
    }
   }
  ],

@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Every row is sorted left to right and every column top to bottom (rows may overlap in value). Return whether `target` exists.",
-  "hi": "Har row left se right sorted aur har column upar se neeche (rows ke values overlap ho sakte). Batao `target` hai ya nahi."
+  "en": "Given an m × n matrix where **every row is sorted left to right** and **every column is sorted top to bottom**, return `true` if `target` is present.\n\n**Difference from Search in a 2D Matrix I:** rows here can **overlap** in value — row 1 may start with a number smaller than the end of row 0. So the matrix is **not** one sorted list, and the flattening trick does not work.\n```\n  1   4   7  11  15\n  2   5   8  12  19      ← 2 < 15: rows overlap\n  3   6   9  16  22\n 10  13  14  17  24\n 18  21  23  26  30\n```",
+  "hi": "m × n matrix diya hai jisme **har row left se right sorted** aur **har column upar se neeche sorted** hai; `target` present ho to `true` return karo.\n\n**Search in a 2D Matrix I se fark:** yahan rows ki values **overlap** kar sakti hain — row 1 row 0 ke end se chhote number se start ho sakti hai. To matrix ek sorted list **nahi** hai, aur flattening trick nahi chalti.\n```\n  1   4   7  11  15\n  2   5   8  12  19      ← 2 < 15: rows overlap\n  3   6   9  16  22\n 10  13  14  17  24\n 18  21  23  26  30\n```"
  },
  "examples": [
   {
-   "input": "matrix = 5×5 below, target = 5",
-   "output": "true"
+   "input": "matrix = 5×5 above, target = 5",
+   "output": "true",
+   "explain": {
+    "en": "5 is at row 1, column 1.",
+    "hi": "5 row 1, column 1 pe hai."
+   }
   },
   {
    "input": "same matrix, target = 20",
-   "output": "false"
+   "output": "false",
+   "explain": {
+    "en": "20 would sit between 19 and 22 — not present.",
+    "hi": "20, 19 aur 22 ke beech hota — present nahi."
+   }
   }
  ],
  "understand": {

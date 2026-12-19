@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "In an n × m matrix where no two adjacent cells are equal, a peak is a cell strictly greater than its up, down, left and right neighbours (outside = −1). Return the position `[row, col]` of **any** peak in O(n log m) or O(m log n).",
-  "hi": "n × m matrix (padosi cells barabar nahi) me peak wo cell jo upar, neeche, left, right padosiyon se strictly bada (bahar = −1). **Koi bhi** peak ki position `[row, col]` O(n log m) ya O(m log n) me return karo."
+  "en": "In an m × n matrix where **no two adjacent cells are equal**, a **peak** is a cell strictly greater than its four neighbours (up, down, left, right); cells outside the matrix count as −1. Return the position `[row, col]` of **any** peak. Required: O(m log n) or O(n log m).\n\n**Things to notice:**\n- There can be several peaks; any one is correct.\n- A peak always exists (the largest value of the whole matrix is one).\n- This is the 2D version of *Find Peak Element*.",
+  "hi": "m × n matrix me jahan **koi do adjacent cells equal nahi**, **peak** wo cell hai jo apne chaar neighbours (upar, neeche, left, right) se strictly bada ho; matrix ke bahar ke cells −1 maane jaate. **Koi bhi** peak ki position `[row, col]` return karo. O(m log n) ya O(n log m) chahiye.\n\n**Notice karo:**\n- Kayi peaks ho sakte; koi bhi ek sahi hai.\n- Peak hamesha exist karta (poori matrix ki sabse badi value ek peak hai).\n- Ye *Find Peak Element* ka 2D version hai."
  },
  "examples": [
   {
    "input": "mat = [[4,2,5,1],[9,3,2,7],[3,1,8,6]]",
    "output": "any of [0, 2], [1, 0], [1, 3], [2, 2]",
    "explain": {
-    "en": "5, 9, 7 and 8 are all peaks (e.g. 9 > 4, 3, 3). Brute returns [0, 2], the optimal returns [1, 0] — both accepted.",
-    "hi": "5, 9, 7 aur 8 sab peaks (jaise 9 > 4, 3, 3). Brute [0, 2] deta, optimal [1, 0] — dono accept."
+    "en": "5, 9, 7 and 8 each beat all their neighbours (e.g. 9 > 4, 3, 3).",
+    "hi": "5, 9, 7 aur 8 har ek apne saare neighbours se bade (jaise 9 > 4, 3, 3)."
    }
   },
   {
    "input": "mat = [[1,4],[3,2]]",
-   "output": "[0, 1] or [1, 0]"
+   "output": "[0, 1] or [1, 0]",
+   "explain": {
+    "en": "4 beats 1 and 2; 3 beats 1 and 2.",
+    "hi": "4, 1 aur 2 se bada; 3, 1 aur 2 se bada."
+   }
   }
  ],
  "understand": {
