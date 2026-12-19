@@ -314,11 +314,14 @@ function mdList(ls,inl){
 function md(s){
   s=T(s);if(Array.isArray(s))s=s.join('\n');
   const inl=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,:;)]|$)/g,'$1<i>$2</i>');
-  return s.split(/\n{2,}/).map(b=>{if(/^```/.test(b))return '<pre class="ascii">'+esc(b.replace(/^```\w*\n?|\n?```$/g,''))+'</pre>';const ls=b.split('\n');
+  const blk=b=>{if(/^```/.test(b))return '<pre class="ascii">'+esc(b.replace(/^```\w*\n?|\n?```$/g,''))+'</pre>';const ls=b.split('\n');
+    const k=ls.findIndex(l=>/^(\d+\.|-) /.test(l));
+    if(k>0&&ls.slice(k).every(l=>/^(\d+\.|-) /.test(l)||/^\s/.test(l)))return '<p>'+ls.slice(0,k).map(inl).join('<br>')+'</p>'+blk(ls.slice(k).join('\n'));
     if(ls.every(l=>/^- /.test(l)))return '<ul>'+ls.map(l=>'<li>'+inl(l.slice(2))+'</li>').join('')+'</ul>';
     if(ls.every(l=>/^\d+\. /.test(l)))return '<ol>'+ls.map(l=>'<li>'+inl(l.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>';
     if(/^(\d+\.|-) /.test(ls[0])&&ls.every(l=>/^(\d+\.|-) /.test(l)||/^\s/.test(l)))return mdList(ls,inl);
-    return '<p>'+ls.map(inl).join('<br>')+'</p>'}).join('');
+    return '<p>'+ls.map(inl).join('<br>')+'</p>'};
+  return s.split(/\n{2,}/).map(blk).join('');
 }
 function loadHljs(){
   if(hljsP)return hljsP;

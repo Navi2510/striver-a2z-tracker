@@ -17,7 +17,7 @@ while lo <= hi:
         vars={**({"ans": f"{ans} → {m}"} if g else {"ans": ans}), mv[0]: mv[1]}, changed=(["ans", mv[0]] if g else [mv[0]]),
         check=f"check({m}): " + txt(m) + (" ✅" if g else " ❌"),
         en=("Works → store, try " + ("smaller" if True else "bigger")) if g else ("Fails → go " + ("right (bigger)" if True else "left (smaller)")),
-        hi=("Chalta hai → store, " + ("chhota" if True else "bada") + " try karo") if g else ("Fail → " + ("right (bada)" if True else "left (chhota)") + " jao"),
+        hi=("Work karta hai → answer store karo, ab " + ("chhoti" if True else "badi") + " value try karo") if g else ("Fail → " + ("right jao (badi value)" if True else "left jao (chhoti value)")),
         title=f"low={lo}, high={hi}, mid={m}"))
     if g:
         ans = m
@@ -29,7 +29,7 @@ o.append(step(V, name="speed k", ok=[IX(ans)], vars={"low": lo, "high": hi, "ans
 b = []; prev = None
 for x in V:
     g = ok(x)
-    b.append(step(V, name="speed k", ptr={"x": IX(x)}, ok=[IX(x)] if g else None, hl=None if g else [IX(x)], check=f"check({x}): " + txt(x) + (" ✅" if g else " ❌"), en="Try values one by one.", hi="Values ek-ek karke try.", title=f"x = {x}"))
+    b.append(step(V, name="speed k", ptr={"x": IX(x)}, ok=[IX(x)] if g else None, hl=None if g else [IX(x)], check=f"check({x}): " + txt(x) + (" ✅" if g else " ❌"), en="Try values one by one.", hi="Values ek-ek karke try karo.", title=f"x = {x}"))
     if True and g: res = x; break
     if False and not g: res = prev; break
     prev = x
