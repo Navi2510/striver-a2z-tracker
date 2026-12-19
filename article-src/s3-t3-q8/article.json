@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given two sorted arrays `a` (size n) and `b` (size m), merge them so that `a` holds the **smallest n** elements and `b` the remaining m, both sorted — without using an extra array (for the optimal solutions).",
-  "hi": "Do sorted arrays `a` (size n) aur `b` (size m) diye hain; aise merge karo ki `a` me **sabse chhote n** elements aur `b` me baaki m hon, dono sorted — bina extra array ke (optimal solutions me)."
+  "en": "Given two **sorted** arrays `a` (size n) and `b` (size m), rearrange the elements so that `a` holds the **n smallest** values and `b` holds the **remaining m** values, both still sorted — **without using an extra array** (for the optimal solutions).\n\n**Picture:** treat `a` followed by `b` as one long array of size n + m; after the operation that long array must be sorted.",
+  "hi": "Do **sorted** arrays `a` (size n) aur `b` (size m) diye hain; elements aise rearrange karo ki `a` me **n sabse chhoti** values aur `b` me **bachi hui m** values hon, dono sorted — **extra array ke bina** (optimal solutions ke liye).\n\n**Picture:** `a` ke baad `b` ko size n + m ka ek lamba array samjho; operation ke baad wo lamba array sorted hona chahiye."
  },
  "examples": [
   {
    "input": "a = [1, 4, 8, 10], b = [2, 3, 9]",
-   "output": "a = [1, 2, 3, 4], b = [8, 9, 10]"
+   "output": "a = [1, 2, 3, 4], b = [8, 9, 10]",
+   "explain": {
+    "en": "All 7 values sorted are 1 2 3 4 8 9 10; the first 4 go to a.",
+    "hi": "Saari 7 values sorted 1 2 3 4 8 9 10; pehli 4, a me."
+   }
   },
   {
    "input": "a = [1, 3, 5, 7], b = [0, 2, 6, 8, 9]",
-   "output": "a = [0, 1, 2, 3], b = [5, 6, 7, 8, 9]"
+   "output": "a = [0, 1, 2, 3], b = [5, 6, 7, 8, 9]",
+   "explain": {
+    "en": "0 from b moves into a; 5 and 7 move out to b.",
+    "hi": "b ka 0, a me aata; 5 aur 7 bahar b me jaate."
+   }
   }
  ],
  "understand": {
@@ -233,5 +241,9 @@
    "Optimal 1: boundary ke paar swap + dono sort.",
    "Optimal 2: gap method, ceil(gap/2) = gap/2 + gap%2."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** merge two sorted arrays across their own storage.\n2. **Simplest idea:** merge into a third array of size n + m (merge-sort merge), then copy the first n back to a and the rest to b. O(n + m) time, O(n + m) space.\n3. **No extra space, idea 1:** the biggest elements of `a` and the smallest of `b` are the ones in the wrong array. Compare `a`'s largest (from the end) with `b`'s smallest (from the start); while `a[i] > b[j]`, swap them. Then both arrays hold the right **sets**, just unsorted → sort each. O(min(n, m) + n log n + m log m).\n4. **No extra space, idea 2 (gap method):** treat a+b as one array; compare elements `gap` apart and swap if out of order, shrinking the gap `gap = ceil(gap / 2)` until gap 1 is done (Shell-sort idea). O((n + m) log(n + m)).\n5. **Plan:** third array → swap + sort → gap method.",
+  "hi": "1. **Given kya hai, kya chahiye:** do sorted arrays ko unki apni storage me hi merge karna.\n2. **Simple approach:** size n + m ke teesre array me merge (merge sort wala merge), phir pehle n, a me aur baaki b me copy. O(n + m) time, O(n + m) space.\n3. **Bina extra space, idea 1:** `a` ke sabse bade aur `b` ke sabse chhote elements hi galat array me hain. `a` ka largest (end se) aur `b` ka smallest (start se) compare karo; jab tak `a[i] > b[j]`, swap. Phir dono arrays me sahi **sets** aa jaate, bas unsorted → dono sort karo. O(min(n, m) + n log n + m log m).\n4. **Bina extra space, idea 2 (gap method):** a+b ko ek array maano; `gap` door ke elements compare karke galat order me ho to swap, gap ko `gap = ceil(gap / 2)` se chhota karte jao jab tak gap 1 ho jaaye (Shell-sort idea). O((n + m) log(n + m)).\n5. **Plan:** teesra array → swap + sort → gap method."
  }
 }

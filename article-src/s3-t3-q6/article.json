@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array `a` and an integer `k`, return the number of subarrays whose XOR equals `k`.",
-  "hi": "Array `a` aur integer `k` diya hai; un subarrays ki ginti return karo jinka XOR `k` ho."
+  "en": "Given an array `a` and an integer `k`, return the **number of contiguous subarrays whose XOR** (all elements XOR-ed together) equals `k`.\n\n**XOR refresher:** `x ^ x = 0`, `x ^ 0 = x`, and XOR is order-independent — so XOR behaves like \"addition that is its own inverse\". That is exactly what lets the prefix-sum trick work with XOR too.",
+  "hi": "Array `a` aur integer `k` diya hai; **kitne contiguous subarrays ka XOR** (saare elements ka XOR) `k` ke equal hai, wo return karo.\n\n**XOR refresher:** `x ^ x = 0`, `x ^ 0 = x`, aur XOR me order matter nahi karta — to XOR \"aisa addition jo khud apna inverse hai\" jaisa behave karta hai. Isi wajah se prefix-sum wali trick XOR ke saath bhi chalti hai."
  },
  "examples": [
   {
    "input": "a = [4, 2, 2, 6, 4], k = 6",
    "output": "4",
    "explain": {
-    "en": "[4, 2], [4, 2, 2, 6, 4], [2, 2, 6], [6].",
-    "hi": "[4, 2], [4, 2, 2, 6, 4], [2, 2, 6], [6]."
+    "en": "[4, 2], [4, 2, 2, 6, 4], [2, 2, 6] and [6] each XOR to 6.",
+    "hi": "[4, 2], [4, 2, 2, 6, 4], [2, 2, 6] aur [6] — har ek ka XOR 6."
    }
   },
   {
    "input": "a = [5, 6, 7, 8, 9], k = 5",
-   "output": "2"
+   "output": "2",
+   "explain": {
+    "en": "[5] and [5, 6, 7, 8, 9].",
+    "hi": "[5] aur [5, 6, 7, 8, 9]."
+   }
   }
  ],
  "understand": {
@@ -178,5 +182,9 @@
    "Chahiye XR(x) = xr ^ k.",
    "Frequency map se O(N)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** count blocks with XOR equal to k.\n2. **Simplest idea:** every start, extend with a running XOR, count when it equals k. O(n²).\n3. **Prefix XOR:** let `px[j]` = XOR of `a[0..j]`. XOR of block `i+1..j` = `px[j] ^ px[i]` (the common prefix cancels itself).\n4. **Turn it around:** `px[j] ^ px[i] = k` ⇔ `px[i] = px[j] ^ k`. So at each j, the number of good blocks ending at j = how many earlier prefixes equal `px[j] ^ k` → keep a frequency map, start with `{0: 1}`.\n5. **Plan:** all subarrays → prefix XOR + frequency map, O(n).",
+  "hi": "1. **Given kya hai, kya chahiye:** XOR = k wale blocks ka count.\n2. **Simple approach:** har start se running XOR ke saath extend, k ho to count. O(n²).\n3. **Prefix XOR:** `px[j]` = `a[0..j]` ka XOR. Block `i+1..j` ka XOR = `px[j] ^ px[i]` (common prefix khud se cancel).\n4. **Ulta karo:** `px[j] ^ px[i] = k` ⇔ `px[i] = px[j] ^ k`. To har j pe, j pe end hone wale achhe blocks = kitne pehle wale prefixes `px[j] ^ k` ke equal → frequency map rakho, `{0: 1}` se start.\n5. **Plan:** saare subarrays → prefix XOR + frequency map, O(n)."
  }
 }

@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Return all **unique** quadruplets `[a, b, c, d]` (different indices) with `a + b + c + d = target`.",
-  "hi": "Saare **unique** quadruplets `[a, b, c, d]` (alag indices) return karo jinka `a + b + c + d = target`."
+  "en": "Given an array `nums` and an integer `target`, return all **unique** quadruplets `[a, b, c, d]` (four different indices) with `a + b + c + d = target`.\n\nIt is 3Sum with one more number. Two extra traps:\n- **Duplicates** must be skipped at every one of the four positions.\n- **Overflow:** values can be up to 10⁹, so the sum of four can exceed the int range — add them in a `long`.",
+  "hi": "Array `nums` aur integer `target` diya hai; saare **unique** quadruplets `[a, b, c, d]` (chaar alag indices) return karo jahan `a + b + c + d = target`.\n\nYe 3Sum hai bas ek number zyada. Do extra traps:\n- **Duplicates** chaaron positions pe skip karne honge.\n- **Overflow:** values 10⁹ tak ho sakti hain, to chaar ka sum int range se bahar ja sakta hai — `long` me add karo."
  },
  "examples": [
   {
    "input": "nums = [1, 0, -1, 0, -2, 2], target = 0",
-   "output": "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]"
+   "output": "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]",
+   "explain": {
+    "en": "Three different value-combinations reach 0.",
+    "hi": "Teen alag value-combinations 0 tak pahunchte hain."
+   }
   },
   {
    "input": "nums = [2, 2, 2, 2, 2], target = 8",
-   "output": "[[2, 2, 2, 2]]"
+   "output": "[[2, 2, 2, 2]]",
+   "explain": {
+    "en": "Five 2s give many index choices but one unique quadruplet.",
+    "hi": "Paanch 2 se kayi index choices, par ek unique quadruplet."
+   }
   }
  ],
  "understand": {
@@ -237,5 +245,9 @@
    "Sums ke liye long.",
    "O(N³) time."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all value-unique quadruplets with the given sum.\n2. **Simplest idea:** four loops + a set of sorted quadruplets. O(n⁴).\n3. **Better:** three loops and look the fourth value up in a hash set built between j and k. O(n³).\n4. **Optimal — reduce to 2Sum:** sort; fix `i` and `j` with two loops (skipping duplicates); for the remaining range run two pointers `k`, `l` exactly like 3Sum. O(n³) time but O(1) extra space and no set.\n5. **Compute sums in long** to avoid overflow.\n6. **Plan:** four loops → three loops + hashing → sort + two fixed + two pointers.",
+  "hi": "1. **Given kya hai, kya chahiye:** diye sum wale saare value-unique quadruplets.\n2. **Simple approach:** chaar loops + sorted quadruplets ka set. O(n⁴).\n3. **Better:** teen loops aur chautha value j aur k ke beech bane hash set me lookup. O(n³).\n4. **Optimal — 2Sum me badlo:** sort; do loops se `i` aur `j` fix karo (duplicates skip); bache range pe 3Sum jaisa two pointers `k`, `l`. O(n³) time par O(1) extra space aur set nahi.\n5. **Sums long me nikaalo** overflow se bachne ke liye.\n6. **Plan:** chaar loops → teen loops + hashing → sort + do fixed + two pointers."
  }
 }

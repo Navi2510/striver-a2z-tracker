@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "An array of size n contains numbers from 1 to n; one number **X appears twice** and one number **Y is missing**. Return `[X, Y]`.",
-  "hi": "Size n ke array me 1 se n tak numbers hain; ek number **X do baar** hai aur ek number **Y missing** hai. `[X, Y]` return karo."
+  "en": "An array of size n is supposed to contain each number from 1 to n exactly once, but one number **X appears twice** and one number **Y is missing**. Return `[X, Y]` (repeating first, missing second).\n\n**Example:** `[3, 1, 2, 5, 3]` (n = 5) should be 1, 2, 3, 4, 5. 3 is there twice and 4 is not there → `[3, 4]`.",
+  "hi": "Size n ke array me 1 se n tak har number exactly ek baar hona chahiye tha, par ek number **X do baar** hai aur ek number **Y missing** hai. `[X, Y]` return karo (repeating pehle, missing baad me).\n\n**Example:** `[3, 1, 2, 5, 3]` (n = 5) me 1, 2, 3, 4, 5 hone chahiye. 3 do baar hai aur 4 nahi hai → `[3, 4]`."
  },
  "examples": [
   {
    "input": "a = [3, 1, 2, 5, 3]",
-   "output": "[3, 4]"
+   "output": "[3, 4]",
+   "explain": {
+    "en": "3 appears twice; 4 is absent.",
+    "hi": "3 do baar; 4 gayab."
+   }
   },
   {
    "input": "a = [1, 2, 3, 6, 7, 5, 7]",
-   "output": "[7, 4]"
+   "output": "[7, 4]",
+   "explain": {
+    "en": "n = 7: 7 twice, 4 missing.",
+    "hi": "n = 7: 7 do baar, 4 missing."
+   }
   }
  ],
  "understand": {
@@ -278,5 +286,9 @@
    "XOR se X ^ Y; set bit se baanto.",
    "Dono O(N) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the duplicated value X and the absent value Y in 1..n.\n2. **Simplest idea:** for every number 1..n count its occurrences: 2 → X, 0 → Y. O(n²).\n3. **Better:** one counting pass into a hash array of size n + 1, then read counts 2 and 0. O(n) time, O(n) space.\n4. **Maths — two equations:** compare with the ideal array 1..n. Sum: `S − Sₙ = X − Y`. Sum of squares: `S₂ − S₂ₙ = X² − Y² = (X − Y)(X + Y)` → gives `X + Y`. Two equations, two unknowns. O(n), O(1) (use long).\n5. **XOR alternative:** XOR of the array and 1..n = `X ^ Y`. Split all numbers by one differing bit into two groups; each group's XOR yields X or Y; one more pass tells which is which.\n6. **Plan:** count each → hash array → maths → XOR.",
+  "hi": "1. **Given kya hai, kya chahiye:** 1..n me duplicate value X aur gayab value Y.\n2. **Simple approach:** 1..n ke har number ki occurrences count karo: 2 → X, 0 → Y. O(n²).\n3. **Better:** size n + 1 ke hash array me ek counting pass, phir count 2 aur 0 padho. O(n) time, O(n) space.\n4. **Maths — do equations:** ideal array 1..n se compare karo. Sum: `S − Sₙ = X − Y`. Squares ka sum: `S₂ − S₂ₙ = X² − Y² = (X − Y)(X + Y)` → `X + Y` mil jaata. Do equations, do unknowns. O(n), O(1) (long lo).\n5. **XOR alternative:** array aur 1..n ka XOR = `X ^ Y`. Ek differing bit se saare numbers do groups me baanto; har group ka XOR X ya Y deta; ek aur pass batata kaun kya hai.\n6. **Plan:** har ek count → hash array → maths → XOR."
  }
 }

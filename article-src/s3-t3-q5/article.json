@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an array of integers (negatives allowed), return the length of the longest contiguous subarray whose sum is **0**.",
-  "hi": "Integers ka array (negatives allowed) diya hai; sabse lambe contiguous subarray ki length return karo jiska sum **0** ho."
+  "en": "Given an array of integers (negatives allowed), return the **length of the longest contiguous subarray whose sum is 0**. Return 0 if there is none.\n\nThis is \"Longest Subarray with Sum K\" with k = 0 — and because negatives are allowed, the sliding window does not work; prefix sums do.",
+  "hi": "Integers ka array diya hai (negatives allowed); **sabse lambe contiguous subarray ki length** return karo **jiska sum 0** ho. Na ho to 0.\n\nYe \"Longest Subarray with Sum K\" hi hai k = 0 ke saath — aur negatives allowed hain, to sliding window nahi chalta; prefix sums chalte hain."
  },
  "examples": [
   {
    "input": "arr = [15, -2, 2, -8, 1, 7, 10, 23]",
    "output": "5",
    "explain": {
-    "en": "[-2, 2, -8, 1, 7] sums to 0.",
-    "hi": "[-2, 2, -8, 1, 7] ka sum 0."
+    "en": "[−2, 2, −8, 1, 7] sums to 0 (length 5).",
+    "hi": "[−2, 2, −8, 1, 7] ka sum 0 (length 5)."
    }
   },
   {
    "input": "arr = [1, 2, 3]",
-   "output": "0"
+   "output": "0",
+   "explain": {
+    "en": "All positive — no block sums to 0.",
+    "hi": "Sab positive — koi block 0 sum nahi deta."
+   }
   }
  ],
  "understand": {
@@ -176,5 +180,9 @@
    "Barabar prefix sums ⇒ beech me zero-sum subarray.",
    "First-index map → O(N)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** longest block with sum 0.\n2. **Simplest idea:** every start, extend with a running sum, record when it is 0. O(n²).\n3. **Prefix-sum view:** block `i+1..j` has sum 0 ⇔ `pre[i] == pre[j]` — the same prefix sum appeared twice.\n4. **So:** store the **first** index of each prefix sum in a hash map; when `pre[j]` was seen before at index `f`, the block `f+1..j` has sum 0 → length `j − f`. A prefix sum of 0 itself means the block `0..j` works (treat index −1 as the first occurrence of 0).\n5. **Plan:** all subarrays → prefix sum + first-index map, O(n).",
+  "hi": "1. **Given kya hai, kya chahiye:** sum 0 wala sabse lamba block.\n2. **Simple approach:** har start se running sum ke saath extend, 0 ho to record. O(n²).\n3. **Prefix-sum view:** block `i+1..j` ka sum 0 ⇔ `pre[i] == pre[j]` — same prefix sum do baar aaya.\n4. **To:** har prefix sum ka **pehla** index hash map me store karo; jab `pre[j]` pehle index `f` pe dikh chuka ho, block `f+1..j` ka sum 0 → length `j − f`. Prefix sum khud 0 ho to block `0..j` chalta hai (index −1 ko 0 ki pehli occurrence maano).\n5. **Plan:** saare subarrays → prefix sum + first-index map, O(n)."
  }
 }

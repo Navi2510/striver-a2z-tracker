@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Return the number of pairs `(i, j)` with `i < j` and `nums[i] > 2 · nums[j]`.",
-  "hi": "Un pairs `(i, j)` ki ginti return karo jinme `i < j` aur `nums[i] > 2 · nums[j]`."
+  "en": "Return the number of pairs `(i, j)` with `i < j` and `nums[i] > 2 · nums[j]` — an element that is **more than twice** a later element.\n\n**Looks like Count Inversions, but the condition is different:** the \"> 2×\" check does not match the merge's \"<\" comparison, so the counting has to be done as a **separate step before merging**.\n\n**Overflow:** `2 · nums[j]` can exceed int when values are near 2³¹ — use long.",
+  "hi": "Pairs `(i, j)` ka count return karo jahan `i < j` aur `nums[i] > 2 · nums[j]` — aisa element jo baad wale element ke **double se zyada** ho.\n\n**Count Inversions jaisa dikhta hai, par condition alag hai:** \"> 2×\" check merge ke \"<\" comparison se match nahi karta, isliye counting merge se **pehle alag step** me karni padti hai.\n\n**Overflow:** values 2³¹ ke paas hon to `2 · nums[j]` int se bahar ja sakta — long lo."
  },
  "examples": [
   {
    "input": "nums = [1, 3, 2, 3, 1]",
    "output": "2",
    "explain": {
-    "en": "(3, 1) at indices (1, 4) and (3, 4).",
-    "hi": "(3, 1) indices (1, 4) aur (3, 4) pe."
+    "en": "(index 1: 3, index 4: 1) and (index 3: 3, index 4: 1): 3 > 2·1.",
+    "hi": "(index 1: 3, index 4: 1) aur (index 3: 3, index 4: 1): 3 > 2·1."
    }
   },
   {
    "input": "nums = [2, 4, 3, 5, 1]",
-   "output": "3"
+   "output": "3",
+   "explain": {
+    "en": "4 > 2·1, 3 > 2·1, 5 > 2·1.",
+    "hi": "4 > 2·1, 3 > 2·1, 5 > 2·1."
+   }
   }
  ],
  "understand": {
@@ -182,5 +186,9 @@
    "Merge se pehle sorted halves ke beech gino (pointer sirf aage).",
    "O(N log N)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** count pairs i < j with nums[i] > 2·nums[j].\n2. **Simplest idea:** check every pair. O(n²).\n3. **Reuse the merge-sort trick:** inside merge sort, both halves are sorted. For each `i` in the left half, the right-half elements with `left[i] > 2·right[j]` form a **prefix** of the right half — and that prefix only grows as `i` moves right (left values increase). So one pointer `right` walks forward once per merge: count += `right − (mid + 1)`.\n4. **Then merge normally.** Counting and merging are separate because they use different conditions.\n5. **Plan:** all pairs → merge sort with a counting pass before each merge, O(n log n).",
+  "hi": "1. **Given kya hai, kya chahiye:** pairs i < j jahan nums[i] > 2·nums[j], unka count.\n2. **Simple approach:** har pair check. O(n²).\n3. **Merge-sort trick reuse:** merge sort ke andar dono halves sorted. Left half ke har `i` ke liye right half ke wo elements jahan `left[i] > 2·right[j]` ek **prefix** banate hain — aur wo prefix sirf badhta hai jaise `i` right jaata (left values badhti). To ek pointer `right` har merge me ek hi baar aage chalta: count += `right − (mid + 1)`.\n4. **Phir normal merge.** Counting aur merging alag kyunki conditions alag hain.\n5. **Plan:** saare pairs → har merge se pehle counting pass wala merge sort, O(n log n)."
  }
 }

@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "An **inversion** is a pair `(i, j)` with `i < j` and `a[i] > a[j]`. Return the number of inversions.",
-  "hi": "**Inversion** ek pair `(i, j)` hai jisme `i < j` aur `a[i] > a[j]`. Inversions ki ginti return karo."
+  "en": "An **inversion** is a pair of indices `(i, j)` with `i < j` but `a[i] > a[j]` — a bigger number standing **before** a smaller one. Return the total number of inversions.\n\n**What it measures:** how far the array is from being sorted. A sorted array has 0; a reverse-sorted array of size n has the maximum, n(n−1)/2.",
+  "hi": "**Inversion** indices ka pair `(i, j)` hai jahan `i < j` par `a[i] > a[j]` — bada number chhote se **pehle** khada hai. Total inversions return karo.\n\n**Ye kya measure karta hai:** array sorted hone se kitna door hai. Sorted array me 0; size n ke reverse-sorted array me maximum, n(n−1)/2."
  },
  "examples": [
   {
    "input": "a = [5, 3, 2, 4, 1]",
-   "output": "8"
+   "output": "8",
+   "explain": {
+    "en": "5 beats 3, 2, 4, 1 (4); 3 beats 2, 1 (2); 2 beats 1 (1); 4 beats 1 (1) → 8.",
+    "hi": "5 se baad ke 3, 2, 4, 1 chhote (4); 3 se 2, 1 (2); 2 se 1 (1); 4 se 1 (1) → 8."
+   }
   },
   {
    "input": "a = [1, 2, 3]",
    "output": "0",
    "explain": {
-    "en": "Sorted → no inversions.",
-    "hi": "Sorted → koi inversion nahi."
+    "en": "Already sorted.",
+    "hi": "Already sorted."
    }
   }
  ],
@@ -176,5 +180,9 @@
    "Merge me: chhota right element mid − left + 1 jodta hai.",
    "O(N log N); Reverse Pairs me same trick."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** count pairs i < j with a[i] > a[j].\n2. **Simplest idea:** check every pair. O(n²).\n3. **Where can pairs be counted in bulk?** In merge sort's merge step, both halves are sorted. If `left[i] > right[j]`, then **every** element from `left[i]` to the end of the left half is also > `right[j]` (left is sorted). That is `mid − i + 1` inversions found with one comparison.\n4. **So:** run merge sort and add `mid − i + 1` every time an element is taken from the right half before the left half is exhausted. O(n log n).\n5. **Plan:** all pairs → merge sort with counting.",
+  "hi": "1. **Given kya hai, kya chahiye:** pairs i < j jahan a[i] > a[j], unka count.\n2. **Simple approach:** har pair check. O(n²).\n3. **Pairs bulk me kahan count ho sakte?** Merge sort ke merge step me dono halves sorted hote hain. Agar `left[i] > right[j]`, to left half me `left[i]` se end tak **har** element bhi `right[j]` se bada hai (left sorted hai). Yaani ek comparison me `mid − i + 1` inversions.\n4. **To:** merge sort chalao aur jab bhi left half khatam hone se pehle right half se element liya jaaye, `mid − i + 1` add karo. O(n log n).\n5. **Plan:** saare pairs → counting ke saath merge sort."
  }
 }

@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Return all **unique** triplets `[a, b, c]` from `nums` (different indices) with `a + b + c = 0`. Triplets are compared as sets of values, so `[-1, 0, 1]` and `[0, -1, 1]` are the same.",
-  "hi": "`nums` se saare **unique** triplets `[a, b, c]` (alag indices) return karo jinka `a + b + c = 0`. Triplets values ke set ki tarah compare hote hain, isliye `[-1, 0, 1]` aur `[0, -1, 1]` same hain."
+  "en": "Given an array `nums`, return all **unique** triplets `[a, b, c]` (taken from three different indices) with `a + b + c = 0`.\n\n**\"Unique\" is about values, not indices:** `[-1, 0, 1]` and `[0, -1, 1]` are the same triplet and must appear only once, even if the array has several −1s. The order of triplets in the output does not matter (here they are sorted).",
+  "hi": "Array `nums` diya hai; saare **unique** triplets `[a, b, c]` (teen alag indices se) return karo jahan `a + b + c = 0`.\n\n**\"Unique\" values ke basis pe hai, indices pe nahi:** `[-1, 0, 1]` aur `[0, -1, 1]` same triplet hain aur sirf ek baar aane chahiye, chahe array me kayi −1 hon. Output me triplets ka order matter nahi karta (yahan sorted hain)."
  },
  "examples": [
   {
    "input": "nums = [-1, 0, 1, 2, -1, -4]",
-   "output": "[[-1, -1, 2], [-1, 0, 1]]"
+   "output": "[[-1, -1, 2], [-1, 0, 1]]",
+   "explain": {
+    "en": "Two different −1s can be used together in [−1, −1, 2]; [−1, 0, 1] can be formed twice (with either −1) but is listed once.",
+    "hi": "Do alag −1 ek saath [−1, −1, 2] me use ho sakte; [−1, 0, 1] do tarah ban sakta (kisi bhi −1 se) par ek hi baar list hota."
+   }
   },
   {
    "input": "nums = [0, 0, 0, 0]",
    "output": "[[0, 0, 0]]",
    "explain": {
-    "en": "Only one unique triplet.",
-    "hi": "Sirf ek unique triplet."
+    "en": "Many index choices, one unique triplet.",
+    "hi": "Kayi index choices, ek unique triplet."
    }
   }
  ],
@@ -245,5 +249,9 @@
    "Duplicate triplets se bachne ke liye barabar padosi skip.",
    "O(N²) time."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all value-unique triplets summing to 0.\n2. **Simplest idea:** three loops over i < j < k; sort each found triplet and put it in a set to remove duplicates. O(n³).\n3. **Better:** fix i and j; the third value must be `−(a[i] + a[j])`. Keep a hash set of values seen between i and j → O(n²) time (plus the set of answers).\n4. **Sort first, then two pointers:** after sorting, fix `i`; for the rest use `j = i + 1`, `k = n − 1`: sum too small → j++, too big → k--, zero → record and move both. Skip equal neighbours for i, j and k to avoid duplicate triplets — no set needed. O(n²) time, O(1) extra.\n5. **Plan:** three loops → two loops + hashing → sort + two pointers.",
+  "hi": "1. **Given kya hai, kya chahiye:** 0 sum wale saare value-unique triplets.\n2. **Simple approach:** i < j < k pe teen loops; mila hua har triplet sort karke set me daalo taaki duplicates hat jaayein. O(n³).\n3. **Better:** i aur j fix karo; teesri value `−(a[i] + a[j])` honi chahiye. i aur j ke beech dekhi values ka hash set rakho → O(n²) time (plus answers ka set).\n4. **Pehle sort, phir two pointers:** sort ke baad `i` fix karo; baaki ke liye `j = i + 1`, `k = n − 1`: sum chhota → j++, bada → k--, zero → record karke dono move. i, j aur k ke liye equal neighbours skip karo taaki duplicate triplets na banein — set ki zaroorat nahi. O(n²) time, O(1) extra.\n5. **Plan:** teen loops → do loops + hashing → sort + two pointers."
  }
 }

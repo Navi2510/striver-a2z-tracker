@@ -7,28 +7,32 @@
   }
  ],
  "problem": {
-  "en": "Given `nums`, return the largest product of any contiguous non-empty subarray.",
-  "hi": "`nums` diya hai; kisi bhi contiguous non-empty subarray ka sabse bada product return karo."
+  "en": "Given an integer array `nums`, return the **largest product** of any contiguous, non-empty subarray.\n\n**Why it is harder than maximum sum:**\n- A **negative** number flips signs: a very negative product can become the largest after multiplying by another negative (`−2 · −4 = 8`).\n- A **zero** resets everything — any block containing 0 has product 0.",
+  "hi": "Integer array `nums` diya hai; kisi bhi contiguous, non-empty subarray ka **sabse bada product** return karo.\n\n**Maximum sum se mushkil kyun:**\n- **Negative** number sign palat deta hai: bahut negative product doosre negative se multiply hoke sabse bada ban sakta hai (`−2 · −4 = 8`).\n- **Zero** sab reset kar deta hai — 0 wale har block ka product 0."
  },
  "examples": [
   {
    "input": "nums = [2, 3, -2, 4]",
    "output": "6",
    "explain": {
-    "en": "[2, 3].",
-    "hi": "[2, 3]."
+    "en": "[2, 3] gives 6; including −2 makes it negative.",
+    "hi": "[2, 3] se 6; −2 jodne se negative ho jaata."
    }
   },
   {
    "input": "nums = [-2, 0, -1]",
-   "output": "0"
+   "output": "0",
+   "explain": {
+    "en": "Every block is either negative or contains the 0.",
+    "hi": "Har block ya negative hai ya usme 0 hai."
+   }
   },
   {
    "input": "nums = [-2, 3, -4]",
    "output": "24",
    "explain": {
-    "en": "Two negatives multiply to a positive.",
-    "hi": "Do negatives ka product positive."
+    "en": "Two negatives cancel: −2 · 3 · −4 = 24.",
+    "hi": "Do negatives cancel: −2 · 3 · −4 = 24."
    }
   }
  ],
@@ -237,5 +241,9 @@
    "Prefix/suffix ya max/min tracking → O(N), O(1).",
    "Lambe runs pe overflow dhyan (Striver double / long lete hain)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** max product over contiguous blocks.\n2. **Simplest idea:** every start, extend with a running product. O(n²).\n3. **Think about the signs (prefix/suffix idea):** if a zero-free block has an **even** number of negatives, its whole product is positive — take everything. If **odd**, we must drop one negative, and the best is to drop everything up to the first negative or everything from the last negative — i.e. the answer is a **prefix product or a suffix product**. Zeros split the array: reset the running product to 1 after a 0. O(n).\n4. **Kadane-style alternative:** keep both the **max** and **min** product ending at the current index, because a negative number turns the min into the max. At each element: new max = max(x, x·max, x·min), new min = min(x, x·max, x·min). O(n).\n5. **Plan:** all subarrays → prefix/suffix products → max/min tracking.",
+  "hi": "1. **Given kya hai, kya chahiye:** contiguous blocks me max product.\n2. **Simple approach:** har start se running product ke saath extend. O(n²).\n3. **Signs ke baare me socho (prefix/suffix idea):** zero-free block me negatives **even** hon to poora product positive — sab le lo. **Odd** hon to ek negative chhodna padega, aur best hai pehle negative tak sab chhodna ya last negative se sab chhodna — yaani answer ek **prefix product ya suffix product** hai. Zeros array ko todte hain: 0 ke baad running product 1 pe reset. O(n).\n4. **Kadane-style alternative:** current index pe end hone wala **max** aur **min** dono product rakho, kyunki negative number min ko max bana deta hai. Har element pe: new max = max(x, x·max, x·min), new min = min(x, x·max, x·min). O(n).\n5. **Plan:** saare subarrays → prefix/suffix products → max/min tracking."
  }
 }
