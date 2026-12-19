@@ -1,0 +1,192 @@
+{
+ "title": "Remove outermost Parentheses",
+ "links": [
+  {
+   "name": "LeetCode 1021",
+   "url": "https://leetcode.com/problems/remove-outermost-parentheses/"
+  }
+ ],
+ "problem": {
+  "en": "A valid parentheses string `s` is split into **primitive** parts (non-empty valid strings that cannot be split further). Remove the outermost pair of brackets of every primitive part and return the result.",
+  "hi": "Valid parentheses string `s` ko **primitive** parts me baanto (non-empty valid strings jo aur na toote). Har primitive part ka outermost bracket pair hatao aur result return karo."
+ },
+ "examples": [
+  {
+   "input": "s = \"(()())(())\"",
+   "output": "\"()()()\"",
+   "explain": {
+    "en": "Primitives (()()) and (()) → ()() and ().",
+    "hi": "Primitives (()()) aur (()) → ()() aur ()."
+   }
+  },
+  {
+   "input": "s = \"()()\"",
+   "output": "\"\"",
+   "explain": {
+    "en": "Each primitive is just () → nothing left.",
+    "hi": "Har primitive sirf () → kuch nahi bachta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n s          : ( ( ) ( ) ) | ( ( ) )\n primitives : └─ part 1 ─┘ | └part 2┘\n remove outer:  ( ) ( )    |   ( )\n```\n\nIntuition example: `s = \"(()())(())\"`.",
+  "hi": "```\n s          : ( ( ) ( ) ) | ( ( ) )\n primitives : └─ part 1 ─┘ | └part 2┘\n outer hatao:   ( ) ( )    |   ( )\n```\n\nIntuition example: `s = \"(()())(())\"`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Find each primitive, cut its ends",
+    "hi": "Brute Force — Har primitive dhoondo, ends kaato"
+   },
+   "short": {
+    "en": "O(N) + substrings",
+    "hi": "O(N) + substrings"
+   },
+   "intuition": {
+    "en": "Walk with a balance counter. When it returns to 0, the piece from `start` to `i` is one primitive — append its inside `s[start+1..i−1]` and start the next piece at `i+1`.",
+    "hi": "Balance counter ke saath chalo. 0 pe lautte hi `start` se `i` tak ek primitive — uska andar `s[start+1..i−1]` append, agla piece `i+1` se."
+   },
+   "algo": {
+    "en": [
+     "Make `ans` (StringBuilder), `balance = 0`, `start = 0`.",
+     "For i from 0 to n − 1:",
+     "    `balance += (s[i] == '(') ? 1 : −1`.",
+     "    If `balance == 0` (primitive `s[start..i]` complete):",
+     "        Append `s[start+1 .. i−1]` to ans; `start = i + 1`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "`ans` (StringBuilder), `balance = 0`, `start = 0` banao.",
+     "i 0 se n − 1:",
+     "    `balance += (s[i] == '(') ? 1 : −1`.",
+     "    `balance == 0` (primitive `s[start..i]` poora):",
+     "        `s[start+1 .. i−1]` ans me append; `start = i + 1`.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Cut each primitive at balance 0 and drop its ends.",
+    "hi": "Balance 0 pe primitive kaato, ends hatao."
+   },
+   "pseudo": "function removeOuter(s):\n    ans = \"\", balance = 0, start = 0\n    for i = 0 to n - 1:\n        balance += (s[i] == '(') ? 1 : -1\n        if balance == 0:\n            ans += s[start+1 .. i-1]\n            start = i + 1\n    return ans",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass (substring copies add up to N).",
+     "hi": "Ek pass (substring copies kul N)."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Output.",
+     "hi": "Output."
+    }
+   },
+   "formula": {
+    "en": "**Depth (balance) counter:** `depth` = number of `(` seen − number of `)` seen so far. For a valid string it never goes below 0 and returns to 0 exactly at the end of each **primitive** part.\n\n```\n s     : (  (  )  (  )  )  (  (  )  )\n depth : 1  2  1  2  1  0  1  2  1  0   (depth after the char)\n         ^outer        ^outer ^outer ^outer\n```\n\n**Which brackets are outermost?** An opening `(` is outermost exactly when depth was **0 before** it. A closing `)` is outermost exactly when depth becomes **0 after** it. So:\n- for `(`: check `depth > 0` **before** incrementing → keep it;\n- for `)`: decrement **first**, then check `depth > 0` → keep it.\n\nThe order (check-then-increment vs decrement-then-check) is the whole trick.\n\n**Brute's substring indices:** when depth hits 0 at index i, the primitive is `s[start..i]`; without its outer pair it is `s[start+1..i−1]` → Java `substring(start+1, i)`, C++ `substr(start+1, i−start−1)` (length = (i−1) − (start+1) + 1).",
+    "hi": "**Depth (balance) counter:** `depth` = ab tak `(` ki ginti − `)` ki ginti. Valid string me ye kabhi 0 se neeche nahi jaata aur har **primitive** part ke end pe exactly 0 pe lautta hai.\n\n```\n s     : (  (  )  (  )  )  (  (  )  )\n depth : 1  2  1  2  1  0  1  2  1  0   (char ke baad depth)\n         ^outer        ^outer ^outer ^outer\n```\n\n**Outermost brackets kaunse?** Opening `(` outermost tab jab usse **pehle** depth 0 tha. Closing `)` outermost tab jab uske **baad** depth 0 ho jaaye. To:\n- `(` ke liye: increment se **pehle** `depth > 0` check → rakho;\n- `)` ke liye: **pehle** decrement, phir `depth > 0` check → rakho.\n\nYe order (check-phir-increment vs decrement-phir-check) hi poori trick hai.\n\n**Brute ke substring indices:** index i pe depth 0 hua to primitive `s[start..i]`; outer pair ke bina `s[start+1..i−1]` → Java `substring(start+1, i)`, C++ `substr(start+1, i−start−1)` (length = (i−1) − (start+1) + 1)."
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Depth counter, keep inner brackets",
+    "hi": "Optimal — Depth counter, andar ke brackets rakho"
+   },
+   "short": {
+    "en": "O(N)",
+    "hi": "O(N)"
+   },
+   "intuition": {
+    "en": "Keep a char only if it is not at depth 0 → `(`: check before increment; `)`: check after decrement.\n\n`(()())(())`: char 0 `(` depth 0 → skip (d=1); `(` d1 → keep (d=2); `)` d→1 keep; `(` keep; `)` keep; `)` d→0 skip; then the same for part 2 → `()()()`.",
+    "hi": "Char tabhi rakho jab depth 0 pe na ho → `(`: increment se pehle check; `)`: decrement ke baad check.\n\n`(()())(())`: char 0 `(` depth 0 → skip (d=1); `(` d1 → rakho (d=2); `)` d→1 rakho; `(` rakho; `)` rakho; `)` d→0 skip; part 2 me bhi same → `()()()`."
+   },
+   "algo": {
+    "en": [
+     "Make `ans`, `depth = 0`.",
+     "For each char c:",
+     "    If `c == '('`:",
+     "        If `depth > 0` → append c (not outermost). Then `depth++`.",
+     "    Else (`)`):",
+     "        `depth--`. Then if `depth > 0` → append c.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "`ans`, `depth = 0` banao.",
+     "Har char c:",
+     "    `c == '('`:",
+     "        `depth > 0` → c append (outermost nahi). Phir `depth++`.",
+     "    Warna (`)`):",
+     "        `depth--`. Phir `depth > 0` → c append.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Skip a bracket exactly when it opens from or closes to depth 0.",
+    "hi": "Jo bracket depth 0 se khule ya 0 pe band ho use skip."
+   },
+   "pseudo": "function removeOuter(s):\n    ans = \"\", depth = 0\n    for c in s:\n        if c == '(':\n            if depth > 0: ans += c\n            depth++\n        else:\n            depth--\n            if depth > 0: ans += c\n    return ans",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Output only.",
+     "hi": "Sirf output."
+    }
+   },
+   "formula": {
+    "en": "**Depth (balance) counter:** `depth` = number of `(` seen − number of `)` seen so far. For a valid string it never goes below 0 and returns to 0 exactly at the end of each **primitive** part.\n\n```\n s     : (  (  )  (  )  )  (  (  )  )\n depth : 1  2  1  2  1  0  1  2  1  0   (depth after the char)\n         ^outer        ^outer ^outer ^outer\n```\n\n**Which brackets are outermost?** An opening `(` is outermost exactly when depth was **0 before** it. A closing `)` is outermost exactly when depth becomes **0 after** it. So:\n- for `(`: check `depth > 0` **before** incrementing → keep it;\n- for `)`: decrement **first**, then check `depth > 0` → keep it.\n\nThe order (check-then-increment vs decrement-then-check) is the whole trick.\n\n**Brute's substring indices:** when depth hits 0 at index i, the primitive is `s[start..i]`; without its outer pair it is `s[start+1..i−1]` → Java `substring(start+1, i)`, C++ `substr(start+1, i−start−1)` (length = (i−1) − (start+1) + 1).",
+    "hi": "**Depth (balance) counter:** `depth` = ab tak `(` ki ginti − `)` ki ginti. Valid string me ye kabhi 0 se neeche nahi jaata aur har **primitive** part ke end pe exactly 0 pe lautta hai.\n\n```\n s     : (  (  )  (  )  )  (  (  )  )\n depth : 1  2  1  2  1  0  1  2  1  0   (char ke baad depth)\n         ^outer        ^outer ^outer ^outer\n```\n\n**Outermost brackets kaunse?** Opening `(` outermost tab jab usse **pehle** depth 0 tha. Closing `)` outermost tab jab uske **baad** depth 0 ho jaaye. To:\n- `(` ke liye: increment se **pehle** `depth > 0` check → rakho;\n- `)` ke liye: **pehle** decrement, phir `depth > 0` check → rakho.\n\nYe order (check-phir-increment vs decrement-phir-check) hi poori trick hai.\n\n**Brute ke substring indices:** index i pe depth 0 hua to primitive `s[start..i]`; outer pair ke bina `s[start+1..i−1]` → Java `substring(start+1, i)`, C++ `substr(start+1, i−start−1)` (length = (i−1) − (start+1) + 1)."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Checking depth after `++` for `(`",
+    "hi": "`(` ke liye `++` ke baad check"
+   },
+   "f": {
+    "en": "Then the outer `(` (depth 0→1) would be kept.",
+    "hi": "Tab outer `(` (depth 0→1) rakh liya jaayega."
+   }
+  },
+  {
+   "m": {
+    "en": "Using a stack",
+    "hi": "Stack use karna"
+   },
+   "f": {
+    "en": "Works, but the counter is enough (only one bracket type).",
+    "hi": "Chalta hai, par counter kaafi (ek hi bracket type)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Depth = opens − closes so far.",
+   "Outer `(` opens from depth 0; outer `)` closes to depth 0.",
+   "O(N) time."
+  ],
+  "hi": [
+   "Depth = ab tak opens − closes.",
+   "Outer `(` depth 0 se khulta; outer `)` depth 0 pe band.",
+   "O(N) time."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** a valid bracket string; strip the outer pair of every primitive part.\n2. **What is a primitive part?** A smallest balanced block. We need to know **where each block starts and ends**.\n3. **How to see block boundaries:** keep `balance` = opens − closes. In a valid string, balance returns to 0 exactly at the end of each block.\n4. **Simplest idea:** cut the string at every balance-0 point and drop the first and last char of each piece.\n5. **Even simpler — no cutting:** a bracket is \"outer\" exactly when it starts at depth 0 (for `(`) or ends at depth 0 (for `)`). So decide per character while scanning.\n6. **Plan:** cut primitives → single pass with a depth counter.",
+  "hi": "1. **Diya / maanga:** valid bracket string; har primitive part ka bahar wala pair hatao.\n2. **Primitive part kya?** Sabse chhota balanced block. Pata hona chahiye **har block kahan shuru aur khatam**.\n3. **Block boundaries kaise dikhein:** `balance` = opens − closes rakho. Valid string me har block ke end pe balance exactly 0.\n4. **Seedha idea:** har balance-0 point pe string kaato aur har piece ka pehla-aakhri char hatao.\n5. **Aur seedha — bina kaate:** bracket \"outer\" tabhi jab wo depth 0 se shuru (`(`) ya depth 0 pe khatam (`)`) ho. To scan karte hue har char ka faisla.\n6. **Plan:** primitives kaato → depth counter se single pass."
+ }
+}

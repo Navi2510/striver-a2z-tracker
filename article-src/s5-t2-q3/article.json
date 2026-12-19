@@ -1,0 +1,239 @@
+{
+ "title": "Roman Number to Integer and vice versa",
+ "links": [
+  {
+   "name": "LeetCode 13",
+   "url": "https://leetcode.com/problems/roman-to-integer/"
+  },
+  {
+   "name": "LeetCode 12",
+   "url": "https://leetcode.com/problems/integer-to-roman/"
+  }
+ ],
+ "problem": {
+  "en": "Convert a Roman numeral (I=1, V=5, X=10, L=50, C=100, D=500, M=1000, with the subtractive forms IV, IX, XL, XC, CD, CM) to an integer — and the reverse, an integer 1..3999 to a Roman numeral.",
+  "hi": "Roman numeral (I=1, V=5, X=10, L=50, C=100, D=500, M=1000, subtractive forms IV, IX, XL, XC, CD, CM ke saath) ko integer me badlo — aur ulta, integer 1..3999 ko Roman numeral me."
+ },
+ "examples": [
+  {
+   "input": "s = \"LVIII\"",
+   "output": "58",
+   "explain": {
+    "en": "L + V + III = 50 + 5 + 3.",
+    "hi": "L + V + III = 50 + 5 + 3."
+   }
+  },
+  {
+   "input": "s = \"MCMXCIV\"",
+   "output": "1994"
+  },
+  {
+   "input": "num = 1994 (reverse)",
+   "output": "\"MCMXCIV\""
+  }
+ ],
+ "understand": {
+  "en": "Normally symbols are added from left to right. The twist is the subtractive pairs. Approaches 1–2 read Roman → integer; approach 3 writes integer → Roman.\n\nIntuition example: `s = \"MCMXCIV\"`.",
+  "hi": "Normally symbols left se right jodte. Twist subtractive pairs ka hai. Approach 1–2 Roman → integer padhte; approach 3 integer → Roman likhta.\n\nIntuition example: `s = \"MCMXCIV\"`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Roman → Int, Brute — Rewrite subtractive pairs, then add",
+    "hi": "Roman → Int, Brute — Subtractive pairs rewrite, phir jodo"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Replace IV, IX, XL, XC, CD, CM by their additive spellings so every symbol simply adds.",
+    "hi": "IV, IX, XL, XC, CD, CM ko additive spelling se badlo taaki har symbol bas jude."
+   },
+   "algo": {
+    "en": [
+     "Replace \"IV\"→\"IIII\", \"IX\"→\"VIIII\", \"XL\"→\"XXXX\", \"XC\"→\"LXXXX\", \"CD\"→\"CCCC\", \"CM\"→\"DCCCC\".",
+     "Make `sum = 0`; for each symbol add its value.",
+     "Return `sum`."
+    ],
+    "hi": [
+     "\"IV\"→\"IIII\", \"IX\"→\"VIIII\", \"XL\"→\"XXXX\", \"XC\"→\"LXXXX\", \"CD\"→\"CCCC\", \"CM\"→\"DCCCC\" replace.",
+     "`sum = 0`; har symbol ka value jodo.",
+     "`sum` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Remove subtraction, then add.",
+    "hi": "Minus hatao, phir jodo."
+   },
+   "pseudo": "function romanToInt(s):\n    rewrite the 6 subtractive pairs additively\n    return sum(value(c) for c in s)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Rewrites + one pass (string grows by a constant factor).",
+     "hi": "Rewrites + ek pass (string constant factor badhti)."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Rewritten string.",
+     "hi": "Rewritten string."
+    }
+   },
+   "formula": {
+    "en": "**Why \"smaller before bigger → subtract\":** Roman numerals are written largest to smallest, and their values are added. The only exceptions are the six subtractive pairs IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — and in each of them a **smaller symbol stands right before a bigger one**. In a normal additive position the next symbol is never bigger.\n\nSo for each symbol: if the next one is bigger → this symbol belongs to a subtractive pair → `−value`; else `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute's rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values written additively), then simply add every symbol.\n\n**Integer → Roman (greedy):** use the table of 13 values including the six pairs: 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Repeatedly take the largest value ≤ num. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\".",
+    "hi": "**\"Chhota bade se pehle → minus\" kyun:** Roman numerals bade se chhote likhe jaate aur values jodi jaati. Sirf chhe subtractive pairs exception: IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — aur har ek me **chhota symbol bade ke just pehle**. Normal additive jagah agla symbol kabhi bada nahi hota.\n\nTo har symbol: agla bada → ye subtractive pair ka hissa → `−value`; warna `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute ki rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values additive likhe), phir har symbol jodo.\n\n**Integer → Roman (greedy):** 13 values ki table (chhe pairs samet): 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Baar-baar sabse bada value ≤ num lo. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\"."
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Roman → Int, Optimal — Compare with the next symbol",
+    "hi": "Roman → Int, Optimal — Agle symbol se compare"
+   },
+   "short": {
+    "en": "O(n), O(1)",
+    "hi": "O(n), O(1)"
+   },
+   "intuition": {
+    "en": "Add each value, except subtract it when the next symbol is bigger.",
+    "hi": "Har value jodo, bas agla symbol bada ho to ghatao."
+   },
+   "algo": {
+    "en": [
+     "Make `sum = 0`.",
+     "For i from 0 to n − 1:",
+     "    `cur = value(s[i])`.",
+     "    If `i + 1 < n` and `cur < value(s[i+1])` → `sum −= cur`; else → `sum += cur`.",
+     "Return `sum`."
+    ],
+    "hi": [
+     "`sum = 0`.",
+     "i 0 se n − 1:",
+     "    `cur = value(s[i])`.",
+     "    `i + 1 < n` aur `cur < value(s[i+1])` → `sum −= cur`; warna `sum += cur`.",
+     "`sum` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Smaller before bigger means minus.",
+    "hi": "Chhota bade se pehle = minus."
+   },
+   "pseudo": "function romanToInt(s):\n    sum = 0\n    for i = 0 to n - 1:\n        if i + 1 < n and val(s[i]) < val(s[i+1]): sum -= val(s[i])\n        else: sum += val(s[i])\n    return sum",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Nothing extra.",
+     "hi": "Kuch extra nahi."
+    }
+   },
+   "formula": {
+    "en": "**Why \"smaller before bigger → subtract\":** Roman numerals are written largest to smallest, and their values are added. The only exceptions are the six subtractive pairs IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — and in each of them a **smaller symbol stands right before a bigger one**. In a normal additive position the next symbol is never bigger.\n\nSo for each symbol: if the next one is bigger → this symbol belongs to a subtractive pair → `−value`; else `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute's rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values written additively), then simply add every symbol.\n\n**Integer → Roman (greedy):** use the table of 13 values including the six pairs: 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Repeatedly take the largest value ≤ num. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\".",
+    "hi": "**\"Chhota bade se pehle → minus\" kyun:** Roman numerals bade se chhote likhe jaate aur values jodi jaati. Sirf chhe subtractive pairs exception: IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — aur har ek me **chhota symbol bade ke just pehle**. Normal additive jagah agla symbol kabhi bada nahi hota.\n\nTo har symbol: agla bada → ye subtractive pair ka hissa → `−value`; warna `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute ki rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values additive likhe), phir har symbol jodo.\n\n**Integer → Roman (greedy):** 13 values ki table (chhe pairs samet): 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Baar-baar sabse bada value ≤ num lo. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\"."
+   }
+  },
+  {
+   "key": "reverse",
+   "level": "optimal",
+   "name": {
+    "en": "Int → Roman — Greedy with 13 values",
+    "hi": "Int → Roman — 13 values ke saath greedy"
+   },
+   "short": {
+    "en": "O(1)",
+    "hi": "O(1)"
+   },
+   "intuition": {
+    "en": "Walk the table 1000, 900, 500, 400 … 1; while num ≥ value, append its symbol and subtract.\n\n1994: M (994), CM (94), XC (4), IV (0) → MCMXCIV.",
+    "hi": "Table 1000, 900, 500, 400 … 1 pe chalo; jab tak num ≥ value, symbol append aur value ghatao.\n\n1994: M (994), CM (94), XC (4), IV (0) → MCMXCIV."
+   },
+   "algo": {
+    "en": [
+     "Make `values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]` and matching `syms = [M, CM, D, CD, C, XC, L, XL, X, IX, V, IV, I]`.",
+     "For i from 0 to 12:",
+     "    While `num >= values[i]` → append `syms[i]`, `num −= values[i]`.",
+     "Return the string."
+    ],
+    "hi": [
+     "`values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]` aur matching `syms = [M, CM, D, CD, C, XC, L, XL, X, IX, V, IV, I]`.",
+     "i 0 se 12:",
+     "    Jab tak `num >= values[i]` → `syms[i]` append, `num −= values[i]`.",
+     "String return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Always take the biggest symbol that fits.",
+    "hi": "Hamesha sabse bada fit hone wala symbol."
+   },
+   "pseudo": "function intToRoman(num):\n    for (v, sym) in table (1000..1):\n        while num >= v: ans += sym; num -= v\n    return ans",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "At most ~15 symbols for 1..3999.",
+     "hi": "1..3999 ke liye ~15 symbols tak."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Fixed table.",
+     "hi": "Fixed table."
+    }
+   },
+   "formula": {
+    "en": "**Why \"smaller before bigger → subtract\":** Roman numerals are written largest to smallest, and their values are added. The only exceptions are the six subtractive pairs IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — and in each of them a **smaller symbol stands right before a bigger one**. In a normal additive position the next symbol is never bigger.\n\nSo for each symbol: if the next one is bigger → this symbol belongs to a subtractive pair → `−value`; else `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute's rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values written additively), then simply add every symbol.\n\n**Integer → Roman (greedy):** use the table of 13 values including the six pairs: 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Repeatedly take the largest value ≤ num. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\".",
+    "hi": "**\"Chhota bade se pehle → minus\" kyun:** Roman numerals bade se chhote likhe jaate aur values jodi jaati. Sirf chhe subtractive pairs exception: IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — aur har ek me **chhota symbol bade ke just pehle**. Normal additive jagah agla symbol kabhi bada nahi hota.\n\nTo har symbol: agla bada → ye subtractive pair ka hissa → `−value`; warna `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute ki rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values additive likhe), phir har symbol jodo.\n\n**Integer → Roman (greedy):** 13 values ki table (chhe pairs samet): 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Baar-baar sabse bada value ≤ num lo. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\"."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Subtracting whenever the previous is smaller",
+    "hi": "Pichla chhota ho tab ghatana"
+   },
+   "f": {
+    "en": "Compare with the **next** symbol (or add then subtract twice the previous).",
+    "hi": "**Agle** symbol se compare (ya jod ke pichle ka double ghatao)."
+   }
+  },
+  {
+   "m": {
+    "en": "Greedy table without 900, 400, …",
+    "hi": "900, 400, … ke bina greedy table"
+   },
+   "f": {
+    "en": "Would write DCCCC instead of CM.",
+    "hi": "CM ki jagah DCCCC likh dega."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Subtract a symbol that stands before a bigger one.",
+   "Int → Roman: greedy over 13 values including the pairs.",
+   "Both O(n) / O(1)."
+  ],
+  "hi": [
+   "Jo symbol bade se pehle ho use ghatao.",
+   "Int → Roman: pairs samet 13 values pe greedy.",
+   "Dono O(n) / O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** read a Roman numeral as a number (and write a number as Roman).\n2. **Basic rule:** symbols are added. The only complication: six two-letter forms mean subtraction.\n3. **Simplest idea:** rewrite those six forms into plain additive letters, then just add.\n4. **Spot the pattern of the six forms:** in each, a smaller symbol comes right before a bigger one — which never happens otherwise. So one look at the next symbol decides + or −. No rewriting.\n5. **Reverse direction:** writing Roman = making change with coins 1000, 900, 500, … 1 → greedy, biggest coin first (the table includes the six pairs as \"coins\").\n6. **Plan:** rewrite + add → look-ahead rule → greedy table.",
+  "hi": "1. **Diya / maanga:** Roman numeral ko number padho (aur number ko Roman likho).\n2. **Basic rule:** symbols jude jaate. Bas complication: chhe do-letter forms ka matlab minus.\n3. **Seedha idea:** un chhe forms ko simple additive letters me rewrite karo, phir bas jodo.\n4. **Chhe forms ka pattern:** har ek me chhota symbol bade ke just pehle — jo aur kahin nahi hota. To agla symbol dekh ke + ya − tay. Rewrite nahi.\n5. **Ulti direction:** Roman likhna = 1000, 900, 500, … 1 ke coins se change dena → greedy, sabse bada coin pehle (table me chhe pairs bhi \"coins\").\n6. **Plan:** rewrite + jod → look-ahead rule → greedy table."
+ }
+}

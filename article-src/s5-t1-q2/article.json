@@ -1,0 +1,184 @@
+{
+ "title": "Reverse words in a given string",
+ "links": [
+  {
+   "name": "LeetCode 151",
+   "url": "https://leetcode.com/problems/reverse-words-in-a-string/"
+  }
+ ],
+ "problem": {
+  "en": "Return the words of `s` in reverse order, separated by a single space. `s` may have leading/trailing spaces and multiple spaces between words; the output must not.",
+  "hi": "`s` ke words ulte order me, ek space se alag karke return karo. `s` me shuru/end ke spaces aur words ke beech multiple spaces ho sakte; output me nahi hone chahiye."
+ },
+ "examples": [
+  {
+   "input": "s = \"the sky is blue\"",
+   "output": "\"blue is sky the\""
+  },
+  {
+   "input": "s = \"  hello   world  \"",
+   "output": "\"world hello\"",
+   "explain": {
+    "en": "Extra spaces are removed.",
+    "hi": "Extra spaces hat gaye."
+   }
+  }
+ ],
+ "understand": {
+  "en": "Two jobs: identify the words (ignoring any number of spaces) and output them last-to-first with single spaces.\n\nIntuition example: `s = \"  hello   world  \"`.",
+  "hi": "Do kaam: words pehchaano (kitne bhi spaces ignore) aur unhe aakhri se pehle tak ek-ek space ke saath likho.\n\nIntuition example: `s = \"  hello   world  \"`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Collect words, output in reverse",
+    "hi": "Brute Force — Words jodo, ulte likho"
+   },
+   "short": {
+    "en": "O(N) time, O(N) extra",
+    "hi": "O(N) time, O(N) extra"
+   },
+   "intuition": {
+    "en": "Build each word char by char into a list (spaces end a word), then join the list from the end.",
+    "hi": "Har word char by char list me banao (space word khatam karta), phir list end se join."
+   },
+   "algo": {
+    "en": [
+     "Make an empty list `words` and a builder `cur`.",
+     "For each char c:",
+     "    If c is a space → if `cur` is not empty, add it to `words` and clear `cur`.",
+     "    Else → append c to `cur`.",
+     "After the loop add `cur` if not empty.",
+     "Join `words` from the last to the first with single spaces."
+    ],
+    "hi": [
+     "Khali list `words` aur builder `cur` banao.",
+     "Har char c:",
+     "    c space ho → `cur` khali nahi to `words` me add aur `cur` clear.",
+     "    Warna → c ko `cur` me append.",
+     "Loop ke baad `cur` khali nahi to add.",
+     "`words` ko aakhri se pehle tak ek space se join."
+    ]
+   },
+   "oneLiner": {
+    "en": "Words into a list, list backwards.",
+    "hi": "Words list me, list ulti."
+   },
+   "pseudo": "function reverseWords(s):\n    words = list of words in s (split on any spaces)\n    return join(reverse(words), \" \")",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One pass + join.",
+     "hi": "Ek pass + join."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The word list.",
+     "hi": "Word list."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Scan from the end, copy words directly",
+    "hi": "Optimal — End se scan, words seedha copy"
+   },
+   "short": {
+    "en": "O(N) time, no word list",
+    "hi": "O(N) time, word list nahi"
+   },
+   "intuition": {
+    "en": "Walk from the right: skip spaces, mark the word end, skip letters, copy the word. Words come out already in reverse order.",
+    "hi": "Right se chalo: spaces skip, word ka end mark, letters skip, word copy. Words pehle se ulte order me aate."
+   },
+   "algo": {
+    "en": [
+     "Make `ans` (builder), `i = n − 1`.",
+     "While `i >= 0`:",
+     "    While `i >= 0` and `s[i] == ' '` → `i--` (skip spaces).",
+     "    If `i < 0` → break.",
+     "    `end = i`; while `i >= 0` and `s[i] != ' '` → `i--`.",
+     "    If ans not empty → append ' '; append `s[i+1 .. end]`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "`ans` (builder), `i = n − 1` banao.",
+     "Jab tak `i >= 0`:",
+     "    Jab tak `i >= 0` aur `s[i] == ' '` → `i--` (spaces skip).",
+     "    `i < 0` → break.",
+     "    `end = i`; jab tak `i >= 0` aur `s[i] != ' '` → `i--`.",
+     "    ans khali nahi → ' ' append; `s[i+1 .. end]` append.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Read words right to left, write them left to right.",
+    "hi": "Words right se left padho, left se right likho."
+   },
+   "pseudo": "function reverseWords(s):\n    ans = \"\", i = n - 1\n    while i >= 0:\n        while i >= 0 and s[i] == ' ': i--\n        if i < 0: break\n        end = i\n        while i >= 0 and s[i] != ' ': i--\n        if ans != \"\": ans += ' '\n        ans += s[i+1 .. end]\n    return ans",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Each char visited once.",
+     "hi": "Har char ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Output only (O(1) extra if done in place with char arrays).",
+     "hi": "Sirf output (char array me in place karo to O(1) extra)."
+    }
+   },
+   "formula": {
+    "en": "**Reading words from the end without split:** keep an index `i` starting at the last char.\n1. Skip spaces: `while s[i] == ' '` → `i--`. Now `s[i]` is the **last letter** of a word → `end = i`.\n2. Skip letters: `while s[i] != ' '` → `i--`. Now `i` is just **before** the word, so the word is `s[i+1 .. end]`.\n3. Append it (with one space before it unless it is the first word). Repeat.\n\n```\n s : \" the sky \"       (index 0..9)\n first round : end = 7 ('y'), i stops at 4 → word s[5..7] = \"sky\"\n second round: end = 3 ('e'), i stops at 0 → word s[1..3] = \"the\"\n```\n\nThis handles leading, trailing and multiple spaces automatically: spaces are only ever skipped, never copied, and we add exactly one space **between** words.\n\n**Substring lengths:** Java `append(s, i+1, end+1)` (end exclusive); C++ `substr(i+1, end − i)` (length = end − (i+1) + 1).",
+    "hi": "**Bina split ke end se words padhna:** index `i` aakhri char se shuru.\n1. Spaces skip: `while s[i] == ' '` → `i--`. Ab `s[i]` kisi word ka **aakhri letter** → `end = i`.\n2. Letters skip: `while s[i] != ' '` → `i--`. Ab `i` word ke **just pehle**, to word `s[i+1 .. end]`.\n3. Append (pehla word na ho to pehle ek space). Repeat.\n\n```\n s : \" the sky \"       (index 0..9)\n pehla round : end = 7 ('y'), i 4 pe ruka → word s[5..7] = \"sky\"\n doosra round: end = 3 ('e'), i 0 pe ruka → word s[1..3] = \"the\"\n```\n\nLeading, trailing aur multiple spaces apne aap handle: spaces sirf skip hote, copy kabhi nahi, aur words ke **beech** exactly ek space jodte.\n\n**Substring lengths:** Java `append(s, i+1, end+1)` (end exclusive); C++ `substr(i+1, end − i)` (length = end − (i+1) + 1)."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "`split(\" \")` in Java",
+    "hi": "Java me `split(\" \")`"
+   },
+   "f": {
+    "en": "Creates empty strings for repeated spaces; trim and use `\\\\s+` or skip empties.",
+    "hi": "Repeated spaces pe khali strings; trim + `\\\\s+` ya khali skip."
+   }
+  },
+  {
+   "m": {
+    "en": "Trailing space in the result",
+    "hi": "Result me trailing space"
+   },
+   "f": {
+    "en": "Add a space only before a word that is not the first.",
+    "hi": "Space sirf pehle word ke alawa words se pehle."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Skip spaces, mark end, skip letters, copy s[i+1..end].",
+   "Exactly one space between words.",
+   "O(N)."
+  ],
+  "hi": [
+   "Spaces skip, end mark, letters skip, s[i+1..end] copy.",
+   "Words ke beech exactly ek space.",
+   "O(N)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** a sentence with messy spacing; output its words in reverse order, single-spaced.\n2. **Break it down:** (a) find words, (b) reverse their order, (c) join with one space.\n3. **Simplest idea:** split into a list of words, then walk the list backwards. Extra O(N) memory for the list.\n4. **Can we skip the list?** If we read the string **from the right**, the words appear in exactly the order we want to write them. So find each word from the right and write it immediately.\n5. **Finding a word from the right:** skip spaces → that is the word's end; skip letters → just before the word's start.\n6. **Plan:** list of words → right-to-left scan.",
+  "hi": "1. **Diya / maanga:** gande spaces wala sentence; words ulte order me, ek-ek space ke saath.\n2. **Todo:** (a) words dhoondo, (b) order ulta, (c) ek space se jodo.\n3. **Seedha idea:** words ki list banao, list ulti chalao. List ke liye extra O(N) memory.\n4. **List bina ho sakta?** String **right se** padho to words usi order me aate jisme likhne hain. To right se har word dhoondo aur turant likho.\n5. **Right se word dhoondhna:** spaces skip → word ka end; letters skip → word ke start se just pehle.\n6. **Plan:** words list → right-to-left scan."
+ }
+}

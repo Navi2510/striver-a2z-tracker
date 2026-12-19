@@ -109,7 +109,22 @@
   "s4-t3-q2",
   "s4-t3-q3",
   "s4-t3-q4",
-  "s4-t3-q5"
+  "s4-t3-q5",
+  "s5-t1-q1",
+  "s5-t1-q2",
+  "s5-t1-q3",
+  "s5-t1-q4",
+  "s5-t1-q5",
+  "s5-t1-q6",
+  "s5-t1-q7",
+  "s5-t2-q1",
+  "s5-t2-q2",
+  "s5-t2-q3",
+  "s5-t2-q4",
+  "s5-t2-q5",
+  "s5-t2-q6",
+  "s5-t2-q7",
+  "s5-t2-q8"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -221,6 +236,21 @@
   "s4-t3-q2": "Search in a 2D matrix",
   "s4-t3-q3": "Search in a row and column wise sorted matrix",
   "s4-t3-q4": "Find Peak Element (2D Matrix)",
-  "s4-t3-q5": "Matrix Median"
+  "s4-t3-q5": "Matrix Median",
+  "s5-t1-q1": "Remove outermost Parentheses",
+  "s5-t1-q2": "Reverse words in a given string",
+  "s5-t1-q3": "Largest odd number in a string",
+  "s5-t1-q4": "Longest Common Prefix",
+  "s5-t1-q5": "Isomorphic String",
+  "s5-t1-q6": "Check whether one string is a rotation of another",
+  "s5-t1-q7": "Check if two strings are anagram of each other",
+  "s5-t2-q1": "Sort Characters by frequency",
+  "s5-t2-q2": "Maximum Nesting Depth of Parentheses",
+  "s5-t2-q3": "Roman Number to Integer and vice versa",
+  "s5-t2-q4": "Implement Atoi",
+  "s5-t2-q5": "Count Number of Substrings",
+  "s5-t2-q6": "Longest Palindromic Substring [without DP]",
+  "s5-t2-q7": "Sum of Beauty of all substrings",
+  "s5-t2-q8": "Reverse Every Word in A String"
  }
 }

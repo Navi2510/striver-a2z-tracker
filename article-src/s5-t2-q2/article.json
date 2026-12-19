@@ -1,0 +1,182 @@
+{
+ "title": "Maximum Nesting Depth of Parentheses",
+ "links": [
+  {
+   "name": "LeetCode 1614",
+   "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/"
+  }
+ ],
+ "problem": {
+  "en": "Given a valid parentheses string `s` (it may contain digits and operators), return the maximum nesting depth — the largest number of brackets that are open at the same time.",
+  "hi": "Valid parentheses string `s` (digits aur operators bhi ho sakte) di hai; maximum nesting depth return karo — ek saath sabse zyada khule brackets ki ginti."
+ },
+ "examples": [
+  {
+   "input": "s = \"(1+(2*3)+((8)/4))+1\"",
+   "output": "3",
+   "explain": {
+    "en": "8 is inside three brackets.",
+    "hi": "8 teen brackets ke andar."
+   }
+  },
+  {
+   "input": "s = \"(1)+((2))+(((3)))\"",
+   "output": "3"
+  }
+ ],
+ "understand": {
+  "en": "Walk left to right and track how many brackets are open; the answer is the maximum of that number.\n\nIntuition example: `s = \"(1)+((2))+(((3)))\"`.",
+  "hi": "Left se right chalo aur track karo kitne brackets khule; answer us number ka maximum.\n\nIntuition example: `s = \"(1)+((2))+(((3)))\"`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Stack of open brackets",
+    "hi": "Brute Force — Khule brackets ka stack"
+   },
+   "short": {
+    "en": "O(n) time, O(n) space",
+    "hi": "O(n) time, O(n) space"
+   },
+   "intuition": {
+    "en": "Push on `(`, pop on `)`; the stack size after a push is the current depth.",
+    "hi": "`(` pe push, `)` pe pop; push ke baad stack size current depth."
+   },
+   "algo": {
+    "en": [
+     "Make an empty stack `st`, `ans = 0`.",
+     "For each char c:",
+     "    If `(` → push; `ans = max(ans, st.size())`.",
+     "    Else if `)` → pop.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "Khali stack `st`, `ans = 0`.",
+     "Har char c:",
+     "    `(` → push; `ans = max(ans, st.size())`.",
+     "    Warna `)` → pop.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Stack size = depth.",
+    "hi": "Stack size = depth."
+   },
+   "pseudo": "function maxDepth(s):\n    st = [], ans = 0\n    for c in s:\n        if c == '(': st.push(c); ans = max(ans, len(st))\n        else if c == ')': st.pop()\n    return ans",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "formula": {
+    "en": "**Depth = number of currently open brackets:** at any moment, the brackets that have been opened but not closed are exactly the ones \"around\" the current position. A stack would hold exactly those `(` — so its size is the depth. Since we never need *which* brackets are open (only one type), a counter replaces the stack.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (around the 8)\n```\n\nUpdate the maximum right after an opening bracket — that is the only moment depth increases.",
+    "hi": "**Depth = abhi khule brackets ki ginti:** kisi bhi pal jo brackets khule par band nahi hue, wahi current position ke \"around\" hain. Stack exactly wahi `(` rakhta — uska size hi depth. Kaunse bracket khule ye kabhi nahi chahiye (ek hi type), to counter stack ki jagah.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (8 ke around)\n```\n\nMaximum opening bracket ke turant baad update karo — sirf usi pal depth badhti."
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Just a counter",
+    "hi": "Optimal — Bas ek counter"
+   },
+   "short": {
+    "en": "O(n), O(1)",
+    "hi": "O(n), O(1)"
+   },
+   "intuition": {
+    "en": "`depth++` on `(` (update max), `depth--` on `)`; ignore other chars.",
+    "hi": "`(` pe `depth++` (max update), `)` pe `depth--`; baaki chars ignore."
+   },
+   "algo": {
+    "en": [
+     "Make `depth = 0`, `ans = 0`.",
+     "For each char c:",
+     "    If `(` → `depth++`; `ans = max(ans, depth)`.",
+     "    Else if `)` → `depth--`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "`depth = 0`, `ans = 0`.",
+     "Har char c:",
+     "    `(` → `depth++`; `ans = max(ans, depth)`.",
+     "    Warna `)` → `depth--`.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count open brackets; remember the peak.",
+    "hi": "Khule brackets gino; peak yaad rakho."
+   },
+   "pseudo": "function maxDepth(s):\n    depth = 0, ans = 0\n    for c in s:\n        if c == '(': depth++; ans = max(ans, depth)\n        else if c == ')': depth--\n    return ans",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two integers.",
+     "hi": "Do integers."
+    }
+   },
+   "formula": {
+    "en": "**Depth = number of currently open brackets:** at any moment, the brackets that have been opened but not closed are exactly the ones \"around\" the current position. A stack would hold exactly those `(` — so its size is the depth. Since we never need *which* brackets are open (only one type), a counter replaces the stack.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (around the 8)\n```\n\nUpdate the maximum right after an opening bracket — that is the only moment depth increases.",
+    "hi": "**Depth = abhi khule brackets ki ginti:** kisi bhi pal jo brackets khule par band nahi hue, wahi current position ke \"around\" hain. Stack exactly wahi `(` rakhta — uska size hi depth. Kaunse bracket khule ye kabhi nahi chahiye (ek hi type), to counter stack ki jagah.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (8 ke around)\n```\n\nMaximum opening bracket ke turant baad update karo — sirf usi pal depth badhti."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Updating max on `)`",
+    "hi": "`)` pe max update"
+   },
+   "f": {
+    "en": "Depth only rises on `(`; update there.",
+    "hi": "Depth sirf `(` pe badhti; wahin update."
+   }
+  },
+  {
+   "m": {
+    "en": "Counting total `(`",
+    "hi": "Total `(` ginna"
+   },
+   "f": {
+    "en": "That is not depth: \"()()\" has 2 but depth 1.",
+    "hi": "Wo depth nahi: \"()()\" me 2 par depth 1."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Depth = open brackets right now.",
+   "One counter replaces the stack.",
+   "O(n), O(1)."
+  ],
+  "hi": [
+   "Depth = abhi khule brackets.",
+   "Ek counter stack ki jagah.",
+   "O(n), O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the deepest nesting of brackets in a valid expression.\n2. **What is depth at a position?** The number of brackets opened before it and not yet closed.\n3. **Simplest idea:** keep those open brackets in a stack; its size is the depth.\n4. **What does the stack really store?** Only `(` characters — all identical. So only its **size** matters → a counter.\n5. **Plan:** stack → counter.",
+  "hi": "1. **Diya / maanga:** valid expression me brackets ki sabse gehri nesting.\n2. **Kisi position pe depth kya?** Usse pehle khule aur abhi tak band na hue brackets ki ginti.\n3. **Seedha idea:** wo khule brackets stack me; uska size hi depth.\n4. **Stack asal me kya rakhta?** Sirf `(` characters — sab ek jaise. To sirf **size** maayne → counter.\n5. **Plan:** stack → counter."
+ }
+}

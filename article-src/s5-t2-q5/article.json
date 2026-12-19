@@ -1,0 +1,192 @@
+{
+ "title": "Count Number of Substrings",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/count-number-of-substrings4528/1"
+  }
+ ],
+ "problem": {
+  "en": "Given a lowercase string `s` and k, count the substrings that contain **exactly k distinct** characters.",
+  "hi": "Lowercase string `s` aur k; wo substrings gino jinme **exactly k distinct** characters hon."
+ },
+ "examples": [
+  {
+   "input": "s = \"aba\", k = 2",
+   "output": "3",
+   "explain": {
+    "en": "\"ab\", \"ba\", \"aba\".",
+    "hi": "\"ab\", \"ba\", \"aba\"."
+   }
+  },
+  {
+   "input": "s = \"abaaca\", k = 1",
+   "output": "7"
+  }
+ ],
+ "understand": {
+  "en": "There are n(n+1)/2 substrings, too many to inspect one by one for large n. The trick is to count \"at most k\" with a sliding window and subtract.\n\nIntuition example: `s = \"pqpqs\"`, `k = 2` (answer 7).",
+  "hi": "n(n+1)/2 substrings hain, bade n pe ek-ek dekhna mehenga. Trick: \"at most k\" sliding window se gino aur ghatao.\n\nIntuition example: `s = \"pqpqs\"`, `k = 2` (answer 7)."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Grow every substring",
+    "hi": "Brute Force — Har substring badhao"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Fix the start i; extend j and update a frequency array + distinct counter; count when distinct == k, stop when it exceeds k.",
+    "hi": "Start i fix; j badhao, frequency array + distinct counter update; distinct == k pe gino, k se zyada pe ruko."
+   },
+   "algo": {
+    "en": [
+     "Make `count = 0`.",
+     "For i from 0 to n − 1:",
+     "    Make `freq[26] = 0`, `distinct = 0`.",
+     "    For j from i to n − 1:",
+     "        If `freq[s[j]]` was 0 → `distinct++`; then `freq[s[j]]++`.",
+     "        If `distinct == k` → `count++`; else if `distinct > k` → break.",
+     "Return `count`."
+    ],
+    "hi": [
+     "`count = 0`.",
+     "i 0 se n − 1:",
+     "    `freq[26] = 0`, `distinct = 0`.",
+     "    j i se n − 1:",
+     "        `freq[s[j]]` 0 tha → `distinct++`; phir `freq[s[j]]++`.",
+     "        `distinct == k` → `count++`; warna `distinct > k` → break.",
+     "`count` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each start, extend until too many distinct.",
+    "hi": "Har start, tab tak badhao jab tak distinct zyada na ho."
+   },
+   "pseudo": "function countSubstr(s, k):\n    count = 0\n    for i: freq = 0s, distinct = 0\n        for j = i to n - 1:\n            add s[j]\n            if distinct == k: count++\n            else if distinct > k: break\n    return count",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "All (i, j) pairs at worst.",
+     "hi": "Worst case saare (i, j) pairs."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "26 counters.",
+     "hi": "26 counters."
+    }
+   },
+   "formula": {
+    "en": "**exactly(k) = atMost(k) − atMost(k − 1):** every substring with *at most* k distinct characters has either exactly k, or at most k − 1. Subtracting the second group leaves exactly k.\n\n**Why \"at most\" is easy with a sliding window:** if `s[left..right]` has ≤ k distinct characters, so does every substring `s[l..right]` with `l ≥ left` (removing characters cannot add new ones). So for each `right`, the valid substrings ending at `right` are exactly those starting at `left, left+1, …, right` → **`right − left + 1`** of them.\n\nExample s = \"pqpqs\", k = 2:\n```\n right: 0  1  2  3  4\n char : p  q  p  q  s\n window after shrinking (≤ 2 distinct):\n        [p] [pq] [pqp] [pqpq] [qs]   → counts 1, 2, 3, 4, 2  → atMost(2) = 12\n atMost(1) = 1 + 1 + 1 + 1 + 1 = 5\n exactly(2) = 12 − 5 = 7\n```\n\n**Why not count \"exactly k\" directly with one window?** For a fixed right end, the left ends that give exactly k distinct form a range that is not simply `left..right` — the window rule breaks. The subtraction trick turns it into two easy monotonic problems.\n\n**Brute's early break:** while extending `j` from a fixed `i`, distinct count only grows; once it exceeds k, no longer substring can return to k.",
+    "hi": "**exactly(k) = atMost(k) − atMost(k − 1):** *zyada se zyada* k distinct characters wala har substring ya to exactly k, ya zyada se zyada k − 1. Doosra group ghatane se exactly k bachta.\n\n**\"At most\" sliding window se aasaan kyun:** `s[left..right]` me ≤ k distinct ho to har substring `s[l..right]`, `l ≥ left`, me bhi (characters hatane se naye nahi judte). To har `right` ke liye valid substrings ending at `right` exactly wahi jo `left, left+1, …, right` se shuru → **`right − left + 1`**.\n\nExample s = \"pqpqs\", k = 2:\n```\n right: 0  1  2  3  4\n char : p  q  p  q  s\n shrink ke baad window (≤ 2 distinct):\n        [p] [pq] [pqp] [pqpq] [qs]   → counts 1, 2, 3, 4, 2  → atMost(2) = 12\n atMost(1) = 1 + 1 + 1 + 1 + 1 = 5\n exactly(2) = 12 − 5 = 7\n```\n\n**Ek window se seedha \"exactly k\" kyun nahi?** Fixed right end ke liye exactly k dene wale left ends seedhi `left..right` range nahi — window rule toot jaata. Minus wali trick ise do aasaan monotonic problems me badal deti.\n\n**Brute ka early break:** fixed `i` se `j` badhate hue distinct count sirf badhta; k se zyada hua to aage koi substring wapas k pe nahi aayega."
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — atMost(k) − atMost(k − 1) with sliding windows",
+    "hi": "Optimal — Sliding window se atMost(k) − atMost(k − 1)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "atMost(k): expand right; while distinct > k shrink left; add `right − left + 1`. Answer = atMost(k) − atMost(k − 1).",
+    "hi": "atMost(k): right badhao; jab tak distinct > k left shrink; `right − left + 1` jodo. Answer = atMost(k) − atMost(k − 1)."
+   },
+   "algo": {
+    "en": [
+     "Write `atMost(k)`:",
+     "    If `k < 0` → return 0. Make `freq[26]`, `left = 0`, `distinct = 0`, `count = 0`.",
+     "    For right from 0 to n − 1:",
+     "        Add `s[right]` (if its freq was 0 → `distinct++`).",
+     "        While `distinct > k`: remove `s[left]` (if its freq becomes 0 → `distinct--`), `left++`.",
+     "        `count += right − left + 1`.",
+     "    Return `count`.",
+     "Answer = `atMost(k) − atMost(k − 1)`."
+    ],
+    "hi": [
+     "`atMost(k)` likho:",
+     "    `k < 0` → 0 return. `freq[26]`, `left = 0`, `distinct = 0`, `count = 0`.",
+     "    right 0 se n − 1:",
+     "        `s[right]` add (freq 0 tha → `distinct++`).",
+     "        Jab tak `distinct > k`: `s[left]` hatao (freq 0 ho → `distinct--`), `left++`.",
+     "        `count += right − left + 1`.",
+     "    `count` return.",
+     "Answer = `atMost(k) − atMost(k − 1)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Exactly = at most k minus at most k − 1.",
+    "hi": "Exactly = at most k minus at most k − 1."
+   },
+   "pseudo": "function atMost(s, k):\n    left = 0, count = 0, distinct = 0\n    for right = 0 to n - 1:\n        add s[right]\n        while distinct > k: remove s[left]; left++\n        count += right - left + 1\n    return count\n\nanswer = atMost(s, k) - atMost(s, k - 1)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each pointer moves at most n times, twice.",
+     "hi": "Har pointer zyada se zyada n baar, do baar."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "26 counters.",
+     "hi": "26 counters."
+    }
+   },
+   "formula": {
+    "en": "**exactly(k) = atMost(k) − atMost(k − 1):** every substring with *at most* k distinct characters has either exactly k, or at most k − 1. Subtracting the second group leaves exactly k.\n\n**Why \"at most\" is easy with a sliding window:** if `s[left..right]` has ≤ k distinct characters, so does every substring `s[l..right]` with `l ≥ left` (removing characters cannot add new ones). So for each `right`, the valid substrings ending at `right` are exactly those starting at `left, left+1, …, right` → **`right − left + 1`** of them.\n\nExample s = \"pqpqs\", k = 2:\n```\n right: 0  1  2  3  4\n char : p  q  p  q  s\n window after shrinking (≤ 2 distinct):\n        [p] [pq] [pqp] [pqpq] [qs]   → counts 1, 2, 3, 4, 2  → atMost(2) = 12\n atMost(1) = 1 + 1 + 1 + 1 + 1 = 5\n exactly(2) = 12 − 5 = 7\n```\n\n**Why not count \"exactly k\" directly with one window?** For a fixed right end, the left ends that give exactly k distinct form a range that is not simply `left..right` — the window rule breaks. The subtraction trick turns it into two easy monotonic problems.\n\n**Brute's early break:** while extending `j` from a fixed `i`, distinct count only grows; once it exceeds k, no longer substring can return to k.",
+    "hi": "**exactly(k) = atMost(k) − atMost(k − 1):** *zyada se zyada* k distinct characters wala har substring ya to exactly k, ya zyada se zyada k − 1. Doosra group ghatane se exactly k bachta.\n\n**\"At most\" sliding window se aasaan kyun:** `s[left..right]` me ≤ k distinct ho to har substring `s[l..right]`, `l ≥ left`, me bhi (characters hatane se naye nahi judte). To har `right` ke liye valid substrings ending at `right` exactly wahi jo `left, left+1, …, right` se shuru → **`right − left + 1`**.\n\nExample s = \"pqpqs\", k = 2:\n```\n right: 0  1  2  3  4\n char : p  q  p  q  s\n shrink ke baad window (≤ 2 distinct):\n        [p] [pq] [pqp] [pqpq] [qs]   → counts 1, 2, 3, 4, 2  → atMost(2) = 12\n atMost(1) = 1 + 1 + 1 + 1 + 1 = 5\n exactly(2) = 12 − 5 = 7\n```\n\n**Ek window se seedha \"exactly k\" kyun nahi?** Fixed right end ke liye exactly k dene wale left ends seedhi `left..right` range nahi — window rule toot jaata. Minus wali trick ise do aasaan monotonic problems me badal deti.\n\n**Brute ka early break:** fixed `i` se `j` badhate hue distinct count sirf badhta; k se zyada hua to aage koi substring wapas k pe nahi aayega."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Trying one window for exactly k",
+    "hi": "Exactly k ke liye ek window"
+   },
+   "f": {
+    "en": "Misses substrings: for a fixed right, valid lefts are not a suffix range.",
+    "hi": "Substrings chhootte: fixed right pe valid lefts suffix range nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "int for the count",
+    "hi": "Count ke liye int"
+   },
+   "f": {
+    "en": "n(n+1)/2 can exceed int for n ~ 10⁵; use long.",
+    "hi": "n ~ 10⁵ pe n(n+1)/2 int se bada; long lo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "exactly(k) = atMost(k) − atMost(k−1).",
+   "atMost: for each right add right − left + 1.",
+   "O(n) time."
+  ],
+  "hi": [
+   "exactly(k) = atMost(k) − atMost(k−1).",
+   "atMost: har right pe right − left + 1 jodo.",
+   "O(n) time."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** number of substrings with exactly k different characters.\n2. **Simplest idea:** for each start, extend the end while tracking distinct characters — O(n²), with an early break once distinct > k.\n3. **Sliding window wants a monotonic rule:** \"≤ k distinct\" is monotonic — shrinking a valid window keeps it valid. \"Exactly k\" is not (shrinking can drop below k).\n4. **Turn exactly into at-most:** exactly(k) = atMost(k) − atMost(k−1).\n5. **Count atMost(k) in one pass:** for each right end, the valid starts are `left..right` → add `right − left + 1`.\n6. **Plan:** brute with early break → two sliding windows and a subtraction.",
+  "hi": "1. **Diya / maanga:** exactly k alag characters wale substrings ki ginti.\n2. **Seedha idea:** har start ke liye end badhao, distinct track karo — O(n²), distinct > k pe early break.\n3. **Sliding window ko monotonic rule chahiye:** \"≤ k distinct\" monotonic — valid window chhoti karne pe valid rehti. \"Exactly k\" nahi (chhota karne pe k se neeche).\n4. **Exactly ko at-most me badlo:** exactly(k) = atMost(k) − atMost(k−1).\n5. **atMost(k) ek pass me:** har right end ke liye valid starts `left..right` → `right − left + 1` jodo.\n6. **Plan:** early break wala brute → do sliding windows aur minus."
+ }
+}

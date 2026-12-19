@@ -1,0 +1,168 @@
+{
+ "title": "Check whether one string is a rotation of another",
+ "links": [
+  {
+   "name": "LeetCode 796",
+   "url": "https://leetcode.com/problems/rotate-string/"
+  }
+ ],
+ "problem": {
+  "en": "Return true if `goal` can be obtained from `s` by some number of shifts, where one shift moves the leftmost character of s to the end.",
+  "hi": "true return karo agar `s` ko kuch shifts karke `goal` mil sake; ek shift me s ka sabse left character end me jaata hai."
+ },
+ "examples": [
+  {
+   "input": "s = \"abcde\", goal = \"cdeab\"",
+   "output": "true"
+  },
+  {
+   "input": "s = \"abcde\", goal = \"abced\"",
+   "output": "false"
+  }
+ ],
+ "understand": {
+  "en": "```\n abcde → bcdea → cdeab ✅ (2 shifts)\n```\n\nIntuition example: `s = \"abcde\"`, `goal = \"cdeab\"`.",
+  "hi": "```\n abcde → bcdea → cdeab ✅ (2 shifts)\n```\n\nIntuition example: `s = \"abcde\"`, `goal = \"cdeab\"`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Try every rotation",
+    "hi": "Brute Force — Har rotation try"
+   },
+   "short": {
+    "en": "O(N²)",
+    "hi": "O(N²)"
+   },
+   "intuition": {
+    "en": "Build all n rotations and compare each with goal.",
+    "hi": "Saare n rotations banao, har ek goal se compare."
+   },
+   "algo": {
+    "en": [
+     "If lengths differ → return false.",
+     "For k from 0 to n − 1:",
+     "    `rotated = s[k..] + s[..k−1]`; if it equals goal → return true.",
+     "Return `n == 0` (two empty strings)."
+    ],
+    "hi": [
+     "Lengths alag → false return.",
+     "k 0 se n − 1:",
+     "    `rotated = s[k..] + s[..k−1]`; goal ke barabar → true return.",
+     "`n == 0` return (do khali strings)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Generate rotations one by one.",
+    "hi": "Rotations ek-ek banao."
+   },
+   "pseudo": "function rotateString(s, goal):\n    if len(s) != len(goal): return false\n    for k = 0 to n - 1:\n        if s[k..] + s[..k-1] == goal: return true\n    return n == 0",
+   "tc": {
+    "v": "O(N²)",
+    "why": {
+     "en": "n rotations × O(n) build/compare.",
+     "hi": "n rotations × O(n) build/compare."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One rotation at a time.",
+     "hi": "Ek waqt me ek rotation."
+    }
+   },
+   "formula": {
+    "en": "**Why every rotation is inside s + s:** a rotation by k takes the suffix `s[k..n−1]` and puts the prefix `s[0..k−1]` after it. In `s + s` the first copy's suffix `s[k..n−1]` is immediately followed by the second copy's start `s[0..k−1]`. So the rotation by k is exactly the window of length n starting at index k of `s + s`.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Why the length check is needed:** `goal = \"cd\"` is inside `\"abcdeabcde\"` but is not a rotation; equal length rules that out.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` moves the first k characters to the end.",
+    "hi": "**Har rotation s + s ke andar kyun:** k se rotation suffix `s[k..n−1]` leke uske baad prefix `s[0..k−1]` lagata. `s + s` me pehli copy ka suffix `s[k..n−1]` ke turant baad doosri copy ka start `s[0..k−1]` aata. To k wala rotation exactly `s + s` me index k se length n ki window hai.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Length check kyun zaroori:** `goal = \"cd\"` `\"abcdeabcde\"` me hai par rotation nahi; barabar length se ye case hatta.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` pehle k characters end me le jaata."
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Search goal inside s + s",
+    "hi": "Optimal — s + s me goal dhoondo"
+   },
+   "short": {
+    "en": "O(N) with KMP",
+    "hi": "KMP se O(N)"
+   },
+   "intuition": {
+    "en": "Equal length and `goal` is a substring of `s + s`.\n\n\"abcdeabcde\" contains \"cdeab\" at index 2 → true. \"abced\" does not appear → false.",
+    "hi": "Length barabar aur `goal`, `s + s` ka substring.\n\n\"abcdeabcde\" me \"cdeab\" index 2 pe → true. \"abced\" nahi → false."
+   },
+   "algo": {
+    "en": [
+     "Return `len(s) == len(goal)` and `(s + s).contains(goal)`."
+    ],
+    "hi": [
+     "`len(s) == len(goal)` aur `(s + s).contains(goal)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Rotations of s = length-n windows of s + s.",
+    "hi": "s ke rotations = s + s ki length-n windows."
+   },
+   "pseudo": "function rotateString(s, goal):\n    return len(s) == len(goal) and goal in (s + s)",
+   "tc": {
+    "v": "O(N) – O(N²)",
+    "why": {
+     "en": "Library search is usually linear; KMP guarantees O(N).",
+     "hi": "Library search aam taur pe linear; KMP O(N) guarantee karta."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The doubled string.",
+     "hi": "Doubled string."
+    }
+   },
+   "formula": {
+    "en": "**Why every rotation is inside s + s:** a rotation by k takes the suffix `s[k..n−1]` and puts the prefix `s[0..k−1]` after it. In `s + s` the first copy's suffix `s[k..n−1]` is immediately followed by the second copy's start `s[0..k−1]`. So the rotation by k is exactly the window of length n starting at index k of `s + s`.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Why the length check is needed:** `goal = \"cd\"` is inside `\"abcdeabcde\"` but is not a rotation; equal length rules that out.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` moves the first k characters to the end.",
+    "hi": "**Har rotation s + s ke andar kyun:** k se rotation suffix `s[k..n−1]` leke uske baad prefix `s[0..k−1]` lagata. `s + s` me pehli copy ka suffix `s[k..n−1]` ke turant baad doosri copy ka start `s[0..k−1]` aata. To k wala rotation exactly `s + s` me index k se length n ki window hai.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Length check kyun zaroori:** `goal = \"cd\"` `\"abcdeabcde\"` me hai par rotation nahi; barabar length se ye case hatta.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` pehle k characters end me le jaata."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Skipping the length check",
+    "hi": "Length check bhoolna"
+   },
+   "f": {
+    "en": "Shorter goals appear in s + s without being rotations.",
+    "hi": "Chhote goals s + s me hote par rotation nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Rotating in place n times",
+    "hi": "n baar in place rotate"
+   },
+   "f": {
+    "en": "Works but O(N²); the doubled string is simpler.",
+    "hi": "Chalta par O(N²); doubled string aasaan."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Every rotation is a window of s + s.",
+   "Check equal length first.",
+   "O(N) with a linear substring search."
+  ],
+  "hi": [
+   "Har rotation s + s ki window.",
+   "Pehle length barabar check.",
+   "Linear substring search se O(N)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** is goal some rotation of s?\n2. **Simplest idea:** there are only n rotations — build each and compare. O(N²).\n3. **Can all rotations be seen at once?** A rotation is \"a suffix of s followed by the matching prefix of s\". Writing s twice in a row places **every suffix right before every prefix**.\n4. **So:** all rotations are the length-n windows of `s + s` → one substring search.\n5. **Guard:** lengths must match, otherwise a shorter goal could match a window part.\n6. **Plan:** try all rotations → substring search in `s + s`.",
+  "hi": "1. **Diya / maanga:** kya goal, s ka koi rotation hai?\n2. **Seedha idea:** sirf n rotations — har ek banao aur compare. O(N²).\n3. **Saare rotations ek saath dikh sakte?** Rotation = \"s ka suffix aur uske baad matching prefix\". s ko do baar likhne se **har suffix har prefix se just pehle** aa jaata.\n4. **To:** saare rotations `s + s` ki length-n windows → ek substring search.\n5. **Guard:** lengths barabar honi chahiye, warna chhota goal window ke hisse se match ho sakta.\n6. **Plan:** saare rotations → `s + s` me substring search."
+ }
+}

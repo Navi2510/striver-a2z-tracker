@@ -33,3 +33,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 - Step 2 → Sorting (7/7)
 - Step 3 → Arrays → Easy (14/14), Medium (14/14), Hard (12/12)
 - Step 4 → Binary Search → BS on 1D Arrays (13/13), BS on Answers (14/14), BS on 2D Arrays (5/5) — every question also has a "First Principles" section
+- Step 5 → Strings → Basic & Easy (7/7), Medium (8/8) — "Reverse Every Word" uses LeetCode 557 (q2 already covers LeetCode 151)
