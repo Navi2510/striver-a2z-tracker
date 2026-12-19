@@ -7,13 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Rotate an n × n matrix **90° clockwise in place**.",
-  "hi": "n × n matrix ko **90° clockwise in place** rotate karo."
+  "en": "Given an n × n matrix, rotate it **90° clockwise, in place** (no second matrix in the optimal solution).\n\n**What moves where:** the first row becomes the last column, the second row becomes the second-last column, and so on. In index terms, the element at `(i, j)` ends up at `(j, n − 1 − i)`.",
+  "hi": "n × n matrix diya hai; use **90° clockwise, in place** rotate karo (optimal solution me doosri matrix nahi).\n\n**Kya kahan jaata hai:** pehli row last column ban jaati hai, doosri row second-last column, aise hi. Index me, `(i, j)` wala element `(j, n − 1 − i)` pe pahunchta hai."
  },
  "examples": [
   {
    "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
-   "output": "[[7,4,1],[8,5,2],[9,6,3]]"
+   "output": "[[7,4,1],[8,5,2],[9,6,3]]",
+   "explain": {
+    "en": "Row 1 2 3 becomes the last column (top to bottom 1, 2, 3); the first column 1 4 7 becomes the first row reversed 7 4 1.",
+    "hi": "Row 1 2 3 last column ban jaati (upar se neeche 1, 2, 3); pehla column 1 4 7 pehli row ulti 7 4 1 ban jaata."
+   }
+  },
+  {
+   "input": "matrix = [[1,2],[3,4]]",
+   "output": "[[3,1],[4,2]]",
+   "explain": {
+    "en": "2×2: 1 moves to the top-right, 3 to the top-left.",
+    "hi": "2×2: 1 top-right pe, 3 top-left pe."
+   }
   }
  ],
  "understand": {
@@ -150,5 +162,9 @@
    "Anticlockwise 90° = transpose + columns reverse.",
    "O(N²) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** rotate a square matrix 90° clockwise without extra matrix.\n2. **Simplest idea:** build a new matrix with `ans[j][n−1−i] = m[i][j]`, copy back. O(n²) space.\n3. **Break the rotation into simpler in-place moves:** clockwise rotation = **transpose** (swap `(i, j)` with `(j, i)`) followed by **reversing every row**. Check: transpose sends `(i, j)` → `(j, i)`; reversing the row sends `(j, i)` → `(j, n − 1 − i)` — exactly the rotation.\n4. **Both steps are in place:** transpose swaps only above the diagonal; row reversal is a two-pointer swap.\n5. **Plan:** new matrix → transpose + reverse rows.",
+  "hi": "1. **Given kya hai, kya chahiye:** square matrix ko bina extra matrix ke 90° clockwise rotate.\n2. **Simple approach:** nayi matrix banao `ans[j][n−1−i] = m[i][j]`, copy back. O(n²) space.\n3. **Rotation ko simple in-place moves me todo:** clockwise rotation = **transpose** (`(i, j)` ko `(j, i)` se swap) ke baad **har row reverse**. Check: transpose `(i, j)` → `(j, i)` bhejta; row reverse `(j, i)` → `(j, n − 1 − i)` — exactly rotation.\n4. **Dono steps in place:** transpose sirf diagonal ke upar swap karta; row reverse two-pointer swap hai.\n5. **Plan:** nayi matrix → transpose + rows reverse."
  }
 }

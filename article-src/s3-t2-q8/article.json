@@ -7,25 +7,33 @@
   }
  ],
  "problem": {
-  "en": "Rearrange `nums` **in place** into the next lexicographically greater permutation. If it's already the largest (descending), rearrange it into the smallest (ascending).",
-  "hi": "`nums` ko **in place** agli lexicographically badi permutation me badlo. Agar ye sabse badi hai (descending), to sabse chhoti (ascending) bana do."
+  "en": "Rearrange `nums` **in place** into the **next permutation** — the next arrangement in dictionary (lexicographic) order. If `nums` is already the largest arrangement (fully descending), rearrange it into the smallest one (ascending).\n\n**What \"next\" means:** list all arrangements of the numbers in sorted order, like words in a dictionary. For `[1, 2, 3]`: 123 → 132 → 213 → 231 → 312 → 321 → (back to) 123. The answer is the arrangement right after the current one.",
+  "hi": "`nums` ko **in place** **next permutation** me rearrange karo — dictionary (lexicographic) order me agli arrangement. Agar `nums` already sabse badi arrangement hai (poori descending), to use sabse chhoti (ascending) bana do.\n\n**\"Next\" ka matlab:** numbers ki saari arrangements sorted order me likho, dictionary ke words jaisi. `[1, 2, 3]` ke liye: 123 → 132 → 213 → 231 → 312 → 321 → (wapas) 123. Answer current ke turant baad wali arrangement hai."
  },
  "examples": [
   {
    "input": "nums = [1, 2, 3]",
-   "output": "[1, 3, 2]"
+   "output": "[1, 3, 2]",
+   "explain": {
+    "en": "In the list above, 132 comes right after 123.",
+    "hi": "Upar ki list me 123 ke baad 132 aata hai."
+   }
   },
   {
    "input": "nums = [3, 2, 1]",
    "output": "[1, 2, 3]",
    "explain": {
-    "en": "Last permutation wraps around.",
-    "hi": "Last permutation wapas pehli pe."
+    "en": "321 is the last arrangement, so wrap around to the first.",
+    "hi": "321 last arrangement hai, to wrap karke pehli."
    }
   },
   {
    "input": "nums = [2, 1, 5, 4, 3, 0, 0]",
-   "output": "[2, 3, 0, 0, 1, 4, 5]"
+   "output": "[2, 3, 0, 0, 1, 4, 5]",
+   "explain": {
+    "en": "The suffix 5 4 3 0 0 is already the largest it can be, so the change happens at the 1: swap it with the next bigger value 3, then make the suffix as small as possible.",
+    "hi": "Suffix 5 4 3 0 0 already apna sabse bada form hai, to change 1 pe hota hai: use next bade value 3 se swap karo, phir suffix ko sabse chhota bana do."
+   }
   }
  ],
  "understand": {
@@ -172,5 +180,9 @@
    "Uske right me sabse chhote bade se swap, phir tail reverse.",
    "C++ me `std::next_permutation` hai — khud likhna aana chahiye."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the smallest arrangement that is bigger than the current one (or the smallest overall).\n2. **Simplest idea:** generate all permutations in sorted order, find the current one, take the next. O(n! · n) — impossible beyond tiny n.\n3. **Think like counting:** to make a number just a little bigger, change it as far **right** as possible. A suffix that is in descending order cannot be made bigger by itself.\n4. **Steps:** (a) from the right, find the first index `i` with `nums[i] < nums[i+1]` (the break point); none → reverse the whole array. (b) In the suffix, find the smallest value bigger than `nums[i]` (scan from the right) and swap. (c) The suffix is still descending — reverse it to make it the smallest.\n5. **Plan:** all permutations → break point + swap + reverse, O(n).",
+  "hi": "1. **Given kya hai, kya chahiye:** current se badi sabse chhoti arrangement (ya overall sabse chhoti).\n2. **Simple approach:** saare permutations sorted order me banao, current dhoondo, agla lo. O(n! · n) — chhote n ke baad impossible.\n3. **Counting jaisa socho:** number ko thoda sa bada karne ke liye jitna ho sake **right** me change karo. Descending order wala suffix khud se bada nahi ho sakta.\n4. **Steps:** (a) right se pehla index `i` dhoondo jahan `nums[i] < nums[i+1]` (break point); na mile → poora array reverse. (b) Suffix me `nums[i]` se bada sabse chhota value (right se scan) dhoondo aur swap karo. (c) Suffix abhi bhi descending hai — use reverse karke sabse chhota bana do.\n5. **Plan:** saare permutations → break point + swap + reverse, O(n)."
  }
 }

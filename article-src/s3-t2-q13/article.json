@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an m × n matrix, return all its elements in **spiral order** (right along the top, down the right side, left along the bottom, up the left side, then repeat inwards).",
-  "hi": "m × n matrix diya hai; uske saare elements **spiral order** me return karo (top pe right, right side pe neeche, bottom pe left, left side pe upar, phir andar repeat)."
+  "en": "Given an m × n matrix, return all its elements in **spiral order**: go right along the top row, down the right column, left along the bottom row, up the left column — then repeat the same on the inner layer until every element is visited.\n\n**The tricky part:** non-square matrices. For a single remaining row or column, the \"go left\" or \"go up\" step would visit the same elements a second time — those steps need a guard.",
+  "hi": "m × n matrix diya hai; uske saare elements **spiral order** me return karo: top row pe right, right column pe neeche, bottom row pe left, left column pe upar — phir andar wali layer pe yahi repeat, jab tak har element visit na ho jaaye.\n\n**Tricky part:** non-square matrices. Jab ek hi row ya column bache, to \"left jao\" ya \"upar jao\" wala step same elements dobara visit kar dega — un steps pe guard chahiye."
  },
  "examples": [
   {
    "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
-   "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
+   "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+   "explain": {
+    "en": "Outer layer 1 2 3 → 6 9 → 8 7 → 4, then the centre 5.",
+    "hi": "Outer layer 1 2 3 → 6 9 → 8 7 → 4, phir centre 5."
+   }
   },
   {
    "input": "matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
-   "output": "[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]"
+   "output": "[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
+   "explain": {
+    "en": "After the outer layer only the middle row 6 7 is left — it is read once, left to right.",
+    "hi": "Outer layer ke baad sirf middle row 6 7 bachti — use ek hi baar left se right padha jaata hai."
+   }
   }
  ],
  "understand": {
@@ -105,5 +113,9 @@
    "Bottom aur left pass guard karo.",
    "O(N·M) time."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** visit cells layer by layer in clockwise order.\n2. **Describe a layer with four boundaries:** `top`, `bottom`, `left`, `right`.\n3. **One layer = four sides:** top row left→right, then `top++`; right column top→bottom, then `right--`; bottom row right→left (only if `top <= bottom`), then `bottom--`; left column bottom→top (only if `left <= right`), then `left++`.\n4. **Repeat while** `top <= bottom` and `left <= right`. Every cell is visited exactly once → O(m·n), and there is no faster way since all cells must be output.\n5. **Plan:** one approach — four shrinking boundaries.",
+  "hi": "1. **Given kya hai, kya chahiye:** cells ko layer by layer clockwise order me visit karna.\n2. **Layer ko chaar boundaries se describe karo:** `top`, `bottom`, `left`, `right`.\n3. **Ek layer = chaar sides:** top row left→right, phir `top++`; right column top→bottom, phir `right--`; bottom row right→left (sirf agar `top <= bottom`), phir `bottom--`; left column bottom→top (sirf agar `left <= right`), phir `left++`.\n4. **Repeat jab tak** `top <= bottom` aur `left <= right`. Har cell exactly ek baar visit → O(m·n), aur isse fast possible nahi kyunki saare cells output karne hain.\n5. **Plan:** ek approach — chaar shrink hoti boundaries."
  }
 }

@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given an array `nums` of size n, return the element that appears **more than ⌊n/2⌋ times**. Such an element is guaranteed to exist.",
-  "hi": "Size n ka array `nums` diya hai; wo element return karo jo **⌊n/2⌋ se zyada baar** aata hai. Aisa element hamesha hai."
+  "en": "Given an array `nums` of size n, return the element that appears **more than ⌊n/2⌋ times** (strictly more than half). It is guaranteed that such an element exists.\n\n**Why \"more than half\" is powerful:** there can be at most **one** such element (two of them would need more than n elements in total). That guarantee is what the optimal algorithm relies on.",
+  "hi": "Size n ka array `nums` diya hai; wo element return karo jo **⌊n/2⌋ se zyada baar** aata hai (strictly aadhe se zyada). Guarantee hai ki aisa element exist karta hai.\n\n**\"Aadhe se zyada\" kyun powerful hai:** aisa element zyada se zyada **ek** hi ho sakta hai (do hon to total n se zyada elements chahiye). Optimal algorithm isi guarantee pe depend karta hai."
  },
  "examples": [
   {
    "input": "nums = [3, 2, 3]",
-   "output": "3"
+   "output": "3",
+   "explain": {
+    "en": "n = 3, ⌊3/2⌋ = 1; 3 appears 2 times > 1.",
+    "hi": "n = 3, ⌊3/2⌋ = 1; 3 do baar aata hai > 1."
+   }
   },
   {
    "input": "nums = [2, 2, 1, 1, 1, 2, 2]",
    "output": "2",
    "explain": {
-    "en": "2 appears 4 times > 7/2.",
-    "hi": "2, 4 baar > 7/2."
+    "en": "n = 7, need > 3; 2 appears 4 times.",
+    "hi": "n = 7, > 3 chahiye; 2 chaar baar aata hai."
    }
   }
  ],
@@ -219,5 +223,9 @@
    "Moore: O(N) time, O(1) space.",
    "Extension: Majority Element II (> n/3) do candidates rakhta hai (Step 3 Hard)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the value with count > n/2 (guaranteed to exist).\n2. **Simplest idea:** for every element, count it by scanning the array. O(n²).\n3. **Better:** count all values in a hash map, return the one with count > n/2. O(n) time, O(n) space.\n4. **Use \"more than half\" — cancelling:** pair up each occurrence of the majority with a different value and cancel both. Because the majority has more than half the elements, it cannot be fully cancelled — it survives. Moore's Voting does this with one candidate and a counter: same as candidate → +1, different → −1, counter 0 → take the current element as the new candidate. O(n) time, O(1) space.\n5. **Plan:** nested counting → hash map → Moore's Voting.",
+  "hi": "1. **Given kya hai, kya chahiye:** wo value jiska count > n/2 (exist karna guaranteed).\n2. **Simple approach:** har element ke liye array scan karke count. O(n²).\n3. **Better:** hash map me saari values count karo, count > n/2 wali return. O(n) time, O(n) space.\n4. **\"Aadhe se zyada\" ka fayda — cancelling:** majority ki har occurrence ko kisi alag value ke saath pair karke dono cancel karo. Majority ke paas aadhe se zyada elements hain, to wo poora cancel nahi ho sakta — wahi bachta hai. Moore's Voting ye ek candidate aur counter se karta hai: candidate jaisa → +1, alag → −1, counter 0 → current element naya candidate. O(n) time, O(1) space.\n5. **Plan:** nested counting → hash map → Moore's Voting."
  }
 }

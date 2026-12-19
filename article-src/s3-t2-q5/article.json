@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Return the elements of a contiguous subarray with the maximum sum (Kadane's problem, but print the subarray, not just the sum). If several have the same sum, return the one Kadane finds first.",
-  "hi": "Maximum sum wale contiguous subarray ke elements return karo (Kadane wala problem, par sum ki jagah subarray). Same sum ke kai hon to Kadane ko jo pehle mile wo."
+  "en": "Same as Kadane's problem, but return the **subarray itself** (its elements), not only the maximum sum. If several subarrays share the maximum sum, return the one Kadane's algorithm finds first.\n\n**What extra we need:** while running Kadane, remember **where the current run started** and, whenever we record a new best sum, store that start and the current index as the answer's boundaries.",
+  "hi": "Kadane wala problem hi hai, par sirf maximum sum nahi, **subarray khud** (uske elements) return karna hai. Agar kayi subarrays ka maximum sum same ho, to wo jo Kadane algorithm pehle dhoondhta hai.\n\n**Extra kya chahiye:** Kadane chalate hue yaad rakho **current run kahan se start hua**, aur jab bhi naya best sum record ho, wo start aur current index answer ke boundaries ki tarah store karo."
  },
  "examples": [
   {
    "input": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
-   "output": "[4, -1, 2, 1]"
+   "output": "[4, -1, 2, 1]",
+   "explain": {
+    "en": "The best run starts at index 3 (where the sum restarted at 4) and ends at index 6.",
+    "hi": "Best run index 3 se start (jahan sum 4 se restart hua) aur index 6 pe end."
+   }
   },
   {
    "input": "nums = [5, -10, 3]",
-   "output": "[5]"
+   "output": "[5]",
+   "explain": {
+    "en": "5 alone beats 3 and beats any longer block containing −10.",
+    "hi": "Akela 5, 3 se aur −10 wale kisi bhi lambe block se better hai."
+   }
   }
  ],
  "understand": {
@@ -105,5 +113,9 @@
    "Har naye maximum pe (start, i) save.",
    "O(N), O(1)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the elements of a maximum-sum subarray.\n2. **Start from Kadane:** it already finds the maximum sum in one pass.\n3. **What decides the boundaries?** A run starts right after a reset (when the running sum was 0) and the best run ends at the index where we last improved `maxi`.\n4. **So track two extra things:** `start` (set when `sum == 0` before adding the element) and `(ansStart, ansEnd)` (set whenever `sum > maxi`). Then copy `nums[ansStart … ansEnd]`.\n5. **Plan:** one approach — Kadane with start/end tracking.",
+  "hi": "1. **Given kya hai, kya chahiye:** maximum-sum subarray ke elements.\n2. **Kadane se start:** wo already ek pass me maximum sum dhoondh leta hai.\n3. **Boundaries kaun decide karta hai?** Run reset ke turant baad start hota hai (jab running sum 0 tha) aur best run us index pe end hota hai jahan `maxi` last baar improve hua.\n4. **To do extra cheezein track karo:** `start` (element add karne se pehle `sum == 0` ho to set) aur `(ansStart, ansEnd)` (jab bhi `sum > maxi` ho, set). Phir `nums[ansStart … ansEnd]` copy.\n5. **Plan:** ek approach — Kadane + start/end tracking."
  }
 }

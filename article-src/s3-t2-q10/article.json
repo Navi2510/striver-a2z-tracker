@@ -7,21 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an unsorted array `nums`, return the length of the longest sequence of **consecutive integers** (x, x+1, x+2, …) that can be formed from its elements. Order in the array doesn't matter.",
-  "hi": "Unsorted array `nums` diya hai; uske elements se banne wali **lagataar integers** (x, x+1, x+2, …) ki sabse lambi sequence ki length return karo. Array me order matter nahi karta."
+  "en": "Given an **unsorted** array `nums`, return the length of the longest run of **consecutive integers** (x, x+1, x+2, …) that can be formed using its elements. Their positions in the array do not matter.\n\n**Example:** in `[100, 4, 200, 1, 3, 2]` the values 1, 2, 3, 4 are all present → a run of length 4. Duplicates do not extend a run (2, 2, 3 is a run of length 2).\n\nThe goal is **O(n)** — so sorting (O(n log n)) is not the final answer.",
+  "hi": "**Unsorted** array `nums` diya hai; **consecutive integers** (x, x+1, x+2, …) ki sabse lambi run ki length return karo jo iske elements se ban sake. Array me unki positions matter nahi karti.\n\n**Example:** `[100, 4, 200, 1, 3, 2]` me values 1, 2, 3, 4 sab present hain → length 4 ki run. Duplicates run lambi nahi karte (2, 2, 3 length 2 ki run hai).\n\nGoal **O(n)** hai — to sorting (O(n log n)) final answer nahi."
  },
  "examples": [
   {
    "input": "nums = [100, 4, 200, 1, 3, 2]",
    "output": "4",
    "explain": {
-    "en": "1, 2, 3, 4.",
-    "hi": "1, 2, 3, 4."
+    "en": "1, 2, 3, 4 are all present; 100 and 200 are isolated.",
+    "hi": "1, 2, 3, 4 sab present; 100 aur 200 akele."
    }
   },
   {
    "input": "nums = [0, 3, 7, 2, 5, 8, 4, 6, 0, 1]",
-   "output": "9"
+   "output": "9",
+   "explain": {
+    "en": "0 through 8 are all present (the extra 0 is a duplicate).",
+    "hi": "0 se 8 tak sab present (extra 0 duplicate hai)."
+   }
   }
  ],
  "understand": {
@@ -239,5 +243,9 @@
    "Set → average O(N); sort → O(N log N).",
    "Duplicates sequence nahi badhate."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** longest x, x+1, …, x+L−1 with all values present.\n2. **Simplest idea:** from every element x, check x+1, x+2, … by linear search in the array. O(n²) or worse.\n3. **Better:** sort, then walk counting runs (skip duplicates, reset when the gap is > 1). O(n log n).\n4. **Faster membership:** put everything in a **HashSet** → \"is x+1 present?\" in O(1).\n5. **Avoid re-counting:** start counting only from values that **begin** a run — those with `x − 1` not in the set. Each value is then visited by at most one run → O(n) total.\n6. **Plan:** linear searches → sort → HashSet + start only at run beginnings.",
+  "hi": "1. **Given kya hai, kya chahiye:** sabse lamba x, x+1, …, x+L−1 jahan saari values present hon.\n2. **Simple approach:** har element x se x+1, x+2, … array me linear search karke check. O(n²) ya usse bhi zyada.\n3. **Better:** sort karo, phir runs count karte hue chalo (duplicates skip, gap > 1 pe reset). O(n log n).\n4. **Fast membership:** sab kuch **HashSet** me daalo → \"x+1 present hai?\" O(1) me.\n5. **Dobara counting se bacho:** counting sirf un values se start karo jo run **start** karti hain — jinke liye `x − 1` set me nahi. Har value ko zyada se zyada ek run visit karti hai → total O(n).\n6. **Plan:** linear searches → sort → HashSet + sirf run ki shuruaat se count."
  }
 }

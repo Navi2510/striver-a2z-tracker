@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "Given an m × n matrix, if an element is 0, set its **entire row and column** to 0. Do it in place.",
-  "hi": "m × n matrix diya hai; koi element 0 ho to uski **poori row aur column** 0 kar do. In place."
+  "en": "Given an m × n matrix, whenever a cell is 0, set its **entire row and entire column** to 0. Do it **in place**.\n\n**The trap:** if you start writing zeros while you are still scanning, the new zeros look like original zeros and wipe out rows/columns that should have stayed. You must first **remember** which rows and columns contain an original 0, and only then write.",
+  "hi": "m × n matrix diya hai; jab bhi koi cell 0 ho, uski **poori row aur poora column** 0 kar do. **In place** karna hai.\n\n**Trap:** agar scan karte karte hi zeros likhne lago, to naye zeros original zeros jaise dikhte hain aur un rows/columns ko bhi mita dete hain jo bachne chahiye the. Pehle **yaad rakho** kaunsi rows aur columns me original 0 hai, phir likho."
  },
  "examples": [
   {
    "input": "matrix = [[1,1,1],[1,0,1],[1,1,1]]",
-   "output": "[[1,0,1],[0,0,0],[1,0,1]]"
+   "output": "[[1,0,1],[0,0,0],[1,0,1]]",
+   "explain": {
+    "en": "The single 0 at (1,1) clears row 1 and column 1.",
+    "hi": "(1,1) wala akela 0, row 1 aur column 1 clear karta hai."
+   }
   },
   {
    "input": "matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]",
-   "output": "[[0,0,0,0],[0,4,5,0],[0,3,1,0]]"
+   "output": "[[0,0,0,0],[0,4,5,0],[0,3,1,0]]",
+   "explain": {
+    "en": "Zeros at (0,0) and (0,3) clear row 0 and columns 0 and 3.",
+    "hi": "(0,0) aur (0,3) ke zeros, row 0 aur columns 0, 3 clear karte hain."
+   }
   }
  ],
  "understand": {
@@ -215,5 +223,9 @@
    "Optimal markers row 0 / column 0 + ek variable `col0` me.",
    "O(N·M) time, O(1) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** zero out every row and column that contains an original 0, in place.\n2. **Simplest idea:** read zeros from a **copy** of the matrix and write into the original. O(m·n) time, O(m·n) space.\n3. **What do we actually need to remember?** Only \"does row i have a 0?\" and \"does column j have a 0?\" → two marker arrays of size m and n. O(m + n) space.\n4. **Can the markers live inside the matrix?** Use row 0 as the column markers and column 0 as the row markers. Cell (0,0) would serve both, so keep one extra variable `col0` for column 0. Then fill from the bottom-right so markers are used before they are overwritten, and handle row 0 / column 0 last. O(1) extra space.\n5. **Plan:** copy → marker arrays → markers in the first row/column.",
+  "hi": "1. **Given kya hai, kya chahiye:** jis row aur column me original 0 hai unhe zero karo, in place.\n2. **Simple approach:** zeros matrix ki **copy** se padho aur original me likho. O(m·n) time, O(m·n) space.\n3. **Asal me kya yaad rakhna hai?** Sirf \"row i me 0 hai?\" aur \"column j me 0 hai?\" → size m aur n ke do marker arrays. O(m + n) space.\n4. **Markers matrix ke andar reh sakte?** Row 0 ko column markers aur column 0 ko row markers banao. Cell (0,0) dono ka kaam karta, isliye column 0 ke liye ek extra variable `col0`. Phir bottom-right se fill karo taaki markers overwrite hone se pehle use ho jaayein, aur row 0 / column 0 last me handle karo. O(1) extra space.\n5. **Plan:** copy → marker arrays → first row/column me markers."
  }
 }

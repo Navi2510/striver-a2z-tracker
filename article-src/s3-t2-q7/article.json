@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "`nums` has an **equal number** of positive and negative integers. Rearrange it so that signs alternate starting with a positive, keeping the relative order of the positives and of the negatives.",
-  "hi": "`nums` me positive aur negative **barabar** hain. Aise rearrange karo ki sign alternate ho, positive se shuru, aur positives ka aapas ka order aur negatives ka aapas ka order same rahe."
+  "en": "`nums` has an **equal number** of positive and negative integers. Rearrange it so that the signs **alternate, starting with a positive** (+, −, +, −, …), while keeping the **relative order** of the positives among themselves and of the negatives among themselves.\n\n**So the answer is fixed:** the k-th positive goes to index `2k`, the k-th negative goes to index `2k + 1`.",
+  "hi": "`nums` me positive aur negative integers **barabar count** me hain. Use aise rearrange karo ki signs **alternate hon, positive se start** (+, −, +, −, …), aur positives ka aapas me aur negatives ka aapas me **relative order** same rahe.\n\n**To answer fixed hai:** k-th positive index `2k` pe jaata hai, k-th negative index `2k + 1` pe."
  },
  "examples": [
   {
    "input": "nums = [3, 1, -2, -5, 2, -4]",
-   "output": "[3, -2, 1, -5, 2, -4]"
+   "output": "[3, -2, 1, -5, 2, -4]",
+   "explain": {
+    "en": "Positives in order 3, 1, 2 fill even indices; negatives −2, −5, −4 fill odd indices.",
+    "hi": "Positives order me 3, 1, 2 even indices pe; negatives −2, −5, −4 odd indices pe."
+   }
   },
   {
    "input": "nums = [-1, 1]",
-   "output": "[1, -1]"
+   "output": "[1, -1]",
+   "explain": {
+    "en": "Must start with the positive.",
+    "hi": "Positive se start hona chahiye."
+   }
   }
  ],
  "understand": {
@@ -162,5 +170,9 @@
    "Order bachana hai → swap nahi.",
    "O(N) time, O(N) space."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** alternate signs (+ first) while keeping each sign's order.\n2. **Simplest idea:** split into two lists (positives, negatives) in order, then write them back alternately: `nums[2i] = pos[i]`, `nums[2i+1] = neg[i]`. O(n) time, O(n) space, two passes.\n3. **One pass into a new array:** keep two write positions — `posIndex = 0`, `negIndex = 1`. For each element, put a positive at posIndex (then +2) and a negative at negIndex (then +2). Order is kept automatically because we place them in the order we meet them.\n4. **Plan:** split + interleave → one pass with two write indices.",
+  "hi": "1. **Given kya hai, kya chahiye:** signs alternate (+ pehle), har sign ka order same.\n2. **Simple approach:** do lists me split karo (positives, negatives) order me, phir alternate likho: `nums[2i] = pos[i]`, `nums[2i+1] = neg[i]`. O(n) time, O(n) space, do passes.\n3. **Naye array me ek pass:** do write positions rakho — `posIndex = 0`, `negIndex = 1`. Har element ke liye positive ko posIndex pe (phir +2) aur negative ko negIndex pe (phir +2). Order apne aap same rehta hai kyunki jis order me milte usi me rakhte hain.\n4. **Plan:** split + interleave → do write indices ke saath ek pass."
  }
 }

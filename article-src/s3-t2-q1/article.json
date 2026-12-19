@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given an array `nums` and an integer `target`, return the indices of the two numbers that add up to `target` (exactly one answer exists; you can't use the same element twice). Return the indices in increasing order.",
-  "hi": "Array `nums` aur integer `target` diya hai; un do numbers ke indices return karo jinka sum `target` ho (bilkul ek answer hai; same element do baar nahi). Indices increasing order me."
+  "en": "Given an array `nums` and a number `target`, find **two different positions** whose values add up to `target`, and return those two indices (smaller index first).\n\n**Rules:** exactly one valid pair exists, and you may not use the same element twice — `nums = [3, 3]`, target 6 is fine (two different 3s), but `[3]` with target 6 would not be.\n\n**Return indices, not values** — this matters later: sorting the array would lose the original indices unless you keep them.",
+  "hi": "Array `nums` aur number `target` diya hai; **do alag positions** dhoondo jinki values ka sum `target` ho, aur un dono indices ko return karo (chhota index pehle).\n\n**Rules:** exactly ek valid pair hota hai, aur same element do baar use nahi kar sakte — `nums = [3, 3]`, target 6 chalega (do alag 3), par `[3]` aur target 6 nahi.\n\n**Indices return karne hain, values nahi** — ye aage matter karta hai: array sort karoge to original indices kho jaayenge, jab tak unhe saath na rakho."
  },
  "examples": [
   {
    "input": "nums = [2, 7, 11, 15], target = 9",
    "output": "[0, 1]",
    "explain": {
-    "en": "2 + 7 = 9.",
-    "hi": "2 + 7 = 9."
+    "en": "nums[0] + nums[1] = 2 + 7 = 9.",
+    "hi": "nums[0] + nums[1] = 2 + 7 = 9."
    }
   },
   {
    "input": "nums = [3, 2, 4], target = 6",
    "output": "[1, 2]",
    "explain": {
-    "en": "3 + 3 would reuse index 0 — not allowed.",
-    "hi": "3 + 3 me index 0 do baar — allowed nahi."
+    "en": "2 + 4 = 6. Note 3 + 3 is not allowed — there is only one 3.",
+    "hi": "2 + 4 = 6. 3 + 3 allowed nahi — sirf ek hi 3 hai."
    }
   }
  ],
@@ -225,5 +225,9 @@
    "HashMap: indices ke liye O(N). Two pointers: 3Sum / 4Sum ka base.",
    "Pehle check, phir insert — element do baar use nahi hota."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** indices i < j with `nums[i] + nums[j] == target`.\n2. **Simplest idea:** check every pair (i, j). O(n²).\n3. **Flip the question:** for each `nums[j]`, the partner we need is exactly `target − nums[j]`. If we remember every value seen so far (value → index) in a hash map, we can check in O(1) whether that partner appeared earlier. One pass, O(n) time, O(n) space.\n4. **Without hashing:** sort (value, index) pairs and use two pointers from both ends — sum too small → move left pointer right; too big → move right pointer left. O(n log n), useful when hashing is not allowed or when only \"does a pair exist\" is asked.\n5. **Plan:** all pairs → hash map → sort + two pointers.",
+  "hi": "1. **Given kya hai, kya chahiye:** indices i < j jahan `nums[i] + nums[j] == target`.\n2. **Simple approach:** har pair (i, j) check karo. O(n²).\n3. **Sawal ulta karo:** har `nums[j]` ke liye jo partner chahiye wo exactly `target − nums[j]` hai. Agar ab tak dekhi har value (value → index) hash map me yaad rakhein, to O(1) me check ho jaata hai ki wo partner pehle aaya ya nahi. Ek pass, O(n) time, O(n) space.\n4. **Hashing ke bina:** (value, index) pairs sort karo aur dono ends se two pointers — sum chhota → left pointer right; bada → right pointer left. O(n log n), kaam aata hai jab hashing allowed na ho ya sirf \"pair exist karta hai kya\" poocha ho.\n5. **Plan:** saare pairs → hash map → sort + two pointers."
  }
 }

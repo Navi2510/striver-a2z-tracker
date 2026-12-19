@@ -7,24 +7,24 @@
   }
  ],
  "problem": {
-  "en": "`prices[i]` is the price on day i. Buy on one day and sell on a **later** day to maximise profit. Return the max profit, or 0 if no profit is possible.",
-  "hi": "`prices[i]` din i ka price hai. Ek din kharido aur **baad ke** kisi din becho, profit max karo. Max profit return karo, ya 0 agar profit possible nahi."
+  "en": "`prices[i]` is the price of a stock on day `i`. You may **buy once** and **sell once**, and the sale must be on a **later day** than the purchase. Return the maximum profit you can make, or **0** if no profit is possible (then you simply do not trade).\n\n**The catch:** you cannot just take `max − min` of the whole array — the minimum might come **after** the maximum. In `[7, 6, 4, 3, 1]` prices only fall, so the answer is 0.",
+  "hi": "`prices[i]` day `i` pe stock ka price hai. Aap **ek baar buy** aur **ek baar sell** kar sakte ho, aur sell buy ke **baad wale day** pe hona chahiye. Maximum profit return karo, ya **0** agar profit possible nahi (tab trade hi mat karo).\n\n**Catch:** poore array ka `max − min` nahi le sakte — minimum maximum ke **baad** aa sakta hai. `[7, 6, 4, 3, 1]` me price sirf girta hai, to answer 0 hai."
  },
  "examples": [
   {
    "input": "prices = [7, 1, 5, 3, 6, 4]",
    "output": "5",
    "explain": {
-    "en": "Buy at 1 (day 1), sell at 6 (day 4).",
-    "hi": "1 pe kharido (din 1), 6 pe becho (din 4)."
+    "en": "Buy on day 1 at 1, sell on day 4 at 6 → profit 5. Selling at 7 is not allowed — day 0 is before the buy.",
+    "hi": "Day 1 pe 1 me buy, day 4 pe 6 me sell → profit 5. 7 pe sell allowed nahi — day 0 buy se pehle hai."
    }
   },
   {
    "input": "prices = [7, 6, 4, 3, 1]",
    "output": "0",
    "explain": {
-    "en": "Prices only fall.",
-    "hi": "Price sirf girta hai."
+    "en": "Every later price is lower — no profitable trade.",
+    "hi": "Har baad wala price kam hai — koi profitable trade nahi."
    }
   }
  ],
@@ -168,5 +168,9 @@
    "\"Min so far\" ek chhota DP hai — saare stock problems ka base.",
    "O(N), O(1)."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** max of `prices[j] − prices[i]` with i < j (or 0).\n2. **Simplest idea:** try every buy day i and every later sell day j. O(n²).\n3. **Fix the sell day instead:** if we sell on day j, the best buy is the **cheapest price before j**. So while scanning left to right, keep `minSoFar`; profit for day j = `prices[j] − minSoFar`; keep the maximum. O(n), O(1).\n4. **Order of updates:** compute today's profit using the minimum of the **previous** days, then update the minimum with today's price.\n5. **Plan:** all pairs → running minimum.",
+  "hi": "1. **Given kya hai, kya chahiye:** `prices[j] − prices[i]` ka max jahan i < j (ya 0).\n2. **Simple approach:** har buy day i aur har baad wala sell day j try karo. O(n²).\n3. **Ulta — sell day fix karo:** agar day j pe sell karein, to best buy **j se pehle ka sabse sasta price** hai. To left se right scan karte hue `minSoFar` rakho; day j ka profit = `prices[j] − minSoFar`; maximum rakho. O(n), O(1).\n4. **Updates ka order:** aaj ka profit **pichle** days ke minimum se nikaalo, phir aaj ke price se minimum update karo.\n5. **Plan:** saare pairs → running minimum."
  }
 }

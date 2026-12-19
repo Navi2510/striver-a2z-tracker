@@ -7,20 +7,24 @@
   }
  ],
  "problem": {
-  "en": "Given an integer array `nums` (negatives allowed) and an integer `k`, return the **number** of contiguous subarrays whose sum equals `k`.",
-  "hi": "Integer array `nums` (negatives allowed) aur integer `k` diya hai; jin contiguous subarrays ka sum `k` hai unki **ginti** return karo."
+  "en": "Given an integer array `nums` (negative numbers allowed) and an integer `k`, return **how many** contiguous subarrays have a sum exactly equal to `k`.\n\n**Count, not length:** different subarrays with the same sum are counted separately, even if they overlap. In `[1, 1, 1]` with k = 2, both `[1, 1]` (indices 0–1) and `[1, 1]` (indices 1–2) count → 2.",
+  "hi": "Integer array `nums` (negative numbers allowed) aur integer `k` diya hai; **kitne** contiguous subarrays ka sum exactly `k` hai, wo return karo.\n\n**Count chahiye, length nahi:** same sum wale alag subarrays alag count hote hain, chahe overlap karein. `[1, 1, 1]` me k = 2 ke liye `[1, 1]` (indices 0–1) aur `[1, 1]` (indices 1–2) dono count → 2."
  },
  "examples": [
   {
    "input": "nums = [1, 1, 1], k = 2",
-   "output": "2"
+   "output": "2",
+   "explain": {
+    "en": "Indices 0–1 and 1–2.",
+    "hi": "Indices 0–1 aur 1–2."
+   }
   },
   {
    "input": "nums = [3, 1, 2, 4], k = 6",
    "output": "2",
    "explain": {
-    "en": "[3, 1, 2] and [2, 4].",
-    "hi": "[3, 1, 2] aur [2, 4]."
+    "en": "[3, 1, 2] and [2, 4] both sum to 6.",
+    "hi": "[3, 1, 2] aur [2, 4] dono ka sum 6."
    }
   }
  ],
@@ -180,5 +184,9 @@
    "Map me shuru se {0: 1}.",
    "O(N) time, O(N) space. Same pattern: XOR k wale subarrays."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** number of (i, j) with `sum(nums[i..j]) == k`.\n2. **Simplest idea:** every start i, extend j with a running sum, count when it equals k. O(n²).\n3. **Negatives rule out a sliding window** (sums are not monotonic when the window changes), so think in **prefix sums**: block `i+1..j` has sum k ⇔ `pre[i] = pre[j] − k`.\n4. **Counting version:** keep a hash map prefix sum → **how many times** it has occurred so far. At each j, add `count[pre[j] − k]` to the answer, then record `pre[j]`. Start with `count[0] = 1` (the empty prefix, so blocks starting at index 0 are counted).\n5. **Plan:** all subarrays → prefix sum + frequency map, O(n).",
+  "hi": "1. **Given kya hai, kya chahiye:** kitne (i, j) jahan `sum(nums[i..j]) == k`.\n2. **Simple approach:** har start i se running sum ke saath j badhao, k ke equal ho to count. O(n²).\n3. **Negatives ki wajah se sliding window nahi chalta** (window badalne pe sum monotonic nahi), to **prefix sums** me socho: block `i+1..j` ka sum k ⇔ `pre[i] = pre[j] − k`.\n4. **Counting version:** hash map rakho prefix sum → ab tak **kitni baar** aaya. Har j pe answer me `count[pre[j] − k]` add karo, phir `pre[j]` record karo. `count[0] = 1` se start (empty prefix, taaki index 0 se start hone wale blocks count hon).\n5. **Plan:** saare subarrays → prefix sum + frequency map, O(n)."
  }
 }

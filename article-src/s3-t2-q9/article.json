@@ -7,17 +7,25 @@
   }
  ],
  "problem": {
-  "en": "An element is a **leader** if it is greater than or equal to every element to its right. The last element is always a leader. Return all leaders in their original order.",
-  "hi": "Element **leader** hai agar wo apne right ke har element se bada ya barabar ho. Last element hamesha leader. Saare leaders original order me return karo."
+  "en": "An element is a **leader** if it is **greater than or equal to every element to its right**. The last element is always a leader (nothing is to its right). Return all leaders in their original left-to-right order.\n\n**Example:** in `[10, 22, 12, 3, 0, 6]`: 6 is last → leader; 12 ≥ 3, 0, 6 → leader; 22 ≥ everything after it → leader; 10 is not (22 is to its right).",
+  "hi": "Element **leader** hai agar wo **apne right ke har element se bada ya equal** ho. Last element hamesha leader hai (uske right me kuch nahi). Saare leaders original left-to-right order me return karo.\n\n**Example:** `[10, 22, 12, 3, 0, 6]` me: 6 last hai → leader; 12 ≥ 3, 0, 6 → leader; 22 apne baad sabse ≥ → leader; 10 nahi (uske right me 22 hai)."
  },
  "examples": [
   {
    "input": "arr = [10, 22, 12, 3, 0, 6]",
-   "output": "[22, 12, 6]"
+   "output": "[22, 12, 6]",
+   "explain": {
+    "en": "Each of these is at least as big as everything after it.",
+    "hi": "Inme se har ek apne baad wale sabse kam se kam utna bada hai."
+   }
   },
   {
    "input": "arr = [4, 7, 1, 0]",
-   "output": "[7, 1, 0]"
+   "output": "[7, 1, 0]",
+   "explain": {
+    "en": "4 loses to 7; 7, 1, 0 each beat everything to their right.",
+    "hi": "4, 7 se haarta hai; 7, 1, 0 apne right ke sabse bade hain."
+   }
   }
  ],
  "understand": {
@@ -164,5 +172,9 @@
    "Right-to-left running max → O(N).",
    "Yahi suffix-max idea Trapping Rain Water me."
   ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all i with `arr[i] ≥ max(arr[i+1 … n−1])`.\n2. **Simplest idea:** for every i, scan everything to its right and check. O(n²).\n3. **What does each check really need?** Only the **maximum of the suffix** to the right. Walking from the right, that maximum can be kept in one variable and updated as we move left.\n4. **So:** scan from right to left with `maxRight`; `arr[i] ≥ maxRight` → leader; update `maxRight`. The leaders come out in reverse order → reverse at the end. O(n).\n5. **Plan:** compare with every right element → scan from the right with a running maximum.",
+  "hi": "1. **Given kya hai, kya chahiye:** saare i jahan `arr[i] ≥ max(arr[i+1 … n−1])`.\n2. **Simple approach:** har i ke liye uske right ka sab scan karke check. O(n²).\n3. **Har check ko asal me kya chahiye?** Sirf right wale **suffix ka maximum**. Right se chalte hue wo maximum ek variable me rakh ke left jaate hue update ho sakta hai.\n4. **To:** right se left `maxRight` ke saath scan; `arr[i] ≥ maxRight` → leader; `maxRight` update. Leaders ulte order me milte hain → end me reverse. O(n).\n5. **Plan:** har right element se compare → running maximum ke saath right se scan."
  }
 }
