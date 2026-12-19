@@ -16,7 +16,7 @@
    "output": "6",
    "explain": {
     "en": "[4, −1, 2, 1] sums to 6; extending it either way only lowers the sum.",
-    "hi": "[4, −1, 2, 1] ka sum 6; kisi bhi taraf badhao to sum kam hota hai."
+    "hi": "[4, −1, 2, 1] ka sum 6; kisi bhi taraf extend karo to sum kam hota hai."
    }
   },
   {
