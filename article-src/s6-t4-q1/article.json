@@ -1,0 +1,151 @@
+{
+ "title": "Delete all occurrences of a key in DLL",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/delete-all-occurrences-of-a-key-in-dll"
+  }
+ ],
+ "problem": {
+  "en": "Given the `head` of a doubly linked list and a value `key`, delete **every** node whose data equals `key` and return the (possibly new) head.\n\n**What can go wrong:** the head itself may be deleted (several times in a row), the tail may be deleted, and we must keep walking after unlinking a node — so we must save its `next` first.\n\n**Node used in the code:** `class Node { int data; Node next, prev; }` — every node knows both its next and its previous node; `head.prev` and `tail.next` are `null`.",
+  "hi": "Doubly linked list ka `head` aur value `key` diya hai; jis bhi node ka data `key` ke equal ho, **sab** delete karo aur (shayad naya) head return karo.\n\n**Kya galat ho sakta:** head khud delete ho sakta (lagaatar kai baar), tail delete ho sakta, aur node unlink karne ke baad bhi aage chalna hai — to pehle uska `next` save karna padega.\n\n**Code me jo Node use hua:** `class Node { int data; Node next, prev; }` — har node apna next aur previous dono node jaanta hai; `head.prev` aur `tail.next` `null` hote hain."
+ },
+ "examples": [
+  {
+   "input": "10 ⇄ 4 ⇄ 10 ⇄ 10 ⇄ 6 ⇄ 10, key = 10",
+   "output": "4 ⇄ 6",
+   "explain": {
+    "en": "All four 10s go, including the head and the tail.",
+    "hi": "Chaaron 10 hat gaye, head aur tail bhi."
+   }
+  },
+  {
+   "input": "9 ⇄ 1 ⇄ 3 ⇄ 4, key = 5",
+   "output": "9 ⇄ 1 ⇄ 3 ⇄ 4",
+   "explain": {
+    "en": "No node has 5, nothing changes.",
+    "hi": "Kisi node me 5 nahi, kuch nahi badla."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 2 ⇄ 5 ⇄ 2 ⇄ 7, key 2\n delete head 2 → head = 5\n delete middle 2 → 5 ⇄ 7\n answer: 5 ⇄ 7\n```\nIntuition example: `2 ⇄ 5 ⇄ 2 ⇄ 7`, key 2.",
+  "hi": "```\n 2 ⇄ 5 ⇄ 2 ⇄ 7, key 2\n head 2 delete → head = 5\n middle 2 delete → 5 ⇄ 7\n answer: 5 ⇄ 7\n```\nIntuition example: `2 ⇄ 5 ⇄ 2 ⇄ 7`, key 2."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "One pass, unlink each match",
+    "hi": "Ek pass, har match unlink"
+   },
+   "short": {
+    "en": "O(n), O(1)",
+    "hi": "O(n), O(1)"
+   },
+   "intuition": {
+    "en": "Walk the list. Save `nextNode = temp.next` first. If `temp` matches: if it is the head, move head; if it has a prev, `prev.next = temp.next`; if it has a next, `next.prev = temp.prev`. Then continue from `nextNode`. In a DLL each node knows its predecessor, so no extra `prev` pointer is needed while walking.",
+    "hi": "List pe chalo. Pehle `nextNode = temp.next` save karo. `temp` match kare to: head hai to head aage; prev hai to `prev.next = temp.next`; next hai to `next.prev = temp.prev`. Phir `nextNode` se continue. DLL me har node apna predecessor jaanta, to walk karte waqt extra `prev` pointer nahi chahiye."
+   },
+   "algo": {
+    "en": [
+     "`temp = head`.",
+     "While `temp != null`:",
+     "    `nextNode = temp.next`.",
+     "    If `temp.data == key`:",
+     "        If `temp == head` → `head = temp.next`.",
+     "        If `temp.prev != null` → `temp.prev.next = temp.next`.",
+     "        If `temp.next != null` → `temp.next.prev = temp.prev`.",
+     "        Clear temp's links.",
+     "    `temp = nextNode`.",
+     "Return head."
+    ],
+    "hi": [
+     "`temp = head`.",
+     "Jab tak `temp != null`:",
+     "    `nextNode = temp.next`.",
+     "    `temp.data == key`:",
+     "        `temp == head` → `head = temp.next`.",
+     "        `temp.prev != null` → `temp.prev.next = temp.next`.",
+     "        `temp.next != null` → `temp.next.prev = temp.prev`.",
+     "        temp ke links clear.",
+     "    `temp = nextNode`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Save next, unlink matches using prev/next, move on.",
+    "hi": "Next save, prev/next se match unlink, aage badho."
+   },
+   "pseudo": "function deleteAllOccurrences(head, key):\n    temp = head\n    while temp != null:\n        nextNode = temp.next\n        if temp.data == key:\n            if temp == head: head = temp.next\n            if temp.prev != null: temp.prev.next = temp.next\n            if temp.next != null: temp.next.prev = temp.prev\n            temp.next = temp.prev = null\n        temp = nextNode\n    return head",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A few pointers.",
+     "hi": "Kuch pointers."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Moving with `temp = temp.next` after unlinking",
+    "hi": "Unlink ke baad `temp = temp.next` se aage"
+   },
+   "f": {
+    "en": "temp.next was cleared → the loop stops early. Use the saved nextNode.",
+    "hi": "temp.next clear ho gaya → loop jaldi rukta. Saved nextNode use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Consecutive matches at the head",
+    "hi": "Head pe lagaatar matches"
+   },
+   "f": {
+    "en": "Checking `temp == head` on every match handles 10 ⇄ 10 ⇄ 4 correctly.",
+    "hi": "Har match pe `temp == head` check karna 10 ⇄ 10 ⇄ 4 ko sahi handle karta."
+   }
+  },
+  {
+   "m": {
+    "en": "New head's prev",
+    "hi": "Naye head ka prev"
+   },
+   "f": {
+    "en": "`temp.next.prev = temp.prev` already sets it to null when temp was the head.",
+    "hi": "Jab temp head tha, `temp.next.prev = temp.prev` use already null kar deta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Save next before unlinking.",
+   "Head match → move head.",
+   "Fix prev.next and next.prev when they exist."
+  ],
+  "hi": [
+   "Unlink se pehle next save.",
+   "Head match → head aage.",
+   "prev.next aur next.prev fix karo jab wo hon."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** remove all nodes equal to key from a DLL.\n2. **Must visit every node** (any could match) → O(n) is the floor.\n3. **Unlinking in a DLL is O(1) per node** because `prev` is stored — no trailing pointer needed.\n4. **Care points:** head changes, last node has no next, and save `next` before cutting.\n5. **Plan:** a single one-pass approach.",
+  "hi": "1. **Given kya hai, kya chahiye:** DLL se key ke equal saare nodes hatao.\n2. **Har node visit karna padega** (koi bhi match kar sakta) → O(n) minimum.\n3. **DLL me unlink har node O(1)** kyunki `prev` stored hai — peeche wala pointer nahi chahiye.\n4. **Dhyan:** head badalta, last node ka next nahi, aur kaatne se pehle `next` save.\n5. **Plan:** ek one-pass approach."
+ }
+}

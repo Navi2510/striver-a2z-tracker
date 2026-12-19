@@ -1,0 +1,149 @@
+{
+ "title": "Reverse LinkedList in groups of size k",
+ "links": [
+  {
+   "name": "LeetCode 25",
+   "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/reverse-linked-list-in-groups-of-size-k"
+  }
+ ],
+ "problem": {
+  "en": "Given the `head` of a linked list and an integer `k`, reverse the nodes **k at a time** and return the new head. If the last group has fewer than k nodes, leave it **as it is**. Change links, not values.\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Linked list ka `head` aur integer `k` diya hai; nodes ko **k-k ke group** me reverse karo aur naya head return karo. Last group me k se kam nodes hon to use **waise hi** chhodo. Links badlo, values nahi.\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "1 → 2 → 3 → 4 → 5, k = 2",
+   "output": "2 → 1 → 4 → 3 → 5",
+   "explain": {
+    "en": "Groups [1,2] [3,4] [5]; the first two are reversed, 5 is alone (< k) so it stays.",
+    "hi": "Groups [1,2] [3,4] [5]; pehle do reverse, 5 akela (< k) to waise hi."
+   }
+  },
+  {
+   "input": "1 → 2 → 3 → 4 → 5, k = 3",
+   "output": "3 → 2 → 1 → 4 → 5",
+   "explain": {
+    "en": "Groups [1,2,3] [4,5]; only the full group is reversed.",
+    "hi": "Groups [1,2,3] [4,5]; sirf full group reverse."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 1 → 2 → 3 | 4 → 5 → 6 | 7 → 8      k = 3\n 3 → 2 → 1 | 6 → 5 → 4 | 7 → 8\n per group: cut, reverse, reconnect to the previous group's tail\n```\nIntuition example: 1..8, k = 3.",
+  "hi": "```\n 1 → 2 → 3 | 4 → 5 → 6 | 7 → 8      k = 3\n 3 → 2 → 1 | 6 → 5 → 4 | 7 → 8\n har group: cut, reverse, pichhle group ke tail se reconnect\n```\nIntuition example: 1..8, k = 3."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Cut, reverse, reconnect each group",
+    "hi": "Har group: cut, reverse, reconnect"
+   },
+   "short": {
+    "en": "O(2n), O(1)",
+    "hi": "O(2n), O(1)"
+   },
+   "intuition": {
+    "en": "Process group by group. From the group's first node `temp`, find its k-th node `kth`. If it doesn't exist, the rest is shorter than k: attach it to the previous group and stop. Otherwise save `nextGroup = kth.next`, cut `kth.next = null`, reverse the group (now `kth` is its head and `temp` its tail), connect the previous group's tail (`prevLast`) to `kth` (or make `kth` the overall head for the first group), and continue from `nextGroup`.",
+    "hi": "Group by group process karo. Group ke pehle node `temp` se uska k-th node `kth` dhundho. Na mile to baaki k se chhota: pichhle group se attach karke stop. Warna `nextGroup = kth.next` save, `kth.next = null` cut, group reverse (ab `kth` head aur `temp` tail), pichhle group ke tail (`prevLast`) ko `kth` se jodo (pehle group me `kth` overall head), aur `nextGroup` se continue."
+   },
+   "algo": {
+    "en": [
+     "`temp = head`, `prevLast = null`.",
+     "While `temp != null`:",
+     "    `kth = kthNode(temp, k)`.",
+     "    If `kth == null`: if `prevLast` → `prevLast.next = temp`; break.",
+     "    `nextGroup = kth.next`; `kth.next = null`.",
+     "    `reverse(temp)`.",
+     "    If `temp == head` → `head = kth`; else `prevLast.next = kth`.",
+     "    `prevLast = temp`; `temp = nextGroup`.",
+     "Return head."
+    ],
+    "hi": [
+     "`temp = head`, `prevLast = null`.",
+     "Jab tak `temp != null`:",
+     "    `kth = kthNode(temp, k)`.",
+     "    `kth == null`: `prevLast` ho → `prevLast.next = temp`; break.",
+     "    `nextGroup = kth.next`; `kth.next = null`.",
+     "    `reverse(temp)`.",
+     "    `temp == head` → `head = kth`; warna `prevLast.next = kth`.",
+     "    `prevLast = temp`; `temp = nextGroup`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Find kth, cut, reverse, hook to previous tail, move on.",
+    "hi": "kth dhundho, cut, reverse, pichhle tail se jodo, aage badho."
+   },
+   "pseudo": "function reverseKGroup(head, k):\n    temp = head, prevLast = null\n    while temp != null:\n        kth = kthNode(temp, k)\n        if kth == null:\n            if prevLast != null: prevLast.next = temp\n            break\n        nextGroup = kth.next\n        kth.next = null\n        reverse(temp)\n        if temp == head: head = kth\n        else: prevLast.next = kth\n        prevLast = temp\n        temp = nextGroup\n    return head",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Each node: once to find kth, once to reverse.",
+     "hi": "Har node: ek baar kth ke liye, ek baar reverse."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Pointers only.",
+     "hi": "Sirf pointers."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Comparing `temp == head` after head changed",
+    "hi": "head badalne ke baad `temp == head` compare"
+   },
+   "f": {
+    "en": "It works because head is only reassigned in the same step for the first group; later groups' temp is never the original head.",
+    "hi": "Chalta hai kyunki head sirf pehle group ke step me badalta; baad ke groups ka temp kabhi original head nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to attach the short tail group",
+    "hi": "Chhota last group attach na karna"
+   },
+   "f": {
+    "en": "`prevLast.next` still points to the old order → nodes lost. Set `prevLast.next = temp`.",
+    "hi": "`prevLast.next` purane order ko point karta → nodes kho jaate. `prevLast.next = temp` karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Not cutting before reversing",
+    "hi": "Reverse se pehle cut na karna"
+   },
+   "f": {
+    "en": "reverse() would run to the end of the whole list.",
+    "hi": "reverse() poori list ke end tak chalega."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Per group: kth, cut, reverse, reconnect.",
+   "After reversing, temp is the group's tail = next prevLast.",
+   "Short final group stays as is."
+  ],
+  "hi": [
+   "Har group: kth, cut, reverse, reconnect.",
+   "Reverse ke baad temp group ka tail = agla prevLast.",
+   "Chhota last group waise hi."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** reverse every full block of k nodes.\n2. **Known tool:** reversing a whole list in place (prev/temp/front).\n3. **So turn each block into a whole list:** find its k-th node, cut after it, reverse it like a normal list.\n4. **Bookkeeping:** after reversing, the block's old first node is its tail — remember it (`prevLast`) to connect the next block; the very first block's new head is the answer's head; an incomplete block is attached unchanged.\n5. **Plan:** single in-place approach.",
+  "hi": "1. **Given kya hai, kya chahiye:** k nodes ka har full block reverse.\n2. **Known tool:** poori list in place reverse (prev/temp/front).\n3. **To har block ko poori list banao:** uska k-th node dhundho, uske baad cut, normal list jaisa reverse.\n4. **Bookkeeping:** reverse ke baad block ka purana pehla node uska tail — use yaad rakho (`prevLast`) agla block jodne ke liye; pehle block ka naya head answer ka head; adhoora block bina badle attach.\n5. **Plan:** ek in-place approach."
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "title": "Reverse a DLL",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/reverse-a-doubly-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Given the head of a doubly linked list, reverse it and return the new head. After reversing, the old tail is the head, every `next` points to what used to be the previous node, and every `prev` to what used to be the next node.\n\n**Node used in the code:** `class Node { int data; Node next, prev; }` — every node knows both its next and its previous node; `head.prev` and `tail.next` are `null`.",
+  "hi": "Doubly linked list ka head diya hai; use reverse karke naya head return karo. Reverse ke baad purana tail head hai, har `next` us node ko point karta jo pehle previous tha, aur har `prev` us node ko jo pehle next tha.\n\n**Code me jo Node use hua:** `class Node { int data; Node next, prev; }` — har node apna next aur previous dono node jaanta hai; `head.prev` aur `tail.next` `null` hote hain."
+ },
+ "examples": [
+  {
+   "input": "1 ⇄ 2 ⇄ 3 ⇄ 4",
+   "output": "4 ⇄ 3 ⇄ 2 ⇄ 1",
+   "explain": {
+    "en": "Read backwards; 4 is the new head and 1.next is now null.",
+    "hi": "Ulta padho; 4 naya head aur 1.next ab null."
+   }
+  },
+  {
+   "input": "7",
+   "output": "7",
+   "explain": {
+    "en": "A single node is its own reverse.",
+    "hi": "Single node khud ka reverse hai."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n before: null ← 1 ⇄ 2 ⇄ 3 → null\n after : null ← 3 ⇄ 2 ⇄ 1 → null\n each node: swap(prev, next)\n```\nIntuition example: `1 ⇄ 2 ⇄ 3`.",
+  "hi": "```\n pehle : null ← 1 ⇄ 2 ⇄ 3 → null\n baad  : null ← 3 ⇄ 2 ⇄ 1 → null\n har node: swap(prev, next)\n```\nIntuition example: `1 ⇄ 2 ⇄ 3`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — stack of values",
+    "hi": "Brute — values ka stack"
+   },
+   "short": {
+    "en": "O(2n), O(n)",
+    "hi": "O(2n), O(n)"
+   },
+   "intuition": {
+    "en": "Don't touch links at all: push all values on a stack, then walk again and overwrite each node's data with `pop()`. The last value comes out first, so the values are reversed.",
+    "hi": "Links ko chhuo hi mat: saari values stack me push karo, phir dobara chalo aur har node ka data `pop()` se overwrite karo. Last value pehle niklti, to values reverse ho jaati."
+   },
+   "algo": {
+    "en": [
+     "`st = empty stack`; `temp = head`.",
+     "While `temp != null`: push `temp.data`; `temp = temp.next`.",
+     "`temp = head`; while `temp != null`: `temp.data = st.pop()`; `temp = temp.next`.",
+     "Return head."
+    ],
+    "hi": [
+     "`st = empty stack`; `temp = head`.",
+     "Jab tak `temp != null`: `temp.data` push; `temp = temp.next`.",
+     "`temp = head`; jab tak `temp != null`: `temp.data = st.pop()`; `temp = temp.next`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Push all, pop back into the same nodes.",
+    "hi": "Sab push, wapas same nodes me pop."
+   },
+   "pseudo": "function reverseDLL(head):\n    st = stack\n    for temp = head; temp != null; temp = temp.next: st.push(temp.data)\n    for temp = head; temp != null; temp = temp.next: temp.data = st.pop()\n    return head",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Two passes.",
+     "hi": "Do passes."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack of n values.",
+     "hi": "n values ka stack."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — swap prev and next",
+    "hi": "Optimal — prev aur next swap"
+   },
+   "short": {
+    "en": "O(n), O(1)",
+    "hi": "O(n), O(1)"
+   },
+   "intuition": {
+    "en": "Reversing a DLL is literally swapping `prev` and `next` in every node. After the swap, the node we want to visit next is stored in `cur.prev` (it held the old next). Remember the last processed node; when `cur` becomes null, the new head is `last.prev` (the old tail).",
+    "hi": "DLL reverse karna literally har node me `prev` aur `next` swap karna hai. Swap ke baad jis node pe agla jaana hai wo `cur.prev` me hai (usme purana next tha). Last processed node yaad rakho; `cur` null ho jaaye to naya head `last.prev` hai (purana tail)."
+   },
+   "algo": {
+    "en": [
+     "If `head == null || head.next == null` → return head.",
+     "`last = null`, `cur = head`.",
+     "While `cur != null`:",
+     "    `last = cur.prev`.",
+     "    `cur.prev = cur.next`; `cur.next = last`.",
+     "    `cur = cur.prev` (the old next).",
+     "Return `last.prev`."
+    ],
+    "hi": [
+     "`head == null || head.next == null` → head return.",
+     "`last = null`, `cur = head`.",
+     "Jab tak `cur != null`:",
+     "    `last = cur.prev`.",
+     "    `cur.prev = cur.next`; `cur.next = last`.",
+     "    `cur = cur.prev` (purana next).",
+     "`last.prev` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Swap prev/next in each node; new head = last.prev.",
+    "hi": "Har node me prev/next swap; naya head = last.prev."
+   },
+   "pseudo": "function reverseDLL(head):\n    if head == null or head.next == null: return head\n    last = null, cur = head\n    while cur != null:\n        last = cur.prev\n        cur.prev = cur.next\n        cur.next = last\n        cur = cur.prev\n    return last.prev",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two pointers.",
+     "hi": "Do pointers."
+    }
+   },
+   "formula": {
+    "en": "**Why `last.prev` is the new head:** inside the loop `last` = the processed node's old `prev`. When the loop ends, `last` is the old `prev` of the old tail = the second-last node. After its swap, the second-last node's `prev` holds its old `next`, which is the old tail. So `last.prev` = old tail = new head.\n\nExample `1 ⇄ 2 ⇄ 3`: last loop at node 3 sets `last = 2`. Node 2 was swapped, so `2.prev = 3`. → head = 3 ✅",
+    "hi": "**`last.prev` naya head kyun:** loop me `last` = processed node ka purana `prev`. Loop khatam hone pe `last` purane tail ka purana `prev` = second-last node hai. Swap ke baad second-last node ke `prev` me uska purana `next` hai, jo purana tail hai. To `last.prev` = purana tail = naya head.\n\nExample `1 ⇄ 2 ⇄ 3`: node 3 pe last loop `last = 2` set karta. Node 2 swap ho chuka, to `2.prev = 3`. → head = 3 ✅"
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Moving with `cur = cur.next` after the swap",
+    "hi": "Swap ke baad `cur = cur.next` se aage jaana"
+   },
+   "f": {
+    "en": "next now points backwards → you go back and loop forever. Use `cur.prev`.",
+    "hi": "next ab peeche point karta → peeche jaoge aur infinite loop. `cur.prev` use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning `last` instead of `last.prev`",
+    "hi": "`last.prev` ki jagah `last` return karna"
+   },
+   "f": {
+    "en": "`last` is the second-last node; see the derivation box.",
+    "hi": "`last` second-last node hai; derivation box dekho."
+   }
+  },
+  {
+   "m": {
+    "en": "Empty / single-node list",
+    "hi": "Empty / single-node list"
+   },
+   "f": {
+    "en": "`last` stays null → `last.prev` crashes. Return head early.",
+    "hi": "`last` null rehta → `last.prev` crash. Pehle hi head return karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Brute: reverse the values with a stack.",
+   "Optimal: swap prev and next in every node, move with the new prev.",
+   "New head = last.prev."
+  ],
+  "hi": [
+   "Brute: stack se values reverse.",
+   "Optimal: har node me prev aur next swap, naye prev se aage badho.",
+   "Naya head = last.prev."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** reverse a DLL.\n2. **Simplest idea:** the order of *values* must reverse — a stack reverses order. Push all values, write them back. Works, but uses O(n) extra space and doesn't really change the links.\n3. **Unused fact:** in a DLL every node already knows both neighbours. \"Reversed\" just means each node's previous becomes its next and vice versa.\n4. **So:** swap `prev` and `next` in every node in one pass, O(1) space. Careful: after the swap, \"forward\" is `prev`.\n5. **Plan:** brute (stack) → optimal (swap links).",
+  "hi": "1. **Given kya hai, kya chahiye:** DLL reverse karo.\n2. **Simple approach:** *values* ka order reverse hona chahiye — stack order reverse karta. Sab values push, wapas likho. Chalta hai, par O(n) extra space aur links actually nahi badalte.\n3. **Unused fact:** DLL me har node dono neighbours pehle se jaanta. \"Reversed\" matlab har node ka previous uska next ban jaata aur ulta.\n4. **To:** ek pass me har node me `prev` aur `next` swap karo, O(1) space. Dhyan: swap ke baad \"aage\" `prev` hai.\n5. **Plan:** brute (stack) → optimal (links swap)."
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "title": "Insert node before head / tail / k-th node / given node in DLL",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/insert-node-before-head-in-doubly-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Insert a new node with value `val` into a doubly linked list. Four variations (Striver's set):\n1. **before the head** (the new node becomes the head),\n2. **before the tail** (it becomes the second-last node),\n3. **before the k-th node** (1-based; k = 1 means before the head),\n4. **before a given node** (you get a reference to the node, not the head; it is never the head).\n\nReturn the head of the list (variation 4 returns nothing).\n\n**What makes it different from a singly list:** a new node needs **four** links set — its own `next` and `prev`, the previous node's `next`, and the following node's `prev`.\n\n**Node used in the code:** `class Node { int data; Node next, prev; }` — every node knows both its next and its previous node; `head.prev` and `tail.next` are `null`.",
+  "hi": "Doubly linked list me value `val` ka naya node insert karo. Chaar variations (Striver ka set):\n1. **head ke pehle** (naya node head ban jaata),\n2. **tail ke pehle** (wo second-last node ban jaata),\n3. **k-th node ke pehle** (1-based; k = 1 matlab head ke pehle),\n4. **given node ke pehle** (head nahi, node ka reference milta; wo kabhi head nahi hota).\n\nList ka head return karo (variation 4 kuch return nahi karta).\n\n**Singly list se kya alag:** naye node ke liye **chaar** links set karne padte — uska apna `next` aur `prev`, pichhle node ka `next`, aur agle node ka `prev`.\n\n**Code me jo Node use hua:** `class Node { int data; Node next, prev; }` — har node apna next aur previous dono node jaanta hai; `head.prev` aur `tail.next` `null` hote hain."
+ },
+ "examples": [
+  {
+   "input": "1 ⇄ 2 ⇄ 3, before head, val = 9",
+   "output": "9 ⇄ 1 ⇄ 2 ⇄ 3",
+   "explain": {
+    "en": "9.next = 1 and 1.prev = 9; 9 is the new head.",
+    "hi": "9.next = 1 aur 1.prev = 9; 9 naya head."
+   }
+  },
+  {
+   "input": "1 ⇄ 2 ⇄ 3, before k = 2, val = 9",
+   "output": "1 ⇄ 9 ⇄ 2 ⇄ 3",
+   "explain": {
+    "en": "The 2nd node is 2, so 9 sits between 1 and 2.",
+    "hi": "2nd node 2 hai, to 9, 1 aur 2 ke beech baithta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n before:  prev ⇄ temp\n after:   prev ⇄ [val] ⇄ temp\n links:   node.prev = prev, node.next = temp,\n          prev.next = node, temp.prev = node\n```\nEvery variation is the same 4-link fit; only *how we find `temp`* changes. Intuition example: `1 ⇄ 2 ⇄ 3`, val 9.",
+  "hi": "```\n pehle:   prev ⇄ temp\n baad me: prev ⇄ [val] ⇄ temp\n links:   node.prev = prev, node.next = temp,\n          prev.next = node, temp.prev = node\n```\nHar variation same 4-link fit hai; bas *`temp` kaise milta* wo badalta. Intuition example: `1 ⇄ 2 ⇄ 3`, val 9."
+ },
+ "approaches": [
+  {
+   "key": "beforeHead",
+   "level": "optimal",
+   "name": {
+    "en": "Insert before the head",
+    "hi": "Head ke pehle insert"
+   },
+   "short": {
+    "en": "Before head",
+    "hi": "Head se pehle"
+   },
+   "intuition": {
+    "en": "There is no `prev` side: the new node's `next` is the old head, and the old head's `prev` becomes the new node.",
+    "hi": "`prev` side hai hi nahi: naye node ka `next` purana head, aur purane head ka `prev` naya node."
+   },
+   "algo": {
+    "en": [
+     "If `head == null` → return `new Node(val)`.",
+     "`node = new Node(val)`; `node.next = head`.",
+     "`head.prev = node`.",
+     "Return `node` (new head)."
+    ],
+    "hi": [
+     "`head == null` → `new Node(val)` return.",
+     "`node = new Node(val)`; `node.next = head`.",
+     "`head.prev = node`.",
+     "`node` return (naya head)."
+    ]
+   },
+   "oneLiner": {
+    "en": "New node → old head, old head ← new node.",
+    "hi": "Naya node → purana head, purana head ← naya node."
+   },
+   "pseudo": "function insertBeforeHead(head, val):\n    node = new Node(val)\n    if head == null: return node\n    node.next = head\n    head.prev = node\n    return node",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "A fixed number of links.",
+     "hi": "Fixed number of links."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One node.",
+     "hi": "Ek node."
+    }
+   }
+  },
+  {
+   "key": "beforeTail",
+   "level": "optimal",
+   "name": {
+    "en": "Insert before the tail",
+    "hi": "Tail ke pehle insert"
+   },
+   "short": {
+    "en": "Before tail",
+    "hi": "Tail se pehle"
+   },
+   "intuition": {
+    "en": "Walk to the tail; its `prev` is the node that comes before. Fit the new node between them. A one-node list is the same as inserting before the head.",
+    "hi": "Tail tak chalo; uska `prev` pehle wala node hai. Naya node in dono ke beech fit karo. Ek node wali list = head ke pehle insert."
+   },
+   "algo": {
+    "en": [
+     "If `head.next == null` → return `insertBeforeHead(head, val)`.",
+     "`tail = head`; while `tail.next != null`: `tail = tail.next`.",
+     "`prev = tail.prev`.",
+     "`node = new Node(val)`; `node.next = tail`; `node.prev = prev`.",
+     "`prev.next = node`; `tail.prev = node`.",
+     "Return head."
+    ],
+    "hi": [
+     "`head.next == null` → `insertBeforeHead(head, val)` return.",
+     "`tail = head`; jab tak `tail.next != null`: `tail = tail.next`.",
+     "`prev = tail.prev`.",
+     "`node = new Node(val)`; `node.next = tail`; `node.prev = prev`.",
+     "`prev.next = node`; `tail.prev = node`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Find tail, fit between tail.prev and tail.",
+    "hi": "Tail dhundho, tail.prev aur tail ke beech fit karo."
+   },
+   "pseudo": "function insertBeforeTail(head, val):\n    if head.next == null: return insertBeforeHead(head, val)\n    tail = head\n    while tail.next != null: tail = tail.next\n    prev = tail.prev\n    node = new Node(val, next = tail, prev = prev)\n    prev.next = node\n    tail.prev = node\n    return head",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Walk to the tail.",
+     "hi": "Tail tak walk."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One node.",
+     "hi": "Ek node."
+    }
+   }
+  },
+  {
+   "key": "beforeK",
+   "level": "optimal",
+   "name": {
+    "en": "Insert before the k-th node",
+    "hi": "k-th node ke pehle insert"
+   },
+   "short": {
+    "en": "Before k-th",
+    "hi": "k-th se pehle"
+   },
+   "intuition": {
+    "en": "Count while walking to the k-th node `temp`. If k = 1 it is the head case; otherwise fit the new node between `temp.prev` and `temp`.",
+    "hi": "Count karte hue k-th node `temp` tak chalo. k = 1 ho to head wala case; warna naya node `temp.prev` aur `temp` ke beech fit karo."
+   },
+   "algo": {
+    "en": [
+     "If `k == 1` → return `insertBeforeHead(head, val)`.",
+     "`temp = head`, `cnt = 0`; while `temp != null`:",
+     "    `cnt++`; if `cnt == k` → break; `temp = temp.next`.",
+     "If `temp == null` → return head (k too large).",
+     "`prev = temp.prev`; `node = new Node(val, temp, prev)`.",
+     "`prev.next = node`; `temp.prev = node`; return head."
+    ],
+    "hi": [
+     "`k == 1` → `insertBeforeHead(head, val)` return.",
+     "`temp = head`, `cnt = 0`; jab tak `temp != null`:",
+     "    `cnt++`; `cnt == k` → break; `temp = temp.next`.",
+     "`temp == null` → head return (k bahut bada).",
+     "`prev = temp.prev`; `node = new Node(val, temp, prev)`.",
+     "`prev.next = node`; `temp.prev = node`; head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Walk to k-th, fit before it.",
+    "hi": "k-th tak chalo, uske pehle fit karo."
+   },
+   "pseudo": "function insertBeforeK(head, val, k):\n    if k == 1: return insertBeforeHead(head, val)\n    temp = head, cnt = 0\n    while temp != null:\n        cnt++\n        if cnt == k: break\n        temp = temp.next\n    if temp == null: return head\n    prev = temp.prev\n    node = new Node(val, next = temp, prev = prev)\n    prev.next = node\n    temp.prev = node\n    return head",
+   "tc": {
+    "v": "O(k)",
+    "why": {
+     "en": "Walk k nodes.",
+     "hi": "k nodes walk."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One node.",
+     "hi": "Ek node."
+    }
+   }
+  },
+  {
+   "key": "beforeNode",
+   "level": "optimal",
+   "name": {
+    "en": "Insert before a given node",
+    "hi": "Given node ke pehle insert"
+   },
+   "short": {
+    "en": "Before node",
+    "hi": "Node se pehle"
+   },
+   "intuition": {
+    "en": "This is where a DLL shines: the predecessor is `node.prev`, so no walking is needed at all. (The problem guarantees the node is not the head.)",
+    "hi": "Yahi DLL ki taakat hai: predecessor `node.prev` hai, to chalna hi nahi padta. (Problem guarantee deta ki node head nahi.)"
+   },
+   "algo": {
+    "en": [
+     "`prev = node.prev`.",
+     "`nn = new Node(val)`; `nn.next = node`; `nn.prev = prev`.",
+     "`prev.next = nn`; `node.prev = nn`."
+    ],
+    "hi": [
+     "`prev = node.prev`.",
+     "`nn = new Node(val)`; `nn.next = node`; `nn.prev = prev`.",
+     "`prev.next = nn`; `node.prev = nn`."
+    ]
+   },
+   "oneLiner": {
+    "en": "prev is node.prev — fit in O(1).",
+    "hi": "prev = node.prev — O(1) me fit."
+   },
+   "pseudo": "function insertBeforeNode(node, val):\n    prev = node.prev\n    nn = new Node(val, next = node, prev = prev)\n    prev.next = nn\n    node.prev = nn",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No traversal.",
+     "hi": "Koi traversal nahi."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One node.",
+     "hi": "Ek node."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Setting only 2 of the 4 links",
+    "hi": "4 me se sirf 2 links set karna"
+   },
+   "f": {
+    "en": "Forward print looks fine but backward print breaks. Check: node.next, node.prev, prev.next, temp.prev.",
+    "hi": "Forward print sahi dikhta par backward toot jaata. Check: node.next, node.prev, prev.next, temp.prev."
+   }
+  },
+  {
+   "m": {
+    "en": "Wrong order of updates",
+    "hi": "Galat order me update"
+   },
+   "f": {
+    "en": "Save `prev = temp.prev` **before** changing `temp.prev`, otherwise you lose it.",
+    "hi": "`temp.prev` badalne se **pehle** `prev = temp.prev` save karo, warna wo kho jaata."
+   }
+  },
+  {
+   "m": {
+    "en": "One-node list in 'before tail'",
+    "hi": "'Before tail' me ek node wali list"
+   },
+   "f": {
+    "en": "tail.prev is null → crash. Treat it as before-head.",
+    "hi": "tail.prev null → crash. Ise before-head jaisa treat karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Every insert = fit between prev and temp using 4 links.",
+   "Before head / k = 1 → the head changes.",
+   "Given node → O(1) because prev is stored."
+  ],
+  "hi": [
+   "Har insert = prev aur temp ke beech 4 links se fit.",
+   "Head ke pehle / k = 1 → head badalta.",
+   "Given node → O(1) kyunki prev stored hai."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** place a new node before some position in a DLL.\n2. **Core fact:** \"before X\" means between `X.prev` and `X`. If we know X, we automatically know its predecessor — that is the whole point of a DLL.\n3. **Links to fix:** the new node's two links, plus the neighbours' `next` and `prev` — 4 in total.\n4. **What changes between the variations?** Only how we reach X: it is the head (no prev → head changes), the tail (walk), the k-th node (walk and count), or it is handed to us (no walk, O(1)).\n5. **Plan:** one approach per variation, all using the same fit.",
+  "hi": "1. **Given kya hai, kya chahiye:** DLL me kisi position ke pehle naya node rakhna.\n2. **Core fact:** \"X ke pehle\" matlab `X.prev` aur `X` ke beech. X pata hai to uska predecessor apne aap pata — DLL ka poora point yahi hai.\n3. **Fix karne wale links:** naye node ke do links, plus neighbours ke `next` aur `prev` — total 4.\n4. **Variations me kya badalta?** Sirf X tak kaise pahunchte: wo head hai (prev nahi → head badalta), tail (walk), k-th node (walk aur count), ya hume diya gaya (walk nahi, O(1)).\n5. **Plan:** har variation ka ek approach, sab me same fit."
+ }
+}

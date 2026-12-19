@@ -1,0 +1,290 @@
+{
+ "title": "Delete head / tail / k-th node / given node of a DLL",
+ "links": [
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/delete-head-of-doubly-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Delete one node from a doubly linked list and return the (possibly new) head. Four variations:\n1. **delete the head**,\n2. **delete the tail**,\n3. **delete the k-th node** (1-based; if k > length nothing changes),\n4. **delete a given node** (you get the node itself; it is never the head).\n\n**The rule:** a node is gone when its neighbours point **around** it — `prev.next = front` and `front.prev = prev`. Then also clear the deleted node's own links (and `delete` it in C++).\n\n**Node used in the code:** `class Node { int data; Node next, prev; }` — every node knows both its next and its previous node; `head.prev` and `tail.next` are `null`.",
+  "hi": "Doubly linked list se ek node delete karo aur (shayad naya) head return karo. Chaar variations:\n1. **head delete**,\n2. **tail delete**,\n3. **k-th node delete** (1-based; k > length ho to kuch nahi badalta),\n4. **given node delete** (node khud milta hai; wo kabhi head nahi hota).\n\n**Rule:** node tab gaya jab uske neighbours uske **around** point karein — `prev.next = front` aur `front.prev = prev`. Phir delete hue node ke apne links bhi clear karo (aur C++ me `delete` karo).\n\n**Code me jo Node use hua:** `class Node { int data; Node next, prev; }` — har node apna next aur previous dono node jaanta hai; `head.prev` aur `tail.next` `null` hote hain."
+ },
+ "examples": [
+  {
+   "input": "1 ⇄ 2 ⇄ 3 ⇄ 4, delete k = 3",
+   "output": "1 ⇄ 2 ⇄ 4",
+   "explain": {
+    "en": "The 3rd node is 3: 2.next becomes 4 and 4.prev becomes 2.",
+    "hi": "3rd node 3 hai: 2.next 4 ban jaata aur 4.prev 2."
+   }
+  },
+  {
+   "input": "5, delete head",
+   "output": "empty list (null)",
+   "explain": {
+    "en": "The only node was the head, so nothing is left.",
+    "hi": "Akela node hi head tha, to kuch nahi bacha."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n prev ⇄ [temp] ⇄ front\n   → prev ⇄ front      (prev.next = front, front.prev = prev)\n```\nFour cases decide which side exists: no prev → temp is the head; no front → temp is the tail; neither → single node. Intuition example: `1 ⇄ 2 ⇄ 3 ⇄ 4`.",
+  "hi": "```\n prev ⇄ [temp] ⇄ front\n   → prev ⇄ front      (prev.next = front, front.prev = prev)\n```\nChaar cases decide karte kaunsi side hai: prev nahi → temp head; front nahi → temp tail; dono nahi → single node. Intuition example: `1 ⇄ 2 ⇄ 3 ⇄ 4`."
+ },
+ "approaches": [
+  {
+   "key": "head",
+   "level": "optimal",
+   "name": {
+    "en": "Delete the head",
+    "hi": "Head delete"
+   },
+   "short": {
+    "en": "Head",
+    "hi": "Head"
+   },
+   "intuition": {
+    "en": "Move head to `head.next`, then cut the old head off in both directions: the new head's `prev` becomes null and the old head's `next` becomes null.",
+    "hi": "Head ko `head.next` pe le jao, phir purane head ko dono taraf se kaato: naye head ka `prev` null aur purane head ka `next` null."
+   },
+   "algo": {
+    "en": [
+     "If `head == null || head.next == null` → return null.",
+     "`prev = head`; `head = head.next`.",
+     "`head.prev = null`; `prev.next = null`.",
+     "Return head."
+    ],
+    "hi": [
+     "`head == null || head.next == null` → null return.",
+     "`prev = head`; `head = head.next`.",
+     "`head.prev = null`; `prev.next = null`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Shift head, cut both links.",
+    "hi": "Head shift, dono links kaato."
+   },
+   "pseudo": "function deleteHead(head):\n    if head == null or head.next == null: return null\n    prev = head\n    head = head.next\n    head.prev = null\n    prev.next = null\n    return head",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Constant work.",
+     "hi": "Constant kaam."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Extra space nahi."
+    }
+   }
+  },
+  {
+   "key": "tail",
+   "level": "optimal",
+   "name": {
+    "en": "Delete the tail",
+    "hi": "Tail delete"
+   },
+   "short": {
+    "en": "Tail",
+    "hi": "Tail"
+   },
+   "intuition": {
+    "en": "Walk to the tail; `tail.prev` becomes the new tail with `next = null`.",
+    "hi": "Tail tak chalo; `tail.prev` naya tail ban jaata `next = null` ke saath."
+   },
+   "algo": {
+    "en": [
+     "If `head == null || head.next == null` → return null.",
+     "`tail = head`; while `tail.next != null`: `tail = tail.next`.",
+     "`newTail = tail.prev`; `newTail.next = null`; `tail.prev = null`.",
+     "Return head."
+    ],
+    "hi": [
+     "`head == null || head.next == null` → null return.",
+     "`tail = head`; jab tak `tail.next != null`: `tail = tail.next`.",
+     "`newTail = tail.prev`; `newTail.next = null`; `tail.prev = null`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Find tail, cut it from tail.prev.",
+    "hi": "Tail dhundho, tail.prev se kaato."
+   },
+   "pseudo": "function deleteTail(head):\n    if head == null or head.next == null: return null\n    tail = head\n    while tail.next != null: tail = tail.next\n    newTail = tail.prev\n    newTail.next = null\n    tail.prev = null\n    return head",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Walk to the tail.",
+     "hi": "Tail tak walk."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Extra space nahi."
+    }
+   }
+  },
+  {
+   "key": "position",
+   "level": "optimal",
+   "name": {
+    "en": "Delete the k-th node",
+    "hi": "k-th node delete"
+   },
+   "short": {
+    "en": "k-th node",
+    "hi": "k-th node"
+   },
+   "intuition": {
+    "en": "Walk and count to the k-th node `temp`. Look at `prev = temp.prev` and `front = temp.next` and handle 4 cases: both null (only node), prev null (head), front null (tail), both present (middle → link prev and front).",
+    "hi": "Count karte hue k-th node `temp` tak chalo. `prev = temp.prev` aur `front = temp.next` dekho aur 4 cases handle karo: dono null (akela node), prev null (head), front null (tail), dono hain (middle → prev aur front link karo)."
+   },
+   "algo": {
+    "en": [
+     "If `head == null` → return null.",
+     "Walk with `cnt` to the k-th node `temp`; if not found → return head.",
+     "`prev = temp.prev`, `front = temp.next`.",
+     "If both null → return null.",
+     "If `prev == null` → return `deleteHead(head)`.",
+     "If `front == null` → return `deleteTail(head)`.",
+     "Else: `prev.next = front`; `front.prev = prev`; clear temp's links.",
+     "Return head."
+    ],
+    "hi": [
+     "`head == null` → null return.",
+     "`cnt` ke saath k-th node `temp` tak chalo; nahi mila → head return.",
+     "`prev = temp.prev`, `front = temp.next`.",
+     "Dono null → null return.",
+     "`prev == null` → `deleteHead(head)` return.",
+     "`front == null` → `deleteTail(head)` return.",
+     "Warna: `prev.next = front`; `front.prev = prev`; temp ke links clear.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Reach k-th, then 4 cases by which neighbours exist.",
+    "hi": "k-th tak pahuncho, phir kaunse neighbours hain uske hisaab se 4 cases."
+   },
+   "pseudo": "function deleteK(head, k):\n    if head == null: return null\n    temp = head, cnt = 0\n    while temp != null:\n        cnt++\n        if cnt == k: break\n        temp = temp.next\n    if temp == null: return head\n    prev = temp.prev, front = temp.next\n    if prev == null and front == null: return null\n    if prev == null: return deleteHead(head)\n    if front == null: return deleteTail(head)\n    prev.next = front\n    front.prev = prev\n    temp.next = temp.prev = null\n    return head",
+   "tc": {
+    "v": "O(k)",
+    "why": {
+     "en": "Walk k nodes.",
+     "hi": "k nodes walk."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Extra space nahi."
+    }
+   }
+  },
+  {
+   "key": "givenNode",
+   "level": "optimal",
+   "name": {
+    "en": "Delete a given node",
+    "hi": "Given node delete"
+   },
+   "short": {
+    "en": "Given node",
+    "hi": "Given node"
+   },
+   "intuition": {
+    "en": "Both neighbours are stored in the node: `prev = node.prev`, `front = node.next`. Link them around the node. If `front` is null the node is the tail. No walk → O(1). (Compare singly LeetCode 237 where we needed the copy trick.)",
+    "hi": "Dono neighbours node me stored hain: `prev = node.prev`, `front = node.next`. Unhe node ke around link karo. `front` null ho to node tail hai. Walk nahi → O(1). (Singly LeetCode 237 se compare karo jahan copy trick chahiye thi.)"
+   },
+   "algo": {
+    "en": [
+     "`prev = node.prev`, `front = node.next`.",
+     "If `front == null`: `prev.next = null`; `node.prev = null`; return.",
+     "`prev.next = front`; `front.prev = prev`.",
+     "`node.next = node.prev = null`."
+    ],
+    "hi": [
+     "`prev = node.prev`, `front = node.next`.",
+     "`front == null`: `prev.next = null`; `node.prev = null`; return.",
+     "`prev.next = front`; `front.prev = prev`.",
+     "`node.next = node.prev = null`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Link node.prev and node.next around it.",
+    "hi": "node.prev aur node.next ko uske around link karo."
+   },
+   "pseudo": "function deleteNode(node):\n    prev = node.prev, front = node.next\n    if front == null:\n        prev.next = null\n        node.prev = null\n        return\n    prev.next = front\n    front.prev = prev\n    node.next = node.prev = null",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No traversal.",
+     "hi": "Traversal nahi."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Extra space nahi."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting `head.prev = null` after deleting the head",
+    "hi": "Head delete ke baad `head.prev = null` bhoolna"
+   },
+   "f": {
+    "en": "The new head would still point back to the deleted node.",
+    "hi": "Naya head abhi bhi delete hue node ko wapas point karega."
+   }
+  },
+  {
+   "m": {
+    "en": "Not handling the single-node list",
+    "hi": "Single node list handle na karna"
+   },
+   "f": {
+    "en": "Deleting head or tail of a 1-node list must return null.",
+    "hi": "1-node list ka head ya tail delete → null return."
+   }
+  },
+  {
+   "m": {
+    "en": "Updating only `prev.next`",
+    "hi": "Sirf `prev.next` update karna"
+   },
+   "f": {
+    "en": "Also set `front.prev = prev`, or backward traversal visits the deleted node.",
+    "hi": "`front.prev = prev` bhi karo, warna backward traversal deleted node pe jaata."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Delete = link prev and front around the node.",
+   "Cases: only node, head, tail, middle.",
+   "Given node → O(1) in a DLL."
+  ],
+  "hi": [
+   "Delete = node ke around prev aur front link karo.",
+   "Cases: akela node, head, tail, middle.",
+   "Given node → DLL me O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** remove one node from a DLL, return the head.\n2. **What does removal mean?** The two neighbours must point to each other: `prev.next = front`, `front.prev = prev`.\n3. **When does that formula break?** When a neighbour doesn't exist — no prev (head, so the head moves), no front (tail, so prev becomes the new tail), or neither (the list becomes empty).\n4. **How do we reach the node?** Head → O(1); tail → walk; k-th → walk and count; given node → we already have it, and its `prev` gives both neighbours for free.\n5. **Plan:** one approach per variation, sharing the 4-case logic.",
+  "hi": "1. **Given kya hai, kya chahiye:** DLL se ek node hatao, head return karo.\n2. **Hatane ka matlab?** Dono neighbours ek doosre ko point karein: `prev.next = front`, `front.prev = prev`.\n3. **Ye formula kab tootta?** Jab koi neighbour na ho — prev nahi (head, to head move hota), front nahi (tail, to prev naya tail), ya dono nahi (list empty ho jaati).\n4. **Node tak kaise pahunchein?** Head → O(1); tail → walk; k-th → walk aur count; given node → pehle se hai, aur uska `prev` dono neighbours free me deta.\n5. **Plan:** har variation ka ek approach, 4-case logic share karte hue."
+ }
+}

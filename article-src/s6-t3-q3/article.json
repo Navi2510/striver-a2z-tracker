@@ -1,0 +1,141 @@
+{
+ "title": "Reverse a LL [Recursive]",
+ "links": [
+  {
+   "name": "LeetCode 206",
+   "url": "https://leetcode.com/problems/reverse-linked-list/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/reverse-a-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Given the `head` of a singly linked list, reverse the list and return the **new head**. Every arrow must point the other way: the old tail becomes the head and the old head's `next` becomes `null`.\n\nSame problem as the iterative version, but solve it **recursively**: trust the function to reverse everything after the head, then fix just the head.\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Singly linked list ka `head` diya hai; list reverse karke **naya head** return karo. Har arrow ulti direction me point kare: purana tail head ban jaata aur purane head ka `next` `null` ho jaata.\n\nIterative wali problem hi hai, par **recursively** solve karo: function pe trust karo ki head ke baad sab reverse kar dega, phir sirf head fix karo.\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "1 → 2 → 3 → 4",
+   "output": "4 → 3 → 2 → 1",
+   "explain": {
+    "en": "The arrows are flipped: 4 is now the head and 1.next = null.",
+    "hi": "Arrows flip ho gaye: 4 ab head aur 1.next = null."
+   }
+  },
+  {
+   "input": "null",
+   "output": "null",
+   "explain": {
+    "en": "An empty list stays empty.",
+    "hi": "Empty list empty hi rehti."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n reverse(1 → 2 → 3):\n   reverse(2 → 3) gives 3 → 2 (2 is its tail, 2.next = null)\n   1.next is still 2  →  2.next = 1, 1.next = null\n   result: 3 → 2 → 1\n```\nIntuition example: `1 → 2 → 3`.",
+  "hi": "```\n reverse(1 → 2 → 3):\n   reverse(2 → 3) deta 3 → 2 (2 uska tail, 2.next = null)\n   1.next abhi bhi 2  →  2.next = 1, 1.next = null\n   result: 3 → 2 → 1\n```\nIntuition example: `1 → 2 → 3`."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Recursive reversal",
+    "hi": "Recursive reversal"
+   },
+   "short": {
+    "en": "O(n), O(n) stack",
+    "hi": "O(n), O(n) stack"
+   },
+   "intuition": {
+    "en": "Base case: 0 or 1 node is already reversed. Otherwise reverse `head.next` onwards — that returns the new head. Notice `head.next` still points to the node that is now the **tail** of the reversed part. So set `head.next.next = head` (hang head after it) and `head.next = null`.",
+    "hi": "Base case: 0 ya 1 node pehle se reversed. Warna `head.next` se aage reverse karo — wo naya head return karta. Dekho `head.next` abhi bhi us node ko point karta jo ab reversed part ka **tail** hai. To `head.next.next = head` (head ko uske baad latkao) aur `head.next = null`."
+   },
+   "algo": {
+    "en": [
+     "If `head == null || head.next == null` → return head.",
+     "`newHead = reverseList(head.next)`.",
+     "`front = head.next` (tail of the reversed part).",
+     "`front.next = head`; `head.next = null`.",
+     "Return `newHead`."
+    ],
+    "hi": [
+     "`head == null || head.next == null` → head return.",
+     "`newHead = reverseList(head.next)`.",
+     "`front = head.next` (reversed part ka tail).",
+     "`front.next = head`; `head.next = null`.",
+     "`newHead` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Reverse the rest, then hang head after head.next.",
+    "hi": "Baaki reverse karo, phir head ko head.next ke baad latkao."
+   },
+   "pseudo": "function reverseList(head):\n    if head == null or head.next == null: return head\n    newHead = reverseList(head.next)\n    front = head.next\n    front.next = head\n    head.next = null\n    return newHead",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One call per node.",
+     "hi": "Har node ek call."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth n.",
+     "hi": "Recursion depth n."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting `head.next = null`",
+    "hi": "`head.next = null` bhoolna"
+   },
+   "f": {
+    "en": "Old head and second node point at each other → a cycle.",
+    "hi": "Purana head aur second node ek doosre ko point karte → cycle."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning head instead of newHead",
+    "hi": "newHead ki jagah head return"
+   },
+   "f": {
+    "en": "newHead (the old tail) must bubble up unchanged from the deepest call.",
+    "hi": "newHead (purana tail) sabse deep call se bina badle upar aana chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Very long lists",
+    "hi": "Bahut lambi lists"
+   },
+   "f": {
+    "en": "Recursion depth n can overflow the stack; the iterative version is safer.",
+    "hi": "Recursion depth n stack overflow kar sakti; iterative safer hai."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Base: 0/1 node.",
+   "head.next.next = head; head.next = null.",
+   "newHead passes up unchanged."
+  ],
+  "hi": [
+   "Base: 0/1 node.",
+   "head.next.next = head; head.next = null.",
+   "newHead bina badle upar jaata."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** reverse the list, recursively.\n2. **Recursive leap of faith:** assume `reverseList(head.next)` correctly reverses the rest and returns its head.\n3. **What's left?** Only the head node is out of place. Before the call, `head.next` pointed to the second node; that node is now the tail of the reversed rest — and `head.next` still points to it.\n4. **So:** `head.next.next = head` puts head at the end, `head.next = null` ends the list.\n5. **Base case:** an empty list or one node is its own reverse.\n6. **Plan:** single recursive approach (iterative is in the previous article).",
+  "hi": "1. **Given kya hai, kya chahiye:** list reverse, recursively.\n2. **Recursive leap of faith:** maan lo `reverseList(head.next)` baaki ko sahi reverse karke uska head return karta.\n3. **Bacha kya?** Sirf head node galat jagah hai. Call se pehle `head.next` second node ko point karta tha; wo node ab reversed part ka tail hai — aur `head.next` abhi bhi use point karta.\n4. **To:** `head.next.next = head` head ko end pe rakhta, `head.next = null` list khatam karta.\n5. **Base case:** empty list ya ek node khud ka reverse.\n6. **Plan:** ek recursive approach (iterative pichhle article me)."
+ }
+}

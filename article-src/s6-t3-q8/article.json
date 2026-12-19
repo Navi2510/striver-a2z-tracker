@@ -1,0 +1,196 @@
+{
+ "title": "Segrregate odd and even nodes in LL",
+ "links": [
+  {
+   "name": "LeetCode 328",
+   "url": "https://leetcode.com/problems/odd-even-linked-list/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/linked-list/segregate-odd-and-even-nodes-in-linkedlist"
+  }
+ ],
+ "problem": {
+  "en": "Given the `head` of a singly linked list, group all nodes at **odd positions** (1st, 3rd, 5th…) first, followed by all nodes at **even positions** (2nd, 4th…), keeping the relative order inside each group. Return the head. The first node counts as odd.\n\n**Careful:** \"odd\" and \"even\" are about **positions**, not values. Required: O(1) extra space, O(n) time.\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Singly linked list ka `head` diya hai; saare **odd positions** (1st, 3rd, 5th…) wale nodes pehle, phir saare **even positions** (2nd, 4th…) wale nodes rakho, har group ke andar relative order same rakhte hue. Head return karo. Pehla node odd count hota hai.\n\n**Dhyan:** \"odd\" aur \"even\" **positions** ki baat hai, values ki nahi. Chahiye: O(1) extra space, O(n) time.\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "1 → 2 → 3 → 4 → 5",
+   "output": "1 → 3 → 5 → 2 → 4",
+   "explain": {
+    "en": "Positions 1,3,5 hold 1,3,5; positions 2,4 hold 2,4.",
+    "hi": "Positions 1,3,5 pe 1,3,5; positions 2,4 pe 2,4."
+   }
+  },
+  {
+   "input": "2 → 1 → 3 → 5 → 6 → 4 → 7",
+   "output": "2 → 3 → 6 → 7 → 1 → 5 → 4",
+   "explain": {
+    "en": "Odd positions (1,3,5,7) hold 2,3,6,7; even positions hold 1,5,4 — values don't matter.",
+    "hi": "Odd positions (1,3,5,7) pe 2,3,6,7; even pe 1,5,4 — values matter nahi karti."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n pos : 1   2   3   4   5\n list: 1 → 2 → 3 → 4 → 5\n odd chain : 1 → 3 → 5\n even chain: 2 → 4\n answer    : odd chain + even chain\n```\nIntuition example: `1 → 2 → 3 → 4 → 5`.",
+  "hi": "```\n pos : 1   2   3   4   5\n list: 1 → 2 → 3 → 4 → 5\n odd chain : 1 → 3 → 5\n even chain: 2 → 4\n answer    : odd chain + even chain\n```\nIntuition example: `1 → 2 → 3 → 4 → 5`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — collect values, rewrite",
+    "hi": "Brute — values collect karo, rewrite karo"
+   },
+   "short": {
+    "en": "O(2n), O(n)",
+    "hi": "O(2n), O(n)"
+   },
+   "intuition": {
+    "en": "Walk the odd positions (jump 2 each time) and collect their values, then walk the even positions and collect theirs. Write this list of values back into the nodes in order.",
+    "hi": "Odd positions pe chalo (har baar 2 jump) aur values collect karo, phir even positions pe chalo aur unki collect karo. Values ki ye list order me wapas nodes me likho."
+   },
+   "algo": {
+    "en": [
+     "`vals = []`.",
+     "`t = head`; while `t != null`: add `t.val`; `t = t.next?.next` (jump 2).",
+     "`t = head.next`; same jumping loop for even positions.",
+     "Walk from head: `t.val = vals[i++]`.",
+     "Return head."
+    ],
+    "hi": [
+     "`vals = []`.",
+     "`t = head`; jab tak `t != null`: `t.val` add; `t = t.next?.next` (2 jump).",
+     "`t = head.next`; even positions ke liye same jumping loop.",
+     "Head se chalo: `t.val = vals[i++]`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Odds then evens into an array, write back.",
+    "hi": "Pehle odds phir evens array me, wapas likho."
+   },
+   "pseudo": "function oddEvenList(head):\n    vals = []\n    for t = head; t != null; t = t.next?.next: vals.add(t.val)\n    for t = head.next; t != null; t = t.next?.next: vals.add(t.val)\n    t = head\n    for v in vals: t.val = v; t = t.next\n    return head",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Collect + rewrite.",
+     "hi": "Collect + rewrite."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Array of values.",
+     "hi": "Values ka array."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — two chains in place",
+    "hi": "Optimal — in place do chains"
+   },
+   "short": {
+    "en": "O(n), O(1)",
+    "hi": "O(n), O(1)"
+   },
+   "intuition": {
+    "en": "Keep two pointers `odd` (starts at node 1) and `even` (node 2) and remember `evenHead`. Each step: link `odd` to the next odd node (`odd.next.next`), link `even` to the next even node, move both. At the end attach the even chain after the last odd node.",
+    "hi": "Do pointers `odd` (node 1 se) aur `even` (node 2 se) rakho aur `evenHead` yaad rakho. Har step: `odd` ko agle odd node (`odd.next.next`) se link karo, `even` ko agle even node se, dono aage badhao. End me even chain ko last odd node ke baad jodo."
+   },
+   "algo": {
+    "en": [
+     "If 0/1 node → return head.",
+     "`odd = head`, `even = head.next`, `evenHead = even`.",
+     "While `even != null && even.next != null`:",
+     "    `odd.next = odd.next.next`; `even.next = even.next.next`.",
+     "    `odd = odd.next`; `even = even.next`.",
+     "`odd.next = evenHead`.",
+     "Return head."
+    ],
+    "hi": [
+     "0/1 node → head return.",
+     "`odd = head`, `even = head.next`, `evenHead = even`.",
+     "Jab tak `even != null && even.next != null`:",
+     "    `odd.next = odd.next.next`; `even.next = even.next.next`.",
+     "    `odd = odd.next`; `even = even.next`.",
+     "`odd.next = evenHead`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Weave two chains, then join odd-tail to evenHead.",
+    "hi": "Do chains bunao, phir odd-tail ko evenHead se jodo."
+   },
+   "pseudo": "function oddEvenList(head):\n    if head == null or head.next == null: return head\n    odd = head, even = head.next, evenHead = even\n    while even != null and even.next != null:\n        odd.next = odd.next.next\n        even.next = even.next.next\n        odd = odd.next\n        even = even.next\n    odd.next = evenHead\n    return head",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Every node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Only pointer changes.",
+     "hi": "Sirf pointer changes."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Segregating by value",
+    "hi": "Value se segregate karna"
+   },
+   "f": {
+    "en": "The problem is about positions.",
+    "hi": "Problem positions ki hai."
+   }
+  },
+  {
+   "m": {
+    "en": "Losing the even head",
+    "hi": "Even head kho dena"
+   },
+   "f": {
+    "en": "Save `evenHead` before the loop — even moves away.",
+    "hi": "Loop se pehle `evenHead` save karo — even aage chala jaata."
+   }
+  },
+  {
+   "m": {
+    "en": "Wrong loop condition",
+    "hi": "Galat loop condition"
+   },
+   "f": {
+    "en": "`even != null && even.next != null` covers both odd and even lengths safely.",
+    "hi": "`even != null && even.next != null` odd aur even dono lengths safely cover karta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Positions, not values.",
+   "Two chains (odd, even), join at the end.",
+   "Save evenHead."
+  ],
+  "hi": [
+   "Positions, values nahi.",
+   "Do chains (odd, even), end me jodo.",
+   "evenHead save karo."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** reorder by position parity, keeping order; O(1) space.\n2. **Simplest:** read values in the wanted order into an array, write them back — O(n) space, and it moves values instead of nodes.\n3. **Observation:** the odd-position nodes are every other node starting at 1; the even ones every other node starting at 2. Each node's \"next in its group\" is `node.next.next`.\n4. **So:** relink in place: two chains built by skipping one node, then concatenate. Keep the head of the even chain to attach it.\n5. **Plan:** brute (array) → optimal (two chains).",
+  "hi": "1. **Given kya hai, kya chahiye:** position parity se reorder, order same; O(1) space.\n2. **Simple:** chahiye wale order me values array me padho, wapas likho — O(n) space, aur nodes ki jagah values move hoti.\n3. **Observation:** odd-position nodes 1 se shuru har doosra node; even wale 2 se shuru har doosra node. Har node ka \"group me agla\" `node.next.next` hai.\n4. **To:** in place relink: ek node skip karke do chains banao, phir jodo. Even chain ka head rakho taaki attach kar sako.\n5. **Plan:** brute (array) → optimal (do chains)."
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "title": "Sort a LL of 0's 1's and 2's by changing links",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/linked-list/sort-a-linked-list-of-0s-1s-and-2s"
+  }
+ ],
+ "problem": {
+  "en": "Given a linked list whose values are only **0, 1 or 2**, sort it (all 0s, then 1s, then 2s) and return the head.\n\nThe title says \"by changing links\": the intended solution moves **nodes**, not values. (Overwriting values also gives the right output, which is why it is the brute.)\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Linked list di hai jiski values sirf **0, 1 ya 2** hain; use sort karo (pehle saare 0, phir 1, phir 2) aur head return karo.\n\nTitle kehta \"links change karke\": intended solution **nodes** move karta, values nahi. (Values overwrite karne se bhi sahi output aata, isliye wo brute hai.)\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "1 → 2 → 2 → 1 → 2 → 0 → 2 → 2",
+   "output": "0 → 1 → 1 → 2 → 2 → 2 → 2 → 2",
+   "explain": {
+    "en": "One 0, two 1s, five 2s.",
+    "hi": "Ek 0, do 1, paanch 2."
+   }
+  },
+  {
+   "input": "2 → 2 → 0 → 1",
+   "output": "0 → 1 → 2 → 2",
+   "explain": {
+    "en": "Counts: 0×1, 1×1, 2×2.",
+    "hi": "Counts: 0×1, 1×1, 2×2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n input: 1 → 0 → 2 → 1 → 0\n zeros: 0 → 0\n ones : 1 → 1\n twos : 2\n join : 0 → 0 → 1 → 1 → 2\n```\nIntuition example: `1 → 0 → 2 → 1 → 0`.",
+  "hi": "```\n input: 1 → 0 → 2 → 1 → 0\n zeros: 0 → 0\n ones : 1 → 1\n twos : 2\n join : 0 → 0 → 1 → 1 → 2\n```\nIntuition example: `1 → 0 → 2 → 1 → 0`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — count and overwrite",
+    "hi": "Brute — count aur overwrite"
+   },
+   "short": {
+    "en": "O(2n)",
+    "hi": "O(2n)"
+   },
+   "intuition": {
+    "en": "Count how many 0s, 1s and 2s there are, then walk again writing that many 0s, then 1s, then 2s into the nodes.",
+    "hi": "Kitne 0, 1 aur 2 hain count karo, phir dobara chalo aur nodes me utne 0, phir 1, phir 2 likho."
+   },
+   "algo": {
+    "en": [
+     "`cnt[0..2] = 0`; for each node `cnt[t.val]++`.",
+     "`t = head`; for `v = 0..2`: repeat `cnt[v]` times: `t.val = v`, `t = t.next`.",
+     "Return head."
+    ],
+    "hi": [
+     "`cnt[0..2] = 0`; har node `cnt[t.val]++`.",
+     "`t = head`; `v = 0..2`: `cnt[v]` baar: `t.val = v`, `t = t.next`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count, rewrite.",
+    "hi": "Count, rewrite."
+   },
+   "pseudo": "function sort012(head):\n    cnt = [0, 0, 0]\n    for each node t: cnt[t.val]++\n    t = head\n    for v in 0..2:\n        repeat cnt[v] times: t.val = v; t = t.next\n    return head",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Count pass + write pass.",
+     "hi": "Count pass + write pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Three counters.",
+     "hi": "Teen counters."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — three dummy lists",
+    "hi": "Optimal — teen dummy lists"
+   },
+   "short": {
+    "en": "O(n), links",
+    "hi": "O(n), links"
+   },
+   "intuition": {
+    "en": "Keep three lists with dummy heads (zero, one, two) and a tail pointer for each. Walk once and append every node to the list of its value. Then join: zero-tail → first 1 (or first 2 if there are no 1s), one-tail → first 2, two-tail → null.",
+    "hi": "Teen lists rakho dummy heads (zero, one, two) aur har ek ka tail pointer. Ek baar chalo aur har node ko uski value wali list me append karo. Phir jodo: zero-tail → pehla 1 (ya 1 na ho to pehla 2), one-tail → pehla 2, two-tail → null."
+   },
+   "algo": {
+    "en": [
+     "Create `zeroD`, `oneD`, `twoD` dummies; tails `z`, `o`, `w` point to them.",
+     "For each node `t`: append to the matching tail (`z.next = t; z = t`, etc.).",
+     "`z.next = oneD.next != null ? oneD.next : twoD.next`.",
+     "`o.next = twoD.next`; `w.next = null`.",
+     "Return the first non-empty of zeroD.next, oneD.next, twoD.next."
+    ],
+    "hi": [
+     "`zeroD`, `oneD`, `twoD` dummies banao; tails `z`, `o`, `w` unhe point karein.",
+     "Har node `t`: matching tail pe append (`z.next = t; z = t`, wagaira).",
+     "`z.next = oneD.next != null ? oneD.next : twoD.next`.",
+     "`o.next = twoD.next`; `w.next = null`.",
+     "zeroD.next, oneD.next, twoD.next me pehla non-empty return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Bucket nodes into 3 lists, join them.",
+    "hi": "Nodes ko 3 lists me baanto, jodo."
+   },
+   "pseudo": "function sort012(head):\n    zeroD, oneD, twoD = dummy nodes\n    z, o, w = zeroD, oneD, twoD\n    for each node t:\n        if t.val == 0: z.next = t; z = t\n        else if t.val == 1: o.next = t; o = t\n        else: w.next = t; w = t\n    z.next = oneD.next != null ? oneD.next : twoD.next\n    o.next = twoD.next\n    w.next = null\n    return first non-null of zeroD.next, oneD.next, twoD.next",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Three dummies.",
+     "hi": "Teen dummies."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "No 1s in the list",
+    "hi": "List me 1 nahi"
+   },
+   "f": {
+    "en": "zero-tail must link straight to the 2s, else they are lost.",
+    "hi": "zero-tail ko seedha 2s se jodo, warna wo kho jaate."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting `w.next = null`",
+    "hi": "`w.next = null` bhoolna"
+   },
+   "f": {
+    "en": "The last 2 may still point to some earlier node → a cycle.",
+    "hi": "Last 2 shayad kisi purane node ko point kare → cycle."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning zeroD.next blindly",
+    "hi": "Bina soche zeroD.next return"
+   },
+   "f": {
+    "en": "If there are no 0s it's null; fall back to the 1s, then the 2s.",
+    "hi": "0 na ho to null hai; 1s, phir 2s pe fall back."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Brute: count + overwrite values.",
+   "Optimal: 3 dummy lists, join, end with null.",
+   "Handle empty buckets when joining."
+  ],
+  "hi": [
+   "Brute: count + values overwrite.",
+   "Optimal: 3 dummy lists, jodo, null se end.",
+   "Jodte waqt empty buckets handle karo."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sort a list containing only 0, 1, 2 — ideally by relinking.\n2. **Only 3 distinct values:** we don't need comparisons at all. Counting gives the answer (brute: overwrite values).\n3. **To move nodes instead:** build three separate chains, one per value, in one pass — linked lists make appending O(1) with a tail pointer.\n4. **Then:** concatenate 0-chain, 1-chain, 2-chain; careful with empty chains (dummy heads make this simple).\n5. **Plan:** brute (count) → optimal (3 dummy lists).",
+  "hi": "1. **Given kya hai, kya chahiye:** sirf 0, 1, 2 wali list sort karo — ideally relink karke.\n2. **Sirf 3 distinct values:** comparisons ki zaroorat hi nahi. Counting se answer milta (brute: values overwrite).\n3. **Nodes move karne ke liye:** ek pass me teen alag chains banao, har value ki ek — tail pointer se append O(1).\n4. **Phir:** 0-chain, 1-chain, 2-chain jodo; empty chains ka dhyan (dummy heads se aasaan).\n5. **Plan:** brute (count) → optimal (3 dummy lists)."
+ }
+}

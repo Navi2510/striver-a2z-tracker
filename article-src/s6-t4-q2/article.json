@@ -1,0 +1,190 @@
+{
+ "title": "Find pairs with given sum in DLL",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/find-pairs-with-given-sum-in-doubly-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Given a **sorted** doubly linked list of **distinct** positive integers and a `target`, return all pairs `(a, b)` of node values with `a + b = target`, with `a < b`, in increasing order of `a`.\n\n**Key facts we'll use:** sorted (so sums move predictably) and doubly linked (so we can walk from the tail backwards — exactly what two pointers need).\n\n**Node used in the code:** `class Node { int data; Node next, prev; }` — every node knows both its next and its previous node; `head.prev` and `tail.next` are `null`.",
+  "hi": "**Sorted** doubly linked list (**distinct** positive integers) aur `target` diya hai; saare pairs `(a, b)` return karo jinka `a + b = target`, `a < b`, `a` ke increasing order me.\n\n**Jo facts use karenge:** sorted (to sums predictable tarah se badalte) aur doubly linked (to tail se peeche chal sakte — two pointers ko yahi chahiye).\n\n**Code me jo Node use hua:** `class Node { int data; Node next, prev; }` — har node apna next aur previous dono node jaanta hai; `head.prev` aur `tail.next` `null` hote hain."
+ },
+ "examples": [
+  {
+   "input": "1 ⇄ 2 ⇄ 4 ⇄ 5 ⇄ 6 ⇄ 8 ⇄ 9, target = 7",
+   "output": "(1, 6), (2, 5)",
+   "explain": {
+    "en": "1 + 6 = 7 and 2 + 5 = 7. 4 would need 3, which isn't there.",
+    "hi": "1 + 6 = 7 aur 2 + 5 = 7. 4 ko 3 chahiye, wo nahi."
+   }
+  },
+  {
+   "input": "1 ⇄ 5 ⇄ 6, target = 6",
+   "output": "(1, 5)",
+   "explain": {
+    "en": "Only 1 + 5 works.",
+    "hi": "Sirf 1 + 5 chalta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 1 ⇄ 2 ⇄ 4 ⇄ 5 ⇄ 6 ⇄ 8 ⇄ 9   target 7\n L                       R    1 + 9 = 10 > 7 → R left\n L                   R        1 + 8 = 9  > 7 → R left\n L               R            1 + 6 = 7  ✅  → both move\n```\nIntuition example: the first example above.",
+  "hi": "```\n 1 ⇄ 2 ⇄ 4 ⇄ 5 ⇄ 6 ⇄ 8 ⇄ 9   target 7\n L                       R    1 + 9 = 10 > 7 → R left\n L                   R        1 + 8 = 9  > 7 → R left\n L               R            1 + 6 = 7  ✅  → dono move\n```\nIntuition example: upar wala pehla example."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — try every pair",
+    "hi": "Brute — har pair try karo"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "For every node `a`, try every node `b` after it; record pairs that add up to target. Because the list is sorted we may stop the inner loop as soon as the sum exceeds target — but it is still quadratic in the worst case.",
+    "hi": "Har node `a` ke liye uske baad ka har node `b` try karo; target banane wale pairs record karo. List sorted hai to sum target se bada hote hi inner loop rok sakte — par worst case me abhi bhi quadratic."
+   },
+   "algo": {
+    "en": [
+     "For `a` from head:",
+     "    For `b` from `a.next`:",
+     "        If `a.data + b.data == target` → add (a, b).",
+     "        If sum > target → break.",
+     "Return the pairs."
+    ],
+    "hi": [
+     "`a` head se:",
+     "    `b` `a.next` se:",
+     "        `a.data + b.data == target` → (a, b) add.",
+     "        sum > target → break.",
+     "Pairs return."
+    ]
+   },
+   "oneLiner": {
+    "en": "All pairs, early break on sorted.",
+    "hi": "Saare pairs, sorted pe early break."
+   },
+   "pseudo": "function findPairs(head, target):\n    ans = []\n    for a = head; a != null; a = a.next:\n        for b = a.next; b != null; b = b.next:\n            if a.data + b.data == target: ans.add((a.data, b.data))\n            if a.data + b.data > target: break\n    return ans",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Nested loops.",
+     "hi": "Nested loops."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Besides the answer.",
+     "hi": "Answer ke alawa."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — two pointers from both ends",
+    "hi": "Optimal — dono ends se two pointers"
+   },
+   "short": {
+    "en": "O(n), O(1)",
+    "hi": "O(n), O(1)"
+   },
+   "intuition": {
+    "en": "Put `left` at the head and `right` at the tail. Sum too small → move left forward (bigger value). Too big → move right backward via `prev` (smaller value). Equal → record and move both. Stop when the pointers meet or cross (`left.data >= right.data`).",
+    "hi": "`left` head pe aur `right` tail pe. Sum chhota → left aage (badi value). Bada → right `prev` se peeche (chhoti value). Equal → record aur dono move. Pointers milein ya cross karein (`left.data >= right.data`) to stop."
+   },
+   "algo": {
+    "en": [
+     "`left = head`; walk `right` to the tail.",
+     "While `left.data < right.data`:",
+     "    `sum = left.data + right.data`.",
+     "    If `sum == target`: add pair; `left = left.next`; `right = right.prev`.",
+     "    Else if `sum < target`: `left = left.next`.",
+     "    Else: `right = right.prev`.",
+     "Return the pairs."
+    ],
+    "hi": [
+     "`left = head`; `right` ko tail tak chalao.",
+     "Jab tak `left.data < right.data`:",
+     "    `sum = left.data + right.data`.",
+     "    `sum == target`: pair add; `left = left.next`; `right = right.prev`.",
+     "    Warna `sum < target`: `left = left.next`.",
+     "    Warna: `right = right.prev`.",
+     "Pairs return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Small sum → left++, big sum → right--.",
+    "hi": "Chhota sum → left++, bada sum → right--."
+   },
+   "pseudo": "function findPairs(head, target):\n    ans = []\n    left = head, right = tail(head)\n    while left.data < right.data:\n        sum = left.data + right.data\n        if sum == target:\n            ans.add((left.data, right.data))\n            left = left.next; right = right.prev\n        else if sum < target: left = left.next\n        else: right = right.prev\n    return ans",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Finding the tail + each step moves a pointer.",
+     "hi": "Tail dhundhna + har step ek pointer move."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two pointers.",
+     "hi": "Do pointers."
+    }
+   },
+   "formula": {
+    "en": "**Why moving left is safe when the sum is too small:** `left + right < target`, and `right` is the largest value still available. So `left` plus *any* remaining value is also < target — `left` can't be in any pair; drop it. Symmetrically, when the sum is too big, `right` plus the smallest remaining value is already too big, so drop `right`.",
+    "hi": "**Sum chhota ho to left move karna safe kyun:** `left + right < target`, aur `right` abhi available sabse badi value hai. To `left` plus *koi bhi* bachi value bhi < target — `left` kisi pair me nahi ho sakta; hata do. Isi tarah sum bada ho to `right` plus sabse chhoti bachi value bhi bada, to `right` hatao."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using `left != right` as the condition",
+    "hi": "`left != right` condition use karna"
+   },
+   "f": {
+    "en": "After moving both on a match they can cross without being equal. Use `left.data < right.data`.",
+    "hi": "Match pe dono move karne ke baad wo bina equal hue cross kar sakte. `left.data < right.data` use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Applying two pointers on an unsorted list",
+    "hi": "Unsorted list pe two pointers"
+   },
+   "f": {
+    "en": "The 'move left/right' logic depends on sorting.",
+    "hi": "'left/right move' logic sorting pe depend karta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sorted + DLL ⇒ two pointers from both ends.",
+   "Small → left forward; big → right backward.",
+   "Stop when they cross."
+  ],
+  "hi": [
+   "Sorted + DLL ⇒ dono ends se two pointers.",
+   "Chhota → left aage; bada → right peeche.",
+   "Cross karein to stop."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all pairs with sum = target in a sorted DLL.\n2. **Simplest:** check every pair → O(n²).\n3. **Unused fact 1 — sorted:** the smallest + largest tells us which side to discard (array two-sum on sorted data).\n4. **Unused fact 2 — doubly linked:** we can start at the tail and walk backwards, so the two-pointer trick works on a list.\n5. **Plan:** brute (all pairs) → optimal (two pointers).",
+  "hi": "1. **Given kya hai, kya chahiye:** sorted DLL me sum = target wale saare pairs.\n2. **Simple:** har pair check → O(n²).\n3. **Unused fact 1 — sorted:** sabse chhota + sabse bada batata kaunsi side hatani (sorted data pe array two-sum).\n4. **Unused fact 2 — doubly linked:** tail se start karke peeche chal sakte, to two-pointer trick list pe chalta.\n5. **Plan:** brute (saare pairs) → optimal (two pointers)."
+ }
+}

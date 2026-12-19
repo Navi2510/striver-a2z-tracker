@@ -1,0 +1,198 @@
+{
+ "title": "Sort LL",
+ "links": [
+  {
+   "name": "LeetCode 148",
+   "url": "https://leetcode.com/problems/sort-list/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/linked-list/sort-a-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Given the `head` of a linked list, sort it in **ascending order** and return the head. Target: O(n log n) time.\n\n**Why not quicksort / insertion sort?** Quicksort needs random access for a good pivot and partitioning; insertion sort is O(n²). **Merge sort** only needs \"split in half\" and \"merge two sorted lists\" — both are natural on linked lists, and merging needs no extra array.\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Linked list ka `head` diya hai; use **ascending order** me sort karke head return karo. Target: O(n log n) time.\n\n**Quicksort / insertion sort kyun nahi?** Quicksort ko achhe pivot aur partition ke liye random access chahiye; insertion sort O(n²) hai. **Merge sort** ko bas \"aadha split\" aur \"do sorted lists merge\" chahiye — dono linked lists pe natural hain, aur merge ko extra array nahi chahiye.\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "4 → 2 → 1 → 3",
+   "output": "1 → 2 → 3 → 4",
+   "explain": {
+    "en": "Same nodes, ascending order.",
+    "hi": "Same nodes, ascending order."
+   }
+  },
+  {
+   "input": "-1 → 5 → 3 → 4 → 0",
+   "output": "-1 → 0 → 3 → 4 → 5",
+   "explain": {
+    "en": "Negatives are fine; it's a normal sort.",
+    "hi": "Negatives bhi chalte; normal sort hai."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 4 → 2 → 1 → 3\n split:   4 → 2   |   1 → 3\n split:  4 | 2        1 | 3\n merge:   2 → 4   |   1 → 3\n merge:     1 → 2 → 3 → 4\n```\nIntuition example: `4 → 2 → 1 → 3`.",
+  "hi": "```\n 4 → 2 → 1 → 3\n split:   4 → 2   |   1 → 3\n split:  4 | 2        1 | 3\n merge:   2 → 4   |   1 → 3\n merge:     1 → 2 → 3 → 4\n```\nIntuition example: `4 → 2 → 1 → 3`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — copy values, sort, write back",
+    "hi": "Brute — values copy, sort, wapas likho"
+   },
+   "short": {
+    "en": "O(n log n), O(n)",
+    "hi": "O(n log n), O(n)"
+   },
+   "intuition": {
+    "en": "Copy all values into an array, sort the array with the library sort, then overwrite the nodes in order.",
+    "hi": "Saari values array me copy karo, library sort se array sort karo, phir order me nodes overwrite karo."
+   },
+   "algo": {
+    "en": [
+     "`vals = []`; add every `t.val`.",
+     "Sort `vals`.",
+     "Walk again: `t.val = vals[i++]`.",
+     "Return head."
+    ],
+    "hi": [
+     "`vals = []`; har `t.val` add.",
+     "`vals` sort.",
+     "Dobara chalo: `t.val = vals[i++]`.",
+     "Head return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Array sort, write back.",
+    "hi": "Array sort, wapas likho."
+   },
+   "pseudo": "function sortList(head):\n    vals = all values\n    sort(vals)\n    write vals back into the nodes in order\n    return head",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "The array sort dominates.",
+     "hi": "Array sort dominate karta."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "The array.",
+     "hi": "Array."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — merge sort on the list",
+    "hi": "Optimal — list pe merge sort"
+   },
+   "short": {
+    "en": "O(n log n), O(log n)",
+    "hi": "O(n log n), O(log n)"
+   },
+   "intuition": {
+    "en": "Split at the middle (cut `mid.next = null`), sort both halves recursively, merge them with a dummy node. Use the **first** middle for splitting so a 2-node list splits into 1 + 1 (with the second middle, `2 nodes → 2 + 0` would recurse forever).",
+    "hi": "Middle pe split karo (`mid.next = null` cut), dono halves recursively sort karo, dummy node se merge karo. Split ke liye **first** middle use karo taaki 2-node list 1 + 1 me tootey (second middle se `2 nodes → 2 + 0` infinite recursion)."
+   },
+   "algo": {
+    "en": [
+     "If 0/1 node → return head.",
+     "`mid = findMiddle(head)` (slow = head, fast = head.next).",
+     "`right = mid.next`; `mid.next = null`.",
+     "`left = sortList(head)`; `right = sortList(right)`.",
+     "Return `merge(left, right)`:",
+     "    `dummy`, `t = dummy`; while both non-null: attach the smaller, move it.",
+     "    Attach the leftover; return `dummy.next`."
+    ],
+    "hi": [
+     "0/1 node → head return.",
+     "`mid = findMiddle(head)` (slow = head, fast = head.next).",
+     "`right = mid.next`; `mid.next = null`.",
+     "`left = sortList(head)`; `right = sortList(right)`.",
+     "`merge(left, right)` return:",
+     "    `dummy`, `t = dummy`; dono non-null: chhota attach, use aage badhao.",
+     "    Bacha hua attach; `dummy.next` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Split at first middle, sort halves, merge.",
+    "hi": "First middle pe split, halves sort, merge."
+   },
+   "pseudo": "function sortList(head):\n    if head == null or head.next == null: return head\n    mid = findMiddle(head)        // first middle\n    right = mid.next\n    mid.next = null\n    left = sortList(head)\n    right = sortList(right)\n    return merge(left, right)\n\nfunction merge(a, b):\n    dummy = Node(-1), t = dummy\n    while a != null and b != null:\n        if a.val <= b.val: t.next = a; a = a.next\n        else: t.next = b; b = b.next\n        t = t.next\n    t.next = a != null ? a : b\n    return dummy.next",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "log n levels, O(n) merging per level.",
+     "hi": "log n levels, har level pe O(n) merge."
+    }
+   },
+   "sc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "Recursion depth; merging reuses nodes.",
+     "hi": "Recursion depth; merge nodes reuse karta."
+    }
+   },
+   "formula": {
+    "en": "**Why O(n log n):** each split halves the list, so there are log₂ n levels. On every level the merges together touch all n nodes once → n per level → n · log₂ n. For n = 8: 3 levels × 8 = 24 node moves.",
+    "hi": "**O(n log n) kyun:** har split list aadhi karta, to log₂ n levels. Har level pe saare merges milke n nodes ek baar chhoote → per level n → n · log₂ n. n = 8: 3 levels × 8 = 24 node moves."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Splitting with the second middle",
+    "hi": "Second middle se split"
+   },
+   "f": {
+    "en": "For 2 nodes, mid = 2nd node → right is empty, left is the same 2 nodes → infinite recursion. Use fast = head.next.",
+    "hi": "2 nodes pe mid = 2nd node → right empty, left wahi 2 nodes → infinite recursion. fast = head.next use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting `mid.next = null`",
+    "hi": "`mid.next = null` bhoolna"
+   },
+   "f": {
+    "en": "The left half still contains the right half.",
+    "hi": "Left half me abhi bhi right half juda rehta."
+   }
+  },
+  {
+   "m": {
+    "en": "Not attaching the leftover in merge",
+    "hi": "Merge me bacha hua attach na karna"
+   },
+   "f": {
+    "en": "One list usually runs out first — attach the rest of the other.",
+    "hi": "Aksar ek list pehle khatam — doosri ka baaki attach karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Merge sort fits linked lists: split + merge.",
+   "Split at the first middle; cut the link.",
+   "Merge with a dummy node; O(n log n), O(log n) stack."
+  ],
+  "hi": [
+   "Merge sort linked lists pe fit: split + merge.",
+   "First middle pe split; link kaato.",
+   "Dummy node se merge; O(n log n), O(log n) stack."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sort a linked list, ideally O(n log n).\n2. **Simplest:** dump values into an array, sort, write back — O(n) extra space.\n3. **Which O(n log n) sorts work without random access?** Merge sort: it only needs to split in the middle (slow/fast) and merge two sorted lists (pointer relinking, no extra array).\n4. **Detail that matters:** split at the first middle so 2 nodes become 1 + 1.\n5. **Plan:** brute (array) → optimal (merge sort).",
+  "hi": "1. **Given kya hai, kya chahiye:** linked list sort karo, ideally O(n log n).\n2. **Simple:** values array me daalo, sort, wapas likho — O(n) extra space.\n3. **Kaunsa O(n log n) sort random access ke bina chalta?** Merge sort: bas middle pe split (slow/fast) aur do sorted lists merge (pointer relink, extra array nahi).\n4. **Important detail:** first middle pe split taaki 2 nodes 1 + 1 bane.\n5. **Plan:** brute (array) → optimal (merge sort)."
+ }
+}

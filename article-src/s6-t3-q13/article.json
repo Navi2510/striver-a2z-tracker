@@ -1,0 +1,243 @@
+{
+ "title": "Find the intersection point of Y LL",
+ "links": [
+  {
+   "name": "LeetCode 160",
+   "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/find-intersection-of-two-linked-lists"
+  }
+ ],
+ "problem": {
+  "en": "Given the heads of two singly linked lists `headA` and `headB`, return the **node where they intersect** (the first node shared by both), or `null` if they never meet. The lists look like a **Y**: after the intersection they share the same nodes up to the end.\n\n**Same node, not same value:** two lists may contain equal values without sharing a node. We compare **references**.\n\n**Node used in the code:** `class ListNode { int val; ListNode next; }` — each node stores a value and a reference (pointer) to the next node; the last node's `next` is `null`.",
+  "hi": "Do singly linked lists ke heads `headA` aur `headB` diye hain; jahan wo **intersect** karte wo node return karo (dono ka pehla common node), ya kabhi na milein to `null`. Lists **Y** jaisi dikhti: intersection ke baad end tak same nodes share karti.\n\n**Same node, same value nahi:** do lists me equal values ho sakti bina node share kiye. Hum **references** compare karte.\n\n**Code me jo Node use hua:** `class ListNode { int val; ListNode next; }` — har node ek value aur next node ka reference (pointer) rakhta hai; last node ka `next` `null` hota hai."
+ },
+ "examples": [
+  {
+   "input": "A = 4 → 1 → 8 → 4 → 5, B = 5 → 6 → 1 → 8 → 4 → 5 (shared from 8)",
+   "output": "node 8",
+   "explain": {
+    "en": "Both lists continue through the same node 8 → 4 → 5. The 1s are different nodes, so they don't count.",
+    "hi": "Dono lists same node 8 → 4 → 5 se jaati. Dono 1 alag nodes hain, to count nahi."
+   }
+  },
+  {
+   "input": "A = 2 → 6 → 4, B = 1 → 5",
+   "output": "null",
+   "explain": {
+    "en": "No shared node; both end separately.",
+    "hi": "Koi common node nahi; dono alag khatam."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n A:  a1 → a2 ↘\n               c1 → c2 → c3\n B:  b1 → b2 → b3 ↗\n answer = c1\n```\nIntuition example: A = 1 → 2 → [7 → 8], B = 3 → [7 → 8] (shared 7 → 8).",
+  "hi": "```\n A:  a1 → a2 ↘\n               c1 → c2 → c3\n B:  b1 → b2 → b3 ↗\n answer = c1\n```\nIntuition example: A = 1 → 2 → [7 → 8], B = 3 → [7 → 8] (shared 7 → 8)."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — hash set of A's nodes",
+    "hi": "Brute — A ke nodes ka hash set"
+   },
+   "short": {
+    "en": "O(n + m), O(n)",
+    "hi": "O(n + m), O(n)"
+   },
+   "intuition": {
+    "en": "Put every node of A in a set. Walk B; the first node that is already in the set is the intersection.",
+    "hi": "A ka har node set me daalo. B pe chalo; pehla node jo set me pehle se ho wahi intersection."
+   },
+   "algo": {
+    "en": [
+     "`seen = HashSet<ListNode>`; add every node of A.",
+     "Walk B: if `t` in `seen` → return `t`.",
+     "Return null."
+    ],
+    "hi": [
+     "`seen = HashSet<ListNode>`; A ka har node add.",
+     "B pe chalo: `t` `seen` me → `t` return.",
+     "null return."
+    ]
+   },
+   "oneLiner": {
+    "en": "First node of B seen in A.",
+    "hi": "B ka pehla node jo A me dikha."
+   },
+   "pseudo": "function getIntersectionNode(a, b):\n    seen = set of all nodes of a\n    for t in b:\n        if t in seen: return t\n    return null",
+   "tc": {
+    "v": "O(n + m)",
+    "why": {
+     "en": "One pass over each.",
+     "hi": "Har ek pe ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Set of A.",
+     "hi": "A ka set."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — skip the length difference",
+    "hi": "Better — length difference skip karo"
+   },
+   "short": {
+    "en": "O(2(n + m)), O(1)",
+    "hi": "O(2(n + m)), O(1)"
+   },
+   "intuition": {
+    "en": "After the intersection both lists have the same tail length. So if we skip the extra `|n − m|` nodes of the longer list, both pointers are the same distance from the end and can walk in lockstep until they become the same node (or both null).",
+    "hi": "Intersection ke baad dono lists ki tail length same hai. To agar lambi list ke extra `|n − m|` nodes skip kar dein, dono pointers end se same distance pe aa jaate aur saath chal ke same node (ya dono null) pe milte."
+   },
+   "algo": {
+    "en": [
+     "`n1 = len(A)`, `n2 = len(B)`.",
+     "Move the longer head forward `|n1 − n2|` times.",
+     "While `a != b`: `a = a.next`; `b = b.next`.",
+     "Return `a`."
+    ],
+    "hi": [
+     "`n1 = len(A)`, `n2 = len(B)`.",
+     "Lambi wale head ko `|n1 − n2|` baar aage.",
+     "Jab tak `a != b`: `a = a.next`; `b = b.next`.",
+     "`a` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Equalise lengths, walk together.",
+    "hi": "Lengths barabar karo, saath chalo."
+   },
+   "pseudo": "function getIntersectionNode(a, b):\n    n1 = length(a), n2 = length(b)\n    while n1 > n2: a = a.next; n1--\n    while n2 > n1: b = b.next; n2--\n    while a != b: a = a.next; b = b.next\n    return a",
+   "tc": {
+    "v": "O(2(n + m))",
+    "why": {
+     "en": "Lengths + walk.",
+     "hi": "Lengths + walk."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Counters.",
+     "hi": "Counters."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — switch heads at the end",
+    "hi": "Optimal — end pe heads switch"
+   },
+   "short": {
+    "en": "O(n + m), O(1)",
+    "hi": "O(n + m), O(1)"
+   },
+   "intuition": {
+    "en": "Walk `a` through A then B, and `b` through B then A. Both travel the same total distance (n + m), so they line up: they reach the intersection at the same moment, or both reach null together if there is none. No length counting needed.",
+    "hi": "`a` ko A phir B pe chalao, aur `b` ko B phir A pe. Dono same total distance (n + m) chalte, to line up ho jaate: intersection pe ek saath pahunchte, ya na ho to dono saath null pe. Length count nahi karni."
+   },
+   "algo": {
+    "en": [
+     "If either head is null → return null.",
+     "`a = headA`, `b = headB`.",
+     "While `a != b`:",
+     "    `a = (a == null) ? headB : a.next`.",
+     "    `b = (b == null) ? headA : b.next`.",
+     "Return `a`."
+    ],
+    "hi": [
+     "Koi head null → null return.",
+     "`a = headA`, `b = headB`.",
+     "Jab tak `a != b`:",
+     "    `a = (a == null) ? headB : a.next`.",
+     "    `b = (b == null) ? headA : b.next`.",
+     "`a` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each pointer walks both lists; they meet at the join.",
+    "hi": "Har pointer dono lists chalta; join pe milte."
+   },
+   "pseudo": "function getIntersectionNode(headA, headB):\n    if headA == null or headB == null: return null\n    a = headA, b = headB\n    while a != b:\n        a = (a == null) ? headB : a.next\n        b = (b == null) ? headA : b.next\n    return a",
+   "tc": {
+    "v": "O(n + m)",
+    "why": {
+     "en": "At most n + m steps each.",
+     "hi": "Har ek max n + m steps."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two pointers.",
+     "hi": "Do pointers."
+    }
+   },
+   "formula": {
+    "en": "**Why they meet at the join:** let A = `x` private nodes + `c` shared, B = `y` private + `c` shared. Pointer a walks x + c, switches, walks y → total x + c + y before reaching the join from B's side. Pointer b walks y + c + x → same total. So both arrive at the join after x + y + c steps.\n\nNo intersection (c = 0): both reach null after x + y steps at the same time → `a == b == null` ends the loop.\n\nExample A = 1 → 2 → [7 → 8] (x = 2), B = 3 → [7 → 8] (y = 1), c = 2: both reach 7 after 2 + 1 + 2 = 5 steps ✅.",
+    "hi": "**Join pe kyun milte:** maan lo A = `x` private nodes + `c` shared, B = `y` private + `c` shared. Pointer a x + c chalta, switch, y chalta → B ki side se join tak total x + c + y. Pointer b y + c + x chalta → same total. To dono x + y + c steps ke baad join pe.\n\nIntersection nahi (c = 0): dono x + y steps ke baad ek saath null → `a == b == null` loop khatam.\n\nExample A = 1 → 2 → [7 → 8] (x = 2), B = 3 → [7 → 8] (y = 1), c = 2: dono 2 + 1 + 2 = 5 steps ke baad 7 pe ✅."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Comparing values",
+    "hi": "Values compare karna"
+   },
+   "f": {
+    "en": "Equal values can be different nodes; compare references.",
+    "hi": "Equal values alag nodes ho sakti; references compare karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Switching to the other head too early",
+    "hi": "Doosre head pe jaldi switch"
+   },
+   "f": {
+    "en": "Switch only when the pointer becomes null (that null step is what keeps both totals equal).",
+    "hi": "Sirf tab switch jab pointer null ho (wahi null step dono totals barabar rakhta)."
+   }
+  },
+  {
+   "m": {
+    "en": "Worrying about an infinite loop",
+    "hi": "Infinite loop ka darr"
+   },
+   "f": {
+    "en": "Without intersection both hit null on the same step, so the loop ends.",
+    "hi": "Intersection na ho to dono same step pe null, to loop khatam."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Brute: set of A's nodes.",
+   "Better: skip the length difference, walk together.",
+   "Optimal: a walks A+B, b walks B+A → meet at the join or null."
+  ],
+  "hi": [
+   "Brute: A ke nodes ka set.",
+   "Better: length difference skip, saath chalo.",
+   "Optimal: a A+B chalta, b B+A → join ya null pe milte."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the first node common to both lists (by reference).\n2. **Simplest:** remember all nodes of A, find the first node of B among them → O(n) space.\n3. **Unused fact:** after the join the lists are identical, so they end together. The only difference is the length of the private parts.\n4. **Better:** cancel that difference by skipping the extra nodes of the longer list, then walk side by side.\n5. **Optimal twist:** instead of measuring the difference, let each pointer also walk the other list — x + c + y = y + c + x, so they synchronise automatically.\n6. **Plan:** brute (set) → better (length difference) → optimal (switch heads).",
+  "hi": "1. **Given kya hai, kya chahiye:** dono lists ka pehla common node (reference se).\n2. **Simple:** A ke saare nodes yaad rakho, unme B ka pehla node dhundho → O(n) space.\n3. **Unused fact:** join ke baad lists identical hain, to saath khatam hoti. Farak sirf private parts ki length ka hai.\n4. **Better:** lambi list ke extra nodes skip karke farak cancel karo, phir saath-saath chalo.\n5. **Optimal twist:** farak naapne ki jagah har pointer doosri list bhi chale — x + c + y = y + c + x, to apne aap sync ho jaate.\n6. **Plan:** brute (set) → better (length difference) → optimal (heads switch)."
+ }
+}
