@@ -18,4 +18,7 @@ for i in range(n):
     good = A[i] > x if True else A[i] >= x
     b.append(step(A, name="arr", ptr={"i": i}, ok=[i] if good else None, hl=None if good else [i], check=f"arr[{i}] = {A[i]} → " + ("first match ✅ return " + str(i) if good else "no"), en="Linear scan from the left.", hi="Left se linear scan.", title=f"i = {i}"))
     if good: break
+else:
+    i = n
+b.append(step(A, name="arr", ok=[i] if i < n else None, vars={"answer": i}, final=True, en=f"Answer = {i}.", hi=f"Answer = {i}."))
 DRY = {"brute": {"input": "arr = [1, 2, 2, 3, 3, 5], x = 3", "steps": b}, "optimal": {"input": "arr = [1, 2, 2, 3, 3, 5], x = 3", "steps": o}}

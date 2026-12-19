@@ -1,0 +1,180 @@
+{
+ "title": "Matrix Median",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1"
+  }
+ ],
+ "problem": {
+  "en": "An n × m matrix (n · m odd) has every row sorted. Return the median of all its elements, faster than O(n · m · log(n · m)).",
+  "hi": "n × m matrix (n · m odd) ki har row sorted. Saare elements ka median return karo, O(n · m · log(n · m)) se tez."
+ },
+ "examples": [
+  {
+   "input": "mat = [[1, 4, 9], [2, 5, 6], [3, 7, 8]]",
+   "output": "5"
+  },
+  {
+   "input": "mat = [[1, 3, 5], [2, 6, 9], [3, 6, 9]]",
+   "output": "5",
+   "explain": {
+    "en": "Sorted: 1 2 3 3 5 6 6 9 9.",
+    "hi": "Sorted: 1 2 3 3 5 6 6 9 9."
+   }
+  }
+ ],
+ "understand": {
+  "en": "We can't sort cheaply, but we **can count** how many values are ≤ any x in O(n log m). Binary search on the answer value x using that count.\n\nIntuition example: `mat = [[1, 4, 9], [2, 5, 6], [3, 7, 8]]`.",
+  "hi": "Sasta sort nahi ho sakta, par kisi bhi x ke liye ≤ x values O(n log m) me **gin sakte**. Us count se answer value x pe binary search.\n\nIntuition example: `mat = [[1, 4, 9], [2, 5, 6], [3, 7, 8]]`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute Force — Flatten and sort",
+    "hi": "Brute Force — Flatten karke sort"
+   },
+   "short": {
+    "en": "O(nm log(nm))",
+    "hi": "O(nm log(nm))"
+   },
+   "intuition": {
+    "en": "Copy every value into one list, sort, return the middle.",
+    "hi": "Har value ek list me copy, sort, beech return."
+   },
+   "algo": {
+    "en": [
+     "Make a list `all` of size n · m; copy every value.",
+     "Sort `all`.",
+     "Return `all[(n · m) / 2]`."
+    ],
+    "hi": [
+     "Size n · m ki list `all`; har value copy.",
+     "`all` sort.",
+     "`all[(n · m) / 2]` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort everything, take the middle.",
+    "hi": "Sab sort, beech lo."
+   },
+   "pseudo": "function median(mat):\n    all = flatten(mat)\n    sort(all)\n    return all[(n * m) / 2]",
+   "tc": {
+    "v": "O(nm · log(nm))",
+    "why": {
+     "en": "Sorting n·m values.",
+     "hi": "n·m values sort."
+    }
+   },
+   "sc": {
+    "v": "O(nm)",
+    "why": {
+     "en": "The flat list.",
+     "hi": "Flat list."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — Binary search on the value + upper bound counts",
+    "hi": "Optimal — Value pe binary search + upper bound counts"
+   },
+   "short": {
+    "en": "O(log(range) · n log m)",
+    "hi": "O(log(range) · n log m)"
+   },
+   "intuition": {
+    "en": "x in `[min..max]`. `count(≤ mid) <= req` → too small → `low = mid + 1`; else `high = mid − 1`. Return `low`.\n\nreq = 4: [1..9] mid 5 → count 5 > 4 → [1..4] mid 2 → 2 ≤ 4 → [3..4] mid 3 → 3 → [4..4] mid 4 → 4 → low = 5.",
+    "hi": "x `[min..max]` me. `count(≤ mid) <= req` → chhota → `low = mid + 1`; warna `high = mid − 1`. `low` return.\n\nreq = 4: [1..9] mid 5 → count 5 > 4 → [1..4] mid 2 → 2 ≤ 4 → [3..4] mid 3 → 3 → [4..4] mid 4 → 4 → low = 5."
+   },
+   "algo": {
+    "en": [
+     "Write `upperBound(row, x)` (first index with value > x = count of values ≤ x in that row).",
+     "Write `countSmallEqual(x)` = sum of `upperBound(row, x)` over rows.",
+     "`low` = min of first column, `high` = max of last column, `req = (n · m) / 2`.",
+     "While `low <= high`:",
+     "    `mid = low + (high − low) / 2`.",
+     "    If `countSmallEqual(mid) <= req` → `low = mid + 1` (not enough values ≤ mid).",
+     "    Else → `high = mid − 1`.",
+     "Return `low` (smallest x with more than req values ≤ x)."
+    ],
+    "hi": [
+     "`upperBound(row, x)` likho (pehla index jiska value > x = us row me ≤ x values ki ginti).",
+     "`countSmallEqual(x)` = rows pe `upperBound(row, x)` ka sum.",
+     "`low` = pehle column ka min, `high` = aakhri column ka max, `req = (n · m) / 2`.",
+     "Jab tak `low <= high`:",
+     "    `mid = low + (high − low) / 2`.",
+     "    `countSmallEqual(mid) <= req` → `low = mid + 1` (mid tak kaafi values nahi).",
+     "    Warna → `high = mid − 1`.",
+     "`low` return (sabse chhota x jahan req se zyada values ≤ x)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Smallest x with count(≤ x) > (nm)/2.",
+    "hi": "Sabse chhota x jahan count(≤ x) > (nm)/2."
+   },
+   "pseudo": "function median(mat):\n    low = min(col 0), high = max(col m-1), req = (n * m) / 2\n    while low <= high:\n        mid = low + (high - low) / 2\n        if countSmallEqual(mat, mid) <= req: low = mid + 1\n        else: high = mid - 1\n    return low",
+   "tc": {
+    "v": "O(log(max − min) · n · log m)",
+    "why": {
+     "en": "Binary search on value × n upper bounds.",
+     "hi": "Value pe binary search × n upper bounds."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Few variables.",
+     "hi": "Kuch variables."
+    }
+   },
+   "formula": {
+    "en": "**What makes x the median:** total `N = n · m` (odd). The median is the value at sorted position `N / 2` (0-based), so exactly `req = N / 2` values come before it. Equivalently: the median is the **smallest x such that more than `req` values are ≤ x**.\n\nWhy: for x just below the median, at most `req` values are ≤ x; at x = median, at least `req + 1` are (the median itself joins). So \"count(≤ x) > req\" is `F…F T…T` over x → binary search for the first T → that is `low` at the end.\n\n**Counting ≤ x quickly:** each row is sorted → values ≤ x in a row = **upper bound** of x (first index with value > x). Sum over rows: O(n log m).\n\n**Range of x:** smallest value in the matrix = min of first column; largest = max of last column.\n\n**Example** `[[1, 4, 9], [2, 5, 6], [3, 7, 8]]`. N = 9, req = 4. Sorted: 1 2 3 4 **5** 6 7 8 9.\n```\n x = 4: count(≤ 4) = 2 + 1 + 1 = 4  → not > 4 ❌\n x = 5: count(≤ 5) = 2 + 2 + 1 = 5  → > 4 ✅   first T → median 5\n```",
+    "hi": "**x median kab hai:** total `N = n · m` (odd). Median sorted position `N / 2` (0-based) pe, to usse pehle exactly `req = N / 2` values. Yaani: median **sabse chhota x jahan `req` se zyada values ≤ x**.\n\nKyun: median se thoda chhote x pe zyada se zyada `req` values ≤ x; x = median pe kam se kam `req + 1` (median khud judta). To \"count(≤ x) > req\" x pe `F…F T…T` → pehle T ke liye binary search → end me `low`.\n\n**≤ x jaldi ginna:** har row sorted → row me ≤ x values = x ka **upper bound** (pehla index jiska value > x). Rows pe sum: O(n log m).\n\n**x ki range:** matrix ka sabse chhota = pehle column ka min; sabse bada = aakhri column ka max.\n\n**Example** `[[1, 4, 9], [2, 5, 6], [3, 7, 8]]`. N = 9, req = 4. Sorted: 1 2 3 4 **5** 6 7 8 9.\n```\n x = 4: count(≤ 4) = 2 + 1 + 1 = 4  → 4 se zyada nahi ❌\n x = 5: count(≤ 5) = 2 + 2 + 1 = 5  → > 4 ✅   pehla T → median 5\n```"
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using `< req` instead of `<= req`",
+    "hi": "`<= req` ki jagah `< req`"
+   },
+   "f": {
+    "en": "Returns a value one position too early.",
+    "hi": "Ek position pehle ka value aata."
+   }
+  },
+  {
+   "m": {
+    "en": "Lower bound for counting",
+    "hi": "Counting me lower bound"
+   },
+   "f": {
+    "en": "Counts values < x, not ≤ x; duplicates break it.",
+    "hi": "< x gin ta, ≤ x nahi; duplicates pe galat."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Median = smallest x with count(≤ x) > N/2.",
+   "Count with upper bound per row.",
+   "Binary search on values, not indices."
+  ],
+  "hi": [
+   "Median = sabse chhota x jahan count(≤ x) > N/2.",
+   "Har row upper bound se count.",
+   "Indices nahi, values pe binary search."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** rows sorted, n·m odd; return the median.\n2. **Simplest idea:** flatten and sort, O(nm log nm).\n3. **Can we merge rows?** A heap merge to position nm/2 is O(nm log n) — still touches half of all cells.\n4. **Turn it around — search on the value:** for a guess x we can count values ≤ x fast, because each row is sorted (upper bound per row → O(n log m)).\n5. **When is x the median?** When more than half (`> nm/2`) of the values are ≤ x, and x is the smallest such value. That condition is monotonic in x → binary search on the value range `[min..max]`.\n6. **Plan:** flatten + sort → binary search on the answer value with counting.",
+  "hi": "1. **Diya / maanga:** rows sorted, n·m odd; median return karo.\n2. **Seedha idea:** flatten + sort, O(nm log nm).\n3. **Rows merge kar sakte?** nm/2 position tak heap merge O(nm log n) — phir bhi aadhe cells chhoota hai.\n4. **Ulta socho — value pe search:** guess x ke liye ≤ x values jaldi gin sakte, kyunki har row sorted (har row upper bound → O(n log m)).\n5. **x median kab?** Jab aadhe se zyada (`> nm/2`) values ≤ x, aur x aisa sabse chhota value. Ye condition x me monotonic → value range `[min..max]` pe binary search.\n6. **Plan:** flatten + sort → counting ke saath answer value pe binary search."
+ }
+}

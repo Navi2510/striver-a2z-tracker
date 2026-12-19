@@ -104,7 +104,12 @@
   "s4-t2-q11",
   "s4-t2-q12",
   "s4-t2-q13",
-  "s4-t2-q14"
+  "s4-t2-q14",
+  "s4-t3-q1",
+  "s4-t3-q2",
+  "s4-t3-q3",
+  "s4-t3-q4",
+  "s4-t3-q5"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -211,6 +216,11 @@
   "s4-t2-q11": "Painter's Partition",
   "s4-t2-q12": "Minimize Max Distance to Gas Station",
   "s4-t2-q13": "Median of 2 sorted arrays",
-  "s4-t2-q14": "Kth element of 2 sorted arrays"
+  "s4-t2-q14": "Kth element of 2 sorted arrays",
+  "s4-t3-q1": "Find the row with maximum number of 1's",
+  "s4-t3-q2": "Search in a 2D matrix",
+  "s4-t3-q3": "Search in a row and column wise sorted matrix",
+  "s4-t3-q4": "Find Peak Element (2D Matrix)",
+  "s4-t3-q5": "Matrix Median"
  }
 }
