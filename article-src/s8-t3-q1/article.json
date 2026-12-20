@@ -1,0 +1,219 @@
+{
+ "title": "Print Prime Factors of a Number",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/prime-factors5052/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/print-prime-factors-of-a-number"
+  }
+ ],
+ "problem": {
+  "en": "Given `n ≥ 1`, return its **distinct prime factors** in increasing order (n = 1 has none).",
+  "hi": "`n ≥ 1` diya hai; uske **distinct prime factors** increasing order me return karo (n = 1 ke koi nahi)."
+ },
+ "examples": [
+  {
+   "input": "n = 60",
+   "output": "[2, 3, 5]",
+   "explain": {
+    "en": "60 = 2² · 3 · 5.",
+    "hi": "60 = 2² · 3 · 5."
+   }
+  },
+  {
+   "input": "n = 97",
+   "output": "[97]",
+   "explain": {
+    "en": "97 is prime.",
+    "hi": "97 prime hai."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n n = 60\n i = 2 divides → add 2, divide out: 60 → 30 → 15\n i = 3 divides → add 3: 15 → 5\n i = 4: 4·4 > 5 → stop; leftover 5 > 1 → add 5\n```\nIntuition example: 60.",
+  "hi": "```\n n = 60\n i = 2 divide karta → 2 add, poora nikalo: 60 → 30 → 15\n i = 3 divide karta → 3 add: 15 → 5\n i = 4: 4·4 > 5 → stop; bacha 5 > 1 → 5 add\n```\nIntuition example: 60."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Every divisor, test primality",
+    "hi": "Har divisor, prime test"
+   },
+   "short": {
+    "en": "O(n√n)",
+    "hi": "O(n√n)"
+   },
+   "intuition": {
+    "en": "Check every i from 2 to n: if it divides n and is prime (trial division up to √i), it's a prime factor.",
+    "hi": "2 se n tak har i check: n ko divide kare aur prime ho (√i tak trial division), to prime factor hai."
+   },
+   "algo": {
+    "en": [
+     "For `i = 2..n`: if `n % i == 0 && isPrime(i)` → add i.",
+     "`isPrime(x)`: no divisor in 2..√x."
+    ],
+    "hi": [
+     "`i = 2..n`: `n % i == 0 && isPrime(i)` → i add.",
+     "`isPrime(x)`: 2..√x me koi divisor nahi."
+    ]
+   },
+   "oneLiner": {
+    "en": "Divisor and prime → factor.",
+    "hi": "Divisor aur prime → factor."
+   },
+   "pseudo": "for i = 2 to n:\n    if n % i == 0 and isPrime(i): ans.add(i)",
+   "tc": {
+    "v": "O(n · √n)",
+    "why": {
+     "en": "n candidates, each primality test √i.",
+     "hi": "n candidates, har ek ka prime test √i."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Besides output.",
+     "hi": "Output ke alawa."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Divide out each factor",
+    "hi": "Har factor poora nikalo"
+   },
+   "short": {
+    "en": "O(n) worst",
+    "hi": "O(n) worst"
+   },
+   "intuition": {
+    "en": "Go up i = 2, 3, 4, …; when i divides n, record it and divide n by i until it no longer divides. Because smaller factors are already removed, any i that still divides n must be prime — no primality test needed.",
+    "hi": "i = 2, 3, 4, … upar jao; jab i n ko divide kare, record karo aur n ko i se tab tak divide karo jab tak divide hota rahe. Chhote factors pehle hi nikal gaye, to jo i abhi bhi divide kare wo prime hi hoga — prime test ki zaroorat nahi."
+   },
+   "algo": {
+    "en": [
+     "For `i = 2..n`: if `n % i == 0`:",
+     "    add i; while `n % i == 0`: `n /= i`."
+    ],
+    "hi": [
+     "`i = 2..n`: `n % i == 0`:",
+     "    i add; jab tak `n % i == 0`: `n /= i`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Smallest remaining divisor is always prime.",
+    "hi": "Sabse chhota bacha divisor hamesha prime."
+   },
+   "pseudo": "for i = 2 to n:\n    if n % i == 0:\n        ans.add(i)\n        while n % i == 0: n = n / i",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "For a prime n the loop goes all the way up.",
+     "hi": "Prime n pe loop poora upar tak."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Only up to √n, then the leftover",
+    "hi": "Sirf √n tak, phir bacha hua"
+   },
+   "short": {
+    "en": "O(√n)",
+    "hi": "O(√n)"
+   },
+   "intuition": {
+    "en": "Same, but stop once `i · i > n`. Whatever is left greater than 1 has no factor ≤ its square root, so it is a prime — add it.",
+    "hi": "Same, par `i · i > n` hote hi ruko. Jo 1 se bada bacha uska koi factor uske square root tak nahi, to wo prime hai — add karo."
+   },
+   "algo": {
+    "en": [
+     "For `i = 2` while `i · i ≤ n`: if `n % i == 0` → add i, divide it out.",
+     "If `n > 1` → add n."
+    ],
+    "hi": [
+     "`i = 2` jab tak `i · i ≤ n`: `n % i == 0` → i add, poora divide.",
+     "`n > 1` → n add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Trial divide up to √n; leftover > 1 is prime.",
+    "hi": "√n tak trial divide; bacha > 1 prime."
+   },
+   "pseudo": "for i = 2; i * i <= n; i++:\n    if n % i == 0:\n        ans.add(i)\n        while n % i == 0: n = n / i\nif n > 1: ans.add(n)",
+   "tc": {
+    "v": "O(√n)",
+    "why": {
+     "en": "Loop to √n (plus O(log n) divisions).",
+     "hi": "√n tak loop (plus O(log n) divisions)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Besides output.",
+     "hi": "Output ke alawa."
+    }
+   },
+   "formula": {
+    "en": "**Why the leftover is prime:** if the remaining m > 1 were composite, m = p · q with 2 ≤ p ≤ q, so p ≤ √m ≤ the current i bound — but every prime ≤ that bound was already divided out. Contradiction, so m is prime. 60: after 2 and 3, m = 5 and 4·4 > 5 → 5 is prime ✅.",
+    "hi": "**Bacha hua prime kyun:** agar bacha m > 1 composite hota, m = p · q, 2 ≤ p ≤ q, to p ≤ √m ≤ current i bound — par us bound tak ka har prime pehle hi divide ho chuka. Contradiction, to m prime. 60: 2 aur 3 ke baad m = 5 aur 4·4 > 5 → 5 prime ✅."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "`i * i` overflow",
+    "hi": "`i * i` overflow"
+   },
+   "f": {
+    "en": "For n near 2³¹ use a long product: `(long) i * i <= n`.",
+    "hi": "2³¹ ke paas n pe long product: `(long) i * i <= n`."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting the leftover",
+    "hi": "Bacha hua bhoolna"
+   },
+   "f": {
+    "en": "n = 14 → after 2, m = 7 and the loop ends; 7 must be added.",
+    "hi": "n = 14 → 2 ke baad m = 7 aur loop khatam; 7 add karna padega."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Divide each factor out completely.",
+   "Loop only while i·i ≤ n.",
+   "Leftover > 1 is a prime factor."
+  ],
+  "hi": [
+   "Har factor poora divide.",
+   "Sirf i·i ≤ n tak loop.",
+   "Bacha > 1 ek prime factor."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** distinct primes dividing n.\n2. **Simplest:** test every number up to n for 'divides n' and 'is prime'.\n3. **Remove the primality test:** divide each found factor out completely; then the next divisor found is automatically prime.\n4. **Stop at √n:** once i² > n, what's left is 1 or a single prime.\n5. **Plan:** brute → better → optimal (√n).",
+  "hi": "1. **Given kya hai, kya chahiye:** n ko divide karne wale distinct primes.\n2. **Simple:** n tak har number pe 'n ko divide karta' aur 'prime hai' test.\n3. **Prime test hatao:** har mila factor poora divide karo; tab agla mila divisor apne aap prime.\n4. **√n pe ruko:** i² > n hote hi jo bacha wo 1 ya ek prime.\n5. **Plan:** brute → better → optimal (√n)."
+ }
+}

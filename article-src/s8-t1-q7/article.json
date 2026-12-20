@@ -1,0 +1,164 @@
+{
+ "title": "Swap two numbers",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/swap-two-numbers3844/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/swap-two-numbers"
+  }
+ ],
+ "problem": {
+  "en": "Swap two integers `a` and `b` and return them as `[a, b]` after the swap. The classic bit question: do it **without a temporary variable** using XOR.",
+  "hi": "Do integers `a` aur `b` swap karke swap ke baad `[a, b]` return karo. Classic bit sawal: XOR se **bina temporary variable** ke karo."
+ },
+ "examples": [
+  {
+   "input": "a = 13, b = 9",
+   "output": "[9, 13]",
+   "explain": {
+    "en": "The values change places.",
+    "hi": "Values jagah badalti."
+   }
+  },
+  {
+   "input": "a = 15, b = 8",
+   "output": "[8, 15]",
+   "explain": {
+    "en": "Same.",
+    "hi": "Same."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n a = a ^ b          a = A^B\n b = a ^ b = A^B^B = A\n a = a ^ b = A^B^A = B\n```\nIntuition example: a = 5 (101), b = 3 (011).",
+  "hi": "```\n a = a ^ b          a = A^B\n b = a ^ b = A^B^B = A\n a = a ^ b = A^B^A = B\n```\nIntuition example: a = 5 (101), b = 3 (011)."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Temporary variable",
+    "hi": "Temporary variable"
+   },
+   "short": {
+    "en": "O(1)",
+    "hi": "O(1)"
+   },
+   "intuition": {
+    "en": "Save a in temp, copy b into a, copy temp into b.",
+    "hi": "a ko temp me save, b ko a me copy, temp ko b me copy."
+   },
+   "algo": {
+    "en": [
+     "`temp = a`; `a = b`; `b = temp`."
+    ],
+    "hi": [
+     "`temp = a`; `a = b`; `b = temp`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Three assignments with temp.",
+    "hi": "temp ke saath teen assignments."
+   },
+   "pseudo": "temp = a\na = b\nb = temp",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One extra variable.",
+     "hi": "Ek extra variable."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "XOR swap",
+    "hi": "XOR swap"
+   },
+   "short": {
+    "en": "O(1), no temp",
+    "hi": "O(1), temp nahi"
+   },
+   "intuition": {
+    "en": "XOR is its own inverse: `x ^ y ^ y = x`. Store `a ^ b` in a; then `a ^ b` gives the old a (into b), and `a ^ b` again gives the old b (into a).",
+    "hi": "XOR khud ka inverse hai: `x ^ y ^ y = x`. a me `a ^ b` rakho; phir `a ^ b` purana a deta (b me), aur dobara `a ^ b` purana b deta (a me)."
+   },
+   "algo": {
+    "en": [
+     "`a = a ^ b`.",
+     "`b = a ^ b` (= old a).",
+     "`a = a ^ b` (= old b)."
+    ],
+    "hi": [
+     "`a = a ^ b`.",
+     "`b = a ^ b` (= purana a).",
+     "`a = a ^ b` (= purana b)."
+    ]
+   },
+   "oneLiner": {
+    "en": "a^=b; b^=a; a^=b.",
+    "hi": "a^=b; b^=a; a^=b."
+   },
+   "pseudo": "a = a ^ b\nb = a ^ b\na = a ^ b",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Three XORs.",
+     "hi": "Teen XORs."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra variable.",
+     "hi": "Extra variable nahi."
+    }
+   },
+   "formula": {
+    "en": "**Proof with A, B as the original values:** after line 1, a = A⊕B. Line 2: b = (A⊕B)⊕B = A⊕(B⊕B) = A⊕0 = A. Line 3: a = (A⊕B)⊕A = B. Example 5, 3: a = 101⊕011 = 110 (6); b = 110⊕011 = 101 (5); a = 110⊕101 = 011 (3) ✅.",
+    "hi": "**A, B original values maan ke proof:** line 1 ke baad a = A⊕B. Line 2: b = (A⊕B)⊕B = A⊕(B⊕B) = A⊕0 = A. Line 3: a = (A⊕B)⊕A = B. Example 5, 3: a = 101⊕011 = 110 (6); b = 110⊕011 = 101 (5); a = 110⊕101 = 011 (3) ✅."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "XOR-swapping a variable with itself",
+    "hi": "Variable ko khud se XOR-swap"
+   },
+   "f": {
+    "en": "If a and b are the same memory location (e.g. arr[i], arr[i]), the first line makes it 0.",
+    "hi": "a aur b same memory ho (jaise arr[i], arr[i]) to pehli line use 0 kar deti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "XOR: x ^ x = 0, x ^ 0 = x.",
+   "a^=b, b^=a, a^=b swaps without temp.",
+   "In real code a temp is clearer."
+  ],
+  "hi": [
+   "XOR: x ^ x = 0, x ^ 0 = x.",
+   "a^=b, b^=a, a^=b bina temp swap.",
+   "Real code me temp zyada clear."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** exchange two values.\n2. **Simplest:** a temporary variable.\n3. **Without extra storage:** we need a reversible way to pack both values into one variable. XOR is reversible: from A⊕B and one of the two, we recover the other.\n4. **Plan:** temp → XOR swap.",
+  "hi": "1. **Given kya hai, kya chahiye:** do values exchange karo.\n2. **Simple:** temporary variable.\n3. **Extra storage ke bina:** dono values ek variable me pack karne ka reversible tareeka chahiye. XOR reversible hai: A⊕B aur dono me se ek ho to doosra wapas mil jaata.\n4. **Plan:** temp → XOR swap."
+ }
+}

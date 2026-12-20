@@ -1,0 +1,174 @@
+{
+ "title": "All Divisors of a Number",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/all-divisors-of-a-number/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/print-all-divisors-of-a-given-number"
+  }
+ ],
+ "problem": {
+  "en": "Given `n ≥ 1`, return **all its divisors** in increasing order.\n\n**Divisors come in pairs:** if i divides n, so does n / i, and one of the two is ≤ √n. So checking i up to √n finds every divisor.",
+  "hi": "`n ≥ 1` diya hai; uske **saare divisors** increasing order me return karo.\n\n**Divisors pairs me aate:** agar i, n ko divide kare to n / i bhi karta, aur dono me se ek ≤ √n hota. To i ko √n tak check karna har divisor dhundh leta."
+ },
+ "examples": [
+  {
+   "input": "n = 36",
+   "output": "[1, 2, 3, 4, 6, 9, 12, 18, 36]",
+   "explain": {
+    "en": "Pairs: 1·36, 2·18, 3·12, 4·9, 6·6 (6 counted once).",
+    "hi": "Pairs: 1·36, 2·18, 3·12, 4·9, 6·6 (6 ek baar)."
+   }
+  },
+  {
+   "input": "n = 13",
+   "output": "[1, 13]",
+   "explain": {
+    "en": "Prime.",
+    "hi": "Prime."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n i ≤ √36 = 6:\n i=1 → 1, 36   i=2 → 2, 18   i=3 → 3, 12\n i=4 → 4, 9    i=6 → 6 (i == n/i, once)\n small: 1 2 3 4 6   big (reversed): 9 12 18 36\n```\nIntuition example: 36.",
+  "hi": "```\n i ≤ √36 = 6:\n i=1 → 1, 36   i=2 → 2, 18   i=3 → 3, 12\n i=4 → 4, 9    i=6 → 6 (i == n/i, ek baar)\n small: 1 2 3 4 6   big (reverse): 9 12 18 36\n```\nIntuition example: 36."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Try every i from 1 to n",
+    "hi": "1 se n tak har i"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Check each i; keep it if it divides n. Already in order.",
+    "hi": "Har i check karo; n ko divide kare to rakho. Pehle se order me."
+   },
+   "algo": {
+    "en": [
+     "For `i = 1..n`: if `n % i == 0` → add i."
+    ],
+    "hi": [
+     "`i = 1..n`: `n % i == 0` → i add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Test all.",
+    "hi": "Sab test."
+   },
+   "pseudo": "for i = 1 to n:\n    if n % i == 0: ans.add(i)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "n checks.",
+     "hi": "n checks."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Besides output.",
+     "hi": "Output ke alawa."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Pairs up to √n",
+    "hi": "√n tak pairs"
+   },
+   "short": {
+    "en": "O(√n)",
+    "hi": "O(√n)"
+   },
+   "intuition": {
+    "en": "Loop i while i·i ≤ n. Each divisor i gives its partner n / i. Put i in a 'small' list and n / i (if different) in a 'big' list; the big ones come out in decreasing order, so reverse them and append.",
+    "hi": "i ko i·i ≤ n tak loop karo. Har divisor i apna partner n / i deta. i ko 'small' list me aur n / i (alag ho to) 'big' list me; big wale decreasing order me aate, to reverse karke jodo."
+   },
+   "algo": {
+    "en": [
+     "For `i = 1` while `i · i ≤ n`: if `n % i == 0`:",
+     "    add i to small; if `i != n / i` → add n / i to big.",
+     "Return small + reverse(big)."
+    ],
+    "hi": [
+     "`i = 1` jab tak `i · i ≤ n`: `n % i == 0`:",
+     "    i small me; `i != n / i` → n / i big me.",
+     "small + reverse(big) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Collect pairs (i, n/i) up to √n.",
+    "hi": "√n tak pairs (i, n/i)."
+   },
+   "pseudo": "for i = 1; i * i <= n; i++:\n    if n % i == 0:\n        small.add(i)\n        if i != n / i: big.add(n / i)\nreturn small + reverse(big)",
+   "tc": {
+    "v": "O(√n)",
+    "why": {
+     "en": "√n iterations (no sort needed).",
+     "hi": "√n iterations (sort nahi chahiye)."
+    }
+   },
+   "sc": {
+    "v": "O(d)",
+    "why": {
+     "en": "d = number of divisors.",
+     "hi": "d = divisors ki count."
+    }
+   },
+   "formula": {
+    "en": "**Why one of each pair is ≤ √n:** if i · j = n and both i, j > √n, then i · j > √n · √n = n — impossible. So looping i up to √n meets every pair once. When n is a perfect square, i = √n pairs with itself — add it once.",
+    "hi": "**Har pair me ek ≤ √n kyun:** agar i · j = n aur dono i, j > √n, to i · j > √n · √n = n — impossible. To i ko √n tak loop karne se har pair ek baar milta. n perfect square ho to i = √n khud se pair — ek baar add."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Adding √n twice for squares",
+    "hi": "Squares pe √n do baar"
+   },
+   "f": {
+    "en": "Check `i != n / i`.",
+    "hi": "`i != n / i` check karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Using `i <= sqrt(n)` with doubles",
+    "hi": "Doubles ke saath `i <= sqrt(n)`"
+   },
+   "f": {
+    "en": "Floating error; use `i * i <= n` (with long).",
+    "hi": "Floating error; `i * i <= n` (long ke saath) use karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Divisors pair up as (i, n / i).",
+   "Loop to √n, collect both.",
+   "Reverse the big half to keep order."
+  ],
+  "hi": [
+   "Divisors (i, n / i) pairs me.",
+   "√n tak loop, dono lo.",
+   "Order ke liye big half reverse."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all divisors, sorted.\n2. **Simplest:** test 1..n → O(n).\n3. **Unused fact:** divisors come in pairs (i, n/i) with i ≤ √n.\n4. **So:** loop to √n, collect both members; the partners arrive in reverse order.\n5. **Plan:** brute (1..n) → optimal (√n pairs).",
+  "hi": "1. **Given kya hai, kya chahiye:** saare divisors, sorted.\n2. **Simple:** 1..n test → O(n).\n3. **Unused fact:** divisors pairs (i, n/i) me aate, i ≤ √n.\n4. **To:** √n tak loop, dono members lo; partners ulte order me aate.\n5. **Plan:** brute (1..n) → optimal (√n pairs)."
+ }
+}

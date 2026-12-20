@@ -1,0 +1,180 @@
+{
+ "title": "Power(n, x)",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/power-of-numbers-1587115620/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/binary-exponentiation"
+  }
+ ],
+ "problem": {
+  "en": "Compute `xⁿ mod (10⁹ + 7)` for non-negative x and n that can be as large as 10¹⁸. This is the **iterative** binary exponentiation — the version used everywhere in competitive programming.",
+  "hi": "Non-negative x aur n (10¹⁸ tak) ke liye `xⁿ mod (10⁹ + 7)` nikalo. Ye **iterative** binary exponentiation hai — competitive programming me har jagah use hone wala version."
+ },
+ "examples": [
+  {
+   "input": "x = 2, n = 10",
+   "output": "1024",
+   "explain": {
+    "en": "2¹⁰ = 1024 < 10⁹ + 7.",
+    "hi": "2¹⁰ = 1024 < 10⁹ + 7."
+   }
+  },
+  {
+   "input": "x = 3, n = 0",
+   "output": "1",
+   "explain": {
+    "en": "Anything to the power 0 is 1.",
+    "hi": "Kisi ki power 0 = 1."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n n = 13 = 1101₂ → x¹³ = x⁸ · x⁴ · x¹\n walk the bits of n from the right, squaring x each step:\n bit0=1: ans·=x    x→x²\n bit1=0:           x²→x⁴\n bit2=1: ans·=x⁴   x⁴→x⁸\n bit3=1: ans·=x⁸\n```\nIntuition example: 3¹³.",
+  "hi": "```\n n = 13 = 1101₂ → x¹³ = x⁸ · x⁴ · x¹\n n ki bits right se, har step x square:\n bit0=1: ans·=x    x→x²\n bit1=0:           x²→x⁴\n bit2=1: ans·=x⁴   x⁴→x⁸\n bit3=1: ans·=x⁸\n```\nIntuition example: 3¹³."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Multiply n times",
+    "hi": "n baar multiply"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Multiply by x, n times, taking mod each time. Impossible for n = 10¹⁸.",
+    "hi": "x se n baar multiply, har baar mod. n = 10¹⁸ pe impossible."
+   },
+   "algo": {
+    "en": [
+     "`ans = 1`; `x %= MOD`.",
+     "Repeat n times: `ans = ans * x % MOD`."
+    ],
+    "hi": [
+     "`ans = 1`; `x %= MOD`.",
+     "n baar: `ans = ans * x % MOD`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Loop.",
+    "hi": "Loop."
+   },
+   "pseudo": "ans = 1\nrepeat n times: ans = ans * x % MOD",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "n multiplications.",
+     "hi": "n multiplications."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Iterative binary exponentiation",
+    "hi": "Iterative binary exponentiation"
+   },
+   "short": {
+    "en": "O(log n)",
+    "hi": "O(log n)"
+   },
+   "intuition": {
+    "en": "Write n in binary. xⁿ is the product of x^(2ᵏ) for the set bits k of n. Keep `x` as the current x^(2ᵏ) (square it every step) and multiply it into `ans` whenever the current lowest bit of n is 1; then shift n right.",
+    "hi": "n ko binary me likho. xⁿ = n ki set bits k ke x^(2ᵏ) ka product. `x` ko current x^(2ᵏ) rakho (har step square) aur jab n ki current lowest bit 1 ho to `ans` me multiply; phir n right shift."
+   },
+   "algo": {
+    "en": [
+     "`ans = 1`; `x %= MOD`.",
+     "While `n > 0`:",
+     "    If `n & 1` → `ans = ans * x % MOD`.",
+     "    `x = x * x % MOD`; `n >>= 1`.",
+     "Return ans."
+    ],
+    "hi": [
+     "`ans = 1`; `x %= MOD`.",
+     "Jab tak `n > 0`:",
+     "    `n & 1` → `ans = ans * x % MOD`.",
+     "    `x = x * x % MOD`; `n >>= 1`.",
+     "ans return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Square x each step; multiply into ans on set bits.",
+    "hi": "Har step x square; set bits pe ans me multiply."
+   },
+   "pseudo": "ans = 1; x = x % MOD\nwhile n > 0:\n    if n & 1: ans = ans * x % MOD\n    x = x * x % MOD\n    n = n >> 1\nreturn ans",
+   "tc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "≤ 60 iterations for n ≤ 10¹⁸.",
+     "hi": "n ≤ 10¹⁸ pe ≤ 60 iterations."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No recursion.",
+     "hi": "Recursion nahi."
+    }
+   },
+   "formula": {
+    "en": "**Identity:** n = Σ bₖ 2ᵏ ⇒ xⁿ = Π x^(bₖ·2ᵏ) = product of x^(2ᵏ) over set bits. x^(2ᵏ⁺¹) = (x^(2ᵏ))², so one squaring per bit.\n\n**Overflow:** values stay below MOD ≈ 10⁹, so a product is below 10¹⁸ < 9.2·10¹⁸ (long max) ✅. Reduce x with `x %= MOD` first, because x itself may be 10¹⁸.",
+    "hi": "**Identity:** n = Σ bₖ 2ᵏ ⇒ xⁿ = Π x^(bₖ·2ᵏ) = set bits pe x^(2ᵏ) ka product. x^(2ᵏ⁺¹) = (x^(2ᵏ))², to har bit ek squaring.\n\n**Overflow:** values MOD ≈ 10⁹ se neeche, to product 10¹⁸ < 9.2·10¹⁸ (long max) se neeche ✅. Pehle `x %= MOD` karo, kyunki x khud 10¹⁸ ho sakta."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Not reducing x first",
+    "hi": "Pehle x reduce na karna"
+   },
+   "f": {
+    "en": "x = 10¹⁸ → x·x overflows. Do `x %= MOD`.",
+    "hi": "x = 10¹⁸ → x·x overflow. `x %= MOD` karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Squaring before using the bit",
+    "hi": "Bit use se pehle squaring"
+   },
+   "f": {
+    "en": "Order inside the loop: use the bit, then square, then shift.",
+    "hi": "Loop me order: bit use, phir square, phir shift."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "xⁿ = product of x^(2ᵏ) over set bits of n.",
+   "Square x each step, multiply on 1 bits.",
+   "Mod after every multiplication."
+  ],
+  "hi": [
+   "xⁿ = n ki set bits pe x^(2ᵏ) ka product.",
+   "Har step x square, 1 bits pe multiply.",
+   "Har multiplication ke baad mod."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** xⁿ mod M with n up to 10¹⁸.\n2. **Simplest:** n multiplications — impossible.\n3. **Binary of n:** n is a sum of powers of 2, so xⁿ is a product of x^(2ᵏ) terms — and those come from repeated squaring.\n4. **Iterative form:** read n's bits from the right; keep squaring x; multiply in when the bit is 1. No recursion stack.\n5. **Plan:** brute (loop) → optimal (iterative binary exponentiation).",
+  "hi": "1. **Given kya hai, kya chahiye:** xⁿ mod M, n 10¹⁸ tak.\n2. **Simple:** n multiplications — impossible.\n3. **n ka binary:** n powers of 2 ka sum hai, to xⁿ x^(2ᵏ) terms ka product — aur wo repeated squaring se aate.\n4. **Iterative form:** n ki bits right se padho; x square karte raho; bit 1 ho to multiply. Recursion stack nahi.\n5. **Plan:** brute (loop) → optimal (iterative binary exponentiation)."
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "title": "Find Prime Factorisation of a Number using Sieve",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/prime-factorization-using-sieve/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/prime-factorisation-of-a-number"
+  }
+ ],
+ "problem": {
+  "en": "You get **many queries**; for each number n (up to about 10⁵–10⁶), return its full prime factorisation **with repetition**, in increasing order (12 → [2, 2, 3]).\n\n**Why a sieve:** trial division costs O(√n) per query. A one-time sieve that stores each number's **smallest prime factor (SPF)** lets every query run in O(log n).",
+  "hi": "Aapko **kai queries** milti; har number n (lagbhag 10⁵–10⁶ tak) ka poora prime factorisation **repetition ke saath**, increasing order me return karo (12 → [2, 2, 3]).\n\n**Sieve kyun:** trial division har query O(√n). Ek baar ka sieve jo har number ka **smallest prime factor (SPF)** store kare, har query O(log n) me chala deta."
+ },
+ "examples": [
+  {
+   "input": "queries = [12, 97, 64]",
+   "output": "[[2,2,3], [97], [2,2,2,2,2,2]]",
+   "explain": {
+    "en": "12 = 2·2·3, 97 is prime, 64 = 2⁶.",
+    "hi": "12 = 2·2·3, 97 prime, 64 = 2⁶."
+   }
+  },
+  {
+   "input": "queries = [2, 30]",
+   "output": "[[2], [2,3,5]]",
+   "explain": {
+    "en": "30 = 2·3·5.",
+    "hi": "30 = 2·3·5."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n spf: 2→2 3→3 4→2 5→5 6→2 … 12→2 …\n 12: spf 2 → 6: spf 2 → 3: spf 3 → 1\n factors: 2, 2, 3   (one step per factor)\n```\nIntuition example: 12.",
+  "hi": "```\n spf: 2→2 3→3 4→2 5→5 6→2 … 12→2 …\n 12: spf 2 → 6: spf 2 → 3: spf 3 → 1\n factors: 2, 2, 3   (har factor ek step)\n```\nIntuition example: 12."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Trial division per query",
+    "hi": "Har query trial division"
+   },
+   "short": {
+    "en": "O(Q · √n)",
+    "hi": "O(Q · √n)"
+   },
+   "intuition": {
+    "en": "For each query, divide by i = 2, 3, … while i·i ≤ n, recording i every time it divides; a leftover > 1 is the last prime.",
+    "hi": "Har query pe i = 2, 3, … se i·i ≤ n tak divide karo, har baar divide hone pe i record; bacha > 1 last prime."
+   },
+   "algo": {
+    "en": [
+     "For each n: for `i = 2` while `i·i ≤ n`: while `n % i == 0` → add i, `n /= i`.",
+     "    If `n > 1` → add n."
+    ],
+    "hi": [
+     "Har n: `i = 2` jab tak `i·i ≤ n`: jab tak `n % i == 0` → i add, `n /= i`.",
+     "    `n > 1` → n add."
+    ]
+   },
+   "oneLiner": {
+    "en": "√n trial division for every query.",
+    "hi": "Har query √n trial division."
+   },
+   "pseudo": "for n in queries:\n    f = []\n    for i = 2; i * i <= n; i++:\n        while n % i == 0: f.add(i); n /= i\n    if n > 1: f.add(n)\n    ans.add(f)",
+   "tc": {
+    "v": "O(Q · √N)",
+    "why": {
+     "en": "Q queries × √N.",
+     "hi": "Q queries × √N."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Besides output.",
+     "hi": "Output ke alawa."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Smallest-prime-factor sieve",
+    "hi": "Smallest-prime-factor sieve"
+   },
+   "short": {
+    "en": "O(N log log N + Q log N)",
+    "hi": "O(N log log N + Q log N)"
+   },
+   "intuition": {
+    "en": "Build `spf[x]` for all x ≤ max query once: start with spf[x] = x; for each prime i (spf[i] == i, i·i ≤ N) visit its multiples j from i·i and set spf[j] = i if it is still j (the first prime to arrive is the smallest). Then factorise n by repeatedly taking spf[n] and dividing.",
+    "hi": "Max query tak saare x ke liye `spf[x]` ek baar banao: spf[x] = x se start; har prime i (spf[i] == i, i·i ≤ N) ke multiples j i·i se visit karo aur spf[j] abhi j ho to i set karo (pehla aane wala prime sabse chhota). Phir n ko baar-baar spf[n] lekar divide karke factorise."
+   },
+   "algo": {
+    "en": [
+     "`N = max(queries)`; `spf[x] = x`.",
+     "For `i = 2` while `i·i ≤ N`: if `spf[i] == i`:",
+     "    For `j = i·i; j ≤ N; j += i`: if `spf[j] == j` → `spf[j] = i`.",
+     "For each n: while `n > 1`: add `spf[n]`; `n /= spf[n]`."
+    ],
+    "hi": [
+     "`N = max(queries)`; `spf[x] = x`.",
+     "`i = 2` jab tak `i·i ≤ N`: `spf[i] == i`:",
+     "    `j = i·i; j ≤ N; j += i`: `spf[j] == j` → `spf[j] = i`.",
+     "Har n: jab tak `n > 1`: `spf[n]` add; `n /= spf[n]`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Precompute smallest prime factors; peel them off.",
+    "hi": "Smallest prime factors precompute; ek-ek nikalo."
+   },
+   "pseudo": "spf[x] = x for all x\nfor i = 2; i * i <= N; i++:\n    if spf[i] == i:\n        for j = i * i; j <= N; j += i:\n            if spf[j] == j: spf[j] = i\nfor n in queries:\n    while n > 1: add spf[n]; n = n / spf[n]",
+   "tc": {
+    "v": "O(N log log N + Q log N)",
+    "why": {
+     "en": "One sieve; each query divides at most log₂ n times.",
+     "hi": "Ek sieve; har query max log₂ n divisions."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "The spf array.",
+     "hi": "spf array."
+    }
+   },
+   "formula": {
+    "en": "**Why each query is O(log n):** every step divides n by a prime ≥ 2, so after k steps n ≤ original / 2ᵏ → at most log₂ n steps. 64 takes 6 steps, 97 takes 1.",
+    "hi": "**Har query O(log n) kyun:** har step n ko ≥ 2 wale prime se divide karta, to k steps ke baad n ≤ original / 2ᵏ → max log₂ n steps. 64 me 6 steps, 97 me 1."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Overwriting spf with larger primes",
+    "hi": "Bade primes se spf overwrite"
+   },
+   "f": {
+    "en": "Only set spf[j] if it is still j — the first prime is the smallest.",
+    "hi": "spf[j] sirf tab set jab abhi j ho — pehla prime sabse chhota."
+   }
+  },
+  {
+   "m": {
+    "en": "Using the sieve for one query",
+    "hi": "Ek query ke liye sieve"
+   },
+   "f": {
+    "en": "For a single n, plain √n trial division is cheaper.",
+    "hi": "Ek n ke liye simple √n trial division sasta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "spf[x] = smallest prime factor of x.",
+   "Build it once with a sieve.",
+   "Factorise by repeatedly dividing by spf[n] — O(log n)."
+  ],
+  "hi": [
+   "spf[x] = x ka smallest prime factor.",
+   "Sieve se ek baar banao.",
+   "spf[n] se baar-baar divide karke factorise — O(log n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** full factorisations for many numbers.\n2. **Simplest:** trial division for each query → O(√n) each.\n3. **Repeated work:** every query rediscovers small primes. Precompute once.\n4. **What to store:** each number's smallest prime factor — enough to peel factors off one by one.\n5. **Build it with a sieve** (the first prime to reach j is its smallest).\n6. **Plan:** brute (trial division) → optimal (SPF sieve).",
+  "hi": "1. **Given kya hai, kya chahiye:** kai numbers ke full factorisations.\n2. **Simple:** har query trial division → har ek O(√n).\n3. **Repeat kaam:** har query chhote primes dobara dhundhti. Ek baar precompute.\n4. **Kya store karein:** har number ka smallest prime factor — factors ek-ek nikalne ke liye kaafi.\n5. **Sieve se banao** (j tak pehla pahunchne wala prime sabse chhota).\n6. **Plan:** brute (trial division) → optimal (SPF sieve)."
+ }
+}
