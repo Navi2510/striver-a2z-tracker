@@ -1,0 +1,190 @@
+{
+ "title": "Sort a stack using recursion",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/sort-a-stack/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/sort-a-stack"
+  }
+ ],
+ "problem": {
+  "en": "Given a stack of integers, sort it so that the **largest element is on top** (popping gives values in decreasing order). The intended solution uses **recursion only** — no extra array or second stack; the call stack does the holding.\n\n**The tool we need:** \"insert one element into an already sorted stack at the right place\".",
+  "hi": "Integers ka stack diya hai; use sort karo taaki **sabse bada element top pe** ho (pop karne se values decreasing order me milein). Intended solution **sirf recursion** use karta — extra array ya doosra stack nahi; call stack hi values hold karta.\n\n**Kaunsa tool chahiye:** \"already sorted stack me ek element sahi jagah insert karna\"."
+ },
+ "examples": [
+  {
+   "input": "bottom → top: [11, 2, 32, 3, 41]",
+   "output": "bottom → top: [2, 3, 11, 32, 41]",
+   "explain": {
+    "en": "Smallest at the bottom, largest (41) on top.",
+    "hi": "Sabse chhota bottom pe, sabse bada (41) top pe."
+   }
+  },
+  {
+   "input": "bottom → top: [3, 2, 1]",
+   "output": "bottom → top: [1, 2, 3]",
+   "explain": {
+    "en": "1 goes to the bottom, 3 ends on top.",
+    "hi": "1 bottom pe, 3 top pe."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n sortStack([3, 1, 2])   (bottom → top)\n   pop 2, sortStack([3, 1]) → [1, 3]\n   insertSorted([1, 3], 2):\n     3 > 2 → hold 3, insertSorted([1], 2) → [1, 2], push 3 → [1, 2, 3]\n```\nIntuition example: bottom → top `[3, 1, 2]`.",
+  "hi": "```\n sortStack([3, 1, 2])   (bottom → top)\n   pop 2, sortStack([3, 1]) → [1, 3]\n   insertSorted([1, 3], 2):\n     3 > 2 → 3 hold, insertSorted([1], 2) → [1, 2], push 3 → [1, 2, 3]\n```\nIntuition example: bottom → top `[3, 1, 2]`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — dump, sort, push back",
+    "hi": "Brute — nikalo, sort, wapas push"
+   },
+   "short": {
+    "en": "O(n log n), O(n)",
+    "hi": "O(n log n), O(n)"
+   },
+   "intuition": {
+    "en": "Pop everything into a list, sort it ascending, push from smallest to largest — the largest is pushed last and ends on top. Uses an extra list, which the problem wants to avoid.",
+    "hi": "Sab pop karke list me daalo, ascending sort, chhote se bade push karo — sabse bada last me push hota aur top pe aata. Extra list use hoti, jo problem avoid karwana chahti."
+   },
+   "algo": {
+    "en": [
+     "Pop all elements into `vals`.",
+     "Sort `vals` ascending.",
+     "Push each value of `vals` in order."
+    ],
+    "hi": [
+     "Saare elements `vals` me pop.",
+     "`vals` ascending sort.",
+     "`vals` ki har value order me push."
+    ]
+   },
+   "oneLiner": {
+    "en": "List sort, push smallest first.",
+    "hi": "List sort, chhota pehle push."
+   },
+   "pseudo": "function sortStack(st):\n    vals = pop all\n    sort(vals)\n    for v in vals: st.push(v)",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "The list.",
+     "hi": "List."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — recursion + insertSorted",
+    "hi": "Optimal — recursion + insertSorted"
+   },
+   "short": {
+    "en": "O(n²), recursion",
+    "hi": "O(n²), recursion"
+   },
+   "intuition": {
+    "en": "`sortStack`: pop the top, sort the rest recursively, then put the popped value back with `insertSorted`. `insertSorted(st, x)`: if the stack is empty or its top ≤ x, x belongs on top — push it. Otherwise the top is bigger than x: pop it, insert x into the rest, push the top back. Every held value lives in a recursion frame, not in an extra structure.",
+    "hi": "`sortStack`: top pop karo, baaki ko recursively sort karo, phir popped value `insertSorted` se wapas rakho. `insertSorted(st, x)`: stack empty ho ya top ≤ x, to x top pe hi belong karta — push. Warna top x se bada: use pop karo, x ko baaki me insert karo, top wapas push. Har hold ki gayi value recursion frame me rehti, kisi extra structure me nahi."
+   },
+   "algo": {
+    "en": [
+     "`sortStack(st)`:",
+     "    If empty → return.",
+     "    `top = st.pop()`; `sortStack(st)`; `insertSorted(st, top)`.",
+     "`insertSorted(st, x)`:",
+     "    If empty or `st.peek() ≤ x` → push x; return.",
+     "    `top = st.pop()`; `insertSorted(st, x)`; `st.push(top)`."
+    ],
+    "hi": [
+     "`sortStack(st)`:",
+     "    Empty → return.",
+     "    `top = st.pop()`; `sortStack(st)`; `insertSorted(st, top)`.",
+     "`insertSorted(st, x)`:",
+     "    Empty ya `st.peek() ≤ x` → x push; return.",
+     "    `top = st.pop()`; `insertSorted(st, x)`; `st.push(top)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort the rest, insert the removed top in place.",
+    "hi": "Baaki sort, hata hua top sahi jagah insert."
+   },
+   "pseudo": "function sortStack(st):\n    if st is empty: return\n    top = st.pop()\n    sortStack(st)\n    insertSorted(st, top)\n\nfunction insertSorted(st, x):\n    if st is empty or st.top() <= x:\n        st.push(x)\n        return\n    top = st.pop()\n    insertSorted(st, x)\n    st.push(top)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Each of n inserts may dig through up to n elements.",
+     "hi": "n inserts me har ek n elements tak khod sakta."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth (no extra data structure).",
+     "hi": "Recursion depth (extra data structure nahi)."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using `<` instead of `≤`",
+    "hi": "`≤` ki jagah `<`"
+   },
+   "f": {
+    "en": "Either works for sorting, but `≤` stops earlier on equal values.",
+    "hi": "Sorting ke liye dono chalte, par `≤` equal values pe jaldi rukta."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to push the held top back",
+    "hi": "Hold kiya top wapas push na karna"
+   },
+   "f": {
+    "en": "Elements disappear. Every pop in insertSorted needs a matching push.",
+    "hi": "Elements gayab. insertSorted ke har pop ka matching push chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Expecting O(n log n)",
+    "hi": "O(n log n) expect karna"
+   },
+   "f": {
+    "en": "Recursion-only sorting is insertion sort → O(n²).",
+    "hi": "Sirf recursion wali sorting insertion sort hai → O(n²)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "sortStack = pop, sort rest, insertSorted.",
+   "insertSorted digs until top ≤ x.",
+   "It's insertion sort with the call stack as storage — O(n²)."
+  ],
+  "hi": [
+   "sortStack = pop, baaki sort, insertSorted.",
+   "insertSorted tab tak khodta jab tak top ≤ x.",
+   "Ye insertion sort hai call stack ko storage banake — O(n²)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** sort a stack, ideally with recursion only.\n2. **Simplest:** take everything out into an array, sort, push back — needs extra space.\n3. **Recursion idea (like insertion sort):** if the stack without its top were already sorted, we'd only need to insert one element into a sorted stack.\n4. **Inserting into a sorted stack:** we can only see the top. If top > x, x must go lower — pop the top, recurse, push it back.\n5. **So:** two small recursive functions; the call stack holds the popped values.\n6. **Plan:** brute (array sort) → optimal (recursion).",
+  "hi": "1. **Given kya hai, kya chahiye:** stack sort karo, ideally sirf recursion se.\n2. **Simple:** sab array me nikalo, sort, wapas push — extra space chahiye.\n3. **Recursion idea (insertion sort jaisa):** agar top ke bina stack pehle se sorted ho, to bas ek element sorted stack me insert karna hai.\n4. **Sorted stack me insert:** sirf top dikhta. top > x ho to x neeche jaayega — top pop, recurse, wapas push.\n5. **To:** do chhote recursive functions; call stack popped values hold karta.\n6. **Plan:** brute (array sort) → optimal (recursion)."
+ }
+}

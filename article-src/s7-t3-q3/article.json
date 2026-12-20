@@ -1,0 +1,192 @@
+{
+ "title": "N Queen",
+ "links": [
+  {
+   "name": "LeetCode 51",
+   "url": "https://leetcode.com/problems/n-queens/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/n-queen-problem-return-all-distinct-solutions-to-the-n-queens-puzzle"
+  }
+ ],
+ "problem": {
+  "en": "Place `n` queens on an `n × n` chessboard so that **no two queens attack each other** (no two share a row, a column or a diagonal). Return **all** distinct boards, each as a list of strings with `Q` for a queen and `.` for empty.",
+  "hi": "`n × n` chessboard pe `n` queens aise rakho ki **koi do queens ek doosre ko attack na karein** (same row, column ya diagonal nahi). **Saare** distinct boards return karo, har ek strings ki list jisme queen `Q` aur empty `.`."
+ },
+ "examples": [
+  {
+   "input": "n = 4",
+   "output": "[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"], [\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]",
+   "explain": {
+    "en": "Only 2 arrangements of 4 queens are attack-free.",
+    "hi": "4 queens ke sirf 2 attack-free arrangements."
+   }
+  },
+  {
+   "input": "n = 1",
+   "output": "[[\"Q\"]]",
+   "explain": {
+    "en": "One queen, one cell.",
+    "hi": "Ek queen, ek cell."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n place one queen per column, left to right (so columns never clash)\n col 0: try rows 0..n-1\n   safe? → place, go to col 1 … if a column has no safe row → backtrack\n only the LEFT side has queens → check row-left, upper-left, lower-left\n```\nIntuition example: n = 4.",
+  "hi": "```\n har column me ek queen, left se right (to columns kabhi clash nahi)\n col 0: rows 0..n-1 try\n   safe? → rakho, col 1 pe jao … kisi column me safe row nahi → backtrack\n sirf LEFT side pe queens → row-left, upper-left, lower-left check\n```\nIntuition example: n = 4."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Backtracking with loop safety check",
+    "hi": "Loop safety check ke saath backtracking"
+   },
+   "short": {
+    "en": "O(n! · n)",
+    "hi": "O(n! · n)"
+   },
+   "intuition": {
+    "en": "Fill columns one at a time. For column `col`, try each row; a cell is safe if there is no queen to its left in the same row, the upper-left diagonal or the lower-left diagonal (columns to the right are still empty). Place, recurse to col + 1, remove.",
+    "hi": "Ek-ek column bharo. Column `col` me har row try karo; cell safe hai agar uske left me same row, upper-left diagonal ya lower-left diagonal me queen na ho (right ke columns abhi khali). Rakho, col + 1 pe recurse, hatao."
+   },
+   "algo": {
+    "en": [
+     "`solve(col)`: if `col == n` → save the board; return.",
+     "For `row = 0 .. n−1`: if `isSafe(row, col)`:",
+     "    `b[row][col] = 'Q'`; `solve(col + 1)`; `b[row][col] = '.'`.",
+     "`isSafe`: walk left along the row, up-left and down-left diagonals; any Q → false."
+    ],
+    "hi": [
+     "`solve(col)`: `col == n` → board save; return.",
+     "`row = 0 .. n−1`: `isSafe(row, col)`:",
+     "    `b[row][col] = 'Q'`; `solve(col + 1)`; `b[row][col] = '.'`.",
+     "`isSafe`: row me left, up-left aur down-left diagonals pe chalo; koi Q → false."
+    ]
+   },
+   "oneLiner": {
+    "en": "Column by column; check the three left directions.",
+    "hi": "Column by column; teen left directions check."
+   },
+   "pseudo": "function solve(col):\n    if col == n: save(board); return\n    for row = 0 to n - 1:\n        if isSafe(row, col):\n            board[row][col] = 'Q'\n            solve(col + 1)\n            board[row][col] = '.'",
+   "tc": {
+    "v": "O(n! · n)",
+    "why": {
+     "en": "≈ n choices, then fewer each column; each check costs O(n).",
+     "hi": "≈ n choices, har column kam; har check O(n)."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "The board.",
+     "hi": "Board."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Hashing rows and diagonals",
+    "hi": "Rows aur diagonals ki hashing"
+   },
+   "short": {
+    "en": "O(n!)",
+    "hi": "O(n!)"
+   },
+   "intuition": {
+    "en": "Replace the O(n) safety walk with three boolean arrays: `rowUsed[row]`, `lowerDiag[row + col]` (\"/\" diagonals) and `upperDiag[n − 1 + col − row]` (\"\\\" diagonals). A cell is safe if none of its three entries is set. Set them when placing, clear them when backtracking.",
+    "hi": "O(n) safety walk ki jagah teen boolean arrays: `rowUsed[row]`, `lowerDiag[row + col]` (\"/\" diagonals) aur `upperDiag[n − 1 + col − row]` (\"\\\" diagonals). Cell safe hai agar teeno entries set na hon. Rakhte waqt set, backtrack pe clear."
+   },
+   "algo": {
+    "en": [
+     "Arrays: `rowUsed[n]`, `lowerDiag[2n−1]`, `upperDiag[2n−1]`.",
+     "`solve(col)`: if `col == n` → save; return.",
+     "For each row: if `!rowUsed[row] && !lowerDiag[row+col] && !upperDiag[n−1+col−row]`:",
+     "    Place Q; set the three flags; `solve(col + 1)`; remove Q; clear the flags."
+    ],
+    "hi": [
+     "Arrays: `rowUsed[n]`, `lowerDiag[2n−1]`, `upperDiag[2n−1]`.",
+     "`solve(col)`: `col == n` → save; return.",
+     "Har row: `!rowUsed[row] && !lowerDiag[row+col] && !upperDiag[n−1+col−row]`:",
+     "    Q rakho; teen flags set; `solve(col + 1)`; Q hatao; flags clear."
+    ]
+   },
+   "oneLiner": {
+    "en": "O(1) safety via row / row+col / n−1+col−row flags.",
+    "hi": "row / row+col / n−1+col−row flags se O(1) safety."
+   },
+   "pseudo": "function solve(col):\n    if col == n: save(board); return\n    for row = 0 to n - 1:\n        if not rowUsed[row] and not lowerDiag[row + col] and not upperDiag[n - 1 + col - row]:\n            place Q; set the three flags\n            solve(col + 1)\n            remove Q; clear the three flags",
+   "tc": {
+    "v": "O(n!)",
+    "why": {
+     "en": "Same search tree, O(1) per check.",
+     "hi": "Same search tree, har check O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Flags + depth (board aside).",
+     "hi": "Flags + depth (board alag)."
+    }
+   },
+   "formula": {
+    "en": "**Why `row + col` and `n − 1 + col − row`:** along a \"/\" diagonal, moving up-right decreases row by 1 and increases col by 1, so `row + col` stays constant — one index per \"/\" diagonal, values 0..2n−2. Along a \"\\\" diagonal both change together, so `col − row` is constant (−(n−1)..n−1); adding n − 1 shifts it to 0..2n−2.\n\nn = 4, cell (1, 2): row + col = 3, n−1+col−row = 4. Cell (3, 0) also has row + col = 3 → same \"/\" diagonal ✅.",
+    "hi": "**`row + col` aur `n − 1 + col − row` kyun:** \"/\" diagonal pe up-right jaate row 1 ghatta aur col 1 badhta, to `row + col` constant — har \"/\" diagonal ka ek index, values 0..2n−2. \"\\\" diagonal pe dono saath badalte, to `col − row` constant (−(n−1)..n−1); n − 1 add karne se 0..2n−2.\n\nn = 4, cell (1, 2): row + col = 3, n−1+col−row = 4. Cell (3, 0) ka bhi row + col = 3 → same \"/\" diagonal ✅."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Checking all 8 directions",
+    "hi": "Saari 8 directions check"
+   },
+   "f": {
+    "en": "Columns to the right are empty — only the left side matters.",
+    "hi": "Right ke columns khali — sirf left side matter karti."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to clear flags",
+    "hi": "Flags clear bhoolna"
+   },
+   "f": {
+    "en": "Later branches think rows/diagonals are blocked.",
+    "hi": "Baad ki branches rows/diagonals ko blocked samjhengi."
+   }
+  },
+  {
+   "m": {
+    "en": "Wrong diagonal array size",
+    "hi": "Galat diagonal array size"
+   },
+   "f": {
+    "en": "There are 2n − 1 diagonals in each direction.",
+    "hi": "Har direction me 2n − 1 diagonals."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "One queen per column, left to right.",
+   "Safe = row and both diagonals free.",
+   "Optimal: flags indexed by row, row+col, n−1+col−row."
+  ],
+  "hi": [
+   "Har column ek queen, left se right.",
+   "Safe = row aur dono diagonals free.",
+   "Optimal: row, row+col, n−1+col−row se indexed flags."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all placements of n non-attacking queens.\n2. **Reduce the search:** there must be exactly one queen per column → decide column by column (row choice per column).\n3. **Constraint check:** before placing, make sure no earlier queen shares the row or a diagonal — only queens to the left exist.\n4. **All solutions** → backtracking: place, recurse, remove.\n5. **Faster check:** rows and diagonals can be labelled by row, row+col, col−row → O(1) lookups with boolean arrays.\n6. **Plan:** brute (loop check) → optimal (hash arrays).",
+  "hi": "1. **Given kya hai, kya chahiye:** n non-attacking queens ke saare placements.\n2. **Search kam karo:** har column me exactly ek queen hogi → column by column decide (har column ke liye row choice).\n3. **Constraint check:** rakhne se pehle dekho koi pichhli queen same row ya diagonal me na ho — sirf left wali queens hain.\n4. **Saare solutions** → backtracking: rakho, recurse, hatao.\n5. **Fast check:** rows aur diagonals ko row, row+col, col−row se label kar sakte → boolean arrays se O(1) lookup.\n6. **Plan:** brute (loop check) → optimal (hash arrays)."
+ }
+}

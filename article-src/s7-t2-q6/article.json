@@ -1,0 +1,174 @@
+{
+ "title": "Check if there exists a subsequence with sum K",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/check-if-there-exists-a-subsequence-with-sum-k/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/check-if-there-exists-a-subsequence-with-sum-k"
+  }
+ ],
+ "problem": {
+  "en": "Given an array of **positive** integers and `k`, return `true` if **some** non-empty subsequence sums to exactly `k`, otherwise `false`.\n\nThis is **Pattern 2 (any one)**: as soon as one subsequence works, stop.",
+  "hi": "**Positive** integers ka array aur `k` diya hai; **koi bhi** non-empty subsequence ka sum exactly `k` ho to `true`, warna `false` return karo.\n\nYe **Pattern 2 (koi ek)** hai: jaise hi ek subsequence chal jaaye, stop."
+ },
+ "examples": [
+  {
+   "input": "arr = [10, 1, 2, 7, 6, 1, 5], k = 8",
+   "output": "true",
+   "explain": {
+    "en": "For example 1 + 2 + 5 = 8 (also 2 + 6, 7 + 1, …).",
+    "hi": "Jaise 1 + 2 + 5 = 8 (2 + 6, 7 + 1, … bhi)."
+   }
+  },
+  {
+   "input": "arr = [2, 3, 5, 7, 9], k = 100",
+   "output": "false",
+   "explain": {
+    "en": "Even all of them add up to only 26.",
+    "hi": "Saare milke bhi sirf 26."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n if (solve(pick)) return true;   // stop at the first success\n return solve(notPick);\n arr = [4, 3, 1], k = 4 → pick 4 → sum == k → true, nothing else explored\n```\nIntuition example: [4, 3, 1], k = 4.",
+  "hi": "```\n if (solve(pick)) return true;   // pehli success pe stop\n return solve(notPick);\n arr = [4, 3, 1], k = 4 → pick 4 → sum == k → true, aur kuch explore nahi\n```\nIntuition example: [4, 3, 1], k = 4."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every mask",
+    "hi": "Brute — har mask"
+   },
+   "short": {
+    "en": "O(n · 2ⁿ)",
+    "hi": "O(n · 2ⁿ)"
+   },
+   "intuition": {
+    "en": "Try every non-empty subset with bitmasks and return true at the first one whose sum is k.",
+    "hi": "Bitmasks se har non-empty subset try karo aur pehle k-sum wale pe true return."
+   },
+   "algo": {
+    "en": [
+     "For `mask = 1 .. 2ⁿ − 1`: compute the sum; if `== k` → return true.",
+     "Return false."
+    ],
+    "hi": [
+     "`mask = 1 .. 2ⁿ − 1`: sum nikalo; `== k` → true return.",
+     "false return."
+    ]
+   },
+   "oneLiner": {
+    "en": "First matching mask wins.",
+    "hi": "Pehla matching mask jeeta."
+   },
+   "pseudo": "function exists(arr, k):\n    for mask = 1 to 2^n - 1:\n        if sum of chosen == k: return true\n    return false",
+   "tc": {
+    "v": "O(n · 2ⁿ)",
+    "why": {
+     "en": "Worst case: no subset works.",
+     "hi": "Worst case: koi subset nahi chalta."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Counters.",
+     "hi": "Counters."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — boolean recursion with early stop",
+    "hi": "Optimal — early stop wala boolean recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ) worst",
+    "hi": "O(2ⁿ) worst"
+   },
+   "intuition": {
+    "en": "Pick/not-pick with a running sum. Return true the moment `sum == k` (non-empty because values are positive). Return false when the array ends or `sum > k`. After the pick call, if it returned true, return true without trying not-pick.",
+    "hi": "Running sum ke saath pick/not-pick. `sum == k` hote hi true (values positive, to non-empty). Array khatam ya `sum > k` pe false. Pick call true laaye to not-pick try kiye bina true return."
+   },
+   "algo": {
+    "en": [
+     "`solve(i, sum)`: if `sum == k && sum != 0` → true.",
+     "If `i == n || sum > k` → false.",
+     "If `solve(i + 1, sum + arr[i])` → return true.",
+     "Return `solve(i + 1, sum)`."
+    ],
+    "hi": [
+     "`solve(i, sum)`: `sum == k && sum != 0` → true.",
+     "`i == n || sum > k` → false.",
+     "`solve(i + 1, sum + arr[i])` true → true return.",
+     "`solve(i + 1, sum)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Return true as soon as any branch does.",
+    "hi": "Koi branch true de to turant true."
+   },
+   "pseudo": "function solve(i, sum):\n    if sum == k and sum != 0: return true\n    if i == n or sum > k: return false\n    if solve(i + 1, sum + arr[i]): return true\n    return solve(i + 1, sum)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Worst case explores the whole tree (answer false); often stops much earlier.",
+     "hi": "Worst case poora tree (answer false); aksar bahut pehle ruk jaata."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Depth n.",
+     "hi": "Depth n."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Exploring not-pick after a success",
+    "hi": "Success ke baad bhi not-pick explore"
+   },
+   "f": {
+    "en": "Wastes time; return immediately.",
+    "hi": "Time waste; turant return."
+   }
+  },
+  {
+   "m": {
+    "en": "Counting the empty subsequence for k = 0",
+    "hi": "k = 0 pe empty subsequence count"
+   },
+   "f": {
+    "en": "The `sum != 0` guard keeps the answer non-empty.",
+    "hi": "`sum != 0` guard answer non-empty rakhta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Pattern 2: boolean, stop at the first true.",
+   "Check success before the end-of-array check.",
+   "Positives → prune at sum > k."
+  ],
+  "hi": [
+   "Pattern 2: boolean, pehle true pe stop.",
+   "Array-end check se pehle success check.",
+   "Positives → sum > k pe prune."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** does at least one subsequence sum to k?\n2. **Simplest:** try all subsets; stop at the first hit.\n3. **Recursive version:** pick/not-pick with a running sum. Since we need only one, a `true` from any branch can be passed straight up — the rest of the tree is skipped.\n4. **Pruning:** positives → sum > k is a dead end.\n5. **Plan:** brute (masks) → optimal (boolean recursion, early stop).",
+  "hi": "1. **Given kya hai, kya chahiye:** kya kam se kam ek subsequence ka sum k hai?\n2. **Simple:** saare subsets try; pehle hit pe stop.\n3. **Recursive version:** running sum ke saath pick/not-pick. Sirf ek chahiye, to kisi branch ka `true` seedha upar pass — baaki tree skip.\n4. **Pruning:** positives → sum > k dead end.\n5. **Plan:** brute (masks) → optimal (boolean recursion, early stop)."
+ }
+}

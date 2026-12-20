@@ -1,0 +1,178 @@
+{
+ "title": "Reverse a stack using recursion",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/reverse-a-stack-using-recursion"
+  }
+ ],
+ "problem": {
+  "en": "Given a stack, reverse it so that the old top becomes the bottom and the old bottom becomes the top. Use **recursion** instead of another stack or array.\n\n**The tool we need:** \"push an element at the **bottom** of a stack\" — which a stack doesn't support directly.",
+  "hi": "Stack diya hai; use reverse karo taaki purana top bottom ban jaaye aur purana bottom top. Doosre stack ya array ki jagah **recursion** use karo.\n\n**Kaunsa tool chahiye:** \"stack ke **bottom** pe element push karna\" — jo stack directly support nahi karta."
+ },
+ "examples": [
+  {
+   "input": "bottom → top: [3, 2, 1, 7, 6]",
+   "output": "bottom → top: [6, 7, 1, 2, 3]",
+   "explain": {
+    "en": "The order is flipped: 6 was on top, now it's at the bottom.",
+    "hi": "Order ulta: 6 top pe tha, ab bottom pe."
+   }
+  },
+  {
+   "input": "bottom → top: [4, 3, 9, 6]",
+   "output": "bottom → top: [6, 9, 3, 4]",
+   "explain": {
+    "en": "Same idea.",
+    "hi": "Same idea."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n reverse([1, 2, 3])        (bottom → top)\n   pop 3, reverse([1, 2]) → [2, 1]\n   insertAtBottom([2, 1], 3) → [3, 2, 1]\n```\nIntuition example: bottom → top `[1, 2, 3]`.",
+  "hi": "```\n reverse([1, 2, 3])        (bottom → top)\n   pop 3, reverse([1, 2]) → [2, 1]\n   insertAtBottom([2, 1], 3) → [3, 2, 1]\n```\nIntuition example: bottom → top `[1, 2, 3]`."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — pop into a list, push back",
+    "hi": "Brute — list me pop, wapas push"
+   },
+   "short": {
+    "en": "O(n), O(n)",
+    "hi": "O(n), O(n)"
+   },
+   "intuition": {
+    "en": "Popping gives the elements top-first. Pushing them back in that same order puts the old top in first, i.e. at the bottom — the stack is reversed. Uses an extra list.",
+    "hi": "Pop karne se elements top-first milte. Usi order me wapas push karne se purana top pehle jaata, yaani bottom pe — stack reverse. Extra list use hoti."
+   },
+   "algo": {
+    "en": [
+     "Pop all elements into `vals` (top first).",
+     "Push each value of `vals` in that order."
+    ],
+    "hi": [
+     "Saare elements `vals` me pop (top pehle).",
+     "`vals` ki har value usi order me push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pop all, push in pop order.",
+    "hi": "Sab pop, pop order me push."
+   },
+   "pseudo": "function reverseStack(st):\n    vals = pop all (top first)\n    for v in vals: st.push(v)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each element twice.",
+     "hi": "Har element do baar."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "The list.",
+     "hi": "List."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — recursion + insertAtBottom",
+    "hi": "Optimal — recursion + insertAtBottom"
+   },
+   "short": {
+    "en": "O(n²), recursion",
+    "hi": "O(n²), recursion"
+   },
+   "intuition": {
+    "en": "`reverseStack`: pop the top, reverse the rest recursively, then put the popped element at the **bottom**. `insertAtBottom(st, x)`: if empty, push x; otherwise pop the top, insert x at the bottom of the rest, push the top back.",
+    "hi": "`reverseStack`: top pop, baaki recursively reverse, phir popped element **bottom** pe rakho. `insertAtBottom(st, x)`: empty ho to x push; warna top pop, x ko baaki ke bottom pe insert, top wapas push."
+   },
+   "algo": {
+    "en": [
+     "`reverseStack(st)`:",
+     "    If empty → return.",
+     "    `top = st.pop()`; `reverseStack(st)`; `insertAtBottom(st, top)`.",
+     "`insertAtBottom(st, x)`:",
+     "    If empty → push x; return.",
+     "    `top = st.pop()`; `insertAtBottom(st, x)`; `st.push(top)`."
+    ],
+    "hi": [
+     "`reverseStack(st)`:",
+     "    Empty → return.",
+     "    `top = st.pop()`; `reverseStack(st)`; `insertAtBottom(st, top)`.",
+     "`insertAtBottom(st, x)`:",
+     "    Empty → x push; return.",
+     "    `top = st.pop()`; `insertAtBottom(st, x)`; `st.push(top)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Reverse the rest, put the old top at the bottom.",
+    "hi": "Baaki reverse, purana top bottom pe."
+   },
+   "pseudo": "function reverseStack(st):\n    if st is empty: return\n    top = st.pop()\n    reverseStack(st)\n    insertAtBottom(st, top)\n\nfunction insertAtBottom(st, x):\n    if st is empty: st.push(x); return\n    top = st.pop()\n    insertAtBottom(st, x)\n    st.push(top)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n inserts, each digging through the whole stack.",
+     "hi": "n inserts, har ek poora stack khodta."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth.",
+     "hi": "Recursion depth."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using insertSorted logic",
+    "hi": "insertSorted wala logic"
+   },
+   "f": {
+    "en": "Here x always goes to the very bottom — no comparison.",
+    "hi": "Yahan x hamesha sabse neeche jaata — koi comparison nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Pushing back in the wrong order (brute)",
+    "hi": "Galat order me wapas push (brute)"
+   },
+   "f": {
+    "en": "Reversing the list before pushing gives the original stack back.",
+    "hi": "Push se pehle list reverse karne se original stack wapas mil jaata."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "reverse = pop, reverse rest, insertAtBottom.",
+   "insertAtBottom: empty → push, else hold top and recurse.",
+   "O(n²) time, O(n) recursion stack."
+  ],
+  "hi": [
+   "reverse = pop, baaki reverse, insertAtBottom.",
+   "insertAtBottom: empty → push, warna top hold aur recurse.",
+   "O(n²) time, O(n) recursion stack."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** reverse a stack, using recursion.\n2. **Simplest:** popping already produces reversed order; push into a list and back → extra space.\n3. **Recursive split:** take the top off. If the rest is reversed, the old top must end up at the **bottom**.\n4. **Missing operation:** push-at-bottom. Build it recursively: hold the top, insert below, put the top back.\n5. **Plan:** brute (list) → optimal (two recursive functions).",
+  "hi": "1. **Given kya hai, kya chahiye:** stack reverse, recursion se.\n2. **Simple:** pop karna pehle se ulta order deta; list me daalke wapas → extra space.\n3. **Recursive split:** top hatao. Baaki reverse ho gaya to purana top **bottom** pe jaana chahiye.\n4. **Missing operation:** bottom pe push. Recursively banao: top hold, neeche insert, top wapas.\n5. **Plan:** brute (list) → optimal (do recursive functions)."
+ }
+}

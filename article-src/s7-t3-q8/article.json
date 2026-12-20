@@ -1,0 +1,147 @@
+{
+ "title": "Expression Add Operators",
+ "links": [
+  {
+   "name": "LeetCode 282",
+   "url": "https://leetcode.com/problems/expression-add-operators/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/expression-add-operators"
+  }
+ ],
+ "problem": {
+  "en": "Given a digit string `num` and an integer `target`, insert the operators `+`, `-` and `*` between digits (you may also leave digits joined to form multi-digit numbers) and return **all expressions that evaluate to `target`**. Numbers may not have leading zeros (`05` is not allowed, `0` is). Normal precedence applies: `*` before `+`/`-`.",
+  "hi": "Digit string `num` aur integer `target` diya hai; digits ke beech operators `+`, `-` aur `*` daalo (digits ko jode bhi rakh sakte multi-digit numbers ke liye) aur **jo expressions `target` ke equal hon wo saare** return karo. Numbers me leading zeros nahi (`05` allowed nahi, `0` hai). Normal precedence: `*` pehle, phir `+`/`-`."
+ },
+ "examples": [
+  {
+   "input": "num = \"123\", target = 6",
+   "output": "[\"1*2*3\", \"1+2+3\"]",
+   "explain": {
+    "en": "1·2·3 = 6 and 1 + 2 + 3 = 6.",
+    "hi": "1·2·3 = 6 aur 1 + 2 + 3 = 6."
+   }
+  },
+  {
+   "input": "num = \"105\", target = 5",
+   "output": "[\"1*0+5\", \"10-5\"]",
+   "explain": {
+    "en": "\"1*05\" is invalid because of the leading zero.",
+    "hi": "\"1*05\" invalid kyunki leading zero."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n keep value (result so far) and last (the last term added)\n '+ x': value + x,            last = x\n '- x': value − x,            last = −x\n '* x': value − last + last·x, last = last·x   (undo last, re-add it multiplied)\n \"2+3*4\": after 2+3 → value 5, last 3; '*4' → 5 − 3 + 12 = 14 ✅\n```\nIntuition example: \"234\".",
+  "hi": "```\n value (ab tak ka result) aur last (last add hua term) rakho\n '+ x': value + x,            last = x\n '- x': value − x,            last = −x\n '* x': value − last + last·x, last = last·x   (last undo, multiply karke wapas add)\n \"2+3*4\": 2+3 ke baad → value 5, last 3; '*4' → 5 − 3 + 12 = 14 ✅\n```\nIntuition example: \"234\"."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Backtracking with value and last operand",
+    "hi": "value aur last operand ke saath backtracking"
+   },
+   "short": {
+    "en": "O(n · 4ⁿ)",
+    "hi": "O(n · 4ⁿ)"
+   },
+   "intuition": {
+    "en": "At index i choose the next number `num[i..j]` (stop extending if it would start with 0). If it's the first number, it just becomes the expression. Otherwise branch three ways for `+`, `-`, `*`, updating `value` and `last` with the formulas above so precedence is respected without re-parsing. At the end of the string, keep the expression if `value == target`.",
+    "hi": "Index i pe agla number `num[i..j]` chuno (0 se start ho raha ho to aur extend mat karo). Pehla number ho to bas expression ban jaata. Warna `+`, `-`, `*` ke liye teen branches, upar ke formulas se `value` aur `last` update karke — dobara parse kiye bina precedence sahi. String end pe `value == target` ho to expression rakho."
+   },
+   "algo": {
+    "en": [
+     "`solve(i, expr, value, last)`: if `i == n` → if `value == target` add expr; return.",
+     "For `j = i .. n−1`:",
+     "    If `j > i && num[i] == '0'` → break (leading zero).",
+     "    `cur = num[i..j]` as a long.",
+     "    If `i == 0` → `solve(j+1, part, cur, cur)`.",
+     "    Else: `+` → `(value+cur, cur)`; `-` → `(value−cur, −cur)`; `*` → `(value−last+last·cur, last·cur)`."
+    ],
+    "hi": [
+     "`solve(i, expr, value, last)`: `i == n` → `value == target` ho to expr add; return.",
+     "`j = i .. n−1`:",
+     "    `j > i && num[i] == '0'` → break (leading zero).",
+     "    `cur = num[i..j]` long me.",
+     "    `i == 0` → `solve(j+1, part, cur, cur)`.",
+     "    Warna: `+` → `(value+cur, cur)`; `-` → `(value−cur, −cur)`; `*` → `(value−last+last·cur, last·cur)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pick the next number, branch on +, −, *; track value and last.",
+    "hi": "Agla number chuno, +, −, * pe branch; value aur last track."
+   },
+   "pseudo": "function solve(i, expr, value, last):\n    if i == n:\n        if value == target: ans.add(expr)\n        return\n    for j = i to n - 1:\n        if j > i and num[i] == '0': break\n        part = num[i..j]; cur = toLong(part)\n        if i == 0: solve(j + 1, part, cur, cur)\n        else:\n            solve(j + 1, expr + '+' + part, value + cur, cur)\n            solve(j + 1, expr + '-' + part, value - cur, -cur)\n            solve(j + 1, expr + '*' + part, value - last + last * cur, last * cur)",
+   "tc": {
+    "v": "O(n · 4ⁿ)",
+    "why": {
+     "en": "Each of n − 1 gaps: join, +, − or * (4 options); O(n) to build each expression.",
+     "hi": "n − 1 gaps me har ek: join, +, − ya * (4 options); har expression banane me O(n)."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Depth (besides output).",
+     "hi": "Depth (output ke alawa)."
+    }
+   },
+   "formula": {
+    "en": "**Why `value − last + last·cur` for `*`:** multiplication binds to the **last term only**. value already contains `+ last`; remove it and add `last · cur` instead. Using `last = −cur` for subtraction makes this work for `a − b * c` too: 10 − 2·3: value 8, last −2 → 8 − (−2) + (−2·3) = 4 ✅. Chained `*`: 2*3*4 → last becomes 6, then 6·4.\n\nUse `long`: products of up-to-10-digit numbers overflow int.",
+    "hi": "**`*` ke liye `value − last + last·cur` kyun:** multiplication sirf **last term** se judta. value me pehle se `+ last` hai; use hatao aur `last · cur` add karo. Subtraction me `last = −cur` rakhne se `a − b * c` bhi sahi: 10 − 2·3: value 8, last −2 → 8 − (−2) + (−2·3) = 4 ✅. Chained `*`: 2*3*4 → last 6 banta, phir 6·4.\n\n`long` use karo: 10 digits tak ke numbers ke products int overflow karte."
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Allowing leading zeros",
+    "hi": "Leading zeros allow karna"
+   },
+   "f": {
+    "en": "\"05\" is invalid — stop extending once the number starts with 0.",
+    "hi": "\"05\" invalid — number 0 se start ho to extend karna band."
+   }
+  },
+  {
+   "m": {
+    "en": "Evaluating left to right",
+    "hi": "Left to right evaluate karna"
+   },
+   "f": {
+    "en": "1+2*3 must be 7, not 9 — use the `last` trick.",
+    "hi": "1+2*3 = 7 hona chahiye, 9 nahi — `last` trick use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Putting an operator before the first number",
+    "hi": "Pehle number se pehle operator"
+   },
+   "f": {
+    "en": "The first number gets no operator (i == 0 case).",
+    "hi": "Pehle number pe operator nahi (i == 0 case)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Choose the next number, then +, − or *.",
+   "Keep value and last; * undoes last.",
+   "No leading zeros; use long."
+  ],
+  "hi": [
+   "Agla number chuno, phir +, − ya *.",
+   "value aur last rakho; * last undo karta.",
+   "Leading zeros nahi; long use karo."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all ways to insert +, −, * (or nothing) between digits to hit target.\n2. **Decisions:** where each number ends, and which operator precedes it → recursion over positions.\n3. **Problem:** evaluating each full expression costs O(n) and must respect precedence.\n4. **Unused idea:** keep the running value and the last term; `*` only changes the last term → O(1) update per step.\n5. **Constraints:** no leading zeros; overflow → long.\n6. **Plan:** single backtracking approach.",
+  "hi": "1. **Given kya hai, kya chahiye:** digits ke beech +, −, * (ya kuch nahi) daal ke target tak pahunchne ke saare tareeke.\n2. **Decisions:** har number kahan khatam, aur uske pehle kaunsa operator → positions pe recursion.\n3. **Problem:** har full expression evaluate karna O(n) aur precedence ka dhyan.\n4. **Unused idea:** running value aur last term rakho; `*` sirf last term badalta → har step O(1) update.\n5. **Constraints:** leading zeros nahi; overflow → long.\n6. **Plan:** ek backtracking approach."
+ }
+}

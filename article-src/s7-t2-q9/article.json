@@ -1,0 +1,172 @@
+{
+ "title": "Subset Sum-I",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/subset-sums2234/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/subset-sum-sum-of-all-subsets"
+  }
+ ],
+ "problem": {
+  "en": "Given an array of non-negative integers, return the **sums of all 2ⁿ subsets** (including the empty subset, sum 0), sorted in increasing order. Equal sums from different subsets are all listed.",
+  "hi": "Non-negative integers ka array diya hai; **saare 2ⁿ subsets ke sums** (empty subset bhi, sum 0) increasing order me return karo. Alag subsets ke equal sums sab list hote."
+ },
+ "examples": [
+  {
+   "input": "[2, 3]",
+   "output": "[0, 2, 3, 5]",
+   "explain": {
+    "en": "Subsets: {}, {2}, {3}, {2, 3}.",
+    "hi": "Subsets: {}, {2}, {3}, {2, 3}."
+   }
+  },
+  {
+   "input": "[5, 2, 1]",
+   "output": "[0, 1, 2, 3, 5, 6, 7, 8]",
+   "explain": {
+    "en": "8 subsets; e.g. {5, 2, 1} = 8, {2, 1} = 3.",
+    "hi": "8 subsets; jaise {5, 2, 1} = 8, {2, 1} = 3."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n           sum=0\n     +3 /        \\ skip 3\n     3              0\n  +1/ \\skip     +1/ \\skip\n   4    3        1    0     → [0, 1, 3, 4]\n```\nIntuition example: [3, 1].",
+  "hi": "```\n           sum=0\n     +3 /        \\ skip 3\n     3              0\n  +1/ \\skip     +1/ \\skip\n   4    3        1    0     → [0, 1, 3, 4]\n```\nIntuition example: [3, 1]."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every mask",
+    "hi": "Brute — har mask"
+   },
+   "short": {
+    "en": "O(n · 2ⁿ)",
+    "hi": "O(n · 2ⁿ)"
+   },
+   "intuition": {
+    "en": "For each mask, add up the chosen elements. Then sort the list of sums.",
+    "hi": "Har mask ke chune hue elements add karo. Phir sums ki list sort."
+   },
+   "algo": {
+    "en": [
+     "For `mask = 0 .. 2ⁿ − 1`: compute the sum of chosen elements; add it.",
+     "Sort and return."
+    ],
+    "hi": [
+     "`mask = 0 .. 2ⁿ − 1`: chune elements ka sum; add.",
+     "Sort karke return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sum every mask.",
+    "hi": "Har mask ka sum."
+   },
+   "pseudo": "function subsetSums(arr):\n    for mask = 0 to 2^n - 1: ans.add(sum of chosen)\n    sort(ans)\n    return ans",
+   "tc": {
+    "v": "O(n · 2ⁿ + 2ⁿ log 2ⁿ)",
+    "why": {
+     "en": "Summing + sorting.",
+     "hi": "Summing + sorting."
+    }
+   },
+   "sc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "The output.",
+     "hi": "Output."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — recursion carrying the sum",
+    "hi": "Optimal — sum carry karne wala recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ) + sort",
+    "hi": "O(2ⁿ) + sort"
+   },
+   "intuition": {
+    "en": "Pick/not-pick but carry only the **sum** (no list). Each leaf records its sum. Adding at each step is O(1), so generating all sums is O(2ⁿ) instead of O(n · 2ⁿ). Then sort.",
+    "hi": "Pick/not-pick par sirf **sum** carry karo (list nahi). Har leaf apna sum record karti. Har step add O(1), to saare sums O(n · 2ⁿ) ki jagah O(2ⁿ) me. Phir sort."
+   },
+   "algo": {
+    "en": [
+     "`solve(i, sum)`: if `i == n` → add sum; return.",
+     "`solve(i + 1, sum + arr[i])`; `solve(i + 1, sum)`.",
+     "Sort and return."
+    ],
+    "hi": [
+     "`solve(i, sum)`: `i == n` → sum add; return.",
+     "`solve(i + 1, sum + arr[i])`; `solve(i + 1, sum)`.",
+     "Sort karke return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Leaves of the pick tree = all sums.",
+    "hi": "Pick tree ke leaves = saare sums."
+   },
+   "pseudo": "function solve(i, sum):\n    if i == n: ans.add(sum); return\n    solve(i + 1, sum + arr[i])\n    solve(i + 1, sum)\n\nsolve(0, 0); sort(ans)",
+   "tc": {
+    "v": "O(2ⁿ log 2ⁿ)",
+    "why": {
+     "en": "2ⁿ leaves, then sorting 2ⁿ numbers dominates (= O(n · 2ⁿ)).",
+     "hi": "2ⁿ leaves, phir 2ⁿ numbers ki sorting dominate (= O(n · 2ⁿ))."
+    }
+   },
+   "sc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Output; depth n.",
+     "hi": "Output; depth n."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting the empty subset",
+    "hi": "Empty subset bhoolna"
+   },
+   "f": {
+    "en": "Sum 0 must be in the answer.",
+    "hi": "Sum 0 answer me hona chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Removing duplicate sums",
+    "hi": "Duplicate sums hatana"
+   },
+   "f": {
+    "en": "Different subsets with equal sums are all listed.",
+    "hi": "Equal sums wale alag subsets sab list hote."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "2ⁿ sums, one per leaf.",
+   "Carry the sum, not the subset.",
+   "Sort at the end."
+  ],
+  "hi": [
+   "2ⁿ sums, har leaf ek.",
+   "Subset nahi, sum carry karo.",
+   "End me sort."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the sum of every subset, sorted.\n2. **Output size is 2ⁿ** → we can't beat Ω(2ⁿ).\n3. **Simplest:** for each mask sum its elements → O(n) per subset.\n4. **Better bookkeeping:** in the pick tree, a child's sum = parent's sum (+ arr[i]) → O(1) per node; leaves give all sums.\n5. **Plan:** brute (masks) → optimal (recursion carrying the sum), then sort.",
+  "hi": "1. **Given kya hai, kya chahiye:** har subset ka sum, sorted.\n2. **Output size 2ⁿ** → Ω(2ⁿ) se kam nahi.\n3. **Simple:** har mask ke elements ka sum → har subset O(n).\n4. **Behtar bookkeeping:** pick tree me child ka sum = parent ka sum (+ arr[i]) → har node O(1); leaves saare sums dete.\n5. **Plan:** brute (masks) → optimal (sum carry karne wala recursion), phir sort."
+ }
+}

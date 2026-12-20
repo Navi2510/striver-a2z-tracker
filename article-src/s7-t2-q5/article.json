@@ -1,0 +1,174 @@
+{
+ "title": "Count all subsequences with sum K",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/count-all-subsequences-with-sum-k"
+  }
+ ],
+ "problem": {
+  "en": "Given an array of **positive** integers and a number `k`, return **how many** non-empty subsequences have sum exactly `k`. Subsequences at different index sets count separately, even if their values look the same.\n\nThis is **Pattern 3 (count)** from the theory article.",
+  "hi": "**Positive** integers ka array aur number `k` diya hai; **kitne** non-empty subsequences ka sum exactly `k` hai return karo. Alag index sets wale subsequences alag count hote, chahe values same dikhein.\n\nYe theory article ka **Pattern 3 (count)** hai."
+ },
+ "examples": [
+  {
+   "input": "arr = [1, 2, 1], k = 2",
+   "output": "2",
+   "explain": {
+    "en": "{arr[0], arr[2]} = 1 + 1 and {arr[1]} = 2. The two 1s are different positions.",
+    "hi": "{arr[0], arr[2]} = 1 + 1 aur {arr[1]} = 2. Dono 1 alag positions."
+   }
+  },
+  {
+   "input": "arr = [5, 2, 3, 10, 6, 8], k = 10",
+   "output": "3",
+   "explain": {
+    "en": "{5, 2, 3}, {2, 8}, {10}.",
+    "hi": "{5, 2, 3}, {2, 8}, {10}."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n count(i, sum):\n   i == n → sum == k ? 1 : 0\n   return count(i+1, sum + arr[i]) + count(i+1, sum)\n positives: sum > k → 0 right away\n```\nIntuition example: [1, 2, 1], k = 2.",
+  "hi": "```\n count(i, sum):\n   i == n → sum == k ? 1 : 0\n   return count(i+1, sum + arr[i]) + count(i+1, sum)\n positives: sum > k → turant 0\n```\nIntuition example: [1, 2, 1], k = 2."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every mask",
+    "hi": "Brute — har mask"
+   },
+   "short": {
+    "en": "O(n · 2ⁿ)",
+    "hi": "O(n · 2ⁿ)"
+   },
+   "intuition": {
+    "en": "Enumerate all non-empty subsequences with bitmasks, compute each sum from scratch and count the ones equal to k.",
+    "hi": "Bitmasks se saare non-empty subsequences enumerate karo, har ek ka sum shuru se nikalo aur k ke equal wale count karo."
+   },
+   "algo": {
+    "en": [
+     "`cnt = 0`.",
+     "For `mask = 1 .. 2ⁿ − 1`: `sum` = sum of `arr[i]` with bit i set; if `sum == k` → `cnt++`.",
+     "Return `cnt`."
+    ],
+    "hi": [
+     "`cnt = 0`.",
+     "`mask = 1 .. 2ⁿ − 1`: `sum` = bit i set wale `arr[i]` ka sum; `sum == k` → `cnt++`.",
+     "`cnt` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sum every subset, count matches.",
+    "hi": "Har subset ka sum, matches count."
+   },
+   "pseudo": "function count(arr, k):\n    cnt = 0\n    for mask = 1 to 2^n - 1:\n        if sum of chosen elements == k: cnt++\n    return cnt",
+   "tc": {
+    "v": "O(n · 2ⁿ)",
+    "why": {
+     "en": "Each mask sums n bits.",
+     "hi": "Har mask n bits ka sum."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Counters.",
+     "hi": "Counters."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — counting recursion with pruning",
+    "hi": "Optimal — pruning ke saath counting recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ) worst",
+    "hi": "O(2ⁿ) worst"
+   },
+   "intuition": {
+    "en": "Carry the running sum instead of recomputing it. Base case: at the end return 1 if sum == k, else 0. Since all values are positive, once `sum > k` this branch can never succeed — return 0 early. Answer = pick count + not-pick count.",
+    "hi": "Sum dobara nikalne ki jagah running sum carry karo. Base case: end pe sum == k ho to 1, warna 0. Saari values positive hain, to `sum > k` hote hi branch kabhi succeed nahi karegi — jaldi 0 return. Answer = pick count + not-pick count."
+   },
+   "algo": {
+    "en": [
+     "`count(i, sum)`: if `sum > k` → return 0.",
+     "If `i == n` → return `sum == k ? 1 : 0`.",
+     "Return `count(i + 1, sum + arr[i]) + count(i + 1, sum)`."
+    ],
+    "hi": [
+     "`count(i, sum)`: `sum > k` → 0 return.",
+     "`i == n` → `sum == k ? 1 : 0` return.",
+     "`count(i + 1, sum + arr[i]) + count(i + 1, sum)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Base 1/0, return pick + notPick.",
+    "hi": "Base 1/0, pick + notPick return."
+   },
+   "pseudo": "function count(i, sum):\n    if sum > k: return 0\n    if i == n: return sum == k ? 1 : 0\n    return count(i + 1, sum + arr[i]) + count(i + 1, sum)",
+   "tc": {
+    "v": "O(2ⁿ)",
+    "why": {
+     "en": "Worst case still the full tree; pruning cuts many branches in practice. (A DP gives O(n·k) — that comes in the DP step.)",
+     "hi": "Worst case abhi bhi poora tree; practically pruning bahut branches kaatti. (DP O(n·k) deta — wo DP step me.)"
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Depth n.",
+     "hi": "Depth n."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "k = 0 and the empty subsequence",
+    "hi": "k = 0 aur empty subsequence"
+   },
+   "f": {
+    "en": "With positives, sum 0 only comes from the empty set, which is not counted (only matters if k = 0).",
+    "hi": "Positives me sum 0 sirf empty set se, jo count nahi hota (sirf k = 0 pe matter)."
+   }
+  },
+  {
+   "m": {
+    "en": "Pruning with negatives or zeros",
+    "hi": "Negatives ya zeros ke saath pruning"
+   },
+   "f": {
+    "en": "`sum > k` pruning is only safe for positive numbers.",
+    "hi": "`sum > k` pruning sirf positive numbers pe safe."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Pattern 3: base 1/0, add both branches.",
+   "Carry the sum as a parameter.",
+   "Positives → prune when sum > k."
+  ],
+  "hi": [
+   "Pattern 3: base 1/0, dono branches add.",
+   "Sum parameter me carry.",
+   "Positives → sum > k pe prune."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** number of subsequences summing to k (positives).\n2. **Simplest:** enumerate all 2ⁿ masks and sum each — O(n·2ⁿ).\n3. **Better bookkeeping:** in the pick/not-pick recursion the sum is updated in O(1) per step instead of recomputed.\n4. **Count pattern:** leaf returns 1/0, every node returns left + right — no lists needed.\n5. **Unused fact — positives:** once sum > k, stop that branch.\n6. **Plan:** brute (masks) → optimal (counting recursion + pruning).",
+  "hi": "1. **Given kya hai, kya chahiye:** k sum wale subsequences ki count (positives).\n2. **Simple:** saare 2ⁿ masks enumerate karke har ek ka sum — O(n·2ⁿ).\n3. **Behtar bookkeeping:** pick/not-pick recursion me sum har step O(1) me update hota, dobara nahi nikalna.\n4. **Count pattern:** leaf 1/0 return, har node left + right — lists ki zaroorat nahi.\n5. **Unused fact — positives:** sum > k hote hi branch stop.\n6. **Plan:** brute (masks) → optimal (counting recursion + pruning)."
+ }
+}

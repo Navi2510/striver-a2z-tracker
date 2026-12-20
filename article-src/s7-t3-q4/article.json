@@ -1,0 +1,192 @@
+{
+ "title": "Rat in a Maze",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/rat-in-a-maze"
+  }
+ ],
+ "problem": {
+  "en": "A rat starts at `(0, 0)` of an `n × n` grid and must reach `(n−1, n−1)`. Cells with `1` are open, `0` are blocked. It can move **D**own, **L**eft, **R**ight, **U**p and may not visit a cell twice on one path. Return **all** paths as direction strings in **lexicographic order** (empty list if none).",
+  "hi": "Ek rat `n × n` grid ke `(0, 0)` se start karke `(n−1, n−1)` tak pahunchna chahta. `1` wale cells open, `0` blocked. Wo **D**own, **L**eft, **R**ight, **U**p move kar sakta aur ek path me koi cell do baar visit nahi kar sakta. **Saare** paths direction strings ke roop me **lexicographic order** me return karo (koi na ho to empty list)."
+ },
+ "examples": [
+  {
+   "input": "[[1,0,0,0],[1,1,0,1],[1,1,0,0],[0,1,1,1]]",
+   "output": "[\"DDRDRR\", \"DRDDRR\"]",
+   "explain": {
+    "en": "Two routes avoid the blocked cells.",
+    "hi": "Do routes blocked cells avoid karte."
+   }
+  },
+  {
+   "input": "[[1,0],[1,0]]",
+   "output": "[]",
+   "explain": {
+    "en": "The destination itself is blocked.",
+    "hi": "Destination khud blocked."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n try moves in alphabetical order D, L, R, U → answers come out sorted\n mark the cell visited before moving on, unmark when coming back\n```\nIntuition example: [[1,1],[1,1]] → DR, RD.",
+  "hi": "```\n moves alphabetical order D, L, R, U me try → answers sorted aate\n aage jaane se pehle cell visited mark, wapas aate unmark\n```\nIntuition example: [[1,1],[1,1]] → DR, RD."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Four explicit moves",
+    "hi": "Chaar explicit moves"
+   },
+   "short": {
+    "en": "O(4^(n²))",
+    "hi": "O(4^(n²))"
+   },
+   "intuition": {
+    "en": "From (r, c), try D, L, R, U in that order with four separate `if`s: inside the grid, open, not visited → append the letter, recurse, remove it. Mark (r, c) visited before trying moves and unmark after. Reaching (n−1, n−1) records the path.",
+    "hi": "(r, c) se D, L, R, U isi order me chaar alag `if` se try: grid ke andar, open, visited nahi → letter append, recurse, hatao. Moves try karne se pehle (r, c) visited mark, baad me unmark. (n−1, n−1) pe path record."
+   },
+   "algo": {
+    "en": [
+     "If start or end is blocked → return [].",
+     "`solve(r, c, path)`: if at (n−1, n−1) → add path; return.",
+     "`vis[r][c] = true`.",
+     "If D is valid → `solve(r+1, c, path+'D')`; same for L, R, U.",
+     "`vis[r][c] = false`."
+    ],
+    "hi": [
+     "Start ya end blocked → [] return.",
+     "`solve(r, c, path)`: (n−1, n−1) pe → path add; return.",
+     "`vis[r][c] = true`.",
+     "D valid → `solve(r+1, c, path+'D')`; L, R, U ke liye same.",
+     "`vis[r][c] = false`."
+    ]
+   },
+   "oneLiner": {
+    "en": "D, L, R, U ifs; mark/unmark.",
+    "hi": "D, L, R, U ifs; mark/unmark."
+   },
+   "pseudo": "function solve(r, c, path):\n    if (r, c) == (n-1, n-1): ans.add(path); return\n    vis[r][c] = true\n    if can go D: solve(r + 1, c, path + 'D')\n    if can go L: solve(r, c - 1, path + 'L')\n    if can go R: solve(r, c + 1, path + 'R')\n    if can go U: solve(r - 1, c, path + 'U')\n    vis[r][c] = false",
+   "tc": {
+    "v": "O(4^(n²))",
+    "why": {
+     "en": "Loose upper bound: each cell branches ≤ 4 ways (really ≤ 3).",
+     "hi": "Loose upper bound: har cell ≤ 4 branch (asal me ≤ 3)."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Visited grid + depth.",
+     "hi": "Visited grid + depth."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Direction arrays",
+    "hi": "Direction arrays"
+   },
+   "short": {
+    "en": "Same, cleaner",
+    "hi": "Same, saaf code"
+   },
+   "intuition": {
+    "en": "Same search, but store the moves in arrays `DR = {1, 0, 0, −1}`, `DC = {0, −1, 1, 0}`, `DIR = {'D','L','R','U'}` and loop k = 0..3. Less code, fewer bugs, same complexity — this is the standard way to write grid DFS.",
+    "hi": "Same search, par moves arrays me: `DR = {1, 0, 0, −1}`, `DC = {0, −1, 1, 0}`, `DIR = {'D','L','R','U'}` aur k = 0..3 loop. Kam code, kam bugs, same complexity — grid DFS likhne ka standard tareeka."
+   },
+   "algo": {
+    "en": [
+     "Directions in alphabetical order: D, L, R, U.",
+     "`solve(r, c, path)`: destination → add; return.",
+     "`vis[r][c] = true`.",
+     "For `k = 0..3`: `nr = r + DR[k]`, `nc = c + DC[k]`; if valid → `solve(nr, nc, path + DIR[k])`.",
+     "`vis[r][c] = false`."
+    ],
+    "hi": [
+     "Directions alphabetical order me: D, L, R, U.",
+     "`solve(r, c, path)`: destination → add; return.",
+     "`vis[r][c] = true`.",
+     "`k = 0..3`: `nr = r + DR[k]`, `nc = c + DC[k]`; valid → `solve(nr, nc, path + DIR[k])`.",
+     "`vis[r][c] = false`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Loop over 4 direction offsets.",
+    "hi": "4 direction offsets pe loop."
+   },
+   "pseudo": "DR = [1, 0, 0, -1]; DC = [0, -1, 1, 0]; DIR = \"DLRU\"\nfunction solve(r, c, path):\n    if (r, c) == (n-1, n-1): ans.add(path); return\n    vis[r][c] = true\n    for k in 0..3:\n        nr, nc = r + DR[k], c + DC[k]\n        if inside and m[nr][nc] == 1 and not vis[nr][nc]:\n            solve(nr, nc, path + DIR[k])\n    vis[r][c] = false",
+   "tc": {
+    "v": "O(4^(n²))",
+    "why": {
+     "en": "Same search tree.",
+     "hi": "Same search tree."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Visited grid + depth.",
+     "hi": "Visited grid + depth."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Unsorted output",
+    "hi": "Unsorted output"
+   },
+   "f": {
+    "en": "Try moves in D, L, R, U order so paths are produced lexicographically.",
+    "hi": "Moves D, L, R, U order me try karo taaki paths lexicographically bane."
+   }
+  },
+  {
+   "m": {
+    "en": "Not unmarking",
+    "hi": "Unmark na karna"
+   },
+   "f": {
+    "en": "Other paths through that cell are lost.",
+    "hi": "Us cell se jaane wale doosre paths kho jaate."
+   }
+  },
+  {
+   "m": {
+    "en": "Ignoring a blocked start/end",
+    "hi": "Blocked start/end ignore karna"
+   },
+   "f": {
+    "en": "Return an empty list immediately.",
+    "hi": "Turant empty list return."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "DFS over 4 directions in alphabetical order.",
+   "Visited mark/unmark per path.",
+   "Direction arrays keep the code short."
+  ],
+  "hi": [
+   "Alphabetical order me 4 directions pe DFS.",
+   "Har path ke liye visited mark/unmark.",
+   "Direction arrays code chhota rakhte."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all simple paths from top-left to bottom-right through open cells, sorted.\n2. **Path search on a grid** → DFS; each step has ≤ 4 options.\n3. **\"No cell twice\"** → visited marking, undone on return (backtracking).\n4. **Sorted output for free:** explore moves in alphabetical order.\n5. **Cleaner code:** direction arrays instead of four copies of the same `if`.\n6. **Plan:** brute (4 ifs) → optimal (direction loop) — same complexity.",
+  "hi": "1. **Given kya hai, kya chahiye:** top-left se bottom-right tak open cells se saare simple paths, sorted.\n2. **Grid pe path search** → DFS; har step ≤ 4 options.\n3. **\"Koi cell do baar nahi\"** → visited marking, return pe undo (backtracking).\n4. **Sorted output free me:** moves alphabetical order me explore karo.\n5. **Saaf code:** same `if` ki chaar copies ki jagah direction arrays.\n6. **Plan:** brute (4 ifs) → optimal (direction loop) — same complexity."
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "title": "Pow(x, n)",
+ "links": [
+  {
+   "name": "LeetCode 50",
+   "url": "https://leetcode.com/problems/powx-n/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n"
+  }
+ ],
+ "problem": {
+  "en": "Compute `x` raised to the power `n` (xⁿ). `x` is a double, `n` is any 32-bit integer — it can be **negative** (x⁻ⁿ = 1/xⁿ) and as large as 2³¹ − 1 in size.\n\n**Why the naive loop isn't enough:** multiplying x by itself n times takes n steps — about 2 billion multiplications for n = 2³¹ − 1. We need something like log n steps.",
+  "hi": "`x` ki power `n` (xⁿ) nikalo. `x` double hai, `n` koi bhi 32-bit integer — **negative** ho sakta (x⁻ⁿ = 1/xⁿ) aur size me 2³¹ − 1 jitna bada.\n\n**Simple loop kaafi kyun nahi:** x ko n baar multiply karne me n steps — n = 2³¹ − 1 pe lagbhag 2 billion multiplications. Hume log n jaise steps chahiye."
+ },
+ "examples": [
+  {
+   "input": "x = 2.0, n = 10",
+   "output": "1024.0",
+   "explain": {
+    "en": "2 multiplied 10 times.",
+    "hi": "2 ko 10 baar multiply."
+   }
+  },
+  {
+   "input": "x = 2.0, n = -2",
+   "output": "0.25",
+   "explain": {
+    "en": "2⁻² = 1 / 2² = 1/4.",
+    "hi": "2⁻² = 1 / 2² = 1/4."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 2^10 = (2^5)^2\n 2^5  = (2^2)^2 * 2     (odd → one extra 2)\n 2^2  = (2^1)^2\n 2^1  = (2^0)^2 * 2\n → only 4 levels instead of 10 multiplications\n```\nIntuition example: 2¹⁰.",
+  "hi": "```\n 2^10 = (2^5)^2\n 2^5  = (2^2)^2 * 2     (odd → ek extra 2)\n 2^2  = (2^1)^2\n 2^1  = (2^0)^2 * 2\n → 10 multiplications ki jagah sirf 4 levels\n```\nIntuition example: 2¹⁰."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — multiply n times",
+    "hi": "Brute — n baar multiply"
+   },
+   "short": {
+    "en": "O(|n|)",
+    "hi": "O(|n|)"
+   },
+   "intuition": {
+    "en": "If n is negative, use 1/x and |n|. Then start with 1 and multiply by x, |n| times. Store n in a `long` first, because −2³¹ can't be made positive in an `int`.",
+    "hi": "n negative ho to 1/x aur |n| lo. Phir 1 se start karke x se |n| baar multiply. Pehle n ko `long` me rakho, kyunki −2³¹ `int` me positive nahi ho sakta."
+   },
+   "algo": {
+    "en": [
+     "`N = (long) n`.",
+     "If `N < 0`: `x = 1 / x`; `N = −N`.",
+     "`ans = 1`; repeat N times: `ans *= x`.",
+     "Return `ans`."
+    ],
+    "hi": [
+     "`N = (long) n`.",
+     "`N < 0`: `x = 1 / x`; `N = −N`.",
+     "`ans = 1`; N baar: `ans *= x`.",
+     "`ans` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Multiply x, |n| times.",
+    "hi": "x ko |n| baar multiply."
+   },
+   "pseudo": "function myPow(x, n):\n    N = long(n)\n    if N < 0: x = 1 / x; N = -N\n    ans = 1\n    repeat N times: ans = ans * x\n    return ans",
+   "tc": {
+    "v": "O(|n|)",
+    "why": {
+     "en": "One multiplication per unit of n — too slow for 2³¹.",
+     "hi": "n ki har unit pe ek multiplication — 2³¹ ke liye bahut slow."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One variable.",
+     "hi": "Ek variable."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — binary exponentiation (recursive)",
+    "hi": "Optimal — binary exponentiation (recursive)"
+   },
+   "short": {
+    "en": "O(log n)",
+    "hi": "O(log n)"
+   },
+   "intuition": {
+    "en": "xⁿ = (x^(n/2))² when n is even and (x^(n/2))² · x when n is odd. So compute `half = power(x, n/2)` **once**, square it, and multiply by x if n is odd. Each call halves n, so there are only about log₂ n calls.",
+    "hi": "n even ho to xⁿ = (x^(n/2))², odd ho to (x^(n/2))² · x. To `half = power(x, n/2)` **ek baar** nikalo, square karo, aur n odd ho to x se multiply. Har call n aadha karti, to sirf lagbhag log₂ n calls."
+   },
+   "algo": {
+    "en": [
+     "`N = (long) n`; if `N < 0`: `x = 1/x`, `N = −N`.",
+     "Return `power(x, N)`:",
+     "    If `N == 0` → return 1.",
+     "    `half = power(x, N / 2)`.",
+     "    If N even → return `half * half`.",
+     "    Else → return `half * half * x`."
+    ],
+    "hi": [
+     "`N = (long) n`; `N < 0`: `x = 1/x`, `N = −N`.",
+     "`power(x, N)` return:",
+     "    `N == 0` → 1 return.",
+     "    `half = power(x, N / 2)`.",
+     "    N even → `half * half` return.",
+     "    Warna → `half * half * x` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Square the half; extra x when odd.",
+    "hi": "Half ka square; odd ho to extra x."
+   },
+   "pseudo": "function power(x, N):\n    if N == 0: return 1\n    half = power(x, N / 2)\n    if N % 2 == 0: return half * half\n    return half * half * x\n\nfunction myPow(x, n):\n    N = long(n)\n    if N < 0: x = 1 / x; N = -N\n    return power(x, N)",
+   "tc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "n halves every call.",
+     "hi": "Har call n aadha."
+    }
+   },
+   "sc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "Recursion depth.",
+     "hi": "Recursion depth."
+    }
+   },
+   "formula": {
+    "en": "**Derivation:** for even n, xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). For odd n, n = 2·⌊n/2⌋ + 1, so xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` gives ⌊n/2⌋ in both cases.\n\n**Why log n:** n → n/2 → n/4 → … → 0 takes ⌊log₂ n⌋ + 1 steps. For n = 2³¹ − 1 that is 31 calls instead of 2 billion multiplications.\n\n**Important:** call `power(x, n/2)` once and reuse it. Writing `power(x, n/2) * power(x, n/2)` makes two calls each time → back to O(n).",
+    "hi": "**Derivation:** even n pe xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). Odd n pe n = 2·⌊n/2⌋ + 1, to xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` dono cases me ⌊n/2⌋ deta.\n\n**log n kyun:** n → n/2 → n/4 → … → 0 me ⌊log₂ n⌋ + 1 steps. n = 2³¹ − 1 pe 2 billion multiplications ki jagah 31 calls.\n\n**Important:** `power(x, n/2)` ek baar call karke reuse karo. `power(x, n/2) * power(x, n/2)` likhne se har baar do calls → wapas O(n)."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "`n = −2³¹` in an int",
+    "hi": "`int` me `n = −2³¹`"
+   },
+   "f": {
+    "en": "`-n` overflows back to −2³¹. Convert to long first.",
+    "hi": "`-n` overflow hoke wapas −2³¹. Pehle long me convert karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Calling power(x, n/2) twice",
+    "hi": "power(x, n/2) do baar call"
+   },
+   "f": {
+    "en": "Doubles the calls at each level → O(n). Store it in `half`.",
+    "hi": "Har level pe calls double → O(n). `half` me store karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting the extra x for odd n",
+    "hi": "Odd n pe extra x bhoolna"
+   },
+   "f": {
+    "en": "2⁵ would come out as 2⁴.",
+    "hi": "2⁵ ki jagah 2⁴ aayega."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Negative n → (1/x)^|n|, using long.",
+   "xⁿ = half² (even) or half² · x (odd).",
+   "O(log n) because n halves each call."
+  ],
+  "hi": [
+   "Negative n → (1/x)^|n|, long ke saath.",
+   "xⁿ = half² (even) ya half² · x (odd).",
+   "O(log n) kyunki har call n aadha."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** xⁿ for huge |n|, possibly negative.\n2. **Simplest:** multiply n times — O(n), too slow for 2³¹.\n3. **Unused fact:** powers combine: x^(a+b) = xᵃ · xᵇ. Splitting n into two equal halves means one sub-result can be reused for both.\n4. **So:** xⁿ from x^(n/2) with one squaring (plus one x if n is odd) → n halves each step → O(log n).\n5. **Negative n:** xⁿ = (1/x)^|n|; use long so |−2³¹| fits.\n6. **Plan:** brute (loop) → optimal (binary exponentiation).",
+  "hi": "1. **Given kya hai, kya chahiye:** bahut bade |n| ke liye xⁿ, negative bhi ho sakta.\n2. **Simple:** n baar multiply — O(n), 2³¹ ke liye bahut slow.\n3. **Unused fact:** powers jud jaati: x^(a+b) = xᵃ · xᵇ. n ko do barabar halves me todne se ek sub-result dono ke liye reuse ho jaata.\n4. **To:** x^(n/2) se ek squaring me xⁿ (n odd ho to ek x aur) → har step n aadha → O(log n).\n5. **Negative n:** xⁿ = (1/x)^|n|; long use karo taaki |−2³¹| fit ho.\n6. **Plan:** brute (loop) → optimal (binary exponentiation)."
+ }
+}

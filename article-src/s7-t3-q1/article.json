@@ -1,0 +1,135 @@
+{
+ "title": "Palindrome Partitioning",
+ "links": [
+  {
+   "name": "LeetCode 131",
+   "url": "https://leetcode.com/problems/palindrome-partitioning/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/palindrome-partitioning"
+  }
+ ],
+ "problem": {
+  "en": "Given a string `s`, split it into pieces so that **every piece is a palindrome**, and return **all** such splits. Pieces keep their order and together use the whole string.\n\n**Backtracking** = try a choice, recurse, and **undo the choice** before trying the next one, so every branch starts from the same state.",
+  "hi": "String `s` di hai; use aise pieces me todo ki **har piece palindrome** ho, aur **saare** aise splits return karo. Pieces order me rehte aur milke poori string use karte.\n\n**Backtracking** = ek choice try karo, recurse karo, aur agla try karne se pehle **choice undo karo**, taaki har branch same state se start ho."
+ },
+ "examples": [
+  {
+   "input": "s = \"aab\"",
+   "output": "[[\"a\",\"a\",\"b\"], [\"aa\",\"b\"]]",
+   "explain": {
+    "en": "\"a|a|b\" — all single letters are palindromes; \"aa|b\" — \"aa\" is a palindrome. \"a|ab\" fails because \"ab\" isn't.",
+    "hi": "\"a|a|b\" — single letters palindrome; \"aa|b\" — \"aa\" palindrome. \"a|ab\" fail kyunki \"ab\" nahi."
+   }
+  },
+  {
+   "input": "s = \"a\"",
+   "output": "[[\"a\"]]",
+   "explain": {
+    "en": "One piece.",
+    "hi": "Ek piece."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n solve(start): choose the first piece s[start..end]\n \"aab\": start 0 → \"a\" ✅ → solve(1): \"a\" ✅ → solve(2): \"b\" ✅ → [a,a,b]\n                              \"ab\" ❌\n          → \"aa\" ✅ → solve(2): \"b\" ✅ → [aa,b]\n          → \"aab\" ❌\n```\nIntuition example: \"aab\".",
+  "hi": "```\n solve(start): pehla piece s[start..end] chuno\n \"aab\": start 0 → \"a\" ✅ → solve(1): \"a\" ✅ → solve(2): \"b\" ✅ → [a,a,b]\n                              \"ab\" ❌\n          → \"aa\" ✅ → solve(2): \"b\" ✅ → [aa,b]\n          → \"aab\" ❌\n```\nIntuition example: \"aab\"."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Try every palindromic first piece",
+    "hi": "Har palindromic pehla piece try karo"
+   },
+   "short": {
+    "en": "O(n · 2ⁿ)",
+    "hi": "O(n · 2ⁿ)"
+   },
+   "intuition": {
+    "en": "From position `start`, try every possible end of the next piece. If `s[start..end]` is a palindrome, add it, solve the rest from `end + 1`, then remove it (backtrack). When `start` reaches the end of the string, the current list of pieces is a full partition.",
+    "hi": "Position `start` se agle piece ke har possible end try karo. `s[start..end]` palindrome ho to add karo, baaki `end + 1` se solve karo, phir hatao (backtrack). `start` string ke end pe pahunche to pieces ki current list ek full partition hai."
+   },
+   "algo": {
+    "en": [
+     "`solve(start, cur)`: if `start == n` → add a copy of cur; return.",
+     "For `end = start .. n−1`:",
+     "    If `isPal(s, start, end)`:",
+     "        Add `s[start..end]`; `solve(end + 1, cur)`; remove it.",
+     "`isPal(l, r)`: compare from both ends moving inward."
+    ],
+    "hi": [
+     "`solve(start, cur)`: `start == n` → cur ki copy add; return.",
+     "`end = start .. n−1`:",
+     "    `isPal(s, start, end)`:",
+     "        `s[start..end]` add; `solve(end + 1, cur)`; hatao.",
+     "`isPal(l, r)`: dono ends se andar aate hue compare."
+    ]
+   },
+   "oneLiner": {
+    "en": "Cut a palindrome, recurse on the rest.",
+    "hi": "Palindrome kaato, baaki pe recurse."
+   },
+   "pseudo": "function solve(start, cur):\n    if start == n: ans.add(copy(cur)); return\n    for end = start to n - 1:\n        if isPal(s, start, end):\n            cur.add(s[start..end])\n            solve(end + 1, cur)\n            cur.removeLast()",
+   "tc": {
+    "v": "O(n · 2ⁿ)",
+    "why": {
+     "en": "n − 1 gaps → at most 2ⁿ⁻¹ ways to cut; each costs O(n) for checks/copies.",
+     "hi": "n − 1 gaps → max 2ⁿ⁻¹ cutting ways; har ek checks/copies ke liye O(n)."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Depth ≤ n (besides output).",
+     "hi": "Depth ≤ n (output ke alawa)."
+    }
+   },
+   "formula": {
+    "en": "**Why 2ⁿ⁻¹ partitions at most:** between each pair of neighbouring characters there is a gap where we cut or don't cut. n characters → n − 1 gaps → 2ⁿ⁻¹ ways. For \"aaa\" all 4 are valid: a|a|a, a|aa, aa|a, aaa.",
+    "hi": "**Max 2ⁿ⁻¹ partitions kyun:** har do padosi characters ke beech ek gap hai jahan cut ya no-cut. n characters → n − 1 gaps → 2ⁿ⁻¹ tareeke. \"aaa\" me chaaron valid: a|a|a, a|aa, aa|a, aaa."
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Recursing on `start + 1` instead of `end + 1`",
+    "hi": "`end + 1` ki jagah `start + 1` pe recurse"
+   },
+   "f": {
+    "en": "The next piece must start after the current piece ends.",
+    "hi": "Agla piece current piece khatam hone ke baad start hota."
+   }
+  },
+  {
+   "m": {
+    "en": "Saving cur instead of a copy",
+    "hi": "Copy ki jagah cur save"
+   },
+   "f": {
+    "en": "Later removals would empty the saved lists.",
+    "hi": "Baad ke removals saved lists khali kar denge."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Choose the first piece; it must be a palindrome.",
+   "Recurse on the remaining suffix.",
+   "start == n → one full partition."
+  ],
+  "hi": [
+   "Pehla piece chuno; wo palindrome ho.",
+   "Bache suffix pe recurse.",
+   "start == n → ek full partition."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** all ways to cut s into palindromic pieces.\n2. **Natural split:** decide the **first** piece; the rest is the same problem on a shorter suffix → recursion.\n3. **Constraint check:** only continue if the first piece is a palindrome — invalid branches are cut immediately.\n4. **All answers wanted** → backtracking (add piece, recurse, remove).\n5. **Plan:** single backtracking approach (precomputing a palindrome table is a possible speed-up).",
+  "hi": "1. **Given kya hai, kya chahiye:** s ko palindromic pieces me kaatne ke saare tareeke.\n2. **Natural split:** **pehla** piece decide karo; baaki chhote suffix pe same problem → recursion.\n3. **Constraint check:** sirf tab aage jao jab pehla piece palindrome ho — invalid branches turant kat jaati.\n4. **Saare answers chahiye** → backtracking (piece add, recurse, remove).\n5. **Plan:** ek backtracking approach (palindrome table precompute karna ek speed-up ho sakta)."
+ }
+}
