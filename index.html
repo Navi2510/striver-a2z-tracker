@@ -89,9 +89,11 @@ header p{margin:4px 0 0;color:var(--muted)}
 .artpill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accentInk)!important;font-size:11px!important;font-weight:600;text-decoration:none!important;white-space:nowrap;vertical-align:1px}
 .artpill:hover{background:var(--accent);color:#fff!important}
 .art{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;overscroll-behavior:contain}
-.artbar{position:sticky;top:0;z-index:2;background:var(--head);color:var(--headInk);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.artbar{position:sticky;top:0;z-index:2;background:var(--head);color:var(--headInk);padding:10px 16px;display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:10px}
+.artbar .bl{justify-self:start}.artbar .br{justify-self:end;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){.artbar{grid-template-columns:auto 1fr}.artbar .ttl{grid-column:1/-1;grid-row:2;text-align:center}.artbar .br{grid-column:2;grid-row:1}}
 .artbar .back{background:none;border:1px solid rgba(255,255,255,.3);color:inherit;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
-.artbar .ttl{font-family:var(--display);font-weight:700;font-size:16px;flex:1 1 200px;min-width:0}
+.artbar .ttl{font-family:var(--display);font-weight:700;font-size:16px;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seg{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:6px;overflow:hidden}
 .seg button{background:none;border:0;color:inherit;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
@@ -210,7 +212,7 @@ function render(){
       const td=t.qs.filter(q=>done.has(q[3])).length;
       inner+=`<div class="sub"><span>${esc(t.title.replace(/\s*\(\d+\)$/,''))}</span><span>${td}/${t.qs.length}</span></div>`;
       rows.forEach(([q,qi])=>{const d=done.has(q[3]);
-        inner+=`<div class="q${d?' done':''}"><span class="n">${qi+1}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
+        inner+=`<div class="q${d?' done':''}"><span class="n">${qi+1}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
         (q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Striver ka video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
         `<label><input type="checkbox" data-id="${q[3]}" ${d?'checked':''} ${readOnly?'disabled':''} aria-label="${esc(q[0])} done"></label><button class="star" data-rev="${q[3]}" aria-pressed="${rev.has(q[3])}" ${readOnly?'disabled':''} aria-label="${esc(q[0])} revision">${rev.has(q[3])?'★':'☆'}</button></div>`});
     });
@@ -441,9 +443,9 @@ function articleHtml(A){
   return h;
 }
 function artBar(A){
-  return `<div class="artbar"><button class="back" type="button" data-close>← ${L('Back','Wapas')}</button><span class="ttl">${A?esc(A.title):''}</span>`+
+  return `<div class="artbar"><span class="bl"><button class="back" type="button" data-close>← Back</button></span><span class="ttl" title="${A?esc(A.title):''}">${A?esc(A.title):''}</span><span class="br">`+
   `<span class="seg" aria-label="Language"><button type="button" data-lang="en" aria-pressed="${artLang==='en'}">English</button><button type="button" data-lang="hi" aria-pressed="${artLang==='hi'}">Hinglish</button></span>`+
-  `<span class="seg" aria-label="Code language"><button type="button" data-cl="java" aria-pressed="${codeLang==='java'}">Java</button><button type="button" data-cl="cpp" aria-pressed="${codeLang==='cpp'}">C++</button></span></div>`;
+  `<span class="seg" aria-label="Code language"><button type="button" data-cl="java" aria-pressed="${codeLang==='java'}">Java</button><button type="button" data-cl="cpp" aria-pressed="${codeLang==='cpp'}">C++</button></span></span></div>`;
 }
 let curArt=null;
 function drawArt(keepScroll){
