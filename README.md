@@ -38,3 +38,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 - Step 7 → Recursion → Get a strong hold (5/5), Subsequences pattern (12/12, incl. the patterns theory page), Trying out all combos / Hard (8/8)
 - Step 8 → Bit Manipulation → Learn (8/8, incl. theory page), Interview problems (5/5), Advanced maths (5/5)
 - Step 9 → Stack & Queues → Learning (8/8), Prefix/Infix/Postfix (6/6), Monotonic stack (11/11), Implementation (5/5 incl. LRU, LFU)
+- Step 10 → Sliding Window & Two Pointer → Medium (8/8), Hard (4/4)

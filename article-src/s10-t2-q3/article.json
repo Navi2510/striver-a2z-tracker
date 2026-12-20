@@ -1,0 +1,178 @@
+{
+ "title": "Minimum Window Substring",
+ "links": [
+  {
+   "name": "LeetCode 76",
+   "url": "https://leetcode.com/problems/minimum-window-substring/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/minimum-window-substring"
+  }
+ ],
+ "problem": {
+  "en": "Given strings `s` and `t`, return the **shortest substring of s that contains every character of t** (with multiplicity: if t has two 'A's, the window needs two). Return \"\" if there is none.",
+  "hi": "Strings `s` aur `t` di hain; **s ki sabse chhoti substring** return karo jisme **t ka har character** ho (count ke saath: t me do 'A' hon to window me do chahiye). Na ho to \"\" return karo."
+ },
+ "examples": [
+  {
+   "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+   "output": "\"BANC\"",
+   "explain": {
+    "en": "\"BANC\" has A, B, C and no shorter window does.",
+    "hi": "\"BANC\" me A, B, C aur koi chhoti window nahi."
+   }
+  },
+  {
+   "input": "s = \"a\", t = \"aa\"",
+   "output": "\"\"",
+   "explain": {
+    "en": "s has only one 'a'.",
+    "hi": "s me sirf ek 'a'."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n need[c] = how many more c the window still needs; missing = total still needed\n expand r: if need[s[r]] > 0 → missing−−; need[s[r]]−−\n while missing == 0 (valid): record, then remove s[l] (need[s[l]]++; if it becomes > 0 → missing++)\n```\nIntuition example: s = \"ADOBECODEBANC\", t = \"ABC\".",
+  "hi": "```\n need[c] = window ko abhi aur kitne c chahiye; missing = total abhi chahiye\n r badhao: need[s[r]] > 0 → missing−−; need[s[r]]−−\n jab tak missing == 0 (valid): record, phir s[l] hatao (need[s[l]]++; > 0 ho jaaye → missing++)\n```\nIntuition example: s = \"ADOBECODEBANC\", t = \"ABC\"."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — shortest valid window from each start",
+    "hi": "Brute — har start se sabse chhoti valid window"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "For each start i, extend j with a fresh need-count; the first j that covers t gives the shortest window starting at i.",
+    "hi": "Har start i ke liye fresh need-count ke saath j badhao; t cover karne wala pehla j, i se shuru hone wali sabse chhoti window deta."
+   },
+   "algo": {
+    "en": [
+     "For i: `need` = counts of t; `missing = |t|`.",
+     "    For j ≥ i: if `need[s[j]]−− > 0` → missing−−; if missing == 0 → compare length, break."
+    ],
+    "hi": [
+     "i: `need` = t ke counts; `missing = |t|`.",
+     "    j ≥ i: `need[s[j]]−− > 0` → missing−−; missing == 0 → length compare, break."
+    ]
+   },
+   "oneLiner": {
+    "en": "First covering end per start.",
+    "hi": "Har start ka pehla covering end."
+   },
+   "pseudo": "for i:\n    need = count(t); missing = len(t)\n    for j = i..n-1:\n        if need[s[j]]-- > 0: missing--\n        if missing == 0: update best with s[i..j]; break",
+   "tc": {
+    "v": "O(n² + n·|t|)",
+    "why": {
+     "en": "n per start.",
+     "hi": "Har start n."
+    }
+   },
+   "sc": {
+    "v": "O(128)",
+    "why": {
+     "en": "need array.",
+     "hi": "need array."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Expand right, shrink left while valid",
+    "hi": "Right expand, valid rahe tab tak left shrink"
+   },
+   "short": {
+    "en": "O(n + m)",
+    "hi": "O(n + m)"
+   },
+   "intuition": {
+    "en": "One window: move r to add characters until all of t is covered (missing = 0). Then shrink from the left as much as possible while it stays valid, recording the length; the moment a needed character leaves, missing becomes 1 and we expand again. `need[c]` can go negative — that means the window has extra copies of c.",
+    "hi": "Ek window: r badha ke characters add karo jab tak t poora cover na ho (missing = 0). Phir valid rehte hue left se jitna ho sake shrink, length record; jaise hi zaroori character nikle missing 1 aur phir expand. `need[c]` negative ho sakta — matlab window me c ki extra copies."
+   },
+   "algo": {
+    "en": [
+     "`need` = counts of t; `missing = |t|`; `l = 0`.",
+     "For r: if `need[s[r]]−− > 0` → missing−−.",
+     "    While missing == 0: record [l..r] if shorter; if `++need[s[l]] > 0` → missing++; l++.",
+     "Return the best window or \"\"."
+    ],
+    "hi": [
+     "`need` = t ke counts; `missing = |t|`; `l = 0`.",
+     "r: `need[s[r]]−− > 0` → missing−−.",
+     "    Jab tak missing == 0: chhoti ho to [l..r] record; `++need[s[l]] > 0` → missing++; l++.",
+     "Best window ya \"\" return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Expand to cover, shrink while covered.",
+    "hi": "Cover tak expand, covered rahe tab tak shrink."
+   },
+   "pseudo": "need = count(t); missing = len(t); l = 0\nfor r in 0..n-1:\n    if need[s[r]]-- > 0: missing--\n    while missing == 0:\n        best = min(best, s[l..r])\n        if ++need[s[l]] > 0: missing++\n        l++",
+   "tc": {
+    "v": "O(n + m)",
+    "why": {
+     "en": "l and r each move ≤ n times (+ m to count t).",
+     "hi": "l aur r har ek ≤ n baar (+ t count ke liye m)."
+    }
+   },
+   "sc": {
+    "v": "O(128)",
+    "why": {
+     "en": "need array.",
+     "hi": "need array."
+    }
+   },
+   "formula": {
+    "en": "**Why one counter `missing` is enough:** missing = Σ max(need[c], 0). Decrementing need[c] from a positive value removes one missing character; from zero or below it's just an extra copy. Symmetrically, when shrinking, need[c] rising above 0 means a required copy just left.",
+    "hi": "**Ek counter `missing` kaafi kyun:** missing = Σ max(need[c], 0). Positive value se need[c] ghatana ek missing character kam karta; zero ya neeche se ye bas extra copy hai. Shrink me ulta, need[c] 0 se upar jaana matlab zaroori copy abhi nikli."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Ignoring multiplicity",
+    "hi": "Multiplicity ignore"
+   },
+   "f": {
+    "en": "t = \"AA\" needs two A's — count, don't use a set.",
+    "hi": "t = \"AA\" ko do A chahiye — count karo, set nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Recording only after the while loop",
+    "hi": "Sirf while ke baad record"
+   },
+   "f": {
+    "en": "Record inside the loop, before removing s[l] — that's when the window is valid and smallest.",
+    "hi": "Loop ke andar, s[l] hatane se pehle record — tab window valid aur sabse chhoti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "need counts + one missing counter.",
+   "Expand until valid, shrink while valid.",
+   "O(n + m)."
+  ],
+  "hi": [
+   "need counts + ek missing counter.",
+   "Valid tak expand, valid rahe tab tak shrink.",
+   "O(n + m)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** shortest substring of s covering t (with counts).\n2. **Simplest:** for every start, extend until covered → O(n²).\n3. **Window property (reversed):** if [l..r] covers t, so does every bigger window. So once valid, shrinking from the left is the only way to improve; once invalid, only expanding can fix it.\n4. **Track coverage in O(1):** need[c] counts + one `missing` total.\n5. **Plan:** brute → optimal (expand/shrink window).",
+  "hi": "1. **Given kya hai, kya chahiye:** t ko (counts ke saath) cover karne wali s ki sabse chhoti substring.\n2. **Simple:** har start ke liye cover tak extend → O(n²).\n3. **Window property (ulti):** [l..r] t cover kare to har badi window bhi. To valid hone ke baad sirf left se shrink karke sudhaar; invalid ho to sirf expand se fix.\n4. **Coverage O(1) me track:** need[c] counts + ek `missing` total.\n5. **Plan:** brute → optimal (expand/shrink window)."
+ }
+}

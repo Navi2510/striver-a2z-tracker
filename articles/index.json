@@ -228,7 +228,19 @@
   "s9-t4-q2",
   "s9-t4-q3",
   "s9-t4-q4",
-  "s9-t4-q5"
+  "s9-t4-q5",
+  "s10-t1-q1",
+  "s10-t1-q2",
+  "s10-t1-q3",
+  "s10-t1-q4",
+  "s10-t1-q5",
+  "s10-t1-q6",
+  "s10-t1-q7",
+  "s10-t1-q8",
+  "s10-t2-q1",
+  "s10-t2-q2",
+  "s10-t2-q3",
+  "s10-t2-q4"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -459,6 +471,18 @@
   "s9-t4-q2": "Stock span problem",
   "s9-t4-q3": "The Celebrity Problem",
   "s9-t4-q4": "LRU cache (IMPORTANT)",
-  "s9-t4-q5": "LFU cache"
+  "s9-t4-q5": "LFU cache",
+  "s10-t1-q1": "Longest Substring Without Repeating Characters",
+  "s10-t1-q2": "Max Consecutive Ones III",
+  "s10-t1-q3": "Fruit Into Baskets",
+  "s10-t1-q4": "Longest repeating character replacement",
+  "s10-t1-q5": "Binary subarray with sum",
+  "s10-t1-q6": "Count number of nice subarrays",
+  "s10-t1-q7": "Number of substrings containing all three characters",
+  "s10-t1-q8": "Maximum point you can obtain from cards",
+  "s10-t2-q1": "Longest Substring with At Most K Distinct Characters",
+  "s10-t2-q2": "Subarray with k different integers",
+  "s10-t2-q3": "Minimum Window Substring",
+  "s10-t2-q4": "Minimum Window Subsequence"
  }
 }

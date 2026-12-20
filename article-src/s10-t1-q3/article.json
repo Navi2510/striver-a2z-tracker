@@ -1,0 +1,215 @@
+{
+ "title": "Fruit Into Baskets",
+ "links": [
+  {
+   "name": "LeetCode 904",
+   "url": "https://leetcode.com/problems/fruit-into-baskets/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/fruit-into-baskets"
+  }
+ ],
+ "problem": {
+  "en": "Trees in a row each give one fruit of type `fruits[i]`. You have **two baskets**, each holding only **one type** (any amount). Starting at any tree you pick one fruit from every tree moving right, and must stop when a fruit doesn't fit. Return the maximum number of fruits.\n\n**Rephrase:** the longest subarray with **at most 2 distinct values**.\n\n**Sliding window pattern:** keep a window [l..r]. Move r forward to add one element; when the window breaks the rule, move l forward to remove elements. Both pointers only move right, so the whole scan is O(n) instead of checking all O(n²) subarrays.",
+  "hi": "Line me trees, har tree type `fruits[i]` ka ek fruit deta. Aapke paas **do baskets**, har ek me sirf **ek type** (kitna bhi). Kisi bhi tree se shuru karke right chalte hue har tree se ek fruit uthao, aur jab fruit fit na ho to rukna hai. Maximum fruits return karo.\n\n**Doosre shabdon me:** **max 2 distinct values** wala sabse lamba subarray.\n\n**Sliding window pattern:** ek window [l..r] rakho. r aage badha ke ek element add karo; window rule tod de to l aage badha ke elements hatao. Dono pointers sirf right jaate, to poora scan saare O(n²) subarrays check karne ki jagah O(n)."
+ },
+ "examples": [
+  {
+   "input": "[1, 2, 1]",
+   "output": "3",
+   "explain": {
+    "en": "Only two types → take all.",
+    "hi": "Sirf do types → sab lo."
+   }
+  },
+  {
+   "input": "[1, 2, 3, 2, 2]",
+   "output": "4",
+   "explain": {
+    "en": "[2, 3, 2, 2] uses types 2 and 3.",
+    "hi": "[2, 3, 2, 2] types 2 aur 3."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n window with a type → count map; valid while map.size() ≤ 2\n 3 3 3 1 2 1 1 2 3 3 4\n [3 3 3 1] ok (2 types) → add 2 → 3 types → shrink from the left\n```\nIntuition example: [3,3,3,1,2,1,1,2,3,3,4].",
+  "hi": "```\n type → count map wali window; map.size() ≤ 2 tak valid\n 3 3 3 1 2 1 1 2 3 3 4\n [3 3 3 1] ok (2 types) → 2 add → 3 types → left se shrink\n```\nIntuition example: [3,3,3,1,2,1,1,2,3,3,4]."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every start with a set",
+    "hi": "Brute — set ke saath har start"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "From each start, extend while the set of types has ≤ 2 elements.",
+    "hi": "Har start se extend karo jab tak types ke set me ≤ 2 elements."
+   },
+   "algo": {
+    "en": [
+     "For i: `types = {}`; for j ≥ i: add fruits[j]; if size > 2 → break; best = max(best, j − i + 1)."
+    ],
+    "hi": [
+     "i: `types = {}`; j ≥ i: fruits[j] add; size > 2 → break; best = max(best, j − i + 1)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Extend until a third type.",
+    "hi": "Teesre type tak extend."
+   },
+   "pseudo": "for i: types = {}\n    for j = i..n-1:\n        types.add(fruits[j])\n        if size(types) > 2: break\n        best = max(best, j - i + 1)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n per start.",
+     "hi": "Har start n."
+    }
+   },
+   "sc": {
+    "v": "O(3)",
+    "why": {
+     "en": "The set holds ≤ 3 types.",
+     "hi": "Set me ≤ 3 types."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Sliding window + count map (while)",
+    "hi": "Sliding window + count map (while)"
+   },
+   "short": {
+    "en": "O(2n)",
+    "hi": "O(2n)"
+   },
+   "intuition": {
+    "en": "A set isn't enough for shrinking — we must know when a type fully leaves the window. Keep counts per type; when there are 3 types, remove from the left until one type's count hits 0 (delete it from the map).",
+    "hi": "Shrink ke liye set kaafi nahi — pata hona chahiye kab koi type window se poora nikla. Type-wise counts rakho; 3 types hon to left se hatao jab tak kisi type ka count 0 na ho (map se delete)."
+   },
+   "algo": {
+    "en": [
+     "For r: `cnt[fruits[r]]++`.",
+     "    While `cnt.size() > 2`: `cnt[fruits[l]]−−` (remove at 0); `l++`.",
+     "    best = max(best, r − l + 1)."
+    ],
+    "hi": [
+     "r: `cnt[fruits[r]]++`.",
+     "    Jab tak `cnt.size() > 2`: `cnt[fruits[l]]−−` (0 pe remove); `l++`.",
+     "    best = max(best, r − l + 1)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Counts; shrink until ≤ 2 types.",
+    "hi": "Counts; ≤ 2 types tak shrink."
+   },
+   "pseudo": "for r: cnt[fruits[r]]++\n    while size(cnt) > 2:\n        cnt[fruits[l]]--; if 0: delete; l++\n    best = max(best, r - l + 1)",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Two pointers.",
+     "hi": "Do pointers."
+    }
+   },
+   "sc": {
+    "v": "O(3)",
+    "why": {
+     "en": "Map ≤ 3 keys.",
+     "hi": "Map ≤ 3 keys."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Slide with if (never shrink below best)",
+    "hi": "if se slide (best se neeche nahi)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Same as better, but when the map has 3 types, remove just one fruit from the left (`if`). The window length never drops below the best seen; it's recorded only while it has ≤ 2 types.",
+    "hi": "Better jaisa, par map me 3 types hon to left se sirf ek fruit hatao (`if`). Window length dekhi gayi best se kabhi kam nahi; sirf ≤ 2 types pe record."
+   },
+   "algo": {
+    "en": [
+     "For r: `cnt[fruits[r]]++`; if size > 2 → remove fruits[l] once, l++.",
+     "    If size ≤ 2 → best = max(best, r − l + 1)."
+    ],
+    "hi": [
+     "r: `cnt[fruits[r]]++`; size > 2 → fruits[l] ek baar hatao, l++.",
+     "    size ≤ 2 → best = max(best, r − l + 1)."
+    ]
+   },
+   "oneLiner": {
+    "en": "At-most-2-distinct, if-slide.",
+    "hi": "At-most-2-distinct, if-slide."
+   },
+   "pseudo": "for r: cnt[fruits[r]]++\n    if size(cnt) > 2: cnt[fruits[l]]--; if 0: delete; l++\n    if size(cnt) <= 2: best = max(best, r - l + 1)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One step per r.",
+     "hi": "Har r ek step."
+    }
+   },
+   "sc": {
+    "v": "O(3)",
+    "why": {
+     "en": "Map.",
+     "hi": "Map."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using a set while shrinking",
+    "hi": "Shrink me set"
+   },
+   "f": {
+    "en": "You can't tell whether another copy of that type is still in the window — use counts.",
+    "hi": "Pata nahi chalega us type ki doosri copy window me hai ya nahi — counts use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Not deleting zero-count keys",
+    "hi": "Zero-count keys delete na karna"
+   },
+   "f": {
+    "en": "map.size() would still count the type.",
+    "hi": "map.size() type ko abhi bhi ginega."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "= longest subarray with ≤ 2 distinct values.",
+   "Count map; delete a key when its count hits 0.",
+   "Optimal: if-slide, O(n)."
+  ],
+  "hi": [
+   "= ≤ 2 distinct values wala sabse lamba subarray.",
+   "Count map; count 0 ho to key delete.",
+   "Optimal: if-slide, O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** longest run of trees covering only 2 fruit types.\n2. **Rephrase:** longest subarray with ≤ 2 distinct values — a window property that holds for sub-windows too.\n3. **Simplest:** all starts → O(n²).\n4. **Sliding window:** grow right; when a 3rd type appears shrink from the left. To know when a type is gone, keep counts.\n5. **Max-length trick** → `if` instead of `while`.\n6. **Plan:** brute → better → optimal.",
+  "hi": "1. **Given kya hai, kya chahiye:** sirf 2 fruit types cover karne wali trees ka sabse lamba run.\n2. **Rephrase:** ≤ 2 distinct values wala sabse lamba subarray — window property jo sub-windows pe bhi chalti.\n3. **Simple:** saare starts → O(n²).\n4. **Sliding window:** right badhao; teesra type aaye to left se shrink. Type kab gaya ye jaanne ko counts rakho.\n5. **Max-length trick** → `while` ki jagah `if`.\n6. **Plan:** brute → better → optimal."
+ }
+}

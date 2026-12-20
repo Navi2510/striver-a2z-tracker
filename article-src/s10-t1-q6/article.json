@@ -1,0 +1,162 @@
+{
+ "title": "Count number of nice subarrays",
+ "links": [
+  {
+   "name": "LeetCode 1248",
+   "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/count-number-of-nice-subarrays"
+  }
+ ],
+ "problem": {
+  "en": "A subarray is **nice** if it contains **exactly k odd numbers**. Return the number of nice subarrays.\n\n**Trick:** replace every number by `x % 2` (odd → 1, even → 0). Then 'number of odds' = 'sum', and this is exactly the previous problem (binary subarrays with sum k).",
+  "hi": "Subarray **nice** hai agar usme **exactly k odd numbers** hon. Nice subarrays ki count return karo.\n\n**Trick:** har number ko `x % 2` se badlo (odd → 1, even → 0). Tab 'odds ki count' = 'sum', aur ye bilkul pichhla problem hai (binary subarrays with sum k)."
+ },
+ "examples": [
+  {
+   "input": "nums = [1,1,2,1,1], k = 3",
+   "output": "2",
+   "explain": {
+    "en": "[1,1,2,1] and [1,2,1,1] each have three odd numbers.",
+    "hi": "[1,1,2,1] aur [1,2,1,1] dono me teen odd numbers."
+   }
+  },
+  {
+   "input": "nums = [2,4,6], k = 1",
+   "output": "0",
+   "explain": {
+    "en": "No odd numbers at all.",
+    "hi": "Koi odd number hi nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n [2, 2, 2, 1, 2, 2, 1, 2, 2, 2] → odd? [0,0,0,1,0,0,1,0,0,0]\n exactly k = atMost(k) − atMost(k − 1)\n```\nIntuition example: k = 2 → 16.",
+  "hi": "```\n [2, 2, 2, 1, 2, 2, 1, 2, 2, 2] → odd? [0,0,0,1,0,0,1,0,0,0]\n exactly k = atMost(k) − atMost(k − 1)\n```\nIntuition example: k = 2 → 16."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every subarray",
+    "hi": "Brute — har subarray"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "For each start count odd numbers while extending; count when it equals k; stop once it exceeds k.",
+    "hi": "Har start ke liye extend karte odd numbers gino; k ke equal ho to count; k se upar jaaye to stop."
+   },
+   "algo": {
+    "en": [
+     "For i: `odd = 0`; for j ≥ i: `odd += nums[j] % 2`; == k → cnt++; > k → break."
+    ],
+    "hi": [
+     "i: `odd = 0`; j ≥ i: `odd += nums[j] % 2`; == k → cnt++; > k → break."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count odds per start.",
+    "hi": "Har start odds count."
+   },
+   "pseudo": "for i: odd = 0\n    for j = i..n-1:\n        odd += nums[j] % 2\n        if odd == k: cnt++\n        elif odd > k: break",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n per start.",
+     "hi": "Har start n."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "atMost(k) − atMost(k − 1) on x % 2",
+    "hi": "x % 2 pe atMost(k) − atMost(k − 1)"
+   },
+   "short": {
+    "en": "O(2n), O(1)",
+    "hi": "O(2n), O(1)"
+   },
+   "intuition": {
+    "en": "Exactly the binary-sum solution with `nums[i] % 2` as the value: atMost counts windows with ≤ k odds by adding r − l + 1 per step.",
+    "hi": "Binary-sum wala solution hi, value = `nums[i] % 2`: atMost ≤ k odds wali windows har step r − l + 1 add karke ginta."
+   },
+   "algo": {
+    "en": [
+     "`atMost(k)`: if k < 0 → 0; for r: `odd += nums[r] % 2`; while odd > k: `odd −= nums[l++] % 2`; `cnt += r − l + 1`.",
+     "Return atMost(k) − atMost(k − 1)."
+    ],
+    "hi": [
+     "`atMost(k)`: k < 0 → 0; r: `odd += nums[r] % 2`; jab tak odd > k: `odd −= nums[l++] % 2`; `cnt += r − l + 1`.",
+     "atMost(k) − atMost(k − 1) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Odd → 1, then the binary-sum trick.",
+    "hi": "Odd → 1, phir binary-sum trick."
+   },
+   "pseudo": "function atMost(k):\n    if k < 0: return 0\n    for r: odd += nums[r] % 2\n        while odd > k: odd -= nums[l] % 2; l++\n        cnt += r - l + 1\nreturn atMost(k) - atMost(k - 1)",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Two passes.",
+     "hi": "Do passes."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   },
+   "formula": {
+    "en": "**Exactly k = atMost(k) − atMost(k − 1).** Every subarray with sum (or count) exactly k is counted in atMost(k) but not in atMost(k − 1); every subarray with less than k is counted in both and cancels.\n\n**Why `cnt += r − l + 1`:** when [l..r] is the longest valid window ending at r, every window [i..r] with l ≤ i ≤ r is also valid (it's inside), and there are r − l + 1 of them.",
+    "hi": "**Exactly k = atMost(k) − atMost(k − 1).** Exactly k sum (ya count) wala har subarray atMost(k) me count hota par atMost(k − 1) me nahi; k se kam wala dono me count hoke cancel.\n\n**`cnt += r − l + 1` kyun:** jab [l..r], r pe khatam hone wali sabse lambi valid window ho, to l ≤ i ≤ r wali har window [i..r] bhi valid (andar hai), aur aisi r − l + 1 hain."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using `% 2` on negatives",
+    "hi": "Negatives pe `% 2`"
+   },
+   "f": {
+    "en": "Values here are positive; with negatives use `& 1` or `Math.abs`.",
+    "hi": "Yahan values positive; negatives pe `& 1` ya `Math.abs`."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Map odd → 1, even → 0.",
+   "Count with atMost(k) − atMost(k − 1).",
+   "Same template as Binary Subarrays With Sum."
+  ],
+  "hi": [
+   "Odd → 1, even → 0.",
+   "atMost(k) − atMost(k − 1) se count.",
+   "Binary Subarrays With Sum wala template."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** subarrays with exactly k odd numbers.\n2. **Only parity matters** → map each value to 0/1.\n3. **Now it's 'subarrays with sum exactly k'** on a binary array — already solved: atMost(k) − atMost(k − 1).\n4. **Plan:** brute → optimal (reuse the template).",
+  "hi": "1. **Given kya hai, kya chahiye:** exactly k odd numbers wale subarrays.\n2. **Sirf parity matter** → har value ko 0/1 me badlo.\n3. **Ab ye binary array pe 'exactly k sum wale subarrays'** — pehle solve ho chuka: atMost(k) − atMost(k − 1).\n4. **Plan:** brute → optimal (template reuse)."
+ }
+}

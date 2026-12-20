@@ -1,0 +1,219 @@
+{
+ "title": "Binary subarray with sum",
+ "links": [
+  {
+   "name": "LeetCode 930",
+   "url": "https://leetcode.com/problems/binary-subarrays-with-sum/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/binary-subarrays-with-sum"
+  }
+ ],
+ "problem": {
+  "en": "Given a binary array `nums` and an integer `goal`, return the **number of non-empty subarrays whose sum equals goal**.\n\n**Why plain sliding window fails for 'exactly':** with zeros, a window can be valid, invalid, then valid again as it shrinks, so one window per r isn't enough. The fix is to count 'at most' and subtract.",
+  "hi": "Binary array `nums` aur integer `goal` diya hai; **jin non-empty subarrays ka sum goal ke equal ho unki count** return karo.\n\n**'Exactly' ke liye simple sliding window kyun fail:** zeros ke saath shrink karte hue window valid, invalid, phir valid ho sakti, to har r ke liye ek window kaafi nahi. Fix: 'at most' count karo aur subtract."
+ },
+ "examples": [
+  {
+   "input": "nums = [1,0,1,0,1], goal = 2",
+   "output": "4",
+   "explain": {
+    "en": "[1,0,1] (0–2), [1,0,1,0] (0–3), [0,1,0,1] (1–4), [1,0,1] (2–4).",
+    "hi": "[1,0,1] (0–2), [1,0,1,0] (0–3), [0,1,0,1] (1–4), [1,0,1] (2–4)."
+   }
+  },
+  {
+   "input": "nums = [0,0,0,0,0], goal = 0",
+   "output": "15",
+   "explain": {
+    "en": "Every subarray: 5·6/2 = 15.",
+    "hi": "Har subarray: 5·6/2 = 15."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n atMost(goal): subarrays with sum ≤ goal — a normal window (valid set shrinks nicely)\n exactly(goal) = atMost(goal) − atMost(goal − 1)\n [1,0,1,0,1], goal 2: atMost(2) = 14, atMost(1) = 10 → 4\n```\nIntuition example: [1,0,1,0,1], goal 2.",
+  "hi": "```\n atMost(goal): sum ≤ goal wale subarrays — normal window (valid set achhe se shrink)\n exactly(goal) = atMost(goal) − atMost(goal − 1)\n [1,0,1,0,1], goal 2: atMost(2) = 14, atMost(1) = 10 → 4\n```\nIntuition example: [1,0,1,0,1], goal 2."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every subarray",
+    "hi": "Brute — har subarray"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Fix a start, extend with a running sum; count when it equals goal; stop once it exceeds goal (values are 0/1, the sum never decreases).",
+    "hi": "Start fix, running sum ke saath extend; goal ke equal ho to count; goal se upar jaaye to stop (values 0/1, sum kabhi nahi ghatta)."
+   },
+   "algo": {
+    "en": [
+     "For i: `sum = 0`; for j ≥ i: `sum += nums[j]`; if == goal → cnt++; if > goal → break."
+    ],
+    "hi": [
+     "i: `sum = 0`; j ≥ i: `sum += nums[j]`; == goal → cnt++; > goal → break."
+    ]
+   },
+   "oneLiner": {
+    "en": "Running sum per start.",
+    "hi": "Har start running sum."
+   },
+   "pseudo": "for i: sum = 0\n    for j = i..n-1:\n        sum += nums[j]\n        if sum == goal: cnt++\n        elif sum > goal: break",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n per start.",
+     "hi": "Har start n."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Prefix sums + hash map",
+    "hi": "Prefix sums + hash map"
+   },
+   "short": {
+    "en": "O(n), O(n)",
+    "hi": "O(n), O(n)"
+   },
+   "intuition": {
+    "en": "sum(i+1..r) = prefix[r] − prefix[i]. At each r, the number of subarrays ending at r with sum goal = how many earlier prefixes equal `prefix − goal`. Keep a map of prefix counts (start with {0: 1}).",
+    "hi": "sum(i+1..r) = prefix[r] − prefix[i]. Har r pe, r pe khatam hone wale goal-sum subarrays = kitne pichhle prefixes `prefix − goal` ke equal. Prefix counts ka map rakho ({0: 1} se start)."
+   },
+   "algo": {
+    "en": [
+     "`seen = {0: 1}`, `prefix = 0`.",
+     "For x: `prefix += x`; `cnt += seen[prefix − goal]`; `seen[prefix]++`."
+    ],
+    "hi": [
+     "`seen = {0: 1}`, `prefix = 0`.",
+     "Har x: `prefix += x`; `cnt += seen[prefix − goal]`; `seen[prefix]++`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count earlier prefixes equal to prefix − goal.",
+    "hi": "prefix − goal ke equal pichhle prefixes count."
+   },
+   "pseudo": "seen = {0: 1}; prefix = 0\nfor x in nums:\n    prefix += x\n    cnt += seen[prefix - goal]\n    seen[prefix]++",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "The map.",
+     "hi": "Map."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "atMost(goal) − atMost(goal − 1)",
+    "hi": "atMost(goal) − atMost(goal − 1)"
+   },
+   "short": {
+    "en": "O(2n), O(1)",
+    "hi": "O(2n), O(1)"
+   },
+   "intuition": {
+    "en": "'Sum ≤ goal' is a well-behaved window condition: shrink while sum > goal; then every subarray ending at r inside [l..r] qualifies → add r − l + 1. Exactly goal = atMost(goal) − atMost(goal − 1). Two passes, no extra memory.",
+    "hi": "'Sum ≤ goal' achhi window condition hai: sum > goal tak shrink; phir [l..r] ke andar r pe khatam hone wala har subarray qualify → r − l + 1 add. Exactly goal = atMost(goal) − atMost(goal − 1). Do passes, extra memory nahi."
+   },
+   "algo": {
+    "en": [
+     "`atMost(g)`: if g < 0 → 0.",
+     "    For r: `sum += nums[r]`; while `sum > g`: `sum −= nums[l++]`; `cnt += r − l + 1`.",
+     "Return `atMost(goal) − atMost(goal − 1)`."
+    ],
+    "hi": [
+     "`atMost(g)`: g < 0 → 0.",
+     "    r: `sum += nums[r]`; jab tak `sum > g`: `sum −= nums[l++]`; `cnt += r − l + 1`.",
+     "`atMost(goal) − atMost(goal − 1)` return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Exactly = atMost(g) − atMost(g − 1).",
+    "hi": "Exactly = atMost(g) − atMost(g − 1)."
+   },
+   "pseudo": "function atMost(g):\n    if g < 0: return 0\n    for r: sum += nums[r]\n        while sum > g: sum -= nums[l]; l++\n        cnt += r - l + 1\nreturn atMost(goal) - atMost(goal - 1)",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Two window passes.",
+     "hi": "Do window passes."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   },
+   "formula": {
+    "en": "**Exactly k = atMost(k) − atMost(k − 1).** Every subarray with sum (or count) exactly k is counted in atMost(k) but not in atMost(k − 1); every subarray with less than k is counted in both and cancels.\n\n**Why `cnt += r − l + 1`:** when [l..r] is the longest valid window ending at r, every window [i..r] with l ≤ i ≤ r is also valid (it's inside), and there are r − l + 1 of them.",
+    "hi": "**Exactly k = atMost(k) − atMost(k − 1).** Exactly k sum (ya count) wala har subarray atMost(k) me count hota par atMost(k − 1) me nahi; k se kam wala dono me count hoke cancel.\n\n**`cnt += r − l + 1` kyun:** jab [l..r], r pe khatam hone wali sabse lambi valid window ho, to l ≤ i ≤ r wali har window [i..r] bhi valid (andar hai), aur aisi r − l + 1 hain."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "goal − 1 < 0",
+    "hi": "goal − 1 < 0"
+   },
+   "f": {
+    "en": "atMost(−1) must return 0 (no subarray has a negative sum).",
+    "hi": "atMost(−1) ko 0 return karna (koi subarray negative sum nahi)."
+   }
+  },
+  {
+   "m": {
+    "en": "Using the window directly for 'exactly'",
+    "hi": "'Exactly' ke liye seedha window"
+   },
+   "f": {
+    "en": "Zeros make multiple valid starts per r; a single window misses them.",
+    "hi": "Zeros har r pe kai valid starts banate; ek window unhe miss karti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Better: prefix sums + map (works with any integers).",
+   "Optimal for non-negatives: atMost(g) − atMost(g − 1).",
+   "atMost adds r − l + 1 per step."
+  ],
+  "hi": [
+   "Better: prefix sums + map (koi bhi integers).",
+   "Non-negatives ke liye optimal: atMost(g) − atMost(g − 1).",
+   "atMost har step r − l + 1 add karta."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** count subarrays with sum exactly goal (values 0/1).\n2. **Simplest:** all subarrays with a running sum → O(n²).\n3. **Prefix-sum view:** a subarray sum is a difference of two prefixes → count matching earlier prefixes with a map → O(n) time, O(n) space.\n4. **Window view:** 'exactly' isn't monotone (zeros), but 'at most' is: if [l..r] has sum ≤ g, so does every sub-window. And exactly = atMost(g) − atMost(g − 1).\n5. **Plan:** brute → better (prefix map) → optimal (two atMost windows, O(1) space).",
+  "hi": "1. **Given kya hai, kya chahiye:** exactly goal sum wale subarrays count (values 0/1).\n2. **Simple:** running sum ke saath saare subarrays → O(n²).\n3. **Prefix-sum view:** subarray sum = do prefixes ka difference → map se matching pichhle prefixes count → O(n) time, O(n) space.\n4. **Window view:** 'exactly' monotone nahi (zeros), par 'at most' hai: [l..r] ka sum ≤ g to har sub-window ka bhi. Aur exactly = atMost(g) − atMost(g − 1).\n5. **Plan:** brute → better (prefix map) → optimal (do atMost windows, O(1) space)."
+ }
+}

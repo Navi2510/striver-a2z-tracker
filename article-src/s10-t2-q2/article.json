@@ -1,0 +1,172 @@
+{
+ "title": "Subarray with k different integers",
+ "links": [
+  {
+   "name": "LeetCode 992",
+   "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/subarrays-with-k-different-integers"
+  }
+ ],
+ "problem": {
+  "en": "Return the number of subarrays of `nums` that contain **exactly k different integers**.\n\nSame 'exactly → at most' idea as Binary Subarrays With Sum: exactly(k) = atMost(k) − atMost(k − 1).",
+  "hi": "`nums` ke un subarrays ki count return karo jinme **exactly k alag integers** hon.\n\nBinary Subarrays With Sum wala 'exactly → at most' idea: exactly(k) = atMost(k) − atMost(k − 1)."
+ },
+ "examples": [
+  {
+   "input": "nums = [1,2,1,2,3], k = 2",
+   "output": "7",
+   "explain": {
+    "en": "[1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2].",
+    "hi": "[1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2]."
+   }
+  },
+  {
+   "input": "nums = [1,2,1,3,4], k = 3",
+   "output": "3",
+   "explain": {
+    "en": "[1,2,1,3], [2,1,3], [1,3,4].",
+    "hi": "[1,2,1,3], [2,1,3], [1,3,4]."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n atMost(k): window with ≤ k distinct; for each r add r − l + 1 (all subarrays ending at r inside)\n exactly(2) on [1,2,1,2,3] = atMost(2) − atMost(1) = 12 − 5 = 7\n```\nIntuition example: [1,2,1,2,3], k = 2.",
+  "hi": "```\n atMost(k): ≤ k distinct wali window; har r pe r − l + 1 add (andar r pe khatam saare subarrays)\n [1,2,1,2,3] pe exactly(2) = atMost(2) − atMost(1) = 12 − 5 = 7\n```\nIntuition example: [1,2,1,2,3], k = 2."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every subarray with a map",
+    "hi": "Brute — map ke saath har subarray"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "From each start, extend while counting distinct values; count when it is exactly k; stop when it exceeds k.",
+    "hi": "Har start se distinct values ginte extend; exactly k ho to count; k se zyada ho to stop."
+   },
+   "algo": {
+    "en": [
+     "For i: map = {}; for j ≥ i: add nums[j]; size == k → cnt++; size > k → break."
+    ],
+    "hi": [
+     "i: map = {}; j ≥ i: nums[j] add; size == k → cnt++; size > k → break."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count per start.",
+    "hi": "Har start count."
+   },
+   "pseudo": "for i: freq = {}\n    for j = i..n-1:\n        freq[nums[j]]++\n        if size(freq) == k: cnt++\n        elif size(freq) > k: break",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n per start.",
+     "hi": "Har start n."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map.",
+     "hi": "Map."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "atMost(k) − atMost(k − 1)",
+    "hi": "atMost(k) − atMost(k − 1)"
+   },
+   "short": {
+    "en": "O(2n)",
+    "hi": "O(2n)"
+   },
+   "intuition": {
+    "en": "'At most k distinct' is monotone: shrink from the left while the map has more than k keys, then every subarray ending at r inside [l..r] qualifies → add r − l + 1. Subtract the count for k − 1 to get exactly k.",
+    "hi": "'At most k distinct' monotone hai: map me k se zyada keys hon tab tak left se shrink, phir [l..r] ke andar r pe khatam har subarray qualify → r − l + 1 add. Exactly k ke liye k − 1 wala count ghatao."
+   },
+   "algo": {
+    "en": [
+     "`atMost(k)`: for r: add nums[r]; while size > k: remove nums[l] (delete at 0); l++; `cnt += r − l + 1`.",
+     "Return atMost(k) − atMost(k − 1)."
+    ],
+    "hi": [
+     "`atMost(k)`: r: nums[r] add; jab tak size > k: nums[l] hatao (0 pe delete); l++; `cnt += r − l + 1`.",
+     "atMost(k) − atMost(k − 1) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Exactly = atMost(k) − atMost(k − 1).",
+    "hi": "Exactly = atMost(k) − atMost(k − 1)."
+   },
+   "pseudo": "function atMost(k):\n    for r: freq[nums[r]]++\n        while size(freq) > k: freq[nums[l]]--; delete at 0; l++\n        cnt += r - l + 1\nreturn atMost(k) - atMost(k - 1)",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Two window passes.",
+     "hi": "Do window passes."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map.",
+     "hi": "Map."
+    }
+   },
+   "formula": {
+    "en": "**Exactly k = atMost(k) − atMost(k − 1).** Every subarray with sum (or count) exactly k is counted in atMost(k) but not in atMost(k − 1); every subarray with less than k is counted in both and cancels.\n\n**Why `cnt += r − l + 1`:** when [l..r] is the longest valid window ending at r, every window [i..r] with l ≤ i ≤ r is also valid (it's inside), and there are r − l + 1 of them.",
+    "hi": "**Exactly k = atMost(k) − atMost(k − 1).** Exactly k sum (ya count) wala har subarray atMost(k) me count hota par atMost(k − 1) me nahi; k se kam wala dono me count hoke cancel.\n\n**`cnt += r − l + 1` kyun:** jab [l..r], r pe khatam hone wali sabse lambi valid window ho, to l ≤ i ≤ r wali har window [i..r] bhi valid (andar hai), aur aisi r − l + 1 hain."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Trying a single window for 'exactly'",
+    "hi": "'Exactly' ke liye ek window"
+   },
+   "f": {
+    "en": "For a fixed r, several starts give exactly k; a single l can't represent them.",
+    "hi": "Fixed r ke liye kai starts exactly k dete; ek l unhe represent nahi kar sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "int overflow",
+    "hi": "int overflow"
+   },
+   "f": {
+    "en": "Counts up to n(n+1)/2 ≈ 2·10⁹ for n = 2·10⁴ — fits; for larger n use long.",
+    "hi": "n = 2·10⁴ pe count n(n+1)/2 ≈ 2·10⁹ tak — fit; bade n pe long."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Exactly k = atMost(k) − atMost(k − 1).",
+   "atMost adds r − l + 1 each step.",
+   "O(n)."
+  ],
+  "hi": [
+   "Exactly k = atMost(k) − atMost(k − 1).",
+   "atMost har step r − l + 1 add.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** count subarrays with exactly k distinct values.\n2. **Simplest:** all subarrays with a map → O(n²).\n3. **'Exactly' isn't a window property** (removing an element can move you from k to k − 1 while longer windows were valid too).\n4. **'At most' is** → count it in O(n) with the r − l + 1 trick, and subtract atMost(k − 1).\n5. **Plan:** brute → optimal.",
+  "hi": "1. **Given kya hai, kya chahiye:** exactly k distinct values wale subarrays count.\n2. **Simple:** map ke saath saare subarrays → O(n²).\n3. **'Exactly' window property nahi** (element hatane se k se k − 1 ho sakta jabki lambi windows bhi valid thi).\n4. **'At most' hai** → r − l + 1 trick se O(n) me count, aur atMost(k − 1) ghatao.\n5. **Plan:** brute → optimal."
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "title": "Longest Substring Without Repeating Characters",
+ "links": [
+  {
+   "name": "LeetCode 3",
+   "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/length-of-longest-substring-without-any-repeating-character"
+  }
+ ],
+ "problem": {
+  "en": "Given a string `s`, return the length of the **longest substring** (contiguous) in which **no character repeats**.\n\n**Sliding window pattern:** keep a window [l..r]. Move r forward to add one element; when the window breaks the rule, move l forward to remove elements. Both pointers only move right, so the whole scan is O(n) instead of checking all O(n²) subarrays.",
+  "hi": "String `s` di hai; sabse lambi **substring** (contiguous) ki length return karo jisme **koi character repeat na ho**.\n\n**Sliding window pattern:** ek window [l..r] rakho. r aage badha ke ek element add karo; window rule tod de to l aage badha ke elements hatao. Dono pointers sirf right jaate, to poora scan saare O(n²) subarrays check karne ki jagah O(n)."
+ },
+ "examples": [
+  {
+   "input": "\"abcabcbb\"",
+   "output": "3",
+   "explain": {
+    "en": "\"abc\" has 3 different characters; any 4-length window contains a repeat.",
+    "hi": "\"abc\" me 3 alag characters; har 4-length window me repeat."
+   }
+  },
+  {
+   "input": "\"pwwkew\"",
+   "output": "3",
+   "explain": {
+    "en": "\"wke\". Note \"pwke\" is a subsequence, not a substring.",
+    "hi": "\"wke\". Dhyan: \"pwke\" subsequence hai, substring nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n s = c a d b z a b c d\n window grows while chars are unique: [c a d b z] (5)\n next 'a' repeats → move l past the old 'a' → [d b z a]\n answer = max window length seen\n```\nIntuition example: \"cadbzabcd\".",
+  "hi": "```\n s = c a d b z a b c d\n unique rahe tab tak window badhti: [c a d b z] (5)\n agla 'a' repeat → l ko purane 'a' ke aage le jao → [d b z a]\n answer = dekhi gayi max window length\n```\nIntuition example: \"cadbzabcd\"."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every start, extend until a repeat",
+    "hi": "Brute — har start, repeat tak extend"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Fix a start i and extend j with a 'seen' set; the first repeat ends every substring starting at i, so break.",
+    "hi": "Start i fix karo aur 'seen' set ke saath j badhao; pehla repeat i se shuru hone wali saari substrings khatam karta, to break."
+   },
+   "algo": {
+    "en": [
+     "For i = 0..n−1: `seen = {}`.",
+     "    For j = i..n−1: if s[j] in seen → break; add it; `best = max(best, j − i + 1)`."
+    ],
+    "hi": [
+     "i = 0..n−1: `seen = {}`.",
+     "    j = i..n−1: s[j] seen me → break; add; `best = max(best, j − i + 1)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Extend each start until a repeat.",
+    "hi": "Har start repeat tak extend."
+   },
+   "pseudo": "for i: seen = {}\n    for j = i..n-1:\n        if s[j] in seen: break\n        seen.add(s[j]); best = max(best, j - i + 1)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Up to n per start.",
+     "hi": "Har start n tak."
+    }
+   },
+   "sc": {
+    "v": "O(256)",
+    "why": {
+     "en": "The seen array.",
+     "hi": "Seen array."
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Sliding window + counts (shrink with while)",
+    "hi": "Sliding window + counts (while se shrink)"
+   },
+   "short": {
+    "en": "O(2n)",
+    "hi": "O(2n)"
+   },
+   "intuition": {
+    "en": "Keep a window [l..r] with no repeats and the count of each char in it. Add s[r]; if its count becomes 2, move l right (decrementing counts) until it's 1 again. The window is valid after that, so update best.",
+    "hi": "Bina repeat wali window [l..r] aur usme har char ka count rakho. s[r] add; count 2 ho jaaye to l ko right le jao (counts ghatate hue) jab tak wapas 1 na ho. Uske baad window valid, best update."
+   },
+   "algo": {
+    "en": [
+     "`l = 0`, counts = 0.",
+     "For r: `cnt[s[r]]++`; while `cnt[s[r]] > 1`: `cnt[s[l]]--`, `l++`.",
+     "    `best = max(best, r − l + 1)`."
+    ],
+    "hi": [
+     "`l = 0`, counts = 0.",
+     "r: `cnt[s[r]]++`; jab tak `cnt[s[r]] > 1`: `cnt[s[l]]--`, `l++`.",
+     "    `best = max(best, r − l + 1)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Add right, shrink left until unique.",
+    "hi": "Right add, unique tak left shrink."
+   },
+   "pseudo": "for r in 0..n-1:\n    cnt[s[r]]++\n    while cnt[s[r]] > 1: cnt[s[l]]--; l++\n    best = max(best, r - l + 1)",
+   "tc": {
+    "v": "O(2n)",
+    "why": {
+     "en": "Each index enters once (r) and leaves once (l).",
+     "hi": "Har index ek baar aata (r) aur ek baar jaata (l)."
+    }
+   },
+   "sc": {
+    "v": "O(256)",
+    "why": {
+     "en": "Counts.",
+     "hi": "Counts."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Last-seen index: jump l directly",
+    "hi": "Last-seen index: l seedha jump"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Instead of shrinking step by step, remember where each character was last seen. When s[r] was last seen at position p inside the window (p ≥ l), the new window must start at p + 1 — jump l there in one step.",
+    "hi": "Step by step shrink ki jagah har character last kahan dikha yaad rakho. s[r] last position p pe window ke andar dikha tha (p ≥ l), to nayi window p + 1 se start honi chahiye — l ek step me wahan jump."
+   },
+   "algo": {
+    "en": [
+     "`last[c] = −1` for all c; `l = 0`.",
+     "For r: if `last[s[r]] ≥ l` → `l = last[s[r]] + 1`.",
+     "    `last[s[r]] = r`; `best = max(best, r − l + 1)`."
+    ],
+    "hi": [
+     "Saare c ke liye `last[c] = −1`; `l = 0`.",
+     "r: `last[s[r]] ≥ l` → `l = last[s[r]] + 1`.",
+     "    `last[s[r]] = r`; `best = max(best, r − l + 1)`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Jump l past the previous copy.",
+    "hi": "l ko pichhli copy ke aage jump."
+   },
+   "pseudo": "last = [-1] * 256; l = 0\nfor r in 0..n-1:\n    if last[s[r]] >= l: l = last[s[r]] + 1\n    last[s[r]] = r\n    best = max(best, r - l + 1)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(256)",
+    "why": {
+     "en": "last array.",
+     "hi": "last array."
+    }
+   },
+   "formula": {
+    "en": "**Why `last[c] ≥ l` and not just `last[c] ≠ −1`:** a character seen *before* the current window is not a repeat inside it. Example \"abba\": at the last 'a', last['a'] = 0 but l is already 2 (after the 'bb' jump) — moving l back to 1 would be wrong.",
+    "hi": "**Sirf `last[c] ≠ −1` ki jagah `last[c] ≥ l` kyun:** current window se *pehle* dikha character uske andar repeat nahi. Example \"abba\": last 'a' pe last['a'] = 0 par l pehle se 2 hai ('bb' jump ke baad) — l ko wapas 1 karna galat hoga."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Moving l backwards",
+    "hi": "l ko peeche le jaana"
+   },
+   "f": {
+    "en": "Always check `last[c] ≥ l` (see \"abba\").",
+    "hi": "Hamesha `last[c] ≥ l` check (\"abba\" dekho)."
+   }
+  },
+  {
+   "m": {
+    "en": "Substring vs subsequence",
+    "hi": "Substring vs subsequence"
+   },
+   "f": {
+    "en": "The characters must be contiguous.",
+    "hi": "Characters contiguous hone chahiye."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Window [l..r] with all-unique characters.",
+   "Better: shrink with counts; optimal: jump with last index.",
+   "O(n) time, O(alphabet) space."
+  ],
+  "hi": [
+   "All-unique characters wali window [l..r].",
+   "Better: counts se shrink; optimal: last index se jump.",
+   "O(n) time, O(alphabet) space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** longest contiguous piece with all-different characters.\n2. **Simplest:** try every start and extend until a repeat → O(n²).\n3. **Unused fact:** if s[l..r] has no repeats, neither does any piece inside it. So when we add s[r] and it repeats, we only need to drop characters from the left — never restart.\n4. **That's a sliding window:** r adds, l removes, both move forward only → O(n).\n5. **Jump instead of crawl:** we know exactly where the earlier copy is (last-seen index) → move l there at once.\n6. **Plan:** brute → better (counts) → optimal (last index).",
+  "hi": "1. **Given kya hai, kya chahiye:** sabse lamba contiguous piece jisme saare characters alag.\n2. **Simple:** har start try, repeat tak extend → O(n²).\n3. **Unused fact:** s[l..r] me repeat nahi to uske andar ke kisi piece me bhi nahi. To s[r] add karne pe repeat ho to sirf left se characters hatane hain — restart nahi.\n4. **Ye sliding window hai:** r add, l remove, dono sirf aage → O(n).\n5. **Ek-ek ki jagah jump:** pata hai pehli copy kahan hai (last-seen index) → l ek baar me wahan.\n6. **Plan:** brute → better (counts) → optimal (last index)."
+ }
+}

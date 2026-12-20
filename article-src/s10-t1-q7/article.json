@@ -1,0 +1,162 @@
+{
+ "title": "Number of substrings containing all three characters",
+ "links": [
+  {
+   "name": "LeetCode 1358",
+   "url": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/number-of-substrings-containing-all-three-characters"
+  }
+ ],
+ "problem": {
+  "en": "Given a string of only `a`, `b`, `c`, return the number of substrings that contain **at least one of each** of the three characters.",
+  "hi": "Sirf `a`, `b`, `c` wali string di hai; un substrings ki count return karo jinme teeno characters me se **har ek kam se kam ek baar** ho."
+ },
+ "examples": [
+  {
+   "input": "\"abcabc\"",
+   "output": "10",
+   "explain": {
+    "en": "abc, abca, abcab, abcabc, bca, bcab, bcabc, cab, cabc, abc → 10.",
+    "hi": "abc, abca, abcab, abcabc, bca, bcab, bcabc, cab, cabc, abc → 10."
+   }
+  },
+  {
+   "input": "\"aaacb\"",
+   "output": "3",
+   "explain": {
+    "en": "aaacb, aacb, acb.",
+    "hi": "aaacb, aacb, acb."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n for each end r: the substring [i..r] has all three iff i ≤ min(last a, last b, last c)\n so the number of good substrings ending at r = min(lastA, lastB, lastC) + 1\n \"abcabc\", r = 2: last = (0,1,2) → min 0 → 1 substring (abc)\n```\nIntuition example: \"abcabc\".",
+  "hi": "```\n har end r: substring [i..r] me teeno tab, jab i ≤ min(last a, last b, last c)\n to r pe khatam achhi substrings = min(lastA, lastB, lastC) + 1\n \"abcabc\", r = 2: last = (0,1,2) → min 0 → 1 substring (abc)\n```\nIntuition example: \"abcabc\"."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every start, stop at the first complete end",
+    "hi": "Brute — har start, pehle complete end pe stop"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Fix start i and extend j. As soon as s[i..j] contains a, b and c, every longer substring from i also does — add `n − j` and break.",
+    "hi": "Start i fix, j badhao. Jaise hi s[i..j] me a, b aur c aa jaayein, i se har lambi substring me bhi — `n − j` add karke break."
+   },
+   "algo": {
+    "en": [
+     "For i: `seen = [0,0,0]`; for j ≥ i: mark s[j]; if all three → `cnt += n − j`; break."
+    ],
+    "hi": [
+     "i: `seen = [0,0,0]`; j ≥ i: s[j] mark; teeno → `cnt += n − j`; break."
+    ]
+   },
+   "oneLiner": {
+    "en": "First complete end counts all longer ones.",
+    "hi": "Pehla complete end saare lambe count karta."
+   },
+   "pseudo": "for i: seen = {}\n    for j = i..n-1:\n        seen.add(s[j])\n        if size(seen) == 3: cnt += n - j; break",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Worst case n per start.",
+     "hi": "Worst case har start n."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Last-seen positions",
+    "hi": "Last-seen positions"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Count by the **end** position instead. For end r, a start i works iff all three letters occur in [i..r], i.e. i is at or before the last occurrence of each letter → i ≤ min(last). That gives `min(last) + 1` starts (0..min). If some letter hasn't appeared, min is −1 → 0.",
+    "hi": "**End** position se count karo. End r ke liye start i chalega agar [i..r] me teeno letters hon, yaani i har letter ki last occurrence pe ya usse pehle → i ≤ min(last). Isse `min(last) + 1` starts (0..min). Koi letter abhi aaya hi nahi to min −1 → 0."
+   },
+   "algo": {
+    "en": [
+     "`last = [−1, −1, −1]`.",
+     "For r: `last[s[r]] = r`; `cnt += min(last) + 1`."
+    ],
+    "hi": [
+     "`last = [−1, −1, −1]`.",
+     "r: `last[s[r]] = r`; `cnt += min(last) + 1`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Starts 0..min(last) all work.",
+    "hi": "Starts 0..min(last) sab chalte."
+   },
+   "pseudo": "last = [-1, -1, -1]\nfor r in 0..n-1:\n    last[s[r]] = r\n    cnt += min(last) + 1",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Three numbers.",
+     "hi": "Teen numbers."
+    }
+   },
+   "formula": {
+    "en": "**Why min(last) + 1:** let m = min(lastA, lastB, lastC). Any start i ≤ m includes all three last occurrences (they're all ≥ m ≥ i). Any start i > m misses the letter whose last occurrence is m. Starts 0..m → m + 1 of them.",
+    "hi": "**min(last) + 1 kyun:** m = min(lastA, lastB, lastC). Koi bhi start i ≤ m teeno last occurrences include karta (sab ≥ m ≥ i). Start i > m us letter ko miss karta jiska last occurrence m hai. Starts 0..m → m + 1."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting only the smallest window",
+    "hi": "Sirf sabse chhoti window count"
+   },
+   "f": {
+    "en": "Every start ≤ min(last) gives a valid substring, not just the tightest one.",
+    "hi": "min(last) se pehle ka har start valid substring deta, sirf tightest nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Count by the end position r.",
+   "Good starts are 0..min(lastA, lastB, lastC).",
+   "O(n), O(1)."
+  ],
+  "hi": [
+   "End position r se count.",
+   "Achhe starts 0..min(lastA, lastB, lastC).",
+   "O(n), O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** substrings containing a, b and c.\n2. **Monotone:** if s[i..j] contains all three, so does s[i..j'] for any j' > j → per start, find the first good end and add the rest (still O(n²)).\n3. **Count per end instead:** for end r, which starts work? Exactly those ≤ the last position of each letter → min of three last positions.\n4. **Plan:** brute → optimal (last-seen indices).",
+  "hi": "1. **Given kya hai, kya chahiye:** a, b aur c wali substrings.\n2. **Monotone:** s[i..j] me teeno to s[i..j'] (j' > j) me bhi → har start ka pehla achha end dhundho aur baaki add (phir bhi O(n²)).\n3. **End ke hisaab se count:** end r ke liye kaunse starts chalte? Exactly wo jo har letter ki last position se ≤ → teen last positions ka min.\n4. **Plan:** brute → optimal (last-seen indices)."
+ }
+}
