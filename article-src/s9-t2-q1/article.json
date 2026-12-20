@@ -1,0 +1,135 @@
+{
+ "title": "Infix to Postfix Conversion using Stack",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/infix-to-postfix"
+  }
+ ],
+ "problem": {
+  "en": "Convert an infix expression (single-letter/digit operands, `+ - * / ^`, brackets) to **postfix**.\n\n**Three notations:** infix `a+b` (operator between), prefix `+ab` (operator before), postfix `ab+` (operator after). Prefix and postfix need **no brackets** — the order alone fixes what is computed first. Precedence: `^` > `* /` > `+ -`; `^` is right-associative (`a^b^c = a^(b^c)`), the rest left-associative.",
+  "hi": "Infix expression (single letter/digit operands, `+ - * / ^`, brackets) ko **postfix** me convert karo.\n\n**Teen notations:** infix `a+b` (operator beech me), prefix `+ab` (operator pehle), postfix `ab+` (operator baad me). Prefix aur postfix ko **brackets nahi chahiye** — order hi batata kya pehle compute hoga. Precedence: `^` > `* /` > `+ -`; `^` right-associative (`a^b^c = a^(b^c)`), baaki left-associative."
+ },
+ "examples": [
+  {
+   "input": "\"a+b*(c^d-e)\"",
+   "output": "\"abcd^e-*+\"",
+   "explain": {
+    "en": "Inside the bracket c^d happens first, then −e; that is multiplied by b; finally added to a.",
+    "hi": "Bracket me pehle c^d, phir −e; uska b se multiply; last me a me add."
+   }
+  },
+  {
+   "input": "\"a^b^c\"",
+   "output": "\"abc^^\"",
+   "explain": {
+    "en": "Right-associative: a^(b^c), so b^c is computed first.",
+    "hi": "Right-associative: a^(b^c), to pehle b^c."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n operands go straight to the output\n operators wait on a stack until something with LOWER priority arrives\n a + b * c:\n   a → out | + → stack | b → out | * (higher than +) → stack | c → out\n   end: pop * then + → \"abc*+\"\n```\nIntuition example: a+b*c.",
+  "hi": "```\n operands seedha output me\n operators stack pe wait karte jab tak koi KAM priority wala na aaye\n a + b * c:\n   a → out | + → stack | b → out | * (+ se upar) → stack | c → out\n   end: * phir + pop → \"abc*+\"\n```\nIntuition example: a+b*c."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Operator stack (shunting-yard)",
+    "hi": "Operator stack (shunting-yard)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Scan left to right. Operands are printed immediately. `(` is pushed. On `)`, pop and print until `(`. For an operator, first pop and print every stacked operator that must be applied **before** it — higher precedence, or equal precedence when the new one is left-associative — then push it. At the end, pop everything.",
+    "hi": "Left se right scan. Operands turant print. `(` push. `)` pe `(` tak pop karke print. Operator pe pehle wo saare stacked operators pop/print karo jo **pehle** lagne chahiye — zyada precedence, ya equal precedence jab naya left-associative ho — phir push. End me sab pop."
+   },
+   "algo": {
+    "en": [
+     "`prec(c)`: `^` → 3, `* /` → 2, `+ -` → 1, else −1.",
+     "For each char c:",
+     "    operand → append to ans.",
+     "    `(` → push.",
+     "    `)` → pop to ans until `(`; pop the `(`.",
+     "    operator → while top has higher prec, or equal prec and c ≠ `^`: pop to ans; push c.",
+     "Pop the rest to ans."
+    ],
+    "hi": [
+     "`prec(c)`: `^` → 3, `* /` → 2, `+ -` → 1, warna −1.",
+     "Har char c:",
+     "    operand → ans me append.",
+     "    `(` → push.",
+     "    `)` → `(` tak pop karke ans; `(` pop.",
+     "    operator → jab tak top ki prec zyada, ya equal aur c ≠ `^`: pop to ans; c push.",
+     "Baaki pop karke ans."
+    ]
+   },
+   "oneLiner": {
+    "en": "Operands out, operators wait for something weaker.",
+    "hi": "Operands bahar, operators kamzor ka wait."
+   },
+   "pseudo": "for c in s:\n    if c is operand: ans += c\n    elif c == '(': push(c)\n    elif c == ')':\n        while top != '(': ans += pop()\n        pop()\n    else:\n        while stack and (prec(top) > prec(c) or (prec(top) == prec(c) and c != '^')):\n            ans += pop()\n        push(c)\nwhile stack: ans += pop()",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each char pushed/popped at most once.",
+     "hi": "Har char max ek baar push/pop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack + output.",
+     "hi": "Stack + output."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Treating ^ as left-associative",
+    "hi": "^ ko left-associative maanna"
+   },
+   "f": {
+    "en": "a^b^c would become ab^c^. For ^ don't pop equal precedence.",
+    "hi": "a^b^c ab^c^ ban jaayega. ^ pe equal precedence pop mat karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Pushing ')'",
+    "hi": "')' push karna"
+   },
+   "f": {
+    "en": "')' is never pushed; it only flushes down to '('.",
+    "hi": "')' kabhi push nahi hota; sirf '(' tak flush karta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Operands → output immediately.",
+   "Pop operators that bind tighter (or equal, left-assoc) before pushing.",
+   "Brackets: push '(', flush on ')'."
+  ],
+  "hi": [
+   "Operands → turant output.",
+   "Push se pehle tighter (ya equal, left-assoc) operators pop.",
+   "Brackets: '(' push, ')' pe flush."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** rewrite the expression so operators come after their operands.\n2. **Order of operands never changes** — only operators move. So print operands as they come.\n3. **When can an operator be printed?** Only when we know nothing that binds tighter is still coming for its right operand — i.e. when a weaker (or equal, left-assoc) operator or the end/`)` arrives.\n4. **Waiting operators, latest first** → a stack.\n5. **Plan:** single stack algorithm.",
+  "hi": "1. **Given kya hai, kya chahiye:** expression aise likho ki operators apne operands ke baad aayein.\n2. **Operands ka order kabhi nahi badalta** — sirf operators move hote. To operands aate hi print.\n3. **Operator kab print ho sakta?** Tabhi jab pakka ho ki uske right operand ke liye zyada tight bind karne wala kuch nahi aa raha — yaani kamzor (ya equal, left-assoc) operator ya end/`)` aaye.\n4. **Wait karte operators, latest pehle** → stack.\n5. **Plan:** ek stack algorithm."
+ }
+}

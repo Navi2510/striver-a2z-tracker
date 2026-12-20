@@ -1,0 +1,117 @@
+{
+ "title": "Implement Queue using LinkedList",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/implement-queue-using-linked-list/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/implement-queue-using-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Build a queue with `push`, `pop` (−1 if empty), `front`, `isEmpty`, `size` using a **singly linked list**.\n\n**Queue = FIFO (first in, first out):** like a ticket line — join at the back, leave from the front.",
+  "hi": "**Singly linked list** se queue banao: `push`, `pop` (empty pe −1), `front`, `isEmpty`, `size`.\n\n**Queue = FIFO (first in, first out):** ticket line jaisa — peeche judo, aage se niklo."
+ },
+ "examples": [
+  {
+   "input": "push 2, push 3, pop, push 4, pop",
+   "output": "2, 3",
+   "explain": {
+    "en": "Elements leave in arrival order.",
+    "hi": "Elements aane ke order me nikalte."
+   }
+  },
+  {
+   "input": "pop on empty",
+   "output": "-1",
+   "explain": {
+    "en": "Nothing to remove.",
+    "hi": "Hatane ko kuch nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n front → [2] → [3] → [4] ← rear\n push: attach after rear, rear = new node\n pop : front = front.next  (if it becomes null, rear = null too)\n```\nIntuition example: push 2, 3, 4, pop.",
+  "hi": "```\n front → [2] → [3] → [4] ← rear\n push: rear ke baad jodo, rear = naya node\n pop : front = front.next  (null ho jaaye to rear bhi null)\n```\nIntuition example: push 2, 3, 4, pop."
+ },
+ "approaches": [
+  {
+   "key": "linkedList",
+   "level": "optimal",
+   "name": {
+    "en": "front and rear pointers",
+    "hi": "front aur rear pointers"
+   },
+   "short": {
+    "en": "O(1) per operation",
+    "hi": "Har operation O(1)"
+   },
+   "intuition": {
+    "en": "Keep two pointers: `front` (where we remove) and `rear` (where we add). Adding after the tail is O(1) because we keep `rear`; removing the head is O(1). When the last element leaves, reset `rear` to null too.",
+    "hi": "Do pointers rakho: `front` (jahan se hatate) aur `rear` (jahan add karte). `rear` rakhne se tail ke baad add O(1); head hatana O(1). Last element nikle to `rear` bhi null reset."
+   },
+   "algo": {
+    "en": [
+     "`push(x)`: new node n; if `rear == null` → `front = rear = n`; else `rear.next = n`; `rear = n`; `size++`.",
+     "`pop()`: if `front == null` → −1; `x = front.data`; `front = front.next`; if `front == null` → `rear = null`; `size--`; return x.",
+     "`front()`: `front.data` or −1."
+    ],
+    "hi": [
+     "`push(x)`: naya node n; `rear == null` → `front = rear = n`; warna `rear.next = n`; `rear = n`; `size++`.",
+     "`pop()`: `front == null` → −1; `x = front.data`; `front = front.next`; `front == null` → `rear = null`; `size--`; x return.",
+     "`front()`: `front.data` ya −1."
+    ]
+   },
+   "oneLiner": {
+    "en": "Add at rear, remove at front.",
+    "hi": "rear pe add, front se remove."
+   },
+   "pseudo": "push(x): n = Node(x)\n         if rear == null: front = rear = n\n         else: rear.next = n; rear = n\npop():   if front == null: return -1\n         x = front.data; front = front.next\n         if front == null: rear = null\n         return x",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No traversal.",
+     "hi": "Traversal nahi."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Nodes.",
+     "hi": "Nodes."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Not resetting rear",
+    "hi": "rear reset na karna"
+   },
+   "f": {
+    "en": "After the last pop, rear still points to a removed node; the next push attaches to it and front stays null.",
+    "hi": "Last pop ke baad rear hate node ko point karta; agla push usse judta aur front null rehta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "front = head (remove), rear = tail (add).",
+   "Both O(1).",
+   "Empty again ⇒ reset both pointers."
+  ],
+  "hi": [
+   "front = head (remove), rear = tail (add).",
+   "Dono O(1).",
+   "Phir empty ⇒ dono pointers reset."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** queue without a capacity limit.\n2. **FIFO needs two ends:** add at one end, remove at the other.\n3. **Singly list costs:** remove at head O(1); add at tail O(1) **if we keep a tail pointer**.\n4. **So:** front = head, rear = tail.\n5. **Plan:** single implementation.",
+  "hi": "1. **Given kya hai, kya chahiye:** capacity limit ke bina queue.\n2. **FIFO ko do ends chahiye:** ek end pe add, doosre se remove.\n3. **Singly list costs:** head pe remove O(1); tail pe add O(1) **agar tail pointer rakhein**.\n4. **To:** front = head, rear = tail.\n5. **Plan:** ek implementation."
+ }
+}

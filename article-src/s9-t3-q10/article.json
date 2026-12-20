@@ -1,0 +1,223 @@
+{
+ "title": "Largest rectangle in a histogram",
+ "links": [
+  {
+   "name": "LeetCode 84",
+   "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/area-of-largest-rectangle-in-histogram"
+  }
+ ],
+ "problem": {
+  "en": "Bars of width 1 have heights `heights[i]`. Return the area of the **largest rectangle** that fits entirely inside the histogram.",
+  "hi": "Width 1 ke bars ki heights `heights[i]`. Histogram ke andar poora fit hone wale **sabse bade rectangle** ka area return karo."
+ },
+ "examples": [
+  {
+   "input": "[2, 1, 5, 6, 2, 3]",
+   "output": "10",
+   "explain": {
+    "en": "Height 5 over bars 2–3 (5 and 6) → 5 × 2 = 10.",
+    "hi": "Bars 2–3 (5 aur 6) pe height 5 → 5 × 2 = 10."
+   }
+  },
+  {
+   "input": "[2, 4]",
+   "output": "4",
+   "explain": {
+    "en": "Either 4 × 1 or 2 × 2.",
+    "hi": "Ya 4 × 1 ya 2 × 2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n fix a bar i as the rectangle's height: extend left and right while bars are ≥ heights[i]\n left limit = previous smaller (pse), right limit = next smaller (nse)\n area_i = heights[i] × (nse − pse − 1)\n [2,1,5,6,2,3], i = 2 (h 5): pse = 1, nse = 4 → 5 × 2 = 10\n```\nIntuition example: [2, 1, 5, 6, 2, 3].",
+  "hi": "```\n bar i ko rectangle ki height fix karo: jab tak bars ≥ heights[i], left aur right badhao\n left limit = previous smaller (pse), right limit = next smaller (nse)\n area_i = heights[i] × (nse − pse − 1)\n [2,1,5,6,2,3], i = 2 (h 5): pse = 1, nse = 4 → 5 × 2 = 10\n```\nIntuition example: [2, 1, 5, 6, 2, 3]."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every range",
+    "hi": "Brute — har range"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "For every start i, extend j and keep the minimum height of bars i..j; the best rectangle on that range is `min × width`.",
+    "hi": "Har start i ke liye j badhao aur bars i..j ki minimum height rakho; us range ka best rectangle `min × width`."
+   },
+   "algo": {
+    "en": [
+     "For i: `mn = ∞`; for j ≥ i: `mn = min(mn, h[j])`; `best = max(best, mn·(j−i+1))`."
+    ],
+    "hi": [
+     "i: `mn = ∞`; j ≥ i: `mn = min(mn, h[j])`; `best = max(best, mn·(j−i+1))`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Min height × width for every range.",
+    "hi": "Har range ki min height × width."
+   },
+   "pseudo": "for i: mn = INF\n    for j = i..n-1: mn = min(mn, h[j]); best = max(best, mn * (j - i + 1))",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n² ranges.",
+     "hi": "n² ranges."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "PSE and NSE arrays",
+    "hi": "PSE aur NSE arrays"
+   },
+   "short": {
+    "en": "O(n), 2 passes",
+    "hi": "O(n), 2 passes"
+   },
+   "intuition": {
+    "en": "The best rectangle uses some bar's full height. For bar i it extends from just after the previous smaller bar to just before the next smaller bar. Compute both with monotonic stacks, then take `h[i] · (nse − pse − 1)`.",
+    "hi": "Best rectangle kisi bar ki poori height use karta. Bar i ke liye wo previous smaller ke theek baad se next smaller ke theek pehle tak. Dono monotonic stacks se, phir `h[i] · (nse − pse − 1)`."
+   },
+   "algo": {
+    "en": [
+     "pse[i] = previous index with smaller height (−1 if none).",
+     "nse[i] = next index with smaller height (n if none).",
+     "`best = max(h[i] · (nse[i] − pse[i] − 1))`."
+    ],
+    "hi": [
+     "pse[i] = pichhla chhoti height wala index (na ho to −1).",
+     "nse[i] = agla chhoti height wala index (na ho to n).",
+     "`best = max(h[i] · (nse[i] − pse[i] − 1))`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each bar as the height; width from pse to nse.",
+    "hi": "Har bar height; width pse se nse tak."
+   },
+   "pseudo": "pse = previous smaller indices\nnse = next smaller indices\nfor i: best = max(best, h[i] * (nse[i] - pse[i] - 1))",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two stack passes + one loop.",
+     "hi": "Do stack passes + ek loop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two arrays.",
+     "hi": "Do arrays."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Single pass: compute area on pop",
+    "hi": "Single pass: pop pe area"
+   },
+   "short": {
+    "en": "O(n), 1 pass",
+    "hi": "O(n), 1 pass"
+   },
+   "intuition": {
+    "en": "Keep an increasing stack of indices. When the current bar is lower than the top, the top's next smaller is the current index and its previous smaller is the element below it in the stack — so its rectangle is complete: pop and compute the area. A height-0 sentinel at the end flushes everything.",
+    "hi": "Indices ka increasing stack rakho. Current bar top se neecha ho, to top ka next smaller current index aur previous smaller stack me uske neeche wala — rectangle complete: pop karke area. End me height-0 sentinel sab flush karta."
+   },
+   "algo": {
+    "en": [
+     "For i = 0..n (h = 0 when i == n):",
+     "    While stack and `h[top] ≥ h`:",
+     "        `height = h[pop()]`; `left = top or −1`; `best = max(best, height · (i − left − 1))`.",
+     "    Push i."
+    ],
+    "hi": [
+     "i = 0..n (i == n pe h = 0):",
+     "    Jab tak stack aur `h[top] ≥ h`:",
+     "        `height = h[pop()]`; `left = top ya −1`; `best = max(best, height · (i − left − 1))`.",
+     "    i push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pop → its rectangle is complete.",
+    "hi": "Pop → uska rectangle complete."
+   },
+   "pseudo": "for i = 0..n:\n    h = (i == n) ? 0 : heights[i]\n    while st and heights[st.top()] >= h:\n        height = heights[st.pop()]\n        left = st.top() if st else -1\n        best = max(best, height * (i - left - 1))\n    st.push(i)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each index pushed/popped once.",
+     "hi": "Har index ek baar push/pop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   },
+   "formula": {
+    "en": "**Width = nse − pse − 1:** the rectangle covers indices pse + 1 … nse − 1. Count = (nse − 1) − (pse + 1) + 1 = nse − pse − 1. For bar 5 in [2,1,5,6,2,3]: pse = 1, nse = 4 → width 2 (indices 2, 3) ✅.",
+    "hi": "**Width = nse − pse − 1:** rectangle indices pse + 1 … nse − 1 cover karta. Count = (nse − 1) − (pse + 1) + 1 = nse − pse − 1. [2,1,5,6,2,3] me bar 5: pse = 1, nse = 4 → width 2 (indices 2, 3) ✅."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting the final flush",
+    "hi": "Final flush bhoolna"
+   },
+   "f": {
+    "en": "Increasing bars at the end stay on the stack — process i = n with height 0.",
+    "hi": "End ke increasing bars stack pe reh jaate — i = n ko height 0 se process karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Width off by one",
+    "hi": "Width me off by one"
+   },
+   "f": {
+    "en": "Use i − left − 1, where left is the new top after popping (or −1).",
+    "hi": "i − left − 1 use karo, left = pop ke baad naya top (ya −1)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Best rectangle = some bar's height × its pse..nse width.",
+   "Better: compute PSE/NSE arrays.",
+   "Optimal: compute each area when the bar is popped."
+  ],
+  "hi": [
+   "Best rectangle = kisi bar ki height × uski pse..nse width.",
+   "Better: PSE/NSE arrays.",
+   "Optimal: bar pop ho tab uska area."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** largest axis-aligned rectangle under the bars.\n2. **Simplest:** every range × its minimum height → O(n²).\n3. **Key fact:** the optimal rectangle's height equals the height of some bar (otherwise we could raise it). So try each bar as the height.\n4. **For bar i:** how far can it extend? Until a strictly lower bar on each side → previous/next smaller element → monotonic stacks, O(n).\n5. **One pass:** the NSE of a bar is found exactly when it's popped, and its PSE is the element below → compute areas while popping.\n6. **Plan:** brute → better → optimal.",
+  "hi": "1. **Given kya hai, kya chahiye:** bars ke neeche sabse bada rectangle.\n2. **Simple:** har range × uski min height → O(n²).\n3. **Key fact:** optimal rectangle ki height kisi bar ki height ke barabar (warna use upar kar sakte). To har bar ko height maan ke try.\n4. **Bar i ke liye:** kitna faila sakte? Dono taraf strictly neeche bar tak → previous/next smaller element → monotonic stacks, O(n).\n5. **Ek pass:** bar ka NSE exactly tab milta jab wo pop hota, aur uska PSE neeche wala element → pop karte waqt area.\n6. **Plan:** brute → better → optimal."
+ }
+}

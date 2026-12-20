@@ -1,0 +1,127 @@
+{
+ "title": "Convert Infix To Prefix Notation",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/infix-to-prefix-notation/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/infix-to-prefix"
+  }
+ ],
+ "problem": {
+  "en": "Convert an infix expression to **prefix**.\n\n**Three notations:** infix `a+b` (operator between), prefix `+ab` (operator before), postfix `ab+` (operator after). Prefix and postfix need **no brackets** — the order alone fixes what is computed first. Precedence: `^` > `* /` > `+ -`; `^` is right-associative (`a^b^c = a^(b^c)`), the rest left-associative.",
+  "hi": "Infix expression ko **prefix** me convert karo.\n\n**Teen notations:** infix `a+b` (operator beech me), prefix `+ab` (operator pehle), postfix `ab+` (operator baad me). Prefix aur postfix ko **brackets nahi chahiye** — order hi batata kya pehle compute hoga. Precedence: `^` > `* /` > `+ -`; `^` right-associative (`a^b^c = a^(b^c)`), baaki left-associative."
+ },
+ "examples": [
+  {
+   "input": "\"(a-b/c)*(a/k-l)\"",
+   "output": "\"*-a/bc-/akl\"",
+   "explain": {
+    "en": "The outer * goes first, then each bracket in prefix form.",
+    "hi": "Bahar ka * pehle, phir har bracket prefix form me."
+   }
+  },
+  {
+   "input": "\"a^b^c\"",
+   "output": "\"^a^bc\"",
+   "explain": {
+    "en": "a^(b^c): the outer ^ has a and (b^c).",
+    "hi": "a^(b^c): bahar ke ^ ke paas a aur (b^c)."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n prefix(E) = reverse( postfix( reverse(E) with brackets swapped ) )\n but associativity flips in the mirrored string:\n   + - * / : pop only STRICTLY higher\n   ^       : pop equal too\n \"a+b*c\" → reversed \"c*b+a\" → \"cb*a+\" → reverse → \"+a*bc\"\n```\nIntuition example: a+b*c.",
+  "hi": "```\n prefix(E) = reverse( postfix( reverse(E), brackets swap ) )\n par mirror string me associativity ulti:\n   + - * / : sirf STRICTLY zyada pop\n   ^       : equal bhi pop\n \"a+b*c\" → reverse \"c*b+a\" → \"cb*a+\" → reverse → \"+a*bc\"\n```\nIntuition example: a+b*c."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Reverse, postfix, reverse",
+    "hi": "Reverse, postfix, reverse"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Prefix is postfix read in a mirror. Reverse the string and swap `(`/`)`, run the infix → postfix algorithm, and reverse the result. In the mirrored string left- and right-associativity swap, so: for `+ - * /` pop only operators with strictly higher precedence; for `^` also pop equal precedence.",
+    "hi": "Prefix = mirror me padha postfix. String reverse karo aur `(`/`)` swap, infix → postfix algorithm chalao, result reverse. Mirror string me left aur right associativity swap hoti, to: `+ - * /` pe sirf strictly zyada precedence wale pop; `^` pe equal bhi pop."
+   },
+   "algo": {
+    "en": [
+     "Reverse s; swap every `(` with `)`.",
+     "Infix → postfix on it, but pop on `prec(top) > prec(c)` or (`prec(top) == prec(c)` and `c == '^'`).",
+     "Reverse the result."
+    ],
+    "hi": [
+     "s reverse; har `(` ko `)` se swap.",
+     "Uspe infix → postfix, par pop jab `prec(top) > prec(c)` ya (`prec(top) == prec(c)` aur `c == '^'`).",
+     "Result reverse."
+    ]
+   },
+   "oneLiner": {
+    "en": "Mirror → postfix (flipped associativity) → mirror.",
+    "hi": "Mirror → postfix (ulti associativity) → mirror."
+   },
+   "pseudo": "r = reverse(s) with '(' <-> ')'\nans = postfix(r) using: pop if prec(top) > prec(c) or (prec(top) == prec(c) and c == '^')\nreturn reverse(ans)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two reversals + one scan.",
+     "hi": "Do reversals + ek scan."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack + strings.",
+     "hi": "Stack + strings."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Reusing the postfix rule unchanged",
+    "hi": "Postfix rule bina badle"
+   },
+   "f": {
+    "en": "a-b-c would become -a-bc (= a−(b−c)) instead of --abc.",
+    "hi": "a-b-c, --abc ki jagah -a-bc (= a−(b−c)) ban jaayega."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to swap brackets",
+    "hi": "Brackets swap bhoolna"
+   },
+   "f": {
+    "en": "After reversing, '(' comes where ')' should be.",
+    "hi": "Reverse ke baad '(' wahan aata jahan ')' hona chahiye."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "prefix = reverse(postfix(mirror)).",
+   "Swap brackets when mirroring.",
+   "Flip associativity: + - * / strictly greater, ^ greater-or-equal."
+  ],
+  "hi": [
+   "prefix = reverse(postfix(mirror)).",
+   "Mirror karte brackets swap.",
+   "Associativity flip: + - * / strictly greater, ^ greater-or-equal."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** infix → prefix.\n2. **We already know infix → postfix.** Prefix of E is the mirror image of postfix of mirror(E): reverse the input, convert, reverse the output.\n3. **Mirroring side effects:** brackets turn around (swap them) and 'left-associative' becomes 'right-associative' — so equal-precedence popping must flip.\n4. **Plan:** reuse the postfix algorithm with the flipped rule.",
+  "hi": "1. **Given kya hai, kya chahiye:** infix → prefix.\n2. **Infix → postfix pehle se aata hai.** E ka prefix = mirror(E) ke postfix ka mirror: input reverse, convert, output reverse.\n3. **Mirror ke side effects:** brackets ulte (swap karo) aur 'left-associative' 'right-associative' ban jaata — to equal-precedence pop ka rule flip.\n4. **Plan:** flipped rule ke saath postfix algorithm reuse."
+ }
+}

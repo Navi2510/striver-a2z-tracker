@@ -1,0 +1,178 @@
+{
+ "title": "Sliding Window maximum",
+ "links": [
+  {
+   "name": "LeetCode 239",
+   "url": "https://leetcode.com/problems/sliding-window-maximum/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/sliding-window-maximum"
+  }
+ ],
+ "problem": {
+  "en": "A window of size `k` slides over the array from left to right, one step at a time. Return the **maximum of each window** (n − k + 1 values).",
+  "hi": "Size `k` ki window array pe left se right ek-ek step slide karti. **Har window ka maximum** return karo (n − k + 1 values)."
+ },
+ "examples": [
+  {
+   "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+   "output": "[3,3,5,5,6,7]",
+   "explain": {
+    "en": "Windows: [1,3,−1]→3, [3,−1,−3]→3, [−1,−3,5]→5, [−3,5,3]→5, [5,3,6]→6, [3,6,7]→7.",
+    "hi": "Windows: [1,3,−1]→3, [3,−1,−3]→3, [−1,−3,5]→5, [−3,5,3]→5, [5,3,6]→6, [3,6,7]→7."
+   }
+  },
+  {
+   "input": "nums = [1], k = 1",
+   "output": "[1]",
+   "explain": {
+    "en": "One window.",
+    "hi": "Ek window."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n keep a deque of INDICES whose values are decreasing (front = max of the window)\n new x: drop the front if it left the window; drop smaller values from the back (x outlives them)\n [1, 3, −1], k = 3: push 1 → 3 pops 1 → push −1 → deque [3, −1] → max 3\n```\nIntuition example: the first example.",
+  "hi": "```\n INDICES ka deque jinki values decreasing (front = window ka max)\n naya x: front window se bahar ho to hatao; peeche se chhote values hatao (x unse zyada jeeta)\n [1, 3, −1], k = 3: 1 push → 3, 1 ko pop → −1 push → deque [3, −1] → max 3\n```\nIntuition example: pehla example."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — scan every window",
+    "hi": "Brute — har window scan"
+   },
+   "short": {
+    "en": "O(n · k)",
+    "hi": "O(n · k)"
+   },
+   "intuition": {
+    "en": "For each window start, scan its k elements for the maximum.",
+    "hi": "Har window start ke liye uske k elements me max scan."
+   },
+   "algo": {
+    "en": [
+     "For i = 0..n−k: `ans[i] = max(nums[i..i+k−1])`."
+    ],
+    "hi": [
+     "i = 0..n−k: `ans[i] = max(nums[i..i+k−1])`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Max of each window from scratch.",
+    "hi": "Har window ka max shuru se."
+   },
+   "pseudo": "for i in 0..n-k: ans[i] = max(nums[i .. i+k-1])",
+   "tc": {
+    "v": "O(n · k)",
+    "why": {
+     "en": "k per window.",
+     "hi": "Har window k."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Besides output.",
+     "hi": "Output ke alawa."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Monotonic deque",
+    "hi": "Monotonic deque"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Keep candidate indices in a deque with **decreasing values**. When x arrives: remove the front if its index has slid out (`≤ i − k`); remove from the back every value ≤ x (they are older and smaller, so they can never be a maximum again); add i. The front is now the window maximum.",
+    "hi": "Candidate indices ek deque me **decreasing values** ke saath. x aaye to: front ka index window se nikal gaya ho (`≤ i − k`) to hatao; peeche se har value ≤ x hatao (wo purani aur chhoti, kabhi max nahi banengi); i add. Ab front window ka maximum."
+   },
+   "algo": {
+    "en": [
+     "For i = 0..n−1:",
+     "    If front index `≤ i − k` → pop front.",
+     "    While back value `≤ nums[i]` → pop back.",
+     "    Push i at the back.",
+     "    If `i ≥ k − 1` → output `nums[front]`."
+    ],
+    "hi": [
+     "i = 0..n−1:",
+     "    Front index `≤ i − k` → front pop.",
+     "    Jab tak back value `≤ nums[i]` → back pop.",
+     "    i back pe push.",
+     "    `i ≥ k − 1` → `nums[front]` output."
+    ]
+   },
+   "oneLiner": {
+    "en": "Deque of decreasing values; front is the max.",
+    "hi": "Decreasing values ka deque; front max."
+   },
+   "pseudo": "for i in 0..n-1:\n    if dq and dq.front() <= i - k: dq.popFront()\n    while dq and nums[dq.back()] <= nums[i]: dq.popBack()\n    dq.pushBack(i)\n    if i >= k - 1: ans.add(nums[dq.front()])",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each index enters and leaves the deque once.",
+     "hi": "Har index deque me ek baar aata aur jaata."
+    }
+   },
+   "sc": {
+    "v": "O(k)",
+    "why": {
+     "en": "Deque size ≤ k.",
+     "hi": "Deque size ≤ k."
+    }
+   },
+   "formula": {
+    "en": "**Why smaller older values can go:** if j < i and nums[j] ≤ nums[i], every future window containing j also contains i (i leaves later), and i is at least as big — j can never be the maximum again.",
+    "hi": "**Chhote purane values kyun hat sakte:** agar j < i aur nums[j] ≤ nums[i], to j wali har future window me i bhi hoga (i baad me niklega), aur i kam se kam utna bada — j kabhi max nahi banega."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Storing values instead of indices",
+    "hi": "Indices ki jagah values store"
+   },
+   "f": {
+    "en": "You can't tell when the front left the window.",
+    "hi": "Pata nahi chalega front window se kab nikla."
+   }
+  },
+  {
+   "m": {
+    "en": "Using `<` when popping from the back",
+    "hi": "Back pop me `<`"
+   },
+   "f": {
+    "en": "Works, but `≤` keeps the deque smaller with duplicates.",
+    "hi": "Chalta hai, par duplicates me `≤` deque chhota rakhta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Deque of indices with decreasing values.",
+   "Pop front when out of window; pop back when smaller.",
+   "Front = window max; O(n)."
+  ],
+  "hi": [
+   "Decreasing values wale indices ka deque.",
+   "Window ke bahar front pop; chhota ho to back pop.",
+   "Front = window max; O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** maximum of every length-k window.\n2. **Simplest:** recompute each window → O(nk).\n3. **What can be discarded?** An element older and smaller than a newer one can never be a max again. The useful ones form a decreasing sequence.\n4. **We remove from both ends:** expired elements at the front, dominated ones at the back → deque.\n5. **Plan:** brute → optimal (monotonic deque).",
+  "hi": "1. **Given kya hai, kya chahiye:** har length-k window ka maximum.\n2. **Simple:** har window dobara compute → O(nk).\n3. **Kya hata sakte?** Naye se purana aur chhota element kabhi max nahi banega. Kaam wale decreasing sequence banate.\n4. **Dono ends se hatate:** expire hue front se, dominated back se → deque.\n5. **Plan:** brute → optimal (monotonic deque)."
+ }
+}

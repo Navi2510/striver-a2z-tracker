@@ -1,0 +1,174 @@
+{
+ "title": "Sum of subarray minimum",
+ "links": [
+  {
+   "name": "LeetCode 907",
+   "url": "https://leetcode.com/problems/sum-of-subarray-minimums/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/sum-of-subarray-minimum"
+  }
+ ],
+ "problem": {
+  "en": "Given an array, add up `min(subarray)` over **every contiguous subarray** and return the sum modulo 10⁹ + 7.",
+  "hi": "Array diya hai; **har contiguous subarray** ka `min(subarray)` add karo aur sum modulo 10⁹ + 7 return karo."
+ },
+ "examples": [
+  {
+   "input": "[3, 1, 2, 4]",
+   "output": "17",
+   "explain": {
+    "en": "Subarrays and their minimums: [3]3 [1]1 [2]2 [4]4 [3,1]1 [1,2]1 [2,4]2 [3,1,2]1 [1,2,4]1 [3,1,2,4]1 → 17.",
+    "hi": "Subarrays aur unke min: [3]3 [1]1 [2]2 [4]4 [3,1]1 [1,2]1 [2,4]2 [3,1,2]1 [1,2,4]1 [3,1,2,4]1 → 17."
+   }
+  },
+  {
+   "input": "[11, 81, 94, 43, 3]",
+   "output": "444",
+   "explain": {
+    "en": "Same idea on a bigger example.",
+    "hi": "Bade example pe same idea."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n flip the question: for each element, in how many subarrays is it the minimum?\n [3, 1, 2, 4], element 1 (index 1):\n   left choices : start at 0 or 1        → 2  (until a smaller on the left)\n   right choices: end at 1, 2 or 3       → 3  (until a smaller on the right)\n   1 is the min of 2 × 3 = 6 subarrays → contributes 6 × 1\n```\nIntuition example: [3, 1, 2, 4].",
+  "hi": "```\n sawal ulto: har element kitne subarrays ka minimum hai?\n [3, 1, 2, 4], element 1 (index 1):\n   left choices : start 0 ya 1            → 2  (left me chhote tak)\n   right choices: end 1, 2 ya 3           → 3  (right me chhote tak)\n   1, 2 × 3 = 6 subarrays ka min → 6 × 1 contribute\n```\nIntuition example: [3, 1, 2, 4]."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — every subarray",
+    "hi": "Brute — har subarray"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Fix the start i and extend the end j, keeping a running minimum; add it each time.",
+    "hi": "Start i fix karo aur end j badhao, running minimum rakhte hue; har baar add."
+   },
+   "algo": {
+    "en": [
+     "For i: `mini = arr[i]`; for j = i..n−1: `mini = min(mini, arr[j])`; `sum += mini` (mod)."
+    ],
+    "hi": [
+     "i: `mini = arr[i]`; j = i..n−1: `mini = min(mini, arr[j])`; `sum += mini` (mod)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Running min over all (i, j).",
+    "hi": "Saare (i, j) pe running min."
+   },
+   "pseudo": "for i: mini = arr[i]\n    for j = i..n-1: mini = min(mini, arr[j]); sum += mini",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n²/2 subarrays.",
+     "hi": "n²/2 subarrays."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Contribution with previous/next smaller",
+    "hi": "Previous/next smaller se contribution"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "arr[i] is the minimum of a subarray exactly when the subarray stays strictly between the previous smaller element (PSE) and the next smaller element (NSE). So it is the min of `(i − pse) × (nse − i)` subarrays. Sum `arr[i] × left × right`. Find PSE/NSE with monotonic stacks. With equal values, use **strictly smaller** on one side and **smaller or equal** on the other, so each subarray is counted once.",
+    "hi": "arr[i] kisi subarray ka minimum tabhi hai jab subarray previous smaller element (PSE) aur next smaller element (NSE) ke strictly beech rahe. To wo `(i − pse) × (nse − i)` subarrays ka min hai. `arr[i] × left × right` ka sum. PSE/NSE monotonic stacks se. Equal values me ek side **strictly smaller** aur doosri **smaller or equal**, taaki har subarray ek baar count ho."
+   },
+   "algo": {
+    "en": [
+     "PSE: scan left → right, pop while `arr[top] ≥ arr[i]`; `pse[i] = top` or −1.",
+     "NSE (≤): scan right → left, pop while `arr[top] > arr[i]`; `nse[i] = top` or n.",
+     "`sum += arr[i] · (i − pse[i]) · (nse[i] − i)` mod M."
+    ],
+    "hi": [
+     "PSE: left → right, jab tak `arr[top] ≥ arr[i]` pop; `pse[i] = top` ya −1.",
+     "NSE (≤): right → left, jab tak `arr[top] > arr[i]` pop; `nse[i] = top` ya n.",
+     "`sum += arr[i] · (i − pse[i]) · (nse[i] − i)` mod M."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each element × number of subarrays where it's the min.",
+    "hi": "Har element × jitne subarrays ka wo min."
+   },
+   "pseudo": "pse = previous strictly smaller index (or -1)\nnse = next smaller-or-equal index (or n)\nfor i: sum += arr[i] * (i - pse[i]) * (nse[i] - i)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two stack passes + one sum.",
+     "hi": "Do stack passes + ek sum."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "pse, nse, stack.",
+     "hi": "pse, nse, stack."
+    }
+   },
+   "formula": {
+    "en": "**Counting:** a subarray [L, R] has arr[i] as its min iff pse[i] < L ≤ i ≤ R < nse[i]. L has i − pse[i] choices, R has nse[i] − i choices → product.\n\n**Ties:** in [1, 1] both 1s are minima of the full subarray. With pse strict (<) and nse non-strict (≤), only the right 1 \"owns\" it: first 1 has nse = 1 → right choices 1; second 1 has pse = −1 → left choices 2. Total 1·1 + 1·2 = 3 subarrays ✅ ([1], [1], [1,1]).",
+    "hi": "**Counting:** subarray [L, R] ka min arr[i] tab hai jab pse[i] < L ≤ i ≤ R < nse[i]. L ke i − pse[i] choices, R ke nse[i] − i → product.\n\n**Ties:** [1, 1] me poore subarray ke dono 1 minima. pse strict (<) aur nse non-strict (≤) se sirf right wala 1 use \"own\" karta: pehle 1 ka nse = 1 → right choices 1; doosre 1 ka pse = −1 → left choices 2. Total 1·1 + 1·2 = 3 subarrays ✅ ([1], [1], [1,1])."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Strict on both sides",
+    "hi": "Dono taraf strict"
+   },
+   "f": {
+    "en": "Subarrays with equal minima are counted twice.",
+    "hi": "Equal minima wale subarrays do baar count."
+   }
+  },
+  {
+   "m": {
+    "en": "Overflow",
+    "hi": "Overflow"
+   },
+   "f": {
+    "en": "left·right·arr[i] can exceed 2³¹ — use long and mod.",
+    "hi": "left·right·arr[i] 2³¹ se upar — long aur mod use karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Contribution: arr[i] × (#subarrays where it's the min).",
+   "#subarrays = (i − pse) × (nse − i).",
+   "Strict on one side, ≤ on the other for ties."
+  ],
+  "hi": [
+   "Contribution: arr[i] × (jitne subarrays ka min).",
+   "#subarrays = (i − pse) × (nse − i).",
+   "Ties ke liye ek side strict, doosri ≤."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** Σ over all subarrays of their minimum.\n2. **Simplest:** enumerate all n² subarrays with a running min → O(n²).\n3. **Flip the sum:** instead of 'for each subarray, its min', ask 'for each element, how many subarrays is it the min of?' — then answer = Σ arr[i] × count[i].\n4. **That count** depends only on how far you can extend left/right before hitting a smaller element → previous/next smaller element (monotonic stack).\n5. **Ties:** make one boundary strict and the other non-strict.\n6. **Plan:** brute → optimal (contribution technique).",
+  "hi": "1. **Given kya hai, kya chahiye:** saare subarrays ke minimum ka Σ.\n2. **Simple:** running min ke saath saare n² subarrays → O(n²).\n3. **Sum ulto:** 'har subarray ka min' ki jagah poochho 'har element kitne subarrays ka min hai?' — phir answer = Σ arr[i] × count[i].\n4. **Wo count** sirf is pe depend karta ki chhota element milne se pehle left/right kitna badh sakte → previous/next smaller element (monotonic stack).\n5. **Ties:** ek boundary strict, doosri non-strict.\n6. **Plan:** brute → optimal (contribution technique)."
+ }
+}

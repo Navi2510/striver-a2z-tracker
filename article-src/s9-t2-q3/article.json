@@ -1,0 +1,119 @@
+{
+ "title": "Prefix to Postfix Conversion",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/prefix-to-postfix-conversion/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/prefix-to-postfix-conversion"
+  }
+ ],
+ "problem": {
+  "en": "Convert a prefix expression to postfix.\n\n**Three notations:** infix `a+b` (operator between), prefix `+ab` (operator before), postfix `ab+` (operator after). Prefix and postfix need **no brackets** — the order alone fixes what is computed first. Precedence: `^` > `* /` > `+ -`; `^` is right-associative (`a^b^c = a^(b^c)`), the rest left-associative.",
+  "hi": "Prefix expression ko postfix me convert karo.\n\n**Teen notations:** infix `a+b` (operator beech me), prefix `+ab` (operator pehle), postfix `ab+` (operator baad me). Prefix aur postfix ko **brackets nahi chahiye** — order hi batata kya pehle compute hoga. Precedence: `^` > `* /` > `+ -`; `^` right-associative (`a^b^c = a^(b^c)`), baaki left-associative."
+ },
+ "examples": [
+  {
+   "input": "\"*-A/BC-/AKL\"",
+   "output": "\"ABC/-AK/L-*\"",
+   "explain": {
+    "en": "Same tree, operators now written after their operands.",
+    "hi": "Same tree, operators ab operands ke baad."
+   }
+  },
+  {
+   "input": "\"+ab\"",
+   "output": "\"ab+\"",
+   "explain": {
+    "en": "One operation.",
+    "hi": "Ek operation."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n like prefix → infix, but combine as  a + b + op  (no brackets)\n \"*+ab-cd\" → \"ab+cd-*\"\n```\nIntuition example: *+ab-cd.",
+  "hi": "```\n prefix → infix jaisa, par combine  a + b + op  (brackets nahi)\n \"*+ab-cd\" → \"ab+cd-*\"\n```\nIntuition example: *+ab-cd."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Stack of strings, scan right to left",
+    "hi": "Strings ka stack, right se left"
+   },
+   "short": {
+    "en": "O(n²) strings",
+    "hi": "O(n²) strings"
+   },
+   "intuition": {
+    "en": "Same scan as prefix → infix (right to left, operands pushed). On an operator pop `a` (left) and `b` (right) and push `a + b + op` — postfix puts the operator last.",
+    "hi": "Prefix → infix wala hi scan (right se left, operands push). Operator pe `a` (left) aur `b` (right) pop karke `a + b + op` push — postfix operator last rakhta."
+   },
+   "algo": {
+    "en": [
+     "For i = n−1 down to 0:",
+     "    operand → push.",
+     "    operator → `a = pop()`, `b = pop()`; push `a + b + op`.",
+     "Return top."
+    ],
+    "hi": [
+     "i = n−1 se 0 tak:",
+     "    operand → push.",
+     "    operator → `a = pop()`, `b = pop()`; `a + b + op` push.",
+     "top return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Right to left; push a + b + op.",
+    "hi": "Right se left; a + b + op push."
+   },
+   "pseudo": "for i = n-1 down to 0:\n    if operand: push(s[i])\n    else: a = pop(); b = pop(); push(a + b + s[i])\nreturn top()",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "String building.",
+     "hi": "String building."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Operator in the wrong place",
+    "hi": "Operator galat jagah"
+   },
+   "f": {
+    "en": "Postfix = left, right, operator.",
+    "hi": "Postfix = left, right, operator."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Right-to-left scan for prefix input.",
+   "Combine as left + right + op.",
+   "No brackets needed."
+  ],
+  "hi": [
+   "Prefix input ke liye right se left.",
+   "left + right + op combine.",
+   "Brackets nahi chahiye."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** prefix → postfix.\n2. **Both describe the same tree;** only the operator's position relative to its operands changes.\n3. **Build sub-results on a stack** (right-to-left, like prefix → infix) and write each as left + right + op.\n4. **Plan:** single scan.",
+  "hi": "1. **Given kya hai, kya chahiye:** prefix → postfix.\n2. **Dono same tree describe karte;** bas operator ki position operands ke relative badalti.\n3. **Sub-results stack pe banao** (right se left, prefix → infix jaisa) aur har ek left + right + op likho.\n4. **Plan:** ek scan."
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "title": "LRU cache (IMPORTANT)",
+ "links": [
+  {
+   "name": "LeetCode 146",
+   "url": "https://leetcode.com/problems/lru-cache/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/implement-lru-cache"
+  }
+ ],
+ "problem": {
+  "en": "Design an **LRU (Least Recently Used) cache** with a fixed `capacity`:\n- `get(key)` — return the value if the key exists (and mark it as just used), else −1;\n- `put(key, value)` — insert or update; if this makes the cache exceed capacity, **evict the least recently used key** first.\n\nBoth operations must be **O(1)** on average.",
+  "hi": "Fixed `capacity` wala **LRU (Least Recently Used) cache** design karo:\n- `get(key)` — key ho to value return (aur use abhi use hua mark karo), warna −1;\n- `put(key, value)` — insert ya update; capacity cross ho to pehle **least recently used key evict** karo.\n\nDono operations average **O(1)** me."
+ },
+ "examples": [
+  {
+   "input": "capacity 2: put(1,1), put(2,2), get(1), put(3,3), get(2), put(4,4), get(1), get(3), get(4)",
+   "output": "1, -1, -1, 3, 4",
+   "explain": {
+    "en": "get(1) makes 1 recent, so put(3) evicts 2. put(4) evicts 1 (now least recent).",
+    "hi": "get(1) 1 ko recent karta, to put(3) 2 ko evict karta. put(4) 1 ko evict karta (ab least recent)."
+   }
+  },
+  {
+   "input": "capacity 1: put(2,1), get(2), put(3,2), get(2)",
+   "output": "1, -1",
+   "explain": {
+    "en": "Only one slot: 3 replaces 2.",
+    "hi": "Sirf ek slot: 3, 2 ko replace karta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n HashMap: key → node          (find in O(1))\n Doubly linked list: recency order, head side = most recent, tail side = least recent\n get/put existing → unlink node, insert after head\n full → remove the node before tail, delete its key from the map\n```\nIntuition example: the first sequence.",
+  "hi": "```\n HashMap: key → node          (O(1) me find)\n Doubly linked list: recency order, head side = sabse recent, tail side = least recent\n get/put existing → node unlink, head ke baad insert\n full → tail ke pehle wala node hatao, map se uski key hatao\n```\nIntuition example: pehla sequence."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — list ordered by recency",
+    "hi": "Brute — recency order wali list"
+   },
+   "short": {
+    "en": "O(n) per operation",
+    "hi": "Har operation O(n)"
+   },
+   "intuition": {
+    "en": "Keep (key, value) pairs in a list, most recent at the end. Find a key by scanning; move it to the end on use; evict from the front when full.",
+    "hi": "(key, value) pairs ek list me, sabse recent end pe. Key scan karke dhundho; use pe end pe le jao; full ho to front se evict."
+   },
+   "algo": {
+    "en": [
+     "`get(k)`: scan; if found → move to the end, return value; else −1.",
+     "`put(k, v)`: if found → remove it; else if full → remove the front; append (k, v)."
+    ],
+    "hi": [
+     "`get(k)`: scan; mila → end pe le jao, value return; warna −1.",
+     "`put(k, v)`: mila → hatao; warna full → front hatao; (k, v) append."
+    ]
+   },
+   "oneLiner": {
+    "en": "Scan, move to end, evict front.",
+    "hi": "Scan, end pe le jao, front evict."
+   },
+   "pseudo": "get(k): i = find(k); if i < 0: return -1\n        move list[i] to the end; return its value\nput(k, v): if find(k) >= 0: remove it\n           elif size == cap: remove list[0]\n           append (k, v)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Linear scans and list shifts.",
+     "hi": "Linear scans aur list shifts."
+    }
+   },
+   "sc": {
+    "v": "O(cap)",
+    "why": {
+     "en": "The list.",
+     "hi": "List."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "HashMap + doubly linked list",
+    "hi": "HashMap + doubly linked list"
+   },
+   "short": {
+    "en": "O(1) per operation",
+    "hi": "Har operation O(1)"
+   },
+   "intuition": {
+    "en": "The map gives O(1) access to a key's node. The doubly linked list keeps recency order and lets us remove any node in O(1) (it knows its neighbours) and insert at the front in O(1). Dummy head/tail nodes remove all edge cases. Every access moves the node to the front; eviction removes the node just before the tail.",
+    "hi": "Map key ke node tak O(1) access deta. Doubly linked list recency order rakhti aur kisi bhi node ko O(1) me hatane (neighbours pata) aur front pe O(1) me daalne deti. Dummy head/tail nodes saare edge cases hata dete. Har access node ko front pe le jaata; eviction tail ke theek pehle wala node hatata."
+   },
+   "algo": {
+    "en": [
+     "Dummy `head` ⇄ `tail`; `map` key → node.",
+     "`remove(n)`: link n.prev and n.next. `addFront(n)`: insert after head.",
+     "`get(k)`: not in map → −1; else remove + addFront; return value.",
+     "`put(k, v)`: exists → update value, remove + addFront.",
+     "    Else: if full → `lru = tail.prev`; remove it; erase its key. Then create node, addFront, map it."
+    ],
+    "hi": [
+     "Dummy `head` ⇄ `tail`; `map` key → node.",
+     "`remove(n)`: n.prev aur n.next jodo. `addFront(n)`: head ke baad insert.",
+     "`get(k)`: map me nahi → −1; warna remove + addFront; value return.",
+     "`put(k, v)`: hai → value update, remove + addFront.",
+     "    Warna: full → `lru = tail.prev`; hatao; uski key erase. Phir node banao, addFront, map me daalo."
+    ]
+   },
+   "oneLiner": {
+    "en": "Map for lookup, DLL for order; move to front on use, evict before tail.",
+    "hi": "Lookup ke liye map, order ke liye DLL; use pe front, tail ke pehle evict."
+   },
+   "pseudo": "get(k):\n    if k not in map: return -1\n    n = map[k]; remove(n); addFront(n); return n.val\nput(k, v):\n    if k in map: n = map[k]; n.val = v; remove(n); addFront(n); return\n    if size == cap: lru = tail.prev; remove(lru); map.erase(lru.key)\n    n = Node(k, v); addFront(n); map[k] = n",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Hash lookup + constant pointer changes.",
+     "hi": "Hash lookup + constant pointer changes."
+    }
+   },
+   "sc": {
+    "v": "O(cap)",
+    "why": {
+     "en": "Map + list.",
+     "hi": "Map + list."
+    }
+   },
+   "formula": {
+    "en": "**Why a doubly linked list:** removing a node from the middle needs its predecessor. A singly list would need an O(n) walk to find it; a DLL stores `prev`, so removal is O(1). The node also stores its key, so after evicting from the list we can delete it from the map.",
+    "hi": "**Doubly linked list kyun:** beech ka node hatane ke liye predecessor chahiye. Singly list me use dhundhne ko O(n) walk; DLL `prev` rakhti, to removal O(1). Node apni key bhi rakhta, taaki list se evict ke baad map se bhi delete kar sakein."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Not storing the key in the node",
+    "hi": "Node me key store na karna"
+   },
+   "f": {
+    "en": "On eviction you can't remove the map entry.",
+    "hi": "Eviction pe map entry nahi hata paoge."
+   }
+  },
+  {
+   "m": {
+    "en": "put on an existing key evicting",
+    "hi": "Existing key pe put se eviction"
+   },
+   "f": {
+    "en": "Updating doesn't grow the cache — no eviction.",
+    "hi": "Update se cache nahi badhta — eviction nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to move on get",
+    "hi": "get pe move bhoolna"
+   },
+   "f": {
+    "en": "A read is a use; it must become most recent.",
+    "hi": "Read bhi use hai; most recent hona chahiye."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "HashMap → node, DLL → recency.",
+   "Use = move to front; evict = node before tail.",
+   "All O(1)."
+  ],
+  "hi": [
+   "HashMap → node, DLL → recency.",
+   "Use = front pe; evict = tail ke pehle wala node.",
+   "Sab O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** a key-value store that remembers usage order and evicts the oldest-used, in O(1).\n2. **Two needs:** fast lookup by key (→ HashMap) and a recency order where any item can be moved to the front and the last item removed (→ a list).\n3. **Array/list order costs O(n)** to move items. A **doubly** linked list moves/removes a known node in O(1).\n4. **Connect them:** map values are the list nodes.\n5. **Plan:** brute (ordered list) → optimal (HashMap + DLL).",
+  "hi": "1. **Given kya hai, kya chahiye:** key-value store jo use order yaad rakhe aur sabse purana-used evict kare, O(1) me.\n2. **Do zaroorat:** key se fast lookup (→ HashMap) aur recency order jisme koi bhi item front pe aa sake aur last item hat sake (→ list).\n3. **Array/list order me items move O(n).** **Doubly** linked list known node ko O(1) me move/remove karti.\n4. **Dono jodo:** map ki values list ke nodes.\n5. **Plan:** brute (ordered list) → optimal (HashMap + DLL)."
+ }
+}

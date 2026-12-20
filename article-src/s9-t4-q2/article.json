@@ -1,0 +1,174 @@
+{
+ "title": "Stock span problem",
+ "links": [
+  {
+   "name": "LeetCode 901",
+   "url": "https://leetcode.com/problems/online-stock-span/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/stock-span-problem"
+  }
+ ],
+ "problem": {
+  "en": "Design `StockSpanner` with `next(price)`: prices arrive one per day; return today's **span** — the number of consecutive days, ending today and going backwards, on which the price was **≤ today's price** (today included).",
+  "hi": "`StockSpanner` design karo jisme `next(price)`: har din ek price aati; aaj ka **span** return karo — aaj se peeche ki taraf lagaatar kitne din price **aaj ki price ke ≤** thi (aaj bhi shamil)."
+ },
+ "examples": [
+  {
+   "input": "next(100), next(80), next(60), next(70), next(60), next(75), next(85)",
+   "output": "1, 1, 1, 2, 1, 4, 6",
+   "explain": {
+    "en": "For 75: 75, 60, 70, 60 are ≤ 75 → 4; 80 stops it. For 85: everything back to 100 → 6.",
+    "hi": "75 ke liye: 75, 60, 70, 60 ≤ 75 → 4; 80 pe rukta. 85 ke liye: 100 tak sab → 6."
+   }
+  },
+  {
+   "input": "next(5), next(5)",
+   "output": "1, 2",
+   "explain": {
+    "en": "Equal prices count.",
+    "hi": "Equal prices count hoti."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n span = distance to the previous GREATER price\n stack of (price, span) with decreasing prices: a popped day's span is added to today's\n 70 arrives: stack [(100,1),(80,1),(60,1)] → pop (60,1) → span 1+1 = 2 → push (70,2)\n```\nIntuition example: 100, 80, 60, 70.",
+  "hi": "```\n span = pichhli BADI price tak ki doori\n decreasing prices wala (price, span) stack: pop hue din ka span aaj me jud jaata\n 70 aaya: stack [(100,1),(80,1),(60,1)] → (60,1) pop → span 1+1 = 2 → (70,2) push\n```\nIntuition example: 100, 80, 60, 70."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — walk back through history",
+    "hi": "Brute — history me peeche chalo"
+   },
+   "short": {
+    "en": "O(n) per call",
+    "hi": "Har call O(n)"
+   },
+   "intuition": {
+    "en": "Store all prices; on each call, walk backwards while prices are ≤ today's and count.",
+    "hi": "Saari prices store; har call pe peeche chalo jab tak prices ≤ aaj ki, count karo."
+   },
+   "algo": {
+    "en": [
+     "Append price.",
+     "`span = 0`; for i from the last index down while `prices[i] ≤ price`: span++.",
+     "Return span."
+    ],
+    "hi": [
+     "price append.",
+     "`span = 0`; last index se neeche jab tak `prices[i] ≤ price`: span++.",
+     "span return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count backwards.",
+    "hi": "Peeche count."
+   },
+   "pseudo": "next(price):\n    prices.add(price)\n    span = count backwards while prices[i] <= price\n    return span",
+   "tc": {
+    "v": "O(n) per call",
+    "why": {
+     "en": "May walk the whole history.",
+     "hi": "Poori history chal sakta."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "All prices.",
+     "hi": "Saari prices."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Monotonic stack of (price, span)",
+    "hi": "(price, span) ka monotonic stack"
+   },
+   "short": {
+    "en": "Amortized O(1)",
+    "hi": "Amortized O(1)"
+   },
+   "intuition": {
+    "en": "Keep only days that could block a future span: a stack with strictly decreasing prices, each storing its span. When a new price arrives, pop every day with price ≤ it and add its span to the new span (those days, and everything they covered, are ≤ today). Push (price, span).",
+    "hi": "Sirf wo din rakho jo future span rok sakte: strictly decreasing prices wala stack, har ek apna span rakhe. Nayi price aaye to har ≤ wala din pop karo aur uska span naye span me jodo (wo din aur jo unhone cover kiya sab ≤ aaj). (price, span) push."
+   },
+   "algo": {
+    "en": [
+     "`span = 1`.",
+     "While stack and `top.price ≤ price`: `span += top.span`; pop.",
+     "Push (price, span); return span."
+    ],
+    "hi": [
+     "`span = 1`.",
+     "Jab tak stack aur `top.price ≤ price`: `span += top.span`; pop.",
+     "(price, span) push; span return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Absorb smaller days' spans.",
+    "hi": "Chhote dino ke spans absorb."
+   },
+   "pseudo": "next(price):\n    span = 1\n    while st and st.top().price <= price: span += st.pop().span\n    st.push((price, span))\n    return span",
+   "tc": {
+    "v": "Amortized O(1)",
+    "why": {
+     "en": "Each day pushed and popped once.",
+     "hi": "Har din ek baar push, ek baar pop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Popping only `<`",
+    "hi": "Sirf `<` pe pop"
+   },
+   "f": {
+    "en": "Equal prices count as part of the span — pop `≤`.",
+    "hi": "Equal prices span me count — `≤` pop."
+   }
+  },
+  {
+   "m": {
+    "en": "Storing only prices",
+    "hi": "Sirf prices store"
+   },
+   "f": {
+    "en": "You'd lose how many days each popped entry covered — store spans.",
+    "hi": "Har pop entry ne kitne din cover kiye wo kho jaayega — spans store karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Span = days back to the previous greater price.",
+   "Stack of (price, span), prices decreasing.",
+   "Popped spans add up; amortized O(1)."
+  ],
+  "hi": [
+   "Span = pichhli badi price tak ke din.",
+   "(price, span) stack, prices decreasing.",
+   "Pop hue spans jud jaate; amortized O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** for a stream of prices, the length of the run of ≤ prices ending today.\n2. **Equivalent:** distance back to the previous strictly greater price (previous greater element).\n3. **Simplest:** walk back each time → O(n) per call.\n4. **Discard dominated days:** a day with price ≤ today's can never stop a later span that reaches today — remove it, but keep its span count.\n5. **Plan:** brute → optimal (stack with accumulated spans).",
+  "hi": "1. **Given kya hai, kya chahiye:** prices ki stream me aaj pe khatam hone wale ≤ prices ke run ki length.\n2. **Equivalent:** pichhli strictly badi price tak ki doori (previous greater element).\n3. **Simple:** har baar peeche chalo → har call O(n).\n4. **Dominated din hatao:** aaj ki ≤ price wala din aaj tak pahunchne wale kisi baad ke span ko kabhi nahi rokega — hatao, par uska span count rakho.\n5. **Plan:** brute → optimal (accumulated spans wala stack)."
+ }
+}

@@ -37,3 +37,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 - Step 6 → Linked List → Intro to LL (5/5), Intro to DLL (4/4), Medium LL (15/15), Medium DLL (3/3), Hard LL (4/4) — linked-list dry-run cards draw arrows, ⇄ for DLL and a dashed back-arrow for loops
 - Step 7 → Recursion → Get a strong hold (5/5), Subsequences pattern (12/12, incl. the patterns theory page), Trying out all combos / Hard (8/8)
 - Step 8 → Bit Manipulation → Learn (8/8, incl. theory page), Interview problems (5/5), Advanced maths (5/5)
+- Step 9 → Stack & Queues → Learning (8/8), Prefix/Infix/Postfix (6/6), Monotonic stack (11/11), Implementation (5/5 incl. LRU, LFU)

@@ -1,0 +1,174 @@
+{
+ "title": "The Celebrity Problem",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/the-celebrity-problem/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/the-celebrity-problem"
+  }
+ ],
+ "problem": {
+  "en": "At a party of n people, `mat[i][j] = 1` means person i knows person j. A **celebrity** is known by everyone else and knows nobody. Return the celebrity's index, or −1 if there is none (there can be at most one).",
+  "hi": "n logon ki party me `mat[i][j] = 1` matlab person i, person j ko jaanta hai. **Celebrity** wo hai jise baaki sab jaante aur jo kisi ko nahi jaanta. Celebrity ka index return karo, na ho to −1 (max ek hi ho sakta)."
+ },
+ "examples": [
+  {
+   "input": "mat = [[0,1,0],[0,0,0],[0,1,0]]",
+   "output": "1",
+   "explain": {
+    "en": "Persons 0 and 2 know 1; person 1 knows nobody.",
+    "hi": "Person 0 aur 2, 1 ko jaante; person 1 kisi ko nahi jaanta."
+   }
+  },
+  {
+   "input": "mat = [[0,1],[1,0]]",
+   "output": "-1",
+   "explain": {
+    "en": "Both know each other, so neither qualifies.",
+    "hi": "Dono ek doosre ko jaante, koi qualify nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n one question eliminates one person:\n  if A knows B → A is not a celebrity (celebrities know nobody)\n  else         → B is not a celebrity (not known by A)\n two pointers top/down, n − 1 questions leave one candidate → verify it\n```\nIntuition example: the first matrix.",
+  "hi": "```\n ek sawal ek person ko eliminate karta:\n  A, B ko jaanta → A celebrity nahi (celebrity kisi ko nahi jaanta)\n  warna          → B celebrity nahi (A use nahi jaanta)\n top/down do pointers, n − 1 sawal ek candidate chhodte → verify\n```\nIntuition example: pehla matrix."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — count who knows whom",
+    "hi": "Brute — kaun kisko jaanta count"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "For every person count how many people they know and how many know them. The celebrity knows 0 and is known by n − 1.",
+    "hi": "Har person ke liye count karo wo kitno ko jaanta aur kitne use jaante. Celebrity 0 ko jaanta aur n − 1 use jaante."
+   },
+   "algo": {
+    "en": [
+     "For all i ≠ j with `mat[i][j] = 1`: `iKnow[i]++`, `knowsMe[j]++`.",
+     "Return i with `knowsMe[i] == n − 1` and `iKnow[i] == 0`, else −1."
+    ],
+    "hi": [
+     "Saare i ≠ j jahan `mat[i][j] = 1`: `iKnow[i]++`, `knowsMe[j]++`.",
+     "`knowsMe[i] == n − 1` aur `iKnow[i] == 0` wala i return, warna −1."
+    ]
+   },
+   "oneLiner": {
+    "en": "In-degree n − 1, out-degree 0.",
+    "hi": "In-degree n − 1, out-degree 0."
+   },
+   "pseudo": "count iKnow[i] and knowsMe[j] over the matrix\nreturn i with knowsMe[i] == n-1 and iKnow[i] == 0, else -1",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Read the whole matrix.",
+     "hi": "Poora matrix padho."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two count arrays.",
+     "hi": "Do count arrays."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Two-pointer elimination",
+    "hi": "Two-pointer elimination"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Put `top = 0`, `down = n − 1`. If top knows down, top is out (`top++`); otherwise down is out (`down--`). After n − 1 steps one candidate remains; check its row (all 0) and column (all 1 except itself).",
+    "hi": "`top = 0`, `down = n − 1` rakho. top, down ko jaanta → top bahar (`top++`); warna down bahar (`down--`). n − 1 steps ke baad ek candidate bachta; uski row (sab 0) aur column (khud ke alawa sab 1) check karo."
+   },
+   "algo": {
+    "en": [
+     "`top = 0`, `down = n − 1`.",
+     "While `top < down`: if `mat[top][down] == 1` → top++; else down--.",
+     "Verify top: for all i ≠ top, `mat[top][i] == 0` and `mat[i][top] == 1`; else −1.",
+     "Return top."
+    ],
+    "hi": [
+     "`top = 0`, `down = n − 1`.",
+     "Jab tak `top < down`: `mat[top][down] == 1` → top++; warna down--.",
+     "top verify: har i ≠ top ke liye `mat[top][i] == 0` aur `mat[i][top] == 1`; warna −1.",
+     "top return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each question removes one person; verify the survivor.",
+    "hi": "Har sawal ek person hatata; survivor verify."
+   },
+   "pseudo": "top, down = 0, n-1\nwhile top < down:\n    if mat[top][down] == 1: top++\n    else: down--\nverify top's row and column\nreturn top or -1",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "n − 1 eliminations + 2n checks.",
+     "hi": "n − 1 eliminations + 2n checks."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two pointers.",
+     "hi": "Do pointers."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Skipping the verification",
+    "hi": "Verification skip"
+   },
+   "f": {
+    "en": "The survivor is only a candidate; there may be no celebrity.",
+    "hi": "Survivor sirf candidate; celebrity na bhi ho sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "Checking mat[i][i]",
+    "hi": "mat[i][i] check"
+   },
+   "f": {
+    "en": "Ignore the diagonal.",
+    "hi": "Diagonal ignore karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Celebrity: row all 0, column all 1 (off-diagonal).",
+   "One query eliminates one person → O(n).",
+   "Always verify the last candidate."
+  ],
+  "hi": [
+   "Celebrity: row sab 0, column sab 1 (diagonal chhod).",
+   "Ek query ek person hatati → O(n).",
+   "Last candidate hamesha verify."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** the person known by all who knows nobody.\n2. **Simplest:** count in/out 'knows' for everyone → O(n²).\n3. **Unused fact:** a single entry mat[a][b] already rules out one of a or b (a knows b ⇒ a isn't; a doesn't know b ⇒ b isn't).\n4. **So:** eliminate n − 1 people with n − 1 lookups, then verify the last one.\n5. **Plan:** brute → optimal (two pointers). (A stack can do the same elimination.)",
+  "hi": "1. **Given kya hai, kya chahiye:** wo person jise sab jaante aur jo kisi ko nahi jaanta.\n2. **Simple:** sabke in/out 'knows' count → O(n²).\n3. **Unused fact:** ek hi entry mat[a][b] a ya b me se ek ko rule out kar deti (a, b ko jaanta ⇒ a nahi; nahi jaanta ⇒ b nahi).\n4. **To:** n − 1 lookups se n − 1 log hatao, phir last verify.\n5. **Plan:** brute → optimal (two pointers). (Stack se bhi same elimination ho sakta.)"
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "title": "Next Smaller Element",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/help-classmates--141631/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/next-smaller-element"
+  }
+ ],
+ "problem": {
+  "en": "For every element of the array, return the first element to its right that is **strictly smaller**; −1 if none.\n\n**Monotonic stack:** a stack kept in increasing or decreasing order. Before pushing x, pop every element that x makes useless. Each element is pushed and popped at most once → O(n) total.",
+  "hi": "Array ke har element ke liye uske right me pehla **strictly chhota** element return karo; na ho to −1.\n\n**Monotonic stack:** increasing ya decreasing order me rakha stack. x push karne se pehle wo saare elements pop karo jinhe x bekaar bana deta. Har element max ek baar push aur ek baar pop → total O(n)."
+ },
+ "examples": [
+  {
+   "input": "[4, 8, 5, 2, 25]",
+   "output": "[2, 5, 2, -1, -1]",
+   "explain": {
+    "en": "Right of 8 the first smaller is 5; 2 and 25 have nothing smaller after them.",
+    "hi": "8 ke right pehla chhota 5; 2 aur 25 ke baad kuch chhota nahi."
+   }
+  },
+  {
+   "input": "[3, 3, 1]",
+   "output": "[1, 1, -1]",
+   "explain": {
+    "en": "Equal 3 doesn't count — must be strictly smaller.",
+    "hi": "Equal 3 count nahi — strictly chhota chahiye."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n mirror of NGE: keep an INCREASING stack, pop elements ≥ x\n [4, 8, 5, 2, 25] from the right:\n 25 → −1 | 2: pop 25 → −1 | 5: top 2 → 2 | 8: top 5 → 5 | 4: pop 5, 8 → 2\n```\nIntuition example: [4, 8, 5, 2, 25].",
+  "hi": "```\n NGE ka mirror: INCREASING stack, ≥ x pop\n [4, 8, 5, 2, 25] right se:\n 25 → −1 | 2: 25 pop → −1 | 5: top 2 → 2 | 8: top 5 → 5 | 4: 5, 8 pop → 2\n```\nIntuition example: [4, 8, 5, 2, 25]."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — scan right",
+    "hi": "Brute — right scan"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "For each i, walk j = i + 1, … until a smaller value.",
+    "hi": "Har i ke liye j = i + 1, … chhota value aane tak chalo."
+   },
+   "algo": {
+    "en": [
+     "For each i: ans[i] = first `arr[j] < arr[i]` with j > i, else −1."
+    ],
+    "hi": [
+     "Har i: ans[i] = j > i me pehla `arr[j] < arr[i]`, warna −1."
+    ]
+   },
+   "oneLiner": {
+    "en": "Scan right.",
+    "hi": "Right scan."
+   },
+   "pseudo": "for i: ans[i] = first arr[j] < arr[i] for j > i, else -1",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Nested loops.",
+     "hi": "Nested loops."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "—",
+     "hi": "—"
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Increasing monotonic stack",
+    "hi": "Increasing monotonic stack"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Scan right to left. Pop every stacked value ≥ the current one (it can't be a 'smaller' answer for anything further left, because the current value is closer and not bigger). The remaining top is the answer; push the current value.",
+    "hi": "Right se left scan. Har stacked value ≥ current pop (left wale kisi ka 'smaller' answer nahi ban sakti, kyunki current paas bhi aur bada nahi). Bacha top answer; current push."
+   },
+   "algo": {
+    "en": [
+     "For i = n−1 down to 0: pop while `top ≥ arr[i]`; `ans[i] = empty ? −1 : top`; push arr[i]."
+    ],
+    "hi": [
+     "i = n−1 se 0: jab tak `top ≥ arr[i]` pop; `ans[i] = empty ? −1 : top`; arr[i] push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pop ≥, top is the next smaller.",
+    "hi": "≥ pop, top agla chhota."
+   },
+   "pseudo": "for i = n-1 down to 0:\n    while st and st.top() >= arr[i]: st.pop()\n    ans[i] = st.top() if st else -1\n    st.push(arr[i])",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each element pushed/popped once.",
+     "hi": "Har element ek baar push/pop."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack.",
+     "hi": "Stack."
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Popping only `>`",
+    "hi": "Sirf `>` pe pop"
+   },
+   "f": {
+    "en": "Then an equal value would be returned as 'smaller'.",
+    "hi": "Tab equal value 'smaller' return hogi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "NSE = NGE with the comparison flipped.",
+   "Stack increasing; pop ≥.",
+   "O(n)."
+  ],
+  "hi": [
+   "NSE = NGE, comparison ulta.",
+   "Stack increasing; ≥ pop.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** nearest strictly smaller value to the right.\n2. **Simplest:** scan right per element.\n3. **Same structure as NGE:** values hidden behind a closer, smaller-or-equal one are useless → maintain the useful ones (increasing) on a stack.\n4. **Plan:** brute → optimal (stack).",
+  "hi": "1. **Given kya hai, kya chahiye:** right me sabse paas strictly chhota value.\n2. **Simple:** har element ke liye right scan.\n3. **NGE jaisa structure:** paas wale chhote-ya-equal ke peeche chhupi values bekaar → kaam ki (increasing) stack pe.\n4. **Plan:** brute → optimal (stack)."
+ }
+}

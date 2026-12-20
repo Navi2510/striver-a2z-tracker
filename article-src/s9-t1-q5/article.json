@@ -1,0 +1,119 @@
+{
+ "title": "Implement Stack using LinkedList",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/implement-stack-using-linked-list/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/implement-stack-using-linked-list"
+  }
+ ],
+ "problem": {
+  "en": "Build a stack with `push`, `pop` (−1 if empty), `top`, `isEmpty`, `size` using a **singly linked list**, so it can grow without a fixed capacity.\n\n**Stack = LIFO (last in, first out):** like a pile of plates — you add on top and take from the top.",
+  "hi": "**Singly linked list** se stack banao: `push`, `pop` (empty pe −1), `top`, `isEmpty`, `size` — taaki bina fixed capacity ke badh sake.\n\n**Stack = LIFO (last in, first out):** plates ke dher jaisa — upar rakhte, upar se hi uthate."
+ },
+ "examples": [
+  {
+   "input": "push 10, push 20, top, pop, size",
+   "output": "20, 20, 1",
+   "explain": {
+    "en": "20 was pushed last, so it's on top.",
+    "hi": "20 last me push hua, to top pe."
+   }
+  },
+  {
+   "input": "pop on empty",
+   "output": "-1",
+   "explain": {
+    "en": "Nothing to remove.",
+    "hi": "Hatane ko kuch nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n head = top of the stack\n push 30:  head → [30] → [20] → [10] → null\n pop:      head moves to [20]\n both at the head → O(1), no capacity limit\n```\nIntuition example: push 10, 20, 30, pop.",
+  "hi": "```\n head = stack ka top\n push 30:  head → [30] → [20] → [10] → null\n pop:      head [20] pe\n dono head pe → O(1), capacity limit nahi\n```\nIntuition example: push 10, 20, 30, pop."
+ },
+ "approaches": [
+  {
+   "key": "linkedList",
+   "level": "optimal",
+   "name": {
+    "en": "Insert and delete at the head",
+    "hi": "Head pe insert aur delete"
+   },
+   "short": {
+    "en": "O(1) per operation",
+    "hi": "Har operation O(1)"
+   },
+   "intuition": {
+    "en": "The head of the list plays the role of the top. Push = insert a new node before the head. Pop = remove the head and return its value. Keep a size counter for O(1) `size()`.",
+    "hi": "List ka head top ka role karta. Push = head ke pehle naya node. Pop = head hatao aur value return. O(1) `size()` ke liye size counter rakho."
+   },
+   "algo": {
+    "en": [
+     "Fields: `head = null`, `size = 0`.",
+     "`push(x)`: `head = new Node(x, head)`; `size++`.",
+     "`pop()`: if head null → −1; `x = head.data`; `head = head.next`; `size--`; return x.",
+     "`top()`: `head.data` or −1; `isEmpty()`: `head == null`."
+    ],
+    "hi": [
+     "Fields: `head = null`, `size = 0`.",
+     "`push(x)`: `head = new Node(x, head)`; `size++`.",
+     "`pop()`: head null → −1; `x = head.data`; `head = head.next`; `size--`; x return.",
+     "`top()`: `head.data` ya −1; `isEmpty()`: `head == null`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Top = head; push/pop at the head.",
+    "hi": "Top = head; head pe push/pop."
+   },
+   "pseudo": "push(x): head = Node(x, next = head); size++\npop():   if head == null: return -1\n         x = head.data; head = head.next; size--; return x\ntop():   return head == null ? -1 : head.data",
+   "tc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Head operations only.",
+     "hi": "Sirf head operations."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One node per element.",
+     "hi": "Har element ek node."
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using the tail as the top",
+    "hi": "Tail ko top banana"
+   },
+   "f": {
+    "en": "Removing the tail of a singly list needs its predecessor → O(n). Use the head.",
+    "hi": "Singly list ka tail hatane ke liye predecessor chahiye → O(n). Head use karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Head = top.",
+   "push = new head; pop = drop head.",
+   "No capacity limit."
+  ],
+  "hi": [
+   "Head = top.",
+   "push = naya head; pop = head hatao.",
+   "Capacity limit nahi."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** stack without a capacity limit.\n2. **Linked list:** grows node by node.\n3. **Where is O(1)?** In a singly list, inserting and removing at the head are O(1); at the tail removal is O(n).\n4. **So:** head = top. Both stack operations touch only the head.\n5. **Plan:** single implementation.",
+  "hi": "1. **Given kya hai, kya chahiye:** capacity limit ke bina stack.\n2. **Linked list:** node by node badhti.\n3. **O(1) kahan?** Singly list me head pe insert aur remove O(1); tail pe remove O(n).\n4. **To:** head = top. Dono stack operations sirf head chhoote.\n5. **Plan:** ek implementation."
+ }
+}

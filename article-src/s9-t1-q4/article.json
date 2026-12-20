@@ -1,0 +1,178 @@
+{
+ "title": "Implement Queue using Stack",
+ "links": [
+  {
+   "name": "LeetCode 232",
+   "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/implement-queue-using-stack"
+  }
+ ],
+ "problem": {
+  "en": "Implement a FIFO queue (`push`, `pop`, `peek`, `empty`) using only **stack** operations (push, pop, top, isEmpty).\n\n**Queue = FIFO (first in, first out):** like a ticket line — join at the back, leave from the front. **Stack = LIFO (last in, first out):** like a pile of plates — you add on top and take from the top. Pouring one stack into another **reverses** the order — that's the tool.",
+  "hi": "Sirf **stack** operations (push, pop, top, isEmpty) se FIFO queue (`push`, `pop`, `peek`, `empty`) banao.\n\n**Queue = FIFO (first in, first out):** ticket line jaisa — peeche judo, aage se niklo. **Stack = LIFO (last in, first out):** plates ke dher jaisa — upar rakhte, upar se hi uthate. Ek stack ko doosre me ulatne se order **reverse** hota — yahi tool hai."
+ },
+ "examples": [
+  {
+   "input": "push 1, push 2, peek, pop, empty",
+   "output": "1, 1, false",
+   "explain": {
+    "en": "The oldest (1) comes out first.",
+    "hi": "Sabse purana (1) pehle nikalta."
+   }
+  },
+  {
+   "input": "push 3, push 4, pop, push 5, pop, pop",
+   "output": "3, 4, 5",
+   "explain": {
+    "en": "Arrival order is kept.",
+    "hi": "Aane ka order bana rehta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n in : [1, 2, 3]   (top = 3)\n pop needed, out is empty → pour in into out:\n out: [3, 2, 1]   (top = 1 = oldest) ✅\n later pushes go to in; out is refilled only when it's empty\n```\nIntuition example: push 1, 2, 3, pop.",
+  "hi": "```\n in : [1, 2, 3]   (top = 3)\n pop chahiye, out khaali → in ko out me ulto:\n out: [3, 2, 1]   (top = 1 = sabse purana) ✅\n baad ke pushes in me; out tabhi refill jab khaali ho\n```\nIntuition example: push 1, 2, 3, pop."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Push-heavy: keep s1 in queue order",
+    "hi": "Push-heavy: s1 ko queue order me rakho"
+   },
+   "short": {
+    "en": "push O(n)",
+    "hi": "push O(n)"
+   },
+   "intuition": {
+    "en": "On every push, move all of s1 into s2, push x into the empty s1 (so it sits at the bottom), and move everything back. The oldest element is always on top of s1, so pop/peek are O(1).",
+    "hi": "Har push pe s1 ka sab s2 me, x ko khaali s1 me push (taaki wo bottom pe baithe), aur sab wapas. Sabse purana hamesha s1 ke top pe, to pop/peek O(1)."
+   },
+   "algo": {
+    "en": [
+     "`push(x)`: s1 → s2 (all); `s1.push(x)`; s2 → s1 (all).",
+     "`pop()`: `s1.pop()`; `peek()`: `s1.top()`; `empty()`: `s1.isEmpty()`."
+    ],
+    "hi": [
+     "`push(x)`: s1 → s2 (sab); `s1.push(x)`; s2 → s1 (sab).",
+     "`pop()`: `s1.pop()`; `peek()`: `s1.top()`; `empty()`: `s1.isEmpty()`."
+    ]
+   },
+   "oneLiner": {
+    "en": "Bury each new element at the bottom.",
+    "hi": "Har naya element bottom me daba do."
+   },
+   "pseudo": "push(x):\n    move all s1 -> s2\n    s1.push(x)\n    move all s2 -> s1\npop(): return s1.pop()\npeek(): return s1.top()",
+   "tc": {
+    "v": "push O(n)",
+    "why": {
+     "en": "2n moves per push.",
+     "hi": "Har push 2n moves."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two stacks.",
+     "hi": "Do stacks."
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Amortized O(1): in-stack and out-stack",
+    "hi": "Amortized O(1): in-stack aur out-stack"
+   },
+   "short": {
+    "en": "Amortized O(1)",
+    "hi": "Amortized O(1)"
+   },
+   "intuition": {
+    "en": "Push always goes to `in`. For pop/peek, use `out`; only when `out` is empty, pour all of `in` into it — that reverses them, putting the oldest on top. Each element is moved from in to out at most once in its life.",
+    "hi": "Push hamesha `in` me. pop/peek ke liye `out` use karo; sirf jab `out` khaali ho, `in` ka sab usme ulto — reverse hoke sabse purana top pe. Har element apni life me max ek baar in se out jaata."
+   },
+   "algo": {
+    "en": [
+     "`push(x)`: `in.push(x)`.",
+     "`shift()`: if `out` is empty → move all of `in` to `out`.",
+     "`pop()`: `shift()`; `out.pop()`. `peek()`: `shift()`; `out.top()`.",
+     "`empty()`: both stacks empty."
+    ],
+    "hi": [
+     "`push(x)`: `in.push(x)`.",
+     "`shift()`: `out` khaali → `in` ka sab `out` me.",
+     "`pop()`: `shift()`; `out.pop()`. `peek()`: `shift()`; `out.top()`.",
+     "`empty()`: dono stacks khaali."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pour in → out only when out is empty.",
+    "hi": "in → out sirf jab out khaali."
+   },
+   "pseudo": "push(x): in.push(x)\nshift(): if out empty: while in not empty: out.push(in.pop())\npop():  shift(); return out.pop()\npeek(): shift(); return out.top()\nempty(): return in.empty() and out.empty()",
+   "tc": {
+    "v": "Amortized O(1)",
+    "why": {
+     "en": "Each element: 1 push to in, 1 move, 1 pop → constant per element overall.",
+     "hi": "Har element: in me 1 push, 1 move, 1 pop → overall per element constant."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two stacks.",
+     "hi": "Do stacks."
+    }
+   },
+   "formula": {
+    "en": "**Why amortized O(1):** a single pop can cost O(n) (a big pour), but every element is poured only once. Over m operations there are ≤ m pushes, ≤ m pours of single elements and ≤ m pops → O(m) total → O(1) average per operation.",
+    "hi": "**Amortized O(1) kyun:** ek pop O(n) ho sakta (bada pour), par har element sirf ek baar pour hota. m operations me ≤ m pushes, ≤ m single-element pours aur ≤ m pops → total O(m) → har operation average O(1)."
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Pouring when out is NOT empty",
+    "hi": "out khaali NA ho tab pour"
+   },
+   "f": {
+    "en": "New elements would land above older ones and come out first — wrong order.",
+    "hi": "Naye elements purano ke upar aa jaate aur pehle nikalte — galat order."
+   }
+  },
+  {
+   "m": {
+    "en": "`empty()` checking only one stack",
+    "hi": "`empty()` me sirf ek stack check"
+   },
+   "f": {
+    "en": "Elements can be in either stack.",
+    "hi": "Elements kisi bhi stack me ho sakte."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Two stacks reverse twice → FIFO.",
+   "Pour only when out is empty.",
+   "Amortized O(1) per operation."
+  ],
+  "hi": [
+   "Do stacks do baar reverse → FIFO.",
+   "Sirf out khaali ho to pour.",
+   "Har operation amortized O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "1. **Given / asked:** FIFO using LIFO stacks.\n2. **Tool:** moving elements stack → stack reverses their order; reversing LIFO order gives FIFO order.\n3. **Brute:** keep one stack always in queue order by re-burying on every push → O(n) push.\n4. **Lazy idea:** keep arrivals in `in`; only reverse them into `out` when `out` runs dry. Each element is reversed once → amortized O(1).\n5. **Plan:** brute (push-heavy) → optimal (two-stack amortized).",
+  "hi": "1. **Given kya hai, kya chahiye:** LIFO stacks se FIFO.\n2. **Tool:** stack → stack elements move karne se order reverse; LIFO order reverse = FIFO order.\n3. **Brute:** har push pe re-bury karke ek stack hamesha queue order me → O(n) push.\n4. **Lazy idea:** aane wale `in` me rakho; sirf jab `out` khaali ho tab unhe `out` me reverse. Har element ek baar reverse → amortized O(1).\n5. **Plan:** brute (push-heavy) → optimal (two-stack amortized)."
+ }
+}
