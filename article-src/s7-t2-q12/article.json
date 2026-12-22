@@ -127,7 +127,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** all strings formed by choosing one letter per digit.\n2. **Shape:** a fixed sequence of choices, each with 3–4 options → a recursion tree with one level per digit.\n3. **Output size** is the product of option counts, so generating them one by one is optimal.\n4. **Plan:** single recursive approach (pick one of several letters per level).",
-  "hi": "1. **Given kya hai, kya chahiye:** har digit se ek letter chun ke bani saari strings.\n2. **Shape:** choices ka fixed sequence, har ek ke 3–4 options → har digit ka ek level wala recursion tree.\n3. **Output size** options counts ka product, to ek-ek karke banana optimal.\n4. **Plan:** ek recursive approach (har level pe kai letters me se ek)."
+  "en": "Take **digits = \"23\"**.\n1. **What do we want?** Every word you can type: 2 → abc, 3 → def → ad ae af bd be bf cd ce cf (3 × 3 = 9).\n2. **One position per digit, one letter per choice:**\n   - position 0 (digit 2): try a → position 1 (digit 3): d, e, f → \"ad\", \"ae\", \"af\"\n   - try b → \"bd\", \"be\", \"bf\"; try c → \"cd\", \"ce\", \"cf\".\n3. **Backtracking:** append a letter, recurse to the next digit, remove the letter.\n4. **Empty input** → empty list (not [\"\"]).\n5. **Cost:** up to 4ⁿ strings × n.",
+  "hi": "**digits = \"23\"** lete hain.\n1. **Chahiye kya?** Jo bhi words type ho sakein: 2 → abc, 3 → def → ad ae af bd be bf cd ce cf (3 × 3 = 9).\n2. **Har digit ki ek position, har choice ka ek letter:**\n   - position 0 (digit 2): a try → position 1 (digit 3): d, e, f → \"ad\", \"ae\", \"af\"\n   - b try → \"bd\", \"be\", \"bf\"; c try → \"cd\", \"ce\", \"cf\".\n3. **Backtracking:** letter jodo, agle digit pe recurse, letter hatao.\n4. **Khaali input** → khaali list ([\"\"] nahi).\n5. **Cost:** 4ⁿ tak strings × n."
  }
 }

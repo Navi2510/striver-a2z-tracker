@@ -121,7 +121,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** k distinct digits 1..9 summing to n.\n2. **Pattern:** \"choose the next element\" recursion (like Combination Sum II) over the fixed list 1..9.\n3. **Distinct + no reorderings:** choose in increasing order (next start = d + 1).\n4. **Stop conditions:** k chosen (check sum), or d exceeds the remaining sum.\n5. **Plan:** single approach; the search space is at most 2⁹.",
-  "hi": "1. **Given kya hai, kya chahiye:** 1..9 ke k distinct digits jinka sum n.\n2. **Pattern:** fixed list 1..9 pe \"agla element chuno\" recursion (Combination Sum II jaisa).\n3. **Distinct + reorder nahi:** increasing order me chuno (agla start = d + 1).\n4. **Stop conditions:** k chun liye (sum check), ya d bache sum se bada.\n5. **Plan:** ek approach; search space max 2⁹."
+  "en": "Take **k = 3, n = 9**.\n1. **What do we want?** 3 distinct digits from 1..9 adding to 9 → [1,2,6], [1,3,5], [2,3,4].\n2. **Build in increasing order** so each set appears once: the next digit is always bigger than the last.\n   - 1 → 2 → need 6 → 6 ✓ [1,2,6]\n   - 1 → 3 → need 5 → 5 ✓ [1,3,5]\n   - 1 → 4 → need 4 → but must be > 4 → none\n   - 2 → 3 → need 4 → 4 ✓ [2,3,4]; 2 → 4 → need 3 → too small …\n3. **Prune:** stop when d > remaining sum, or when k digits are picked (keep only if the sum hit exactly 0).\n4. **Cost:** at most C(9, k) sets → tiny.",
+  "hi": "**k = 3, n = 9** lete hain.\n1. **Chahiye kya?** 1..9 me se 3 alag digits jinka sum 9 → [1,2,6], [1,3,5], [2,3,4].\n2. **Badhte order me banao** taaki har set ek baar aaye: agla digit hamesha pichhle se bada.\n   - 1 → 2 → 6 chahiye → 6 ✓ [1,2,6]\n   - 1 → 3 → 5 chahiye → 5 ✓ [1,3,5]\n   - 1 → 4 → 4 chahiye → par > 4 hona chahiye → nahi\n   - 2 → 3 → 4 chahiye → 4 ✓ [2,3,4]; 2 → 4 → 3 chahiye → chhota …\n3. **Prune:** d > bacha sum to stop, ya k digits ho gaye (sum exactly 0 ho tabhi rakho).\n4. **Cost:** max C(9, k) sets → bahut chhota."
  }
 }

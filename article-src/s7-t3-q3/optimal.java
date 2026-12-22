@@ -3,20 +3,19 @@ import java.util.*;
 class Solution {
     private void solve(int col, char[][] b, boolean[] rowUsed, boolean[] lowerDiag, boolean[] upperDiag, List<List<String>> ans) {
         int n = b.length;
-        if (col == n) {
+        if (col == n) {   // base case: board save
             List<String> board = new ArrayList<>();
             for (char[] row : b) board.add(new String(row));
             ans.add(board);
             return;
         }
-        for (int row = 0; row < n; row++) {
-            // row + col is the same along a "/" diagonal, n-1 + col - row along a "\" diagonal
-            if (!rowUsed[row] && !lowerDiag[row + col] && !upperDiag[n - 1 + col - row]) {
+        for (int row = 0; row < n; row++) {   // Step 1: is column ki har row
+            if (!rowUsed[row] && !lowerDiag[row + col] && !upperDiag[n - 1 + col - row]) {   // Step 2: O(1) check: row, "/" (row+col), "\\" (n-1+col-row)
                 b[row][col] = 'Q';
-                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = true;
-                solve(col + 1, b, rowUsed, lowerDiag, upperDiag, ans);
-                b[row][col] = '.';                             // backtrack
-                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = false;
+                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = true;   // teeno mark
+                solve(col + 1, b, rowUsed, lowerDiag, upperDiag, ans);   // agla column
+                b[row][col] = '.';
+                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = false;   // Step 3: backtrack: unmark
             }
         }
     }

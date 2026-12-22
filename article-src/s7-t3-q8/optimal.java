@@ -1,22 +1,21 @@
 import java.util.*;
 
 class Solution {
-    // value = result so far, last = the last term (needed to undo it for '*')
     private void solve(int i, String num, int target, String expr, long value, long last, List<String> ans) {
-        if (i == num.length()) {
+        if (i == num.length()) {   // base case: saare digits use → value target? save
             if (value == target) ans.add(expr);
             return;
         }
-        for (int j = i; j < num.length(); j++) {
-            if (j > i && num.charAt(i) == '0') break;          // no numbers with a leading zero
+        for (int j = i; j < num.length(); j++) {   // Step 1: agla number num[i..j]
+            if (j > i && num.charAt(i) == '0') break;   // leading zero wala number nahi
             String part = num.substring(i, j + 1);
             long cur = Long.parseLong(part);
-            if (i == 0) {
-                solve(j + 1, num, target, part, cur, cur, ans);   // first number: no operator before it
+            if (i == 0) {   // pehla number: operator nahi
+                solve(j + 1, num, target, part, cur, cur, ans);
             } else {
-                solve(j + 1, num, target, expr + "+" + part, value + cur, cur, ans);
-                solve(j + 1, num, target, expr + "-" + part, value - cur, -cur, ans);
-                solve(j + 1, num, target, expr + "*" + part, value - last + last * cur, last * cur, ans);
+                solve(j + 1, num, target, expr + "+" + part, value + cur, cur, ans);   // Step 2: + → value + cur, last = cur
+                solve(j + 1, num, target, expr + "-" + part, value - cur, -cur, ans);   // - → last = -cur
+                solve(j + 1, num, target, expr + "*" + part, value - last + last * cur, last * cur, ans);   // * → pichhla term hatao, last*cur jodo (precedence)
             }
         }
     }

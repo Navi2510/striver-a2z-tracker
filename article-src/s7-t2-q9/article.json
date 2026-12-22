@@ -166,7 +166,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** the sum of every subset, sorted.\n2. **Output size is 2ⁿ** → we can't beat Ω(2ⁿ).\n3. **Simplest:** for each mask sum its elements → O(n) per subset.\n4. **Better bookkeeping:** in the pick tree, a child's sum = parent's sum (+ arr[i]) → O(1) per node; leaves give all sums.\n5. **Plan:** brute (masks) → optimal (recursion carrying the sum), then sort.",
-  "hi": "1. **Given kya hai, kya chahiye:** har subset ka sum, sorted.\n2. **Output size 2ⁿ** → Ω(2ⁿ) se kam nahi.\n3. **Simple:** har mask ke elements ka sum → har subset O(n).\n4. **Behtar bookkeeping:** pick tree me child ka sum = parent ka sum (+ arr[i]) → har node O(1); leaves saare sums dete.\n5. **Plan:** brute (masks) → optimal (sum carry karne wala recursion), phir sort."
+  "en": "Take **arr = [2, 3]**.\n1. **What do we want?** The sum of every subset, sorted → {} 0, {2} 2, {3} 3, {2,3} 5 → [0, 2, 3, 5].\n2. **Brute:** each of the 2² = 4 masks → add the chosen elements → sort.\n3. **Recursion carries the sum** instead of the subset list (no copying):\n   - i0 pick 2 (sum 2) → i1 pick 3 → 5 ✓ · not 3 → 2 ✓\n   - i0 not 2 (sum 0) → i1 pick 3 → 3 ✓ · not 3 → 0 ✓\n   - collected [5, 2, 3, 0] → sort → [0, 2, 3, 5].\n4. **Cost:** 2ⁿ sums + sorting them → O(2ⁿ log 2ⁿ) = O(n·2ⁿ).",
+  "hi": "**arr = [2, 3]** lete hain.\n1. **Chahiye kya?** Har subset ka sum, sorted → {} 0, {2} 2, {3} 3, {2,3} 5 → [0, 2, 3, 5].\n2. **Brute:** 2² = 4 masks me se har ek → chune elements jodo → sort.\n3. **Recursion sum saath le ke chalta** (subset list nahi, copy nahi):\n   - i0 2 pick (sum 2) → i1 3 pick → 5 ✓ · 3 nahi → 2 ✓\n   - i0 2 nahi (sum 0) → i1 3 pick → 3 ✓ · 3 nahi → 0 ✓\n   - mila [5, 2, 3, 0] → sort → [0, 2, 3, 5].\n4. **Cost:** 2ⁿ sums + unka sort → O(2ⁿ log 2ⁿ) = O(n·2ⁿ)."
  }
 }

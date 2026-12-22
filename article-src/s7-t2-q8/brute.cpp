@@ -1,15 +1,15 @@
 class Solution {
 public:
     void solve(int i, int target, vector<int>& c, vector<int>& cur, set<vector<int>>& seen) {
-        if (target == 0) { seen.insert(cur); return; }         // set removes duplicates
-        if (i == (int)c.size() || c[i] > target) return;       // sorted: nothing further fits
+        if (target == 0) { seen.insert(cur); return; }   // base case: set me save (duplicates hat jaate)
+        if (i == (int)c.size() || c[i] > target) return;   // sorted: aage kuch fit nahi
         cur.push_back(c[i]);
-        solve(i + 1, target - c[i], c, cur, seen);             // pick (each element once)
+        solve(i + 1, target - c[i], c, cur, seen);   // Step 1: pick (ek hi baar)
         cur.pop_back();
-        solve(i + 1, target, c, cur, seen);                    // not pick
+        solve(i + 1, target, c, cur, seen);   // Step 2: not pick
     }
     vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
-        sort(candidates.begin(), candidates.end());            // equal combos become identical lists
+        sort(candidates.begin(), candidates.end());   // sort → same combos same list ban jaate
         set<vector<int>> seen;
         vector<int> cur;
         solve(0, target, candidates, cur, seen);

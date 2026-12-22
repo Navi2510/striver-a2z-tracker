@@ -1,17 +1,17 @@
 class Solution {
 public:
-    vector<string> MAP = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+    vector<string> MAP = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};   // digit → letters
     void solve(int i, const string& digits, string& cur, vector<string>& ans) {
-        if (i == (int)digits.size()) { ans.push_back(cur); return; }   // one letter per digit chosen
-        for (char ch : MAP[digits[i] - '0']) {                 // try every letter of this key
+        if (i == (int)digits.size()) { ans.push_back(cur); return; }   // base case: har digit ka letter chuna → save
+        for (char ch : MAP[digits[i] - '0']) {   // Step 1: is digit ka har letter
             cur.push_back(ch);
-            solve(i + 1, digits, cur, ans);
-            cur.pop_back();
+            solve(i + 1, digits, cur, ans);   // Step 2: agla digit
+            cur.pop_back();   // undo
         }
     }
     vector<string> letterCombinations(string digits) {
         vector<string> ans;
-        if (digits.empty()) return ans;                        // no digits -> no combinations
+        if (digits.empty()) return ans;   // khaali input → khaali list
         string cur;
         solve(0, digits, cur, ans);
         return ans;

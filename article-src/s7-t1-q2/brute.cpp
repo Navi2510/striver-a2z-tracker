@@ -1,10 +1,10 @@
 class Solution {
 public:
     double myPow(double x, int n) {
-        long long N = n;                          // long long: -2^31 can't be negated in int
-        if (N < 0) { x = 1 / x; N = -N; }
+        long long N = n;   // long: -2^31 ko int me negate nahi kar sakte
+        if (N < 0) { x = 1 / x; N = -N; }   // Step 1: negative → x = 1/x, n positive
         double ans = 1;
-        for (long long i = 0; i < N; i++) ans *= x;   // multiply x, N times
+        for (long long i = 0; i < N; i++) ans *= x;   // Step 2: x ko N baar multiply
         return ans;
     }
 };
