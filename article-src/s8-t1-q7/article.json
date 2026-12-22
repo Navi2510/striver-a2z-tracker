@@ -158,7 +158,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** exchange two values.\n2. **Simplest:** a temporary variable.\n3. **Without extra storage:** we need a reversible way to pack both values into one variable. XOR is reversible: from A⊕B and one of the two, we recover the other.\n4. **Plan:** temp → XOR swap.",
-  "hi": "1. **Given kya hai, kya chahiye:** do values exchange karo.\n2. **Simple:** temporary variable.\n3. **Extra storage ke bina:** dono values ek variable me pack karne ka reversible tareeka chahiye. XOR reversible hai: A⊕B aur dono me se ek ho to doosra wapas mil jaata.\n4. **Plan:** temp → XOR swap."
+  "en": "Take **a = 13, b = 9**.\n1. **What do we want?** a = 9, b = 13.\n2. **Usual way:** temp = 13, a = 9, b = temp = 13. Needs one extra variable.\n3. **Unused fact (XOR):** x ^ x = 0 and x ^ 0 = x. So a ^ b holds \"both\" values, and XOR-ing one of them out gives the other:\n   - a = 13 ^ 9 = 1101 ^ 1001 = 0100 (4)\n   - b = 4 ^ 9 = 0100 ^ 1001 = 1101 = 13\n   - a = 4 ^ 13 = 0100 ^ 1101 = 1001 = 9.\n4. **Result:** a = 9, b = 13, no temp. O(1). (Don't use it on the same variable twice — x ^ x wipes it to 0.)",
+  "hi": "**a = 13, b = 9** lete hain.\n1. **Chahiye kya?** a = 9, b = 13.\n2. **Normal tareeka:** temp = 13, a = 9, b = temp = 13. Ek extra variable.\n3. **Jo fact use nahi kiya (XOR):** x ^ x = 0 aur x ^ 0 = x. To a ^ b me \"dono\" values hain, ek ko XOR se nikaalo to dusri milti:\n   - a = 13 ^ 9 = 1101 ^ 1001 = 0100 (4)\n   - b = 4 ^ 9 = 0100 ^ 1001 = 1101 = 13\n   - a = 4 ^ 13 = 0100 ^ 1101 = 1001 = 9.\n4. **Result:** a = 9, b = 13, temp nahi. O(1). (Same variable pe do baar mat lagana — x ^ x 0 kar deta.)"
  }
 }

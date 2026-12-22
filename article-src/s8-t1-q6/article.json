@@ -154,7 +154,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** change the lowest 1 (or lowest 0) of n.\n2. **Simplest:** find its position with a loop over bits, then use a mask.\n3. **Unused fact:** ±1 already 'touches' exactly that bit (borrow/carry stops at it) and leaves the higher bits alone.\n4. **So:** combine n with n − 1 (AND) or n + 1 (OR) — O(1), no loop.\n5. **Plan:** two O(1) one-liners.",
-  "hi": "1. **Given kya hai, kya chahiye:** n ka lowest 1 (ya lowest 0) badlo.\n2. **Simple:** bits pe loop se uski position dhundho, phir mask.\n3. **Unused fact:** ±1 already exactly us bit ko 'chhoota' (borrow/carry wahin rukta) aur upar ki bits nahi chhedta.\n4. **To:** n ko n − 1 (AND) ya n + 1 (OR) se combine — O(1), loop nahi.\n5. **Plan:** do O(1) one-liners."
+  "en": "Take **n = 12** (1100₂).\n1. **What do we want?** Unset the rightmost 1 → 1000₂ = 8. Set the rightmost 0 → 1101₂ = 13.\n2. **Unset:** n − 1 = 1011 flips the lowest 1 and every 0 after it. AND with n keeps only what didn't flip: 1100 & 1011 = 1000 = 8.\n3. **Set:** n + 1 = 1101 flips the lowest 0 and every 1 after it. OR with n: 1100 | 1101 = 1101 = 13.\n4. **Another example:** n = 7 (0111): unset → 0111 & 0110 = 0110 = 6; set → 0111 | 1000 = 1111 = 15.\n5. **Cost:** O(1).",
+  "hi": "**n = 12** (1100₂) lete hain.\n1. **Chahiye kya?** Sabse right wala 1 unset → 1000₂ = 8. Sabse right wala 0 set → 1101₂ = 13.\n2. **Unset:** n − 1 = 1011 sabse neeche ka 1 aur uske baad ke saare 0 flip karta. n ke saath AND → jo flip nahi hua wahi bachta: 1100 & 1011 = 1000 = 8.\n3. **Set:** n + 1 = 1101 sabse neeche ka 0 aur uske baad ke saare 1 flip karta. n ke saath OR: 1100 | 1101 = 1101 = 13.\n4. **Ek aur example:** n = 7 (0111): unset → 0111 & 0110 = 0110 = 6; set → 0111 | 1000 = 1111 = 15.\n5. **Cost:** O(1)."
  }
 }

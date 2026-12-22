@@ -148,7 +148,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** odd or even.\n2. **Definition:** remainder 1 when divided by 2 → `n % 2` (careful with negatives).\n3. **In binary:** the value is Σ bitᵢ·2ⁱ; every term except 2⁰ is even → parity = bit 0.\n4. **Plan:** modulo → `n & 1`.",
-  "hi": "1. **Given kya hai, kya chahiye:** odd ya even.\n2. **Definition:** 2 se divide pe remainder 1 → `n % 2` (negatives ka dhyan).\n3. **Binary me:** value = Σ bitᵢ·2ⁱ; 2⁰ ke alawa har term even → parity = bit 0.\n4. **Plan:** modulo → `n & 1`."
+  "en": "Take **n = 7**.\n1. **What do we want?** Is 7 odd? → yes.\n2. **Usual way:** 7 % 2 = 1 ≠ 0 → odd. (Use ≠ 0, because −7 % 2 = −1 in Java/C++.)\n3. **Bit view:** in binary, every bit except the last is a multiple of 2. 7 = 111₂ → last bit 1 → odd. 6 = 110₂ → last bit 0 → even.\n4. **So:** n & 1 = 1 → odd. Works for negatives too (two's complement keeps the last bit). O(1).",
+  "hi": "**n = 7** lete hain.\n1. **Chahiye kya?** 7 odd hai? → haan.\n2. **Normal tareeka:** 7 % 2 = 1 ≠ 0 → odd. (≠ 0 use karo, kyunki Java/C++ me −7 % 2 = −1.)\n3. **Bit view:** binary me last bit ke alawa har bit 2 ka multiple hai. 7 = 111₂ → last bit 1 → odd. 6 = 110₂ → last bit 0 → even.\n4. **To:** n & 1 = 1 → odd. Negatives me bhi chalta (two's complement last bit rakhta). O(1)."
  }
 }

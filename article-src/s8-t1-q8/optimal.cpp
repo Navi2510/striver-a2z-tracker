@@ -1,16 +1,16 @@
 class Solution {
 public:
     int divide(int dividend, int divisor) {
-        if (dividend == INT_MIN && divisor == -1) return INT_MAX;
-        bool neg = (dividend < 0) != (divisor < 0);
-        long long n = llabs((long long)dividend), d = llabs((long long)divisor);
+        if (dividend == INT_MIN && divisor == -1) return INT_MAX;   // sirf yahi overflow case
+        bool neg = (dividend < 0) != (divisor < 0);   // Step 1: ek hi negative → answer negative
+        long long n = llabs((long long)dividend), d = llabs((long long)divisor);   // absolute values long me
         long long q = 0;
-        while (n >= d) {
+        while (n >= d) {   // Step 2: jab tak d fit ho
             int cnt = 0;
-            while (n >= (d << (cnt + 1))) cnt++;   // biggest d * 2^cnt that fits
-            q += 1LL << cnt;                       // that many copies of d
-            n -= d << cnt;
+            while (n >= (d << (cnt + 1))) cnt++;   // sabse bada d*2^cnt jo fit ho (22 me 12)
+            q += 1LL << cnt;   // utne copies (4)
+            n -= d << cnt;   // ghatao: 22 → 10
         }
-        return (int)(neg ? -q : q);
+        return (int)(neg ? -q : q);   // Step 3: sign
     }
 };

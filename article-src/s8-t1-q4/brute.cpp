@@ -1,8 +1,8 @@
 class Solution {
 public:
     bool isPowerOfTwo(int n) {
-        if (n <= 0) return false;
-        while (n % 2 == 0) n /= 2;                 // strip factors of 2
-        return n == 1;                             // only 2s were there
+        if (n <= 0) return false;   // 0/negative power nahi
+        while (n % 2 == 0) n /= 2;   // Step 1: 2 ke factors hatao: 16 → 1
+        return n == 1;   // Step 2: sirf 2 the → 1 bacha
     }
 };

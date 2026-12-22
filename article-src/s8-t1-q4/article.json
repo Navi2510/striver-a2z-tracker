@@ -156,7 +156,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** is n = 2ˣ?\n2. **Arithmetic view:** only factors of 2 → keep dividing by 2, must reach 1.\n3. **Binary view:** 2ˣ is a 1 followed by x zeros → exactly one set bit.\n4. **Fast one-bit test:** `n & (n − 1)` removes the lowest set bit; nothing left ⇒ there was only one.\n5. **Plan:** brute (division) → optimal (bit trick).",
-  "hi": "1. **Given kya hai, kya chahiye:** kya n = 2ˣ?\n2. **Arithmetic view:** sirf 2 ke factors → 2 se divide karte raho, 1 tak pahunchna chahiye.\n3. **Binary view:** 2ˣ = ek 1 aur uske baad x zeros → exactly ek set bit.\n4. **Fast one-bit test:** `n & (n − 1)` lowest set bit hatata; kuch na bache ⇒ ek hi tha.\n5. **Plan:** brute (division) → optimal (bit trick)."
+  "en": "Take **n = 16** and **n = 12**.\n1. **What do we want?** Is n = 2ᵏ? 16 = 2⁴ → yes. 12 → no.\n2. **Brute:** keep dividing by 2 while even: 16 → 8 → 4 → 2 → 1 → reached 1 → yes. 12 → 6 → 3 (odd, not 1) → no. O(log n).\n3. **Unused fact:** a power of 2 has **exactly one** 1-bit: 16 = 10000₂. Subtracting 1 flips that bit and turns everything after it into 1s: 15 = 01111₂.\n   - 16 & 15 = 00000 → power of 2.\n   - 12 = 1100, 11 = 1011 → 1100 & 1011 = 1000 ≠ 0 → not.\n4. **Also need n > 0** (0 & −1 = 0 but 0 isn't a power). O(1).",
+  "hi": "**n = 16** aur **n = 12** lete hain.\n1. **Chahiye kya?** n = 2ᵏ hai? 16 = 2⁴ → haan. 12 → nahi.\n2. **Brute:** jab tak even, 2 se divide: 16 → 8 → 4 → 2 → 1 → 1 pe pahunche → haan. 12 → 6 → 3 (odd, 1 nahi) → nahi. O(log n).\n3. **Jo fact use nahi kiya:** power of 2 me **sirf ek** 1-bit: 16 = 10000₂. 1 ghatane se wo bit 0 aur uske baad sab 1: 15 = 01111₂.\n   - 16 & 15 = 00000 → power of 2.\n   - 12 = 1100, 11 = 1011 → 1100 & 1011 = 1000 ≠ 0 → nahi.\n4. **n > 0 bhi chahiye** (0 & −1 = 0 par 0 power nahi). O(1)."
  }
 }

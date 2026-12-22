@@ -1,11 +1,11 @@
 class Solution {
 public:
     void solve(int i, vector<int>& nums, vector<int>& cur, vector<vector<int>>& ans) {
-        if (i == (int)nums.size()) { ans.push_back(cur); return; }
-        cur.push_back(nums[i]);                    // pick
+        if (i == (int)nums.size()) { ans.push_back(cur); return; }   // base case: subset ready
+        cur.push_back(nums[i]);   // Step 1: pick
         solve(i + 1, nums, cur, ans);
-        cur.pop_back();
-        solve(i + 1, nums, cur, ans);              // not pick
+        cur.pop_back();   // undo
+        solve(i + 1, nums, cur, ans);   // Step 2: not pick
     }
     vector<vector<int>> subsets(vector<int>& nums) {
         vector<vector<int>> ans;

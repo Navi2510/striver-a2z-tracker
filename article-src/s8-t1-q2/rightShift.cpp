@@ -1,6 +1,6 @@
 class Solution {
 public:
     bool checkKthBit(int n, int k) {
-        return ((n >> k) & 1) == 1;                // bring bit k to position 0
+        return ((n >> k) & 1) == 1;   // bit k ko position 0 pe lao: 13>>2 = 3, 3&1 = 1
     }
 };

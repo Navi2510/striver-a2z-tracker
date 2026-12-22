@@ -1,6 +1,6 @@
 class Solution {
 public:
     bool isPowerOfTwo(int n) {
-        return n > 0 && (n & (n - 1)) == 0;        // exactly one set bit
+        return n > 0 && (n & (n - 1)) == 0;   // ek hi set bit: 10000 & 01111 = 0
     }
 };

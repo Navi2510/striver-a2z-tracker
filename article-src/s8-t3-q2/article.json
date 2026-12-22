@@ -168,7 +168,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** all divisors, sorted.\n2. **Simplest:** test 1..n → O(n).\n3. **Unused fact:** divisors come in pairs (i, n/i) with i ≤ √n.\n4. **So:** loop to √n, collect both members; the partners arrive in reverse order.\n5. **Plan:** brute (1..n) → optimal (√n pairs).",
-  "hi": "1. **Given kya hai, kya chahiye:** saare divisors, sorted.\n2. **Simple:** 1..n test → O(n).\n3. **Unused fact:** divisors pairs (i, n/i) me aate, i ≤ √n.\n4. **To:** √n tak loop, dono members lo; partners ulte order me aate.\n5. **Plan:** brute (1..n) → optimal (√n pairs)."
+  "en": "Take **n = 36**.\n1. **What do we want?** All divisors in order → [1, 2, 3, 4, 6, 9, 12, 18, 36].\n2. **Brute:** try 1..36 → 36 checks.\n3. **Unused fact:** divisors pair up to multiply to 36, and the smaller of each pair is ≤ 6 = √36:\n   - i = 1 → 1 and 36 · i = 2 → 2 and 18 · i = 3 → 3 and 12 · i = 4 → 4 and 9 · i = 5 ✗ · i = 6 → 6 (partner is also 6, add once).\n4. **Keep order without sorting:** small list [1, 2, 3, 4, 6] grows upward; partner list [36, 18, 12, 9] grows downward → reverse it and append.\n5. **Cost:** O(√n).",
+  "hi": "**n = 36** lete hain.\n1. **Chahiye kya?** Saare divisors order me → [1, 2, 3, 4, 6, 9, 12, 18, 36].\n2. **Brute:** 1..36 try → 36 checks.\n3. **Jo fact use nahi kiya:** divisors pairs me jinka product 36, aur har pair ka chhota ≤ 6 = √36:\n   - i = 1 → 1 aur 36 · i = 2 → 2 aur 18 · i = 3 → 3 aur 12 · i = 4 → 4 aur 9 · i = 5 ✗ · i = 6 → 6 (partner bhi 6, ek baar).\n4. **Bina sort ke order:** small list [1, 2, 3, 4, 6] upar badhti; partner list [36, 18, 12, 9] neeche → use reverse karke jodo.\n5. **Cost:** O(√n)."
  }
 }

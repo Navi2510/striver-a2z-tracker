@@ -211,7 +211,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** the value of one binary digit.\n2. **Simplest:** the last binary digit is `n % 2`; dividing by 2 removes it → k divisions bring bit k to the end.\n3. **Bit operators do this in one step:** `>> k` is k divisions; `& 1` is `% 2`.\n4. **Or the other way:** move a 1 to position k (`1 << k`) and AND it with n.\n5. **Plan:** brute (divisions) → two O(1) optimals.",
-  "hi": "1. **Given kya hai, kya chahiye:** ek binary digit ki value.\n2. **Simple:** last binary digit `n % 2` hai; 2 se divide use hata deta → k divisions bit k ko end pe laate.\n3. **Bit operators ye ek step me karte:** `>> k` = k divisions; `& 1` = `% 2`.\n4. **Ya ulta:** ek 1 ko position k pe le jao (`1 << k`) aur n se AND.\n5. **Plan:** brute (divisions) → do O(1) optimals."
+  "en": "Take **n = 13, k = 2**.\n1. **What do we want?** Is bit 2 of 13 equal to 1? 13 = 1101₂ → bits from the right: b0 = 1, b1 = 0, **b2 = 1** → true.\n2. **Brute (decimal):** divide by 2 twice → 13 → 6 → 3; the last binary digit is now 3 % 2 = 1 → true. O(k).\n3. **Left shift mask:** 1 << 2 = 100₂ = 4. 1101 & 0100 = 0100 ≠ 0 → set. One step.\n4. **Right shift:** 13 >> 2 = 11₂ = 3; 3 & 1 = 1 → set.\n5. **Both shifts are O(1).** For k = 1: 1101 & 0010 = 0 → not set.",
+  "hi": "**n = 13, k = 2** lete hain.\n1. **Chahiye kya?** 13 ka bit 2 = 1 hai? 13 = 1101₂ → right se bits: b0 = 1, b1 = 0, **b2 = 1** → true.\n2. **Brute (decimal):** 2 se do baar divide → 13 → 6 → 3; ab last binary digit 3 % 2 = 1 → true. O(k).\n3. **Left shift mask:** 1 << 2 = 100₂ = 4. 1101 & 0100 = 0100 ≠ 0 → set. Ek step.\n4. **Right shift:** 13 >> 2 = 11₂ = 3; 3 & 1 = 1 → set.\n5. **Dono shifts O(1).** k = 1 ke liye: 1101 & 0010 = 0 → set nahi."
  }
 }

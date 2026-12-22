@@ -154,7 +154,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** how many bit positions differ.\n2. **Simplest:** compare the two numbers bit by bit at all 31 positions.\n3. **Operator for 'differ':** XOR gives 1 exactly at differing positions → the question becomes 'count set bits'.\n4. **Plan:** brute (bit loop) → optimal (popcount of XOR).",
-  "hi": "1. **Given kya hai, kya chahiye:** kitni bit positions alag hain.\n2. **Simple:** dono numbers ko saari 31 positions pe bit by bit compare.\n3. **'Alag' ka operator:** XOR exactly alag positions pe 1 deta → sawal 'set bits count karo' ban jaata.\n4. **Plan:** brute (bit loop) → optimal (XOR ka popcount)."
+  "en": "Take **start = 10, goal = 7**.\n1. **What do we want?** How many bits must flip to turn 10 into 7 → 3.\n2. **Write both:** 10 = 1010, 7 = 0111. Compare bit by bit: b0 0/1 ✗, b1 1/1 ✓, b2 0/1 ✗, b3 1/0 ✗ → 3 differ. (Brute: check all 31 bits.)\n3. **Unused fact:** XOR gives 1 exactly where bits differ: 1010 ^ 0111 = 1101.\n4. **Now count 1s in 1101** with n & (n − 1): 1101 → 1100 → 1000 → 0 → 3.\n5. **Cost:** O(number of differing bits).",
+  "hi": "**start = 10, goal = 7** lete hain.\n1. **Chahiye kya?** 10 ko 7 banane ke liye kitne bits flip → 3.\n2. **Dono likho:** 10 = 1010, 7 = 0111. Bit by bit: b0 0/1 ✗, b1 1/1 ✓, b2 0/1 ✗, b3 1/0 ✗ → 3 alag. (Brute: saare 31 bits check.)\n3. **Jo fact use nahi kiya:** XOR wahi 1 deta jahan bits alag: 1010 ^ 0111 = 1101.\n4. **Ab 1101 ke 1s gino** n & (n − 1) se: 1101 → 1100 → 1000 → 0 → 3.\n5. **Cost:** O(alag bits ki ginti)."
  }
 }

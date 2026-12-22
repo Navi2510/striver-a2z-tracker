@@ -158,7 +158,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** the only value with an odd count.\n2. **Simplest:** count everything in a map → O(n) space.\n3. **Unused fact:** all other values come in pairs (even counts). An operation that cancels pairs would leave only the answer — XOR (x ^ x = 0).\n4. **Plan:** brute (map) → optimal (XOR all).",
-  "hi": "1. **Given kya hai, kya chahiye:** odd count wali akeli value.\n2. **Simple:** map me sab count → O(n) space.\n3. **Unused fact:** baaki saari values pairs me (even counts). Pairs cancel karne wala operation sirf answer chhodega — XOR (x ^ x = 0).\n4. **Plan:** brute (map) → optimal (sab XOR)."
+  "en": "Take **arr = [1, 2, 3, 2, 3, 1, 3]**.\n1. **What do we want?** The one value appearing an odd number of times → 3 (three times).\n2. **Brute:** count in a map {1:2, 2:2, 3:3} → the odd count → 3. O(n) space.\n3. **Unused fact:** XOR cancels pairs (v ^ v = 0) and order doesn't matter:\n   - 1^2^3^2^3^1^3 = (1^1) ^ (2^2) ^ (3^3) ^ 3 = 0 ^ 0 ^ 0 ^ 3 = 3.\n4. **Cost:** O(n), O(1).",
+  "hi": "**arr = [1, 2, 3, 2, 3, 1, 3]** lete hain.\n1. **Chahiye kya?** Jo value odd baar aati → 3 (teen baar).\n2. **Brute:** map me gino {1:2, 2:2, 3:3} → odd count wala → 3. O(n) space.\n3. **Jo fact use nahi kiya:** XOR pairs cancel karta (v ^ v = 0) aur order matter nahi:\n   - 1^2^3^2^3^1^3 = (1^1) ^ (2^2) ^ (3^3) ^ 3 = 0 ^ 0 ^ 0 ^ 3 = 3.\n4. **Cost:** O(n), O(1)."
  }
 }
