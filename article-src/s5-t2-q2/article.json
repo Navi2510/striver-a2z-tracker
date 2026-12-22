@@ -188,7 +188,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** the deepest nesting of brackets in a valid expression.\n2. **What is depth at a position?** The number of brackets opened before it and not yet closed.\n3. **Simplest idea:** keep those open brackets in a stack; its size is the depth.\n4. **What does the stack really store?** Only `(` characters — all identical. So only its **size** matters → a counter.\n5. **Plan:** stack → counter.",
-  "hi": "1. **Diya / maanga:** valid expression me brackets ki sabse gehri nesting.\n2. **Kisi position pe depth kya?** Usse pehle khule aur abhi tak band na hue brackets ki ginti.\n3. **Seedha idea:** wo khule brackets stack me; uska size hi depth.\n4. **Stack asal me kya rakhta?** Sirf `(` characters — sab ek jaise. To sirf **size** maayne → counter.\n5. **Plan:** stack → counter."
+  "en": "Take **s = \"(1+(2*3)+((8)/4))+1\"**.\n1. **What do we want?** The most brackets open at the same time → 3 (around 8).\n2. **Brute with a stack:** push on '(', pop on ')'; the stack size after a push is the current depth → max 3. O(n) time, O(n) space.\n3. **Unused fact:** we never look at what's inside the stack — only its size. So a counter is enough:\n   - ( → 1 · ( → 2 · ) → 1 · ( → 2 · ( → **3** · ) → 2 · ) → 1 · ) → 0.\n4. **Cost:** O(n) time, O(1) space.",
+  "hi": "**s = \"(1+(2*3)+((8)/4))+1\"** lete hain.\n1. **Chahiye kya?** Ek saath sabse zyada khule brackets → 3 (8 ke around).\n2. **Stack se brute:** '(' pe push, ')' pe pop; push ke baad stack size = current depth → max 3. O(n) time, O(n) space.\n3. **Jo fact use nahi kiya:** stack ke andar kya hai wo kabhi dekhte hi nahi — sirf size. To ek counter kaafi:\n   - ( → 1 · ( → 2 · ) → 1 · ( → 2 · ( → **3** · ) → 2 · ) → 1 · ) → 0.\n4. **Cost:** O(n) time, O(1) space."
  }
 }

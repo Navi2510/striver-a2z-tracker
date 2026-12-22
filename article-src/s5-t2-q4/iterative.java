@@ -1,18 +1,18 @@
 class Solution {
     public int myAtoi(String s) {
         int i = 0, n = s.length(), sign = 1;
-        while (i < n && s.charAt(i) == ' ') i++;      // 1. skip leading spaces
-        if (i < n && (s.charAt(i) == '+' || s.charAt(i) == '-')) {   // 2. optional sign
-            if (s.charAt(i) == '-') sign = -1;
+        while (i < n && s.charAt(i) == ' ') i++;   // Step 1: aage ke spaces skip
+        if (i < n && (s.charAt(i) == '+' || s.charAt(i) == '-')) {   // Step 2: optional sign
+            if (s.charAt(i) == '-') sign = -1;   // "-" → negative
             i++;
         }
         long num = 0;
-        while (i < n && Character.isDigit(s.charAt(i))) {   // 3. read digits
-            num = num * 10 + (s.charAt(i) - '0');
-            if (sign * num >= Integer.MAX_VALUE) return Integer.MAX_VALUE;   // 4. clamp early
+        while (i < n && Character.isDigit(s.charAt(i))) {   // Step 3: digits padho
+            num = num * 10 + (s.charAt(i) - '0');   // 42 = 4*10 + 2
+            if (sign * num >= Integer.MAX_VALUE) return Integer.MAX_VALUE;   // Step 4: limit cross → clamp (har digit ke baad)
             if (sign * num <= Integer.MIN_VALUE) return Integer.MIN_VALUE;
             i++;
         }
-        return (int) (sign * num);
+        return (int) (sign * num);   // Step 5: sign lagao
     }
 }

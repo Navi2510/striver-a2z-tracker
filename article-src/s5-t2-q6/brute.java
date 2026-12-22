@@ -1,14 +1,14 @@
 class Solution {
     private boolean isPal(String s, int l, int r) {
-        while (l < r) if (s.charAt(l++) != s.charAt(r--)) return false;
+        while (l < r) if (s.charAt(l++) != s.charAt(r--)) return false;   // dono ends compare karte andar aao
         return true;
     }
 
     public String longestPalindrome(String s) {
         int n = s.length(), bestL = 0, bestLen = 1;
-        for (int i = 0; i < n; i++) {
-            for (int j = i + bestLen; j < n; j++) {   // only longer than the best so far
-                if (isPal(s, i, j)) { bestL = i; bestLen = j - i + 1; }
+        for (int i = 0; i < n; i++) {   // Step 1: har start i
+            for (int j = i + bestLen; j < n; j++) {   // Step 2: sirf best se lambe end j
+                if (isPal(s, i, j)) { bestL = i; bestLen = j - i + 1; }   // palindrome → naya best
             }
         }
         return s.substring(bestL, bestL + bestLen);

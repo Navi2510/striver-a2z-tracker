@@ -9,10 +9,10 @@ class Solution {
 public:
     int romanToInt(string s) {
         int sum = 0;
-        for (int i = 0; i < (int) s.size(); i++) {
-            int cur = val(s[i]);
-            if (i + 1 < (int) s.size() && cur < val(s[i + 1])) sum -= cur;   // smaller before bigger
-            else sum += cur;
+        for (int i = 0; i < (int) s.size(); i++) {   // Step 1: har symbol
+            int cur = val(s[i]);   // is symbol ki value
+            if (i + 1 < (int) s.size() && cur < val(s[i + 1])) sum -= cur;   // Step 2: agla bada → chhota pehle → minus (IV = 4)
+            else sum += cur;   // warna add
         }
         return sum;
     }

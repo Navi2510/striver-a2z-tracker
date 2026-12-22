@@ -5,10 +5,10 @@ class Solution {
         Deque<Character> st = new ArrayDeque<>();
         int ans = 0;
         for (char c : s.toCharArray()) {
-            if (c == '(') {
+            if (c == '(') {   // Step 1: '(' → push
                 st.push(c);
-                ans = Math.max(ans, st.size());       // open brackets right now = depth
-            } else if (c == ')') st.pop();
+                ans = Math.max(ans, st.size());   // stack size = abhi ki depth
+            } else if (c == ')') st.pop();   // ')' → pop
         }
         return ans;
     }

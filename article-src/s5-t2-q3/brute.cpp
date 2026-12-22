@@ -12,11 +12,10 @@ class Solution {
     }
 public:
     int romanToInt(string s) {
-        // rewrite the six subtractive pairs as plain additive symbols
-        rep(s, "IV", "IIII"); rep(s, "IX", "VIIII"); rep(s, "XL", "XXXX");
+        rep(s, "IV", "IIII"); rep(s, "IX", "VIIII"); rep(s, "XL", "XXXX");   // Step 1: subtractive pairs ko addition me (IV → IIII)
         rep(s, "XC", "LXXXX"); rep(s, "CD", "CCCC"); rep(s, "CM", "DCCCC");
         int sum = 0;
-        for (char c : s) sum += val(c);
+        for (char c : s) sum += val(c);   // Step 2: sab jodo
         return sum;
     }
 };

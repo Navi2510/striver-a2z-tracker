@@ -8,12 +8,11 @@ class Solution {
     }
 
     public int romanToInt(String s) {
-        // rewrite the six subtractive pairs as plain additive symbols
-        s = s.replace("IV", "IIII").replace("IX", "VIIII")
+        s = s.replace("IV", "IIII").replace("IX", "VIIII")   // Step 1: subtractive pairs ko addition me (IV → IIII)
              .replace("XL", "XXXX").replace("XC", "LXXXX")
              .replace("CD", "CCCC").replace("CM", "DCCCC");
         int sum = 0;
-        for (char c : s.toCharArray()) sum += val(c);
+        for (char c : s.toCharArray()) sum += val(c);   // Step 2: sab jodo
         return sum;
     }
 }
