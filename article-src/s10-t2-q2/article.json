@@ -166,7 +166,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** count subarrays with exactly k distinct values.\n2. **Simplest:** all subarrays with a map → O(n²).\n3. **'Exactly' isn't a window property** (removing an element can move you from k to k − 1 while longer windows were valid too).\n4. **'At most' is** → count it in O(n) with the r − l + 1 trick, and subtract atMost(k − 1).\n5. **Plan:** brute → optimal.",
-  "hi": "1. **Given kya hai, kya chahiye:** exactly k distinct values wale subarrays count.\n2. **Simple:** map ke saath saare subarrays → O(n²).\n3. **'Exactly' window property nahi** (element hatane se k se k − 1 ho sakta jabki lambi windows bhi valid thi).\n4. **'At most' hai** → r − l + 1 trick se O(n) me count, aur atMost(k − 1) ghatao.\n5. **Plan:** brute → optimal."
+  "en": "Take **nums = [1, 2, 1, 2, 3], k = 2**.\n1. **What do we want?** Subarrays with exactly 2 distinct values → [1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2] → 7.\n2. **Brute:** every start with a map, count when size == 2, stop when > 2 → O(n²).\n3. **Unused fact:** exactly(2) = atMost(2) − atMost(1), and atMost is a plain sliding window where each r adds (r − l + 1):\n   - atMost(2): window sizes 1, 2, 3, 4, then 3 enters → shrink to [2, 3] → 2 → total 12\n   - atMost(1): sizes 1, 1, 1, 1, 1 → 5\n   - 12 − 5 = 7 ✓.\n4. **Cost:** O(n).",
+  "hi": "**nums = [1, 2, 1, 2, 3], k = 2** lete hain.\n1. **Chahiye kya?** Exactly 2 distinct values wale subarrays → [1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2] → 7.\n2. **Brute:** har start map ke saath, size == 2 pe count, > 2 pe stop → O(n²).\n3. **Jo fact use nahi kiya:** exactly(2) = atMost(2) − atMost(1), aur atMost simple sliding window hai jisme har r (r − l + 1) jodta:\n   - atMost(2): window sizes 1, 2, 3, 4, phir 3 aaya → [2, 3] tak shrink → 2 → total 12\n   - atMost(1): sizes 1, 1, 1, 1, 1 → 5\n   - 12 − 5 = 7 ✓.\n4. **Cost:** O(n)."
  }
 }

@@ -2,12 +2,12 @@ class Solution {
 public:
     int numSubarraysWithSum(vector<int>& nums, int goal) {
         int n = nums.size(), cnt = 0;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {   // Step 1: har start
             int sum = 0;
             for (int j = i; j < n; j++) {
                 sum += nums[j];
-                if (sum == goal) cnt++;
-                else if (sum > goal) break;                // only 0/1: sum never comes down
+                if (sum == goal) cnt++;   // Step 2: goal → count
+                else if (sum > goal) break;   // 0/1 hai: sum wapas kam nahi hoga
             }
         }
         return cnt;

@@ -213,7 +213,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** longest substring with ≤ k different characters.\n2. **Simplest:** every start → O(n²).\n3. **Window property:** fewer characters in a sub-window can't add new distinct letters → shrink from the left when distinct exceeds k.\n4. **Need counts** to know when a letter leaves completely.\n5. **Max-length trick** → `if`.\n6. **Plan:** brute → better → optimal.",
-  "hi": "1. **Given kya hai, kya chahiye:** ≤ k alag characters wali sabse lambi substring.\n2. **Simple:** har start → O(n²).\n3. **Window property:** sub-window me kam characters naye distinct letters nahi la sakte → distinct k se zyada ho to left se shrink.\n4. **Counts chahiye** ye jaanne ko ki letter poora kab gaya.\n5. **Max-length trick** → `if`.\n6. **Plan:** brute → better → optimal."
+  "en": "Take **s = \"eceba\", k = 2**.\n1. **What do we want?** Longest substring with at most 2 distinct characters → \"ece\" → 3.\n2. **Brute:** every start, extend until a 3rd distinct char → O(n²).\n3. **Sliding window with counts and a distinct counter:**\n   - r=0 e {e:1} d1 · r=1 c d2 · r=2 e {e:2, c:1} len 3\n   - r=3 b → d3 → shrink: drop e (e:1), drop c (c:0 → d2) → l = 2, window \"eb\" len 2\n   - r=4 a → d3 → drop e → d2 → \"ba\". Best 3.\n4. **Optimal:** slide l by one step instead of a while-shrink — we only need the best length (max-length trick). O(n).",
+  "hi": "**s = \"eceba\", k = 2** lete hain.\n1. **Chahiye kya?** Max 2 distinct characters wala sabse lamba substring → \"ece\" → 3.\n2. **Brute:** har start, 3rd distinct char tak extend → O(n²).\n3. **Counts aur distinct counter ke saath sliding window:**\n   - r=0 e {e:1} d1 · r=1 c d2 · r=2 e {e:2, c:1} len 3\n   - r=3 b → d3 → shrink: e hatao (e:1), c hatao (c:0 → d2) → l = 2, window \"eb\" len 2\n   - r=4 a → d3 → e hatao → d2 → \"ba\". Best 3.\n4. **Optimal:** while-shrink ki jagah l ek step — sirf best length chahiye (max-length trick). O(n)."
  }
 }

@@ -2,12 +2,12 @@ class Solution {
 public:
     int maxScore(vector<int>& cardPoints, int k) {
         int n = cardPoints.size(), sum = 0;
-        for (int i = 0; i < k; i++) sum += cardPoints[i];  // all k from the front
+        for (int i = 0; i < k; i++) sum += cardPoints[i];   // Step 1: pehle saare k front se
         int best = sum;
-        for (int i = 1; i <= k; i++) {                     // give back one front card, take one back card
-            sum -= cardPoints[k - i];
-            sum += cardPoints[n - i];
-            best = max(best, sum);
+        for (int i = 1; i <= k; i++) {   // Step 2: ek-ek front card wapas, back card lo
+            sum -= cardPoints[k - i];   // front ka last card wapas
+            sum += cardPoints[n - i];   // back ka agla card
+            best = max(best, sum);   // best update
         }
         return best;
     }

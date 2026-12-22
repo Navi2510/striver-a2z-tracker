@@ -1,13 +1,12 @@
 class Solution {
 public:
-    // number of subarrays with sum <= goal
     int atMost(vector<int>& nums, int goal) {
-        if (goal < 0) return 0;
+        if (goal < 0) return 0;   // atMost(-1) = 0
         int l = 0, sum = 0, cnt = 0;
         for (int r = 0; r < (int)nums.size(); r++) {
-            sum += nums[r];
-            while (sum > goal) sum -= nums[l++];           // shrink until valid
-            cnt += r - l + 1;                              // every subarray ending at r inside the window
+            sum += nums[r];   // Step 1: r add
+            while (sum > goal) sum -= nums[l++];   // Step 2: zyada → left se hatao
+            cnt += r - l + 1;   // Step 3: r pe khatam hone wale saare valid
         }
         return cnt;
     }

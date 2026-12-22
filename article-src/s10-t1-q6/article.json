@@ -156,7 +156,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** subarrays with exactly k odd numbers.\n2. **Only parity matters** → map each value to 0/1.\n3. **Now it's 'subarrays with sum exactly k'** on a binary array — already solved: atMost(k) − atMost(k − 1).\n4. **Plan:** brute → optimal (reuse the template).",
-  "hi": "1. **Given kya hai, kya chahiye:** exactly k odd numbers wale subarrays.\n2. **Sirf parity matter** → har value ko 0/1 me badlo.\n3. **Ab ye binary array pe 'exactly k sum wale subarrays'** — pehle solve ho chuka: atMost(k) − atMost(k − 1).\n4. **Plan:** brute → optimal (template reuse)."
+  "en": "Take **nums = [1, 1, 2, 1, 1], k = 3**.\n1. **What do we want?** Subarrays with exactly 3 odd numbers → [1,1,2,1], [1,2,1,1] → 2.\n2. **Unused fact:** only odd/even matters → map odd → 1, even → 0: [1, 1, 0, 1, 1]. Now it's \"binary subarrays with sum 3\".\n3. **exactly(3) = atMost(3) − atMost(2):**\n   - atMost(3): window sizes ending at each r: 1, 2, 3, 4, 4 → 14\n   - atMost(2): 1, 2, 3, 3, 3 → 12\n   - 14 − 12 = 2 ✓.\n4. **Brute** would check every subarray → O(n²). This is O(n), O(1).",
+  "hi": "**nums = [1, 1, 2, 1, 1], k = 3** lete hain.\n1. **Chahiye kya?** Exactly 3 odd numbers wale subarrays → [1,1,2,1], [1,2,1,1] → 2.\n2. **Jo fact use nahi kiya:** sirf odd/even matter karta → odd → 1, even → 0: [1, 1, 0, 1, 1]. Ab ye \"binary subarrays with sum 3\" hai.\n3. **exactly(3) = atMost(3) − atMost(2):**\n   - atMost(3): har r pe window sizes: 1, 2, 3, 4, 4 → 14\n   - atMost(2): 1, 2, 3, 3, 3 → 12\n   - 14 − 12 = 2 ✓.\n4. **Brute** har subarray check → O(n²). Ye O(n), O(1)."
  }
 }
