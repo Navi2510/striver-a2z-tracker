@@ -164,7 +164,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** does the list contain key?\n2. **Access model:** only sequential — from head, one `next` at a time.\n3. **So:** compare each node's value while walking; stop at the first match or at null. Any node could hold the key, so O(n) worst case is unavoidable.\n4. **Plan:** iterative → recursive (same walk).",
-  "hi": "1. **Given kya hai, kya chahiye:** kya list me key hai?\n2. **Access model:** sirf sequential — head se, ek `next` ek baar.\n3. **To:** chalte hue har node ki value compare karo; pehle match ya null pe stop. Koi bhi node key rakh sakta, to worst O(n) se bach nahi sakte.\n4. **Plan:** iterative → recursive (same walk)."
+  "en": "Take **list 1 → 2 → 3 → 4, key = 3**.\n1. **What do we want?** Is 3 in the list? → true.\n2. **Walk node by node:** 1 ≠ 3 → 2 ≠ 3 → 3 = 3 → true. If we reach null (key 7) → false.\n3. **No shortcut:** a linked list has no indexing, so even if sorted we can't binary search cheaply → O(n).\n4. **Recursive:** search(1 → 2 → 3 → 4) → not 1 → search(2 → 3 → 4) → not 2 → search(3 → 4) → found.",
+  "hi": "**list 1 → 2 → 3 → 4, key = 3** lete hain.\n1. **Chahiye kya?** 3 list me hai? → true.\n2. **Node by node chalo:** 1 ≠ 3 → 2 ≠ 3 → 3 = 3 → true. null tak pahunch gaye (key 7) → false.\n3. **Shortcut nahi:** linked list me indexing nahi, to sorted ho tab bhi sasta binary search nahi → O(n).\n4. **Recursive:** search(1 → 2 → 3 → 4) → 1 nahi → search(2 → 3 → 4) → 2 nahi → search(3 → 4) → mila."
  }
 }

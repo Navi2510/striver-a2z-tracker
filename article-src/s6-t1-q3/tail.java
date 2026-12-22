@@ -6,10 +6,10 @@ class ListNode {
 
 class Solution {
     public ListNode deleteTail(ListNode head) {
-        if (head == null || head.next == null) return null;   // 0 or 1 node
+        if (head == null || head.next == null) return null;   // 0 ya 1 node → khaali
         ListNode temp = head;
-        while (temp.next.next != null) temp = temp.next;      // stop at the second-last node
-        temp.next = null;                         // cut off the last node
+        while (temp.next.next != null) temp = temp.next;   // Step 1: second-last node tak
+        temp.next = null;   // Step 2: last ko kaat do
         return head;
     }
 }

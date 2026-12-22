@@ -7,11 +7,11 @@ class ListNode {
 
 class Solution {
     public int lengthOfLoop(ListNode head) {
-        Map<ListNode, Integer> firstSeen = new HashMap<>();   // node -> step when first visited
+        Map<ListNode, Integer> firstSeen = new HashMap<>();   // node → pehli baar kis step pe
         int timer = 1;
         for (ListNode t = head; t != null; t = t.next, timer++) {
-            if (firstSeen.containsKey(t)) return timer - firstSeen.get(t);   // steps between visits
-            firstSeen.put(t, timer);
+            if (firstSeen.containsKey(t)) return timer - firstSeen.get(t);   // Step 1: dobara mila → steps ka farak = loop length
+            firstSeen.put(t, timer);   // pehli baar → step save
         }
         return 0;
     }

@@ -6,12 +6,12 @@ class ListNode {
 
 class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-        if (headA == null || headB == null) return null;
+        if (headA == null || headB == null) return null;   // koi list khaali
         ListNode a = headA, b = headB;
-        while (a != b) {
-            a = (a == null) ? headB : a.next;     // at the end, jump to the other list
+        while (a != b) {   // Step 1: jab tak same node nahi
+            a = (a == null) ? headB : a.next;   // end pe dusri list pe jump
             b = (b == null) ? headA : b.next;
         }
-        return a;                                 // both travelled lenA + lenB: same place
+        return a;   // Step 2: dono lenA+lenB chale → same jagah (ya null)
     }
 }

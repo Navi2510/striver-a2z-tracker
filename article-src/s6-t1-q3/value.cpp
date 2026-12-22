@@ -6,19 +6,18 @@ struct ListNode {
 
 class Solution {
 public:
-    // delete the first node whose value is x
     ListNode* deleteValue(ListNode* head, int x) {
         if (head == nullptr) return nullptr;
-        if (head->val == x) { ListNode* t = head->next; delete head; return t; }
+        if (head->val == x) { ListNode* t = head->next; delete head; return t; }   // x head pe
         ListNode* temp = head;
         ListNode* prev = nullptr;
-        while (temp != nullptr) {
+        while (temp != nullptr) {   // Step 1: x dhoondo
             if (temp->val == x) {
-                prev->next = temp->next;          // skip over temp
+                prev->next = temp->next;   // Step 2: skip karke delete
                 delete temp;
                 break;
             }
-            prev = temp;
+            prev = temp;   // dono aage
             temp = temp->next;
         }
         return head;

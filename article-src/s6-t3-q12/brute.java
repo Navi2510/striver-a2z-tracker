@@ -7,10 +7,10 @@ class ListNode {
 class Solution {
     public ListNode sort012(ListNode head) {
         int[] cnt = new int[3];
-        for (ListNode t = head; t != null; t = t.next) cnt[t.val]++;   // count 0s, 1s, 2s
+        for (ListNode t = head; t != null; t = t.next) cnt[t.val]++;   // Step 1: 0, 1, 2 gino
         ListNode t = head;
-        for (int v = 0; v < 3; v++)
-            for (int k = 0; k < cnt[v]; k++) { t.val = v; t = t.next; }   // overwrite values
+        for (int v = 0; v < 3; v++)   // Step 2: order me overwrite
+            for (int k = 0; k < cnt[v]; k++) { t.val = v; t = t.next; }
         return head;
     }
 }

@@ -8,22 +8,20 @@ struct Node {
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        // 1. insert each copy right after its original: A -> A' -> B -> B' ...
+        // Step 1: har original ke baad uski copy: A → A' → B → B'
         for (Node* t = head; t; t = t->next->next) {
             Node* c = new Node(t->val);
             c->next = t->next;
             t->next = c;
         }
-        // 2. copy's random = original's random's copy (the node right after it)
         for (Node* t = head; t; t = t->next->next)
-            t->next->random = t->random ? t->random->next : nullptr;
-        // 3. separate the two lists
-        Node dummy(-1);
+            t->next->random = t->random ? t->random->next : nullptr;   // Step 2: copy.random = original.random ki copy (uske baad wala node)
+        Node dummy(-1);   // Step 3: dono lists alag karo
         Node* res = &dummy;
         for (Node* t = head; t; t = t->next) {
-            res->next = t->next;
+            res->next = t->next;   // copy answer me
             res = res->next;
-            t->next = t->next->next;              // restore the original list
+            t->next = t->next->next;   // original list wapas
         }
         return dummy.next;
     }

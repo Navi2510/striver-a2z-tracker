@@ -6,21 +6,20 @@ struct ListNode {
 
 class Solution {
 public:
-    // delete the k-th node (1-based); unchanged if k > length
     ListNode* deleteK(ListNode* head, int k) {
         if (head == nullptr) return nullptr;
-        if (k == 1) { ListNode* t = head->next; delete head; return t; }
+        if (k == 1) { ListNode* t = head->next; delete head; return t; }   // k = 1 → head delete
         int cnt = 0;
         ListNode* temp = head;
         ListNode* prev = nullptr;
-        while (temp != nullptr) {
+        while (temp != nullptr) {   // Step 1: prev aur temp saath chalo
             cnt++;
-            if (cnt == k) {
-                prev->next = temp->next;          // skip over temp
+            if (cnt == k) {   // temp = k-th node
+                prev->next = temp->next;   // Step 2: prev temp ko skip kare
                 delete temp;
                 break;
             }
-            prev = temp;
+            prev = temp;   // dono aage
             temp = temp->next;
         }
         return head;

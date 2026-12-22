@@ -8,8 +8,8 @@ class Node {
 class Solution {
     public Node reverseDLL(Node head) {
         Deque<Integer> st = new ArrayDeque<>();
-        for (Node t = head; t != null; t = t.next) st.push(t.data);   // 1st pass: push values
-        for (Node t = head; t != null; t = t.next) t.data = st.pop(); // 2nd pass: pop in reverse
+        for (Node t = head; t != null; t = t.next) st.push(t.data);   // Step 1: pehle pass me values stack me
+        for (Node t = head; t != null; t = t.next) t.data = st.pop();   // Step 2: dusre pass me ulti values likho
         return head;
     }
 }

@@ -7,10 +7,10 @@ class ListNode {
 class Solution {
     public ListNode insertTail(ListNode head, int val) {
         ListNode node = new ListNode(val);
-        if (head == null) return node;            // empty list: node becomes the head
+        if (head == null) return node;   // khaali list → node hi head
         ListNode temp = head;
-        while (temp.next != null) temp = temp.next;   // stop at the last node
-        temp.next = node;
+        while (temp.next != null) temp = temp.next;   // Step 1: last node tak chalo
+        temp.next = node;   // Step 2: last ke baad jodo
         return head;
     }
 }

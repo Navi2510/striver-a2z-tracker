@@ -9,8 +9,8 @@ public:
     ListNode* detectCycle(ListNode* head) {
         unordered_set<ListNode*> seen;
         for (ListNode* t = head; t; t = t->next) {
-            if (seen.count(t)) return t;          // first node seen twice = loop start
-            seen.insert(t);
+            if (seen.count(t)) return t;   // Step 1: pehla node jo dobara dikhe = start
+            seen.insert(t);   // mark
         }
         return nullptr;
     }

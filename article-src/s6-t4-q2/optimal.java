@@ -10,15 +10,15 @@ class Solution {
         List<List<Integer>> ans = new ArrayList<>();
         if (head == null) return ans;
         Node left = head, right = head;
-        while (right.next != null) right = right.next;   // right = tail
-        while (left.data < right.data) {          // pointers have not crossed
+        while (right.next != null) right = right.next;   // Step 1: right ko tail pe
+        while (left.data < right.data) {   // Step 2: cross hone tak
             int sum = left.data + right.data;
-            if (sum == target) {
+            if (sum == target) {   // mila → dono andar
                 ans.add(Arrays.asList(left.data, right.data));
                 left = left.next;
                 right = right.prev;
-            } else if (sum < target) left = left.next;    // need a bigger sum
-            else right = right.prev;                      // need a smaller sum
+            } else if (sum < target) left = left.next;   // kam → left aage
+            else right = right.prev;   // zyada → right peeche
         }
         return ans;
     }

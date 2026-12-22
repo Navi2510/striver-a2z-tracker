@@ -7,24 +7,23 @@ struct Node {
 
 class Solution {
 public:
-    // merge two sorted child-lists into one sorted child-list
     Node* merge(Node* a, Node* b) {
-        Node dummy(-1);
+        Node dummy(-1);   // merge: dummy se
         Node* t = &dummy;
         while (a && b) {
-            if (a->data <= b->data) { t->child = a; a = a->child; }
+            if (a->data <= b->data) { t->child = a; a = a->child; }   // chhota node child pe jodo
             else { t->child = b; b = b->child; }
             t = t->child;
-            t->next = nullptr;                    // flattened list uses only child
+            t->next = nullptr;   // flatten list sirf child use kare
         }
-        t->child = a ? a : b;
+        t->child = a ? a : b;   // bacha hua jodo
         return dummy.child;
     }
 public:
     Node* flatten(Node* root) {
-        if (root == nullptr || root->next == nullptr) return root;
-        Node* mergedRest = flatten(root->next);   // flatten everything to the right first
-        root->next = nullptr;
-        return merge(root, mergedRest);           // then merge this column into it
+        if (root == nullptr || root->next == nullptr) return root;   // Step 1: base case: ek column
+        Node* mergedRest = flatten(root->next);   // Step 2: right wale sab pehle flatten
+        root->next = nullptr;   // is column ka next kaato
+        return merge(root, mergedRest);   // Step 3: is column ko merge karo
     }
 };

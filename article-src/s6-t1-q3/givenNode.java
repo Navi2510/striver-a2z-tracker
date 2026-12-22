@@ -5,9 +5,8 @@ class ListNode {
 }
 
 class Solution {
-    // LeetCode 237: only the node to delete is given (it is never the tail)
     public void deleteNode(ListNode node) {
-        node.val = node.next.val;                 // copy the next node's value here
-        node.next = node.next.next;               // and delete the next node instead
+        node.val = node.next.val;   // Step 1: agle ki value yahan copy (pichhla node milta nahi)
+        node.next = node.next.next;   // Step 2: agla node delete
     }
 }

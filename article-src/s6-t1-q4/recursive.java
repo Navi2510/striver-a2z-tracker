@@ -6,7 +6,7 @@ class ListNode {
 
 class Solution {
     public int getLength(ListNode head) {
-        if (head == null) return 0;               // empty list has length 0
-        return 1 + getLength(head.next);          // this node + length of the rest
+        if (head == null) return 0;   // base case: khaali list = 0
+        return 1 + getLength(head.next);   // ye node + baaki ki length
     }
 }

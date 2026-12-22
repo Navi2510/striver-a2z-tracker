@@ -6,10 +6,10 @@ class Node {
 
 class Solution {
     public Node deleteHead(Node head) {
-        if (head == null || head.next == null) return null;
-        Node newHead = head.next;
-        newHead.prev = null;                      // new head has nothing before it
-        head.next = null;                         // detach the old head
+        if (head == null || head.next == null) return null;   // 0/1 node → khaali
+        Node newHead = head.next;   // Step 1: dusra node naya head
+        newHead.prev = null;   // uske peeche kuch nahi
+        head.next = null;   // purana head alag/free
         return newHead;
     }
 }

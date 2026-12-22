@@ -6,16 +6,16 @@ class ListNode {
 
 class Solution {
     public ListNode sort012(ListNode head) {
-        ListNode zeroD = new ListNode(-1), oneD = new ListNode(-1), twoD = new ListNode(-1);
-        ListNode z = zeroD, o = oneD, w = twoD;   // tails of the three lists
+        ListNode zeroD = new ListNode(-1), oneD = new ListNode(-1), twoD = new ListNode(-1);   // teen dummy heads
+        ListNode z = zeroD, o = oneD, w = twoD;   // teeno lists ke tails
         for (ListNode t = head; t != null; t = t.next) {
-            if (t.val == 0) { z.next = t; z = t; }
+            if (t.val == 0) { z.next = t; z = t; }   // Step 1: node apni list ke end me
             else if (t.val == 1) { o.next = t; o = t; }
             else { w.next = t; w = t; }
         }
-        z.next = (oneD.next != null) ? oneD.next : twoD.next;   // 0s -> 1s (or 2s if no 1s)
-        o.next = twoD.next;                       // 1s -> 2s
-        w.next = null;                            // end of the list
-        return zeroD.next != null ? zeroD.next : (oneD.next != null ? oneD.next : twoD.next);
+        z.next = (oneD.next != null) ? oneD.next : twoD.next;   // Step 2: 0s → 1s (1s na hon to 2s)
+        o.next = twoD.next;   // 1s → 2s
+        w.next = null;   // list ka end
+        return zeroD.next != null ? zeroD.next : (oneD.next != null ? oneD.next : twoD.next);   // Step 3: pehli non-empty list ka head
     }
 }

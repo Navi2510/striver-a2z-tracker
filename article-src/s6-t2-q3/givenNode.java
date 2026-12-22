@@ -5,11 +5,10 @@ class Node {
 }
 
 class Solution {
-    // delete the given node (it is never the head)
     public void deleteNode(Node node) {
-        Node back = node.prev, front = node.next;
-        back.next = front;
-        if (front != null) front.prev = back;     // it may be the tail
-        node.next = node.prev = null;
+        Node back = node.prev, front = node.next;   // Step 1: peeche aur aage wale
+        back.next = front;   // Step 2: peeche wala aage ko
+        if (front != null) front.prev = back;   // aage wala (ho to) peeche ko
+        node.next = node.prev = null;   // node alag/free
     }
 }

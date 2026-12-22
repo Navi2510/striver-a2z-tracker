@@ -8,8 +8,8 @@ class ListNode {
 class Solution {
     public ListNode reverseList(ListNode head) {
         Deque<Integer> st = new ArrayDeque<>();
-        for (ListNode t = head; t != null; t = t.next) st.push(t.val);   // push all values
-        for (ListNode t = head; t != null; t = t.next) t.val = st.pop(); // write them back reversed
+        for (ListNode t = head; t != null; t = t.next) st.push(t.val);   // Step 1: saari values stack me
+        for (ListNode t = head; t != null; t = t.next) t.val = st.pop();   // Step 2: ulti values wapas likho
         return head;
     }
 }

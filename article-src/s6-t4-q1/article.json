@@ -145,7 +145,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** remove all nodes equal to key from a DLL.\n2. **Must visit every node** (any could match) → O(n) is the floor.\n3. **Unlinking in a DLL is O(1) per node** because `prev` is stored — no trailing pointer needed.\n4. **Care points:** head changes, last node has no next, and save `next` before cutting.\n5. **Plan:** a single one-pass approach.",
-  "hi": "1. **Given kya hai, kya chahiye:** DLL se key ke equal saare nodes hatao.\n2. **Har node visit karna padega** (koi bhi match kar sakta) → O(n) minimum.\n3. **DLL me unlink har node O(1)** kyunki `prev` stored hai — peeche wala pointer nahi chahiye.\n4. **Dhyan:** head badalta, last node ka next nahi, aur kaatne se pehle `next` save.\n5. **Plan:** ek one-pass approach."
+  "en": "Take **10 ⇄ 4 ⇄ 10 ⇄ 10 ⇄ 6 ⇄ 10, key = 10**.\n1. **What do we want?** Remove every 10 → 4 ⇄ 6.\n2. **Walk once and unlink each 10.** For a node in the middle: its prev skips forward, its next points back:\n   - node 10 (head): head moves to 4, 4.prev = null\n   - 4: keep\n   - 10: 4.next = next 10 … then that 10: 4.next = 6, 6.prev = 4\n   - 6: keep · last 10: 6.next = null.\n3. **Trap:** save temp.next **before** unlinking, or you lose your way forward.\n4. **Cost:** O(n), O(1).",
+  "hi": "**10 ⇄ 4 ⇄ 10 ⇄ 10 ⇄ 6 ⇄ 10, key = 10** lete hain.\n1. **Chahiye kya?** Har 10 hatao → 4 ⇄ 6.\n2. **Ek baar chalo aur har 10 ko unlink.** Beech ke node ke liye: uska prev aage skip kare, uska next peeche point kare:\n   - node 10 (head): head 4 pe, 4.prev = null\n   - 4: rakho\n   - 10: 4.next = agla 10 … phir wo 10: 4.next = 6, 6.prev = 4\n   - 6: rakho · last 10: 6.next = null.\n3. **Trap:** unlink se **pehle** temp.next save karo, warna aage ka raasta kho jaata.\n4. **Cost:** O(n), O(1)."
  }
 }

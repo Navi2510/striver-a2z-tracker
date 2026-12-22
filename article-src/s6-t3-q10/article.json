@@ -176,7 +176,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** remove the middle node (index ⌊n/2⌋).\n2. **To delete we need its predecessor** (index ⌊n/2⌋ − 1).\n3. **Simplest:** count, then walk to that index → 1.5 passes.\n4. **Known tool:** slow/fast finds the middle in one pass. We want one node less — so give fast one extra iteration upfront.\n5. **Plan:** brute (count) → optimal (slow/fast with head start).",
-  "hi": "1. **Given kya hai, kya chahiye:** middle node (index ⌊n/2⌋) hatao.\n2. **Delete ke liye predecessor chahiye** (index ⌊n/2⌋ − 1).\n3. **Simple:** count, phir us index tak chalo → 1.5 passes.\n4. **Known tool:** slow/fast ek pass me middle deta. Hume ek node kam chahiye — to fast ko shuru me ek extra iteration do.\n5. **Plan:** brute (count) → optimal (head start ke saath slow/fast)."
+  "en": "Take **1 → 3 → 4 → 7 → 1 → 2 → 6** (n = 7).\n1. **What do we want?** Delete node at index ⌊7/2⌋ = 3 (value 7) → 1 → 3 → 4 → 1 → 2 → 6.\n2. **Brute:** count n = 7, walk to index 2 (the node before the middle), skip → two passes.\n3. **Unused fact:** normal slow/fast stops **on** the middle, but to delete we need the node **before** it. Give fast a head start of 2:\n   - slow 1, fast 4 → slow 3, fast 1 → slow 4, fast 6 → fast.next null → stop\n   - slow = 4 (index 2) → 4.next = 1 (skips 7).\n4. **Edge:** single node → return null. One pass, O(1).",
+  "hi": "**1 → 3 → 4 → 7 → 1 → 2 → 6** lete hain (n = 7).\n1. **Chahiye kya?** Index ⌊7/2⌋ = 3 wala node (value 7) delete → 1 → 3 → 4 → 1 → 2 → 6.\n2. **Brute:** n = 7 gino, index 2 (middle se pehle wala) tak chalo, skip → do pass.\n3. **Jo fact use nahi kiya:** normal slow/fast middle **pe** rukta, par delete ke liye uske **pehle** wala chahiye. fast ko 2 ka head start do:\n   - slow 1, fast 4 → slow 3, fast 1 → slow 4, fast 6 → fast.next null → stop\n   - slow = 4 (index 2) → 4.next = 1 (7 skip).\n4. **Edge:** ek node → null. Ek pass, O(1)."
  }
 }

@@ -8,7 +8,7 @@ class Solution {
 public:
     ListNode* insertHead(ListNode* head, int val) {
         ListNode* node = new ListNode(val);
-        node->next = head;                        // new node points to the old head
-        return node;                              // new node is the new head
+        node->next = head;   // Step 1: naya node purane head ko point kare
+        return node;   // Step 2: naya node = naya head
     }
 };

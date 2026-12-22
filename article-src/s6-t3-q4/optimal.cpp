@@ -7,13 +7,13 @@ struct ListNode {
 class Solution {
 public:
     bool hasCycle(ListNode* head) {
-        ListNode* slow = head;
+        ListNode* slow = head;   // Step 1: dono head pe
         ListNode* fast = head;
         while (fast != nullptr && fast->next != nullptr) {
-            slow = slow->next;
+            slow = slow->next;   // slow 1, fast 2 step
             fast = fast->next->next;
-            if (slow == fast) return true;        // fast caught up with slow inside the loop
+            if (slow == fast) return true;   // Step 2: mile → loop
         }
-        return false;                             // fast hit the end
+        return false;   // fast end pe → loop nahi
     }
 };

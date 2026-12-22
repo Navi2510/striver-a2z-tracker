@@ -9,16 +9,16 @@ class Solution {
 public:
     Node* removeDuplicates(Node* head) {
         Node* temp = head;
-        while (temp != nullptr && temp->next != nullptr) {
+        while (temp != nullptr && temp->next != nullptr) {   // Step 1: har node
             Node* nextNode = temp->next;
-            while (nextNode != nullptr && nextNode->data == temp->data) {   // skip equal run
+            while (nextNode != nullptr && nextNode->data == temp->data) {   // Step 2: equal values ka run skip
                 Node* dup = nextNode;
                 nextNode = nextNode->next;
                 delete dup;
             }
-            temp->next = nextNode;                // link temp to the next different value
-            if (nextNode) nextNode->prev = temp;
-            temp = temp->next;
+            temp->next = nextNode;   // Step 3: agli alag value se jodo
+            if (nextNode) nextNode->prev = temp;   // peeche ka link bhi
+            temp = temp->next;   // aage
         }
         return head;
     }

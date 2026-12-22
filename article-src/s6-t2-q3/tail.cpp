@@ -10,10 +10,10 @@ public:
     Node* deleteTail(Node* head) {
         if (head == nullptr || head->next == nullptr) { delete head; return nullptr; }
         Node* tail = head;
-        while (tail->next != nullptr) tail = tail->next;
+        while (tail->next != nullptr) tail = tail->next;   // Step 1: tail tak
         Node* back = tail->prev;
-        back->next = nullptr;                     // second-last becomes the last
-        delete tail;
+        back->next = nullptr;   // Step 2: second-last ab last
+        delete tail;   // tail alag/free
         return head;
     }
 };

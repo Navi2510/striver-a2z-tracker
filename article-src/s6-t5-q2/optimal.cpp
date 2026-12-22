@@ -7,17 +7,17 @@ struct ListNode {
 class Solution {
 public:
     ListNode* rotateRight(ListNode* head, int k) {
-        if (head == nullptr || head->next == nullptr || k == 0) return head;
+        if (head == nullptr || head->next == nullptr || k == 0) return head;   // khaali/1 node/k=0
         int len = 1;
         ListNode* tail = head;
-        while (tail->next) { tail = tail->next; len++; }
-        k %= len;
+        while (tail->next) { tail = tail->next; len++; }   // Step 1: tail aur length
+        k %= len;   // extra rotations hatao
         if (k == 0) return head;
-        tail->next = head;                        // make it a circle
+        tail->next = head;   // Step 2: circle banao
         ListNode* newTail = head;
-        for (int i = 1; i < len - k; i++) newTail = newTail->next;   // (len - k)-th node
-        ListNode* newHead = newTail->next;
-        newTail->next = nullptr;                  // break the circle
+        for (int i = 1; i < len - k; i++) newTail = newTail->next;   // Step 3: (len-k)-th node = naya tail
+        ListNode* newHead = newTail->next;   // uske baad wala naya head
+        newTail->next = nullptr;   // Step 4: circle todo
         return newHead;
     }
 };

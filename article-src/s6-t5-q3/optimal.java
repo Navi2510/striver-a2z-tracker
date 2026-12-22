@@ -5,23 +5,22 @@ class Node {
 }
 
 class Solution {
-    // merge two sorted child-lists into one sorted child-list
     private Node merge(Node a, Node b) {
-        Node dummy = new Node(-1), t = dummy;
+        Node dummy = new Node(-1), t = dummy;   // merge: dummy se
         while (a != null && b != null) {
-            if (a.data <= b.data) { t.child = a; a = a.child; }
+            if (a.data <= b.data) { t.child = a; a = a.child; }   // chhota node child pe jodo
             else { t.child = b; b = b.child; }
             t = t.child;
-            t.next = null;                        // flattened list uses only child
+            t.next = null;   // flatten list sirf child use kare
         }
-        t.child = (a != null) ? a : b;
+        t.child = (a != null) ? a : b;   // bacha hua jodo
         return dummy.child;
     }
 
     public Node flatten(Node root) {
-        if (root == null || root.next == null) return root;
-        Node mergedRest = flatten(root.next);     // flatten everything to the right first
-        root.next = null;
-        return merge(root, mergedRest);           // then merge this column into it
+        if (root == null || root.next == null) return root;   // Step 1: base case: ek column
+        Node mergedRest = flatten(root.next);   // Step 2: right wale sab pehle flatten
+        root.next = null;   // is column ka next kaato
+        return merge(root, mergedRest);   // Step 3: is column ko merge karo
     }
 }

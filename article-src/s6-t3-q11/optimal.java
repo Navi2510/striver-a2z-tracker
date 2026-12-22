@@ -6,30 +6,29 @@ class ListNode {
 
 class Solution {
     private ListNode merge(ListNode a, ListNode b) {
-        ListNode dummy = new ListNode(-1), t = dummy;
+        ListNode dummy = new ListNode(-1), t = dummy;   // merge: dummy se answer banao
         while (a != null && b != null) {
-            if (a.val <= b.val) { t.next = a; a = a.next; }
+            if (a.val <= b.val) { t.next = a; a = a.next; }   // chhota node jodo
             else { t.next = b; b = b.next; }
             t = t.next;
         }
-        t.next = (a != null) ? a : b;             // attach what is left
+        t.next = (a != null) ? a : b;   // bacha hua seedha jodo
         return dummy.next;
     }
 
-    // middle for splitting: the first middle in even-length lists
     private ListNode findMiddle(ListNode head) {
-        ListNode slow = head, fast = head.next;
+        ListNode slow = head, fast = head.next;   // pehla middle (fast ek aage)
         while (fast != null && fast.next != null) { slow = slow.next; fast = fast.next.next; }
         return slow;
     }
 
     public ListNode sortList(ListNode head) {
-        if (head == null || head.next == null) return head;
-        ListNode mid = findMiddle(head);
+        if (head == null || head.next == null) return head;   // Step 1: base case: 0/1 node
+        ListNode mid = findMiddle(head);   // Step 2: middle dhoondo
         ListNode right = mid.next;
-        mid.next = null;                          // split into two lists
-        ListNode left = sortList(head);
+        mid.next = null;   // do lists me todo
+        ListNode left = sortList(head);   // Step 3: dono half sort
         right = sortList(right);
-        return merge(left, right);
+        return merge(left, right);   // Step 4: merge
     }
 }

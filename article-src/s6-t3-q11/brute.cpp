@@ -8,10 +8,10 @@ class Solution {
 public:
     ListNode* sortList(ListNode* head) {
         vector<int> vals;
-        for (ListNode* t = head; t; t = t->next) vals.push_back(t->val);
-        sort(vals.begin(), vals.end());
+        for (ListNode* t = head; t; t = t->next) vals.push_back(t->val);   // Step 1: values copy
+        sort(vals.begin(), vals.end());   // Step 2: sort
         ListNode* t = head;
-        for (int v : vals) { t->val = v; t = t->next; }   // write sorted values back
+        for (int v : vals) { t->val = v; t = t->next; }   // Step 3: wapas likho
         return head;
     }
 };

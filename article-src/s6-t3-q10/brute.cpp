@@ -7,13 +7,13 @@ struct ListNode {
 class Solution {
 public:
     ListNode* deleteMiddle(ListNode* head) {
-        if (head == nullptr || head->next == nullptr) { delete head; return nullptr; }
+        if (head == nullptr || head->next == nullptr) { delete head; return nullptr; }   // ek node → khaali
         int n = 0;
-        for (ListNode* t = head; t; t = t->next) n++;
+        for (ListNode* t = head; t; t = t->next) n++;   // Step 1: length
         ListNode* t = head;
-        for (int i = 1; i < n / 2; i++) t = t->next;    // node before index n/2
+        for (int i = 1; i < n / 2; i++) t = t->next;   // Step 2: middle se pehle wala
         ListNode* del = t->next;
-        t->next = del->next;
+        t->next = del->next;   // Step 3: middle skip
         delete del;
         return head;
     }

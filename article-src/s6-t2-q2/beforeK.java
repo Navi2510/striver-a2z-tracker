@@ -5,9 +5,8 @@ class Node {
 }
 
 class Solution {
-    // insert val before the k-th node (1-based, 1 <= k <= length)
     public Node insertBeforeK(Node head, int val, int k) {
-        if (k == 1) {
+        if (k == 1) {   // k = 1 → head se pehle
             Node node = new Node(val);
             node.next = head;
             if (head != null) head.prev = node;
@@ -15,11 +14,11 @@ class Solution {
         }
         Node temp = head;
         int cnt = 1;
-        while (cnt < k) { temp = temp.next; cnt++; }   // temp = k-th node
-        Node back = temp.prev;
+        while (cnt < k) { temp = temp.next; cnt++; }   // Step 1: k-th node tak
+        Node back = temp.prev;   // Step 2: uske pehle wala
         Node node = new Node(val);
-        node.prev = back; node.next = temp;
-        back.next = node; temp.prev = node;
+        node.prev = back; node.next = temp;   // Step 3: naye node ke links
+        back.next = node; temp.prev = node;   // Step 4: neighbours update
         return head;
     }
 }

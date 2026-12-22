@@ -10,15 +10,15 @@ public:
         ListNode* slow = head;
         ListNode* fast = head;
         while (fast != nullptr && fast->next != nullptr) {
-            slow = slow->next;
+            slow = slow->next;   // Step 1: slow 1, fast 2 step
             fast = fast->next->next;
-            if (slow == fast) {                   // they met inside the loop
-                slow = head;                      // restart one pointer from head
-                while (slow != fast) {            // move both 1 step: they meet at the start
+            if (slow == fast) {   // loop ke andar mile
+                slow = head;   // Step 2: ek pointer head pe wapas
+                while (slow != fast) {   // Step 3: dono 1-1 step → start pe milenge
                     slow = slow->next;
                     fast = fast->next;
                 }
-                return slow;
+                return slow;   // loop start
             }
         }
         return nullptr;

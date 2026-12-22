@@ -7,12 +7,12 @@ class Node {
 class Solution {
     public Node removeDuplicates(Node head) {
         Node temp = head;
-        while (temp != null && temp.next != null) {
+        while (temp != null && temp.next != null) {   // Step 1: har node
             Node nextNode = temp.next;
-            while (nextNode != null && nextNode.data == temp.data) nextNode = nextNode.next;   // skip equal run
-            temp.next = nextNode;                 // link temp to the next different value
-            if (nextNode != null) nextNode.prev = temp;
-            temp = temp.next;
+            while (nextNode != null && nextNode.data == temp.data) nextNode = nextNode.next;   // Step 2: equal values ka run skip
+            temp.next = nextNode;   // Step 3: agli alag value se jodo
+            if (nextNode != null) nextNode.prev = temp;   // peeche ka link bhi
+            temp = temp.next;   // aage
         }
         return head;
     }

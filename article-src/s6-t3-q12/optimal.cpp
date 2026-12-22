@@ -7,18 +7,18 @@ struct ListNode {
 class Solution {
 public:
     ListNode* sort012(ListNode* head) {
-        ListNode zeroD(-1), oneD(-1), twoD(-1);
-        ListNode* z = &zeroD;
+        ListNode zeroD(-1), oneD(-1), twoD(-1);   // teen dummy heads
+        ListNode* z = &zeroD;   // teeno lists ke tails
         ListNode* o = &oneD;
-        ListNode* w = &twoD;                      // tails of the three lists
+        ListNode* w = &twoD;
         for (ListNode* t = head; t; t = t->next) {
-            if (t->val == 0) { z->next = t; z = t; }
+            if (t->val == 0) { z->next = t; z = t; }   // Step 1: node apni list ke end me
             else if (t->val == 1) { o->next = t; o = t; }
             else { w->next = t; w = t; }
         }
-        z->next = oneD.next ? oneD.next : twoD.next;   // 0s -> 1s (or 2s if no 1s)
-        o->next = twoD.next;                      // 1s -> 2s
-        w->next = nullptr;                        // end of the list
-        return zeroD.next ? zeroD.next : (oneD.next ? oneD.next : twoD.next);
+        z->next = oneD.next ? oneD.next : twoD.next;   // Step 2: 0s → 1s (1s na hon to 2s)
+        o->next = twoD.next;   // 1s → 2s
+        w->next = nullptr;   // list ka end
+        return zeroD.next ? zeroD.next : (oneD.next ? oneD.next : twoD.next);   // Step 3: pehli non-empty list ka head
     }
 };

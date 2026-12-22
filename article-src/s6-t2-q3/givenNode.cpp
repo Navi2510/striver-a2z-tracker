@@ -7,12 +7,11 @@ struct Node {
 
 class Solution {
 public:
-    // delete the given node (it is never the head)
     void deleteNode(Node* node) {
-        Node* back = node->prev;
+        Node* back = node->prev;   // Step 1: peeche aur aage wale
         Node* front = node->next;
-        back->next = front;
-        if (front != nullptr) front->prev = back; // it may be the tail
-        delete node;
+        back->next = front;   // Step 2: peeche wala aage ko
+        if (front != nullptr) front->prev = back;   // aage wala (ho to) peeche ko
+        delete node;   // node alag/free
     }
 };

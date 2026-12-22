@@ -139,7 +139,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** keep one node per value in a sorted DLL.\n2. **General approach for unsorted data:** a set of seen values → O(n) space.\n3. **Unused fact — sorted:** all copies of a value form one consecutive run. So \"is this a duplicate?\" = \"is it equal to the node before?\"\n4. **So:** from each kept node, jump over its run and relink (both `next` and `prev`).\n5. **Plan:** one O(n), O(1) pass.",
-  "hi": "1. **Given kya hai, kya chahiye:** sorted DLL me har value ka ek node rakho.\n2. **Unsorted data ka general tareeka:** seen values ka set → O(n) space.\n3. **Unused fact — sorted:** kisi value ki saari copies ek lagaatar run banati. To \"ye duplicate hai?\" = \"kya ye pichhle node ke equal hai?\"\n4. **To:** har rakhe gaye node se uska run jump karo aur relink (`next` aur `prev` dono).\n5. **Plan:** ek O(n), O(1) pass."
+  "en": "Take **1 ⇄ 1 ⇄ 1 ⇄ 2 ⇄ 3 ⇄ 4** (sorted).\n1. **What do we want?** Each value once → 1 ⇄ 2 ⇄ 3 ⇄ 4.\n2. **Sorted ⇒ duplicates are neighbours.** From each node, jump over the run of equal values and link to the next different one:\n   - at 1: skip 1, 1 → next different is 2 → 1.next = 2, 2.prev = 1\n   - at 2: next is 3 (different) → nothing to skip\n   - at 3, 4 → done.\n3. **Fix both links** (next and prev) for a DLL.\n4. **Cost:** O(n), O(1).",
+  "hi": "**1 ⇄ 1 ⇄ 1 ⇄ 2 ⇄ 3 ⇄ 4** lete hain (sorted).\n1. **Chahiye kya?** Har value ek baar → 1 ⇄ 2 ⇄ 3 ⇄ 4.\n2. **Sorted ⇒ duplicates bagal me.** Har node se equal values ka run jump karke agle alag value se link:\n   - 1 pe: 1, 1 skip → agla alag 2 → 1.next = 2, 2.prev = 1\n   - 2 pe: agla 3 (alag) → skip kuch nahi\n   - 3, 4 → done.\n3. **DLL me dono links** (next aur prev) theek karo.\n4. **Cost:** O(n), O(1)."
  }
 }

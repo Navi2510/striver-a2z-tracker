@@ -8,10 +8,10 @@ class Solution {
 public:
     int getLength(ListNode* head) {
         int cnt = 0;
-        ListNode* temp = head;
-        while (temp != nullptr) {                 // visit every node once
-            cnt++;
-            temp = temp->next;
+        ListNode* temp = head;   // Step 1: head ki copy se chalo
+        while (temp != nullptr) {   // Step 2: null tak
+            cnt++;   // node gina
+            temp = temp->next;   // aage
         }
         return cnt;
     }

@@ -8,8 +8,8 @@ class Solution {
 public:
     ListNode* deleteHead(ListNode* head) {
         if (head == nullptr) return nullptr;
-        ListNode* newHead = head->next;           // second node becomes the head
-        delete head;                              // free the old head (C++)
+        ListNode* newHead = head->next;   // dusra node naya head
+        delete head;   // C++: purane node ki memory free
         return newHead;
     }
 };

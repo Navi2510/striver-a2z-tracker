@@ -160,7 +160,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** number of nodes.\n2. **What do we have?** Only the head and `next` links — no size, no index.\n3. **So:** follow `next` from the head until null and count. Every node must be visited once → O(n) is optimal.\n4. **Two ways to write the same walk:** a loop (O(1) space) or recursion `1 + len(rest)` (O(n) stack).\n5. **Plan:** iterative → recursive.",
-  "hi": "1. **Given kya hai, kya chahiye:** nodes ki count.\n2. **Hamare paas kya hai?** Sirf head aur `next` links — na size, na index.\n3. **To:** head se null tak `next` follow karo aur count karo. Har node ek baar visit karna hi padega → O(n) optimal.\n4. **Same walk ke do tareeke:** loop (O(1) space) ya recursion `1 + len(rest)` (O(n) stack).\n5. **Plan:** iterative → recursive."
+  "en": "Take **list 3 → 7 → 1 → 9**.\n1. **What do we want?** Number of nodes → 4.\n2. **Traversal:** start temp at the head and follow next until null, counting:\n   - temp 3 → cnt 1 · 7 → 2 · 1 → 3 · 9 → 4 · temp null → stop.\n3. **Never move head itself** — use a copy (temp), or you lose the list.\n4. **Recursive view:** length(3 → 7 → 1 → 9) = 1 + length(7 → 1 → 9) = … = 1 + 1 + 1 + 1 + length(null) = 4 + 0.\n5. **Cost:** O(n); recursion also uses O(n) stack.",
+  "hi": "**list 3 → 7 → 1 → 9** lete hain.\n1. **Chahiye kya?** Nodes ki ginti → 4.\n2. **Traversal:** temp head se shuru, null tak next pakadte chalo, ginte hue:\n   - temp 3 → cnt 1 · 7 → 2 · 1 → 3 · 9 → 4 · temp null → stop.\n3. **Head ko khud kabhi mat hilao** — copy (temp) use karo, warna list kho jaayegi.\n4. **Recursive view:** length(3 → 7 → 1 → 9) = 1 + length(7 → 1 → 9) = … = 1 + 1 + 1 + 1 + length(null) = 4 + 0.\n5. **Cost:** O(n); recursion me O(n) stack bhi."
  }
 }

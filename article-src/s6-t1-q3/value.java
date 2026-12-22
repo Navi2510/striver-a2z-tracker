@@ -5,17 +5,16 @@ class ListNode {
 }
 
 class Solution {
-    // delete the first node whose value is x
     public ListNode deleteValue(ListNode head, int x) {
         if (head == null) return null;
-        if (head.val == x) return head.next;
+        if (head.val == x) return head.next;   // x head pe
         ListNode temp = head, prev = null;
-        while (temp != null) {
+        while (temp != null) {   // Step 1: x dhoondo
             if (temp.val == x) {
-                prev.next = temp.next;            // skip over temp
+                prev.next = temp.next;   // Step 2: skip karke delete
                 break;
             }
-            prev = temp;
+            prev = temp;   // dono aage
             temp = temp.next;
         }
         return head;

@@ -7,6 +7,6 @@ class ListNode {
 class Solution {
     public ListNode deleteHead(ListNode head) {
         if (head == null) return null;
-        return head.next;                         // second node becomes the head
+        return head.next;   // dusra node naya head
     }
 }

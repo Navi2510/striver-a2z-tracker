@@ -10,12 +10,12 @@ public:
         ListNode* slow = head;
         ListNode* fast = head;
         while (fast != nullptr && fast->next != nullptr) {
-            slow = slow->next;
+            slow = slow->next;   // Step 1: slow 1, fast 2 step
             fast = fast->next->next;
-            if (slow == fast) {                   // inside the loop
-                int cnt = 1;
+            if (slow == fast) {   // loop ke andar mile
+                int cnt = 1;   // Step 2: wahan se ek chakkar
                 ListNode* t = slow->next;
-                while (t != slow) { cnt++; t = t->next; }   // walk once around
+                while (t != slow) { cnt++; t = t->next; }   // wapas aane tak gino
                 return cnt;
             }
         }

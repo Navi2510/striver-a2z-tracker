@@ -7,13 +7,13 @@ class ListNode {
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
         ListNode fast = head, slow = head;
-        for (int i = 0; i < n; i++) fast = fast.next;   // fast is n nodes ahead
-        if (fast == null) return head.next;       // n == length: remove the head
-        while (fast.next != null) {               // move both until fast is the last node
+        for (int i = 0; i < n; i++) fast = fast.next;   // Step 1: fast ko n aage
+        if (fast == null) return head.next;   // n == length → head hatao
+        while (fast.next != null) {   // Step 2: dono saath, fast last node tak
             fast = fast.next;
             slow = slow.next;
         }
-        slow.next = slow.next.next;               // slow is just before the target
+        slow.next = slow.next.next;   // Step 3: slow target se pehle → skip
         return head;
     }
 }

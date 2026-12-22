@@ -6,8 +6,8 @@ class ListNode {
 
 class Solution {
     public boolean searchKey(ListNode head, int key) {
-        if (head == null) return false;           // reached the end: not found
-        if (head.val == key) return true;
-        return searchKey(head.next, key);         // search the rest
+        if (head == null) return false;   // base case: end → nahi mila
+        if (head.val == key) return true;   // is node pe mila
+        return searchKey(head.next, key);   // baaki list me dhoondo
     }
 }

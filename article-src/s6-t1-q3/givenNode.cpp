@@ -6,11 +6,10 @@ struct ListNode {
 
 class Solution {
 public:
-    // LeetCode 237: only the node to delete is given (it is never the tail)
     void deleteNode(ListNode* node) {
         ListNode* nxt = node->next;
-        node->val = nxt->val;                     // copy the next node's value here
-        node->next = nxt->next;                   // and delete the next node instead
+        node->val = nxt->val;   // Step 1: agle ki value yahan copy (pichhla node milta nahi)
+        node->next = nxt->next;   // Step 2: agla node delete
         delete nxt;
     }
 };

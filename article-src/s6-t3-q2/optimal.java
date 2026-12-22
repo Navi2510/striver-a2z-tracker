@@ -6,13 +6,13 @@ class ListNode {
 
 class Solution {
     public ListNode reverseList(ListNode head) {
-        ListNode prev = null, temp = head;
-        while (temp != null) {
-            ListNode front = temp.next;           // 1. remember the rest
-            temp.next = prev;                     // 2. flip the arrow
-            prev = temp;                          // 3. move prev forward
-            temp = front;                         // 4. move temp forward
+        ListNode prev = null, temp = head;   // Step 1: prev null, temp head
+        while (temp != null) {   // Step 2: har node pe
+            ListNode front = temp.next;   // aage ka raasta save
+            temp.next = prev;   // arrow ulto
+            prev = temp;   // prev aage
+            temp = front;   // temp aage
         }
-        return prev;                              // prev is the old tail = new head
+        return prev;   // Step 3: purana tail = naya head
     }
 }

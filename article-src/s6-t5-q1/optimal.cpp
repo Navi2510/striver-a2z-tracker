@@ -8,30 +8,30 @@ class Solution {
 public:
     ListNode* reverse(ListNode* head) {
         ListNode* prev = nullptr;
-        while (head) { ListNode* f = head->next; head->next = prev; prev = head; head = f; }
+        while (head) { ListNode* f = head->next; head->next = prev; prev = head; head = f; }   // reverse helper
         return prev;
     }
-    ListNode* kthNode(ListNode* t, int k) {       // k-th node starting from t (1-based)
+    ListNode* kthNode(ListNode* t, int k) {
         k--;
-        while (t && k > 0) { t = t->next; k--; }
+        while (t && k > 0) { t = t->next; k--; }   // t se k-th node
         return t;
     }
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
-        ListNode* temp = head;
+        ListNode* temp = head;   // Step 1: temp = group start, prevLast = pichhle group ka tail
         ListNode* prevLast = nullptr;
         while (temp != nullptr) {
-            ListNode* kth = kthNode(temp, k);
-            if (kth == nullptr) {                 // fewer than k nodes left: keep as is
+            ListNode* kth = kthNode(temp, k);   // Step 2: group ka k-th node
+            if (kth == nullptr) {   // k se kam bache → waisa hi jodo, stop
                 if (prevLast) prevLast->next = temp;
                 break;
             }
-            ListNode* nextGroup = kth->next;
-            kth->next = nullptr;                  // cut this group off
-            reverse(temp);                        // temp is now the group's tail, kth its head
-            if (temp == head) head = kth;         // first group gives the new head
-            else prevLast->next = kth;            // link previous group to this one
-            prevLast = temp;
+            ListNode* nextGroup = kth->next;   // agla group yaad
+            kth->next = nullptr;   // group alag
+            reverse(temp);   // Step 3: reverse → temp tail, kth head
+            if (temp == head) head = kth;   // pehla group → naya head
+            else prevLast->next = kth;   // pichhla group is group se jode
+            prevLast = temp;   // Step 4: aage badho
             temp = nextGroup;
         }
         return head;

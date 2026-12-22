@@ -5,16 +5,15 @@ class Node {
 }
 
 class Solution {
-    // delete the k-th node (1-based, 1 <= k <= length)
     public Node deleteK(Node head, int k) {
         Node temp = head;
         int cnt = 1;
-        while (cnt < k) { temp = temp.next; cnt++; }   // temp = k-th node
-        Node back = temp.prev, front = temp.next;
-        if (back == null && front == null) return null;    // only node
-        if (back == null) { front.prev = null; return front; }   // it was the head
-        if (front == null) { back.next = null; return head; }    // it was the tail
-        back.next = front;                        // bypass temp in both directions
+        while (cnt < k) { temp = temp.next; cnt++; }   // Step 1: k-th node tak
+        Node back = temp.prev, front = temp.next;   // Step 2: aage aur peeche wale
+        if (back == null && front == null) return null;   // akela node
+        if (back == null) { front.prev = null; return front; }   // head tha
+        if (front == null) { back.next = null; return head; }   // tail tha
+        back.next = front;   // Step 3: dono taraf se temp ko bypass
         front.prev = back;
         return head;
     }

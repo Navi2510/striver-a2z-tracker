@@ -6,11 +6,11 @@ class ListNode {
 
 class Solution {
     public ListNode reverseList(ListNode head) {
-        if (head == null || head.next == null) return head;   // 0 or 1 node: already reversed
-        ListNode newHead = reverseList(head.next);            // reverse everything after head
-        ListNode front = head.next;               // front is now the tail of the reversed part
-        front.next = head;                        // attach head after it
-        head.next = null;                         // head becomes the new tail
-        return newHead;
+        if (head == null || head.next == null) return head;   // Step 1: base case: 0/1 node
+        ListNode newHead = reverseList(head.next);   // Step 2: baaki list reverse (4 → 3 → 2)
+        ListNode front = head.next;   // front (2) ab reversed part ka tail
+        front.next = head;   // Step 3: 2 → 1
+        head.next = null;   // 1 naya tail
+        return newHead;   // naya head 4
     }
 }
