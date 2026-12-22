@@ -3,10 +3,10 @@ import java.util.*;
 class Solution {
     public boolean isValid(String s) {
         String prev = null;
-        while (!s.equals(prev)) {                  // repeat until nothing changes
+        while (!s.equals(prev)) {   // Step 1: jab tak kuch badle
             prev = s;
-            s = s.replace("()", "").replace("[]", "").replace("{}", "");   // delete adjacent pairs
+            s = s.replace("()", "").replace("[]", "").replace("{}", "");   // bagal wale pairs hatao
         }
-        return s.isEmpty();
+        return s.isEmpty();   // Step 2: sab hat gaya → valid
     }
 }

@@ -4,14 +4,14 @@ class Solution {
     public boolean isValid(String s) {
         Stack<Character> st = new Stack<>();
         for (char c : s.toCharArray()) {
-            if (c == '(' || c == '[' || c == '{') st.push(c);   // opening: wait for its partner
+            if (c == '(' || c == '[' || c == '{') st.push(c);   // Step 1: opening → stack me
             else {
-                if (st.isEmpty()) return false;    // closing with nothing open
-                char open = st.pop();
-                if ((c == ')' && open != '(') || (c == ']' && open != '[') || (c == '}' && open != '{'))
-                    return false;                  // wrong type
+                if (st.isEmpty()) return false;   // Step 2: closing aaya par kuch khula nahi
+                char open = st.pop();   // sabse naya khula
+                if ((c == ')' && open != '(') || (c == ']' && open != '[') || (c == '}' && open != '{'))   // type match nahi → false
+                    return false;
             }
         }
-        return st.isEmpty();                       // nothing left unclosed
+        return st.isEmpty();   // Step 3: kuch khula na bache
     }
 }

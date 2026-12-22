@@ -119,7 +119,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** for some indices, how many later elements are bigger.\n2. **Note the difference from NGE:** we need a count of all, not the first — the 'pop useless elements' idea doesn't apply (popped elements still count).\n3. **Direct count per query** is simple and fits the constraints.\n4. **Plan:** single counting approach (advanced data structures can speed it up later).",
-  "hi": "1. **Given kya hai, kya chahiye:** kuch indices ke liye kitne baad wale elements bade hain.\n2. **NGE se farak:** saare ki count chahiye, pehla nahi — 'bekaar elements pop' idea nahi chalta (pop hue bhi count hote).\n3. **Har query direct count** simple aur constraints me fit.\n4. **Plan:** ek counting approach (advanced data structures baad me speed up kar sakte)."
+  "en": "Take **arr = [3, 4, 2, 7, 5, 8, 10, 6], indices = [0, 5]**.\n1. **What do we want?** For each queried index, how many elements to its right are greater (not just the first).\n   - index 0 (3): 4, 7, 5, 8, 10, 6 → 6\n   - index 5 (8): 10 → 1.\n2. **Approach:** for each query, scan everything to the right and count values bigger than arr[idx].\n3. **Why no stack trick:** a monotonic stack only keeps the **nearest** greater; counting all greater elements needs every value on the right (faster ways use BIT / merge-sort counting, beyond this step).\n4. **Cost:** O(q · n).",
+  "hi": "**arr = [3, 4, 2, 7, 5, 8, 10, 6], indices = [0, 5]** lete hain.\n1. **Chahiye kya?** Har query index ke right me kitne elements bade (sirf pehla nahi).\n   - index 0 (3): 4, 7, 5, 8, 10, 6 → 6\n   - index 5 (8): 10 → 1.\n2. **Approach:** har query ke liye right me sab scan karo aur arr[idx] se bade gino.\n3. **Stack trick kyun nahi:** monotonic stack sirf **sabse paas** wala bada rakhta; saare bade ginne ke liye right ki har value chahiye (tez tareeke BIT / merge-sort counting, is step ke bahar).\n4. **Cost:** O(q · n)."
  }
 }

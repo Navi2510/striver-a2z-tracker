@@ -5,20 +5,20 @@ class LinkedQueue {
         int data; Node next;
         Node(int d) { data = d; }
     }
-    private Node front = null, rear = null;        // remove at front, add at rear
+    private Node front = null, rear = null;   // front se hatao, rear pe jodo
     private int size = 0;
 
     void push(int x) {
         Node n = new Node(x);
-        if (rear == null) front = rear = n;        // first element
-        else { rear.next = n; rear = n; }
+        if (rear == null) front = rear = n;   // push: pehla element
+        else { rear.next = n; rear = n; }   // rear ke baad jodo
         size++;
     }
     int pop() {
         if (front == null) return -1;
         int x = front.data;
-        front = front.next;
-        if (front == null) rear = null;            // queue became empty
+        front = front.next;   // pop: front aage
+        if (front == null) rear = null;   // khaali ho gaya → rear bhi null
         size--;
         return x;
     }

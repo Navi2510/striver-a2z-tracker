@@ -3,15 +3,15 @@ class LinkedStack {
         int data; Node* next;
         Node(int d, Node* n) : data(d), next(n) {}
     };
-    Node* head = nullptr;                          // head = top of the stack
+    Node* head = nullptr;   // head = stack ka top
     int sz = 0;
 public:
-    void push(int x) { head = new Node(x, head); sz++; }   // new node in front
+    void push(int x) { head = new Node(x, head); sz++; }   // push: naya node aage, wahi top
     int pop() {
-        if (!head) return -1;
+        if (!head) return -1;   // pop: khaali → -1
         Node* t = head;
         int x = t->data;
-        head = head->next;                         // drop the old top
+        head = head->next;   // purana top hatao
         delete t;
         sz--;
         return x;

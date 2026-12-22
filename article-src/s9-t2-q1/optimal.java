@@ -2,28 +2,27 @@ import java.util.*;
 
 class Solution {
     private int prec(char c) {
-        if (c == '^') return 3;
+        if (c == '^') return 3;   // precedence: ^ 3, * / 2, + - 1
         if (c == '*' || c == '/') return 2;
         if (c == '+' || c == '-') return 1;
-        return -1;                                 // '(' or not an operator
+        return -1;
     }
     public String infixToPostfix(String s) {
         StringBuilder ans = new StringBuilder();
         Stack<Character> st = new Stack<>();
         for (char c : s.toCharArray()) {
-            if (Character.isLetterOrDigit(c)) ans.append(c);          // operand: straight to output
-            else if (c == '(') st.push(c);
-            else if (c == ')') {
-                while (st.peek() != '(') ans.append(st.pop());        // flush the bracket
-                st.pop();                                             // drop '('
+            if (Character.isLetterOrDigit(c)) ans.append(c);   // Step 1: operand → seedha output
+            else if (c == '(') st.push(c);   // "(" → stack
+            else if (c == ')') {   // Step 2: ")" → "(" tak sab pop
+                while (st.peek() != '(') ans.append(st.pop());
+                st.pop();   // "(" hatao
             } else {
-                // pop operators that must run first: higher precedence, or equal and left-associative
-                while (!st.isEmpty() && (prec(st.peek()) > prec(c) || (prec(st.peek()) == prec(c) && c != '^')))
+                while (!st.isEmpty() && (prec(st.peek()) > prec(c) || (prec(st.peek()) == prec(c) && c != '^')))   // Step 3: jo pehle chalne chahiye (zyada strong, ya equal aur ^ nahi) unhe pop
                     ans.append(st.pop());
-                st.push(c);
+                st.push(c);   // phir khud push
             }
         }
-        while (!st.isEmpty()) ans.append(st.pop());
+        while (!st.isEmpty()) ans.append(st.pop());   // Step 4: bache operators
         return ans.toString();
     }
 }

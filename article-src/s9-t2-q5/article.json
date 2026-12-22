@@ -109,7 +109,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** postfix → bracketed infix.\n2. **Forward scan works** because operands precede their operator.\n3. **Each operator combines the two latest sub-results**; brackets preserve the evaluation order.\n4. **Plan:** single scan.",
-  "hi": "1. **Given kya hai, kya chahiye:** postfix → bracket wala infix.\n2. **Forward scan chalta** kyunki operands apne operator se pehle.\n3. **Har operator do latest sub-results combine karta**; brackets evaluation order bachate.\n4. **Plan:** ek scan."
+  "en": "Take **s = \"ab*c+\"**.\n1. **What do we want?** Infix → \"((a*b)+c)\".\n2. **Left to right with a stack of strings:**\n   - a, b → [a, b] · * → pop b (right), a (left) → \"(a*b)\"\n   - c → [\"(a*b)\", c] · + → \"((a*b)+c)\".\n3. **Brackets** around every operation keep the meaning without precedence rules.\n4. **Cost:** O(n).",
+  "hi": "**s = \"ab*c+\"** lete hain.\n1. **Chahiye kya?** Infix → \"((a*b)+c)\".\n2. **Left se right, strings ka stack:**\n   - a, b → [a, b] · * → b (right), a (left) pop → \"(a*b)\"\n   - c → [\"(a*b)\", c] · + → \"((a*b)+c)\".\n3. **Har operation ke around brackets** se precedence rules ke bina meaning bachta.\n4. **Cost:** O(n)."
  }
 }

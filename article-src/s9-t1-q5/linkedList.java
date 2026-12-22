@@ -5,14 +5,14 @@ class LinkedStack {
         int data; Node next;
         Node(int d, Node n) { data = d; next = n; }
     }
-    private Node head = null;                      // head = top of the stack
+    private Node head = null;   // head = stack ka top
     private int size = 0;
 
-    void push(int x) { head = new Node(x, head); size++; }   // new node in front
+    void push(int x) { head = new Node(x, head); size++; }   // push: naya node aage, wahi top
     int pop() {
-        if (head == null) return -1;
+        if (head == null) return -1;   // pop: khaali → -1
         int x = head.data;
-        head = head.next;                          // drop the old top
+        head = head.next;   // purana top hatao
         size--;
         return x;
     }

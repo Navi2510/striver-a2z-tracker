@@ -1,12 +1,12 @@
 import java.util.*;
 
 class StockSpanner {
-    private Stack<int[]> st = new Stack<>();           // {price, span}, prices strictly decreasing
+    private Stack<int[]> st = new Stack<>();
 
     public int next(int price) {
-        int span = 1;
-        while (!st.isEmpty() && st.peek()[0] <= price) span += st.pop()[1];   // absorb smaller days
-        st.push(new int[]{price, span});
+        int span = 1;   // Step 1: aaj ka din
+        while (!st.isEmpty() && st.peek()[0] <= price) span += st.pop()[1];   // Step 2: chhote din absorb, unka span jodo
+        st.push(new int[]{price, span});   // Step 3: (price, span) push
         return span;
     }
 }

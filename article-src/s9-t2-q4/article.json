@@ -113,7 +113,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** postfix → prefix.\n2. **Postfix lists operands before operators**, so reading forward, every operator finds its two operands already built.\n3. **Stack of partial results:** pop two (right first), write op + left + right, push.\n4. **Plan:** single scan.",
-  "hi": "1. **Given kya hai, kya chahiye:** postfix → prefix.\n2. **Postfix operands operators se pehle likhta**, to aage padhte hue har operator ko apne do operands bane hue milte.\n3. **Partial results ka stack:** do pop (pehle right), op + left + right likho, push.\n4. **Plan:** ek scan."
+  "en": "Take **s = \"ABC/-AK/L-*\"**.\n1. **What do we want?** Prefix → \"*-A/BC-/AKL\".\n2. **Postfix puts the operator after its operands,** so reading from the **left** we meet operands first → stack:\n   - A, B, C → / → pop C (right), B (left) → \"/BC\"\n   - − → pop \"/BC\" (right), A (left) → \"-A/BC\"\n   - A, K → / → \"/AK\" · L → − → \"-/AKL\"\n   - * → \"*\" + \"-A/BC\" + \"-/AKL\" = \"*-A/BC-/AKL\".\n3. **Order:** the first pop is the **right** operand here.\n4. **Cost:** O(n).",
+  "hi": "**s = \"ABC/-AK/L-*\"** lete hain.\n1. **Chahiye kya?** Prefix → \"*-A/BC-/AKL\".\n2. **Postfix me operator operands ke baad,** to **left** se padhne pe operands pehle → stack:\n   - A, B, C → / → C (right), B (left) pop → \"/BC\"\n   - − → \"/BC\" (right), A (left) pop → \"-A/BC\"\n   - A, K → / → \"/AK\" · L → − → \"-/AKL\"\n   - * → \"*\" + \"-A/BC\" + \"-/AKL\" = \"*-A/BC-/AKL\".\n3. **Order:** yahan pehla pop **right** operand.\n4. **Cost:** O(n)."
  }
 }

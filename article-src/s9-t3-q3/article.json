@@ -150,7 +150,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** nearest strictly smaller value to the right.\n2. **Simplest:** scan right per element.\n3. **Same structure as NGE:** values hidden behind a closer, smaller-or-equal one are useless → maintain the useful ones (increasing) on a stack.\n4. **Plan:** brute → optimal (stack).",
-  "hi": "1. **Given kya hai, kya chahiye:** right me sabse paas strictly chhota value.\n2. **Simple:** har element ke liye right scan.\n3. **NGE jaisa structure:** paas wale chhote-ya-equal ke peeche chhupi values bekaar → kaam ki (increasing) stack pe.\n4. **Plan:** brute → optimal (stack)."
+  "en": "Take **arr = [4, 8, 5, 2, 25]**.\n1. **What do we want?** For each element, the first smaller value to its right → [2, 5, 2, −1, −1].\n2. **Brute:** scan right for each → O(n²).\n3. **Mirror of next greater:** walk from the right; pop everything ≥ current (it can never be a \"next smaller\" again):\n   - 25 → −1, stack [25]\n   - 2 → pop 25 → −1, stack [2]\n   - 5 → top 2 < 5 → 2, stack [2, 5]\n   - 8 → top 5 → 5, stack [2, 5, 8]\n   - 4 → pop 8, 5 → top 2 → 2.\n4. **Cost:** O(n).",
+  "hi": "**arr = [4, 8, 5, 2, 25]** lete hain.\n1. **Chahiye kya?** Har element ke right me pehla chhota → [2, 5, 2, −1, −1].\n2. **Brute:** har ek ke liye right scan → O(n²).\n3. **Next greater ka ulta:** right se chalo; current se ≥ sab pop (wo kabhi \"next smaller\" nahi banenge):\n   - 25 → −1, stack [25]\n   - 2 → 25 pop → −1, stack [2]\n   - 5 → top 2 < 5 → 2, stack [2, 5]\n   - 8 → top 5 → 5, stack [2, 5, 8]\n   - 4 → 8, 5 pop → top 2 → 2.\n4. **Cost:** O(n)."
  }
 }

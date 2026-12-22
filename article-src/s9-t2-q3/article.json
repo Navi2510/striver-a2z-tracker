@@ -113,7 +113,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** prefix → postfix.\n2. **Both describe the same tree;** only the operator's position relative to its operands changes.\n3. **Build sub-results on a stack** (right-to-left, like prefix → infix) and write each as left + right + op.\n4. **Plan:** single scan.",
-  "hi": "1. **Given kya hai, kya chahiye:** prefix → postfix.\n2. **Dono same tree describe karte;** bas operator ki position operands ke relative badalti.\n3. **Sub-results stack pe banao** (right se left, prefix → infix jaisa) aur har ek left + right + op likho.\n4. **Plan:** ek scan."
+  "en": "Take **s = \"*-A/BC-/AKL\"**.\n1. **What do we want?** Postfix → \"ABC/-AK/L-*\".\n2. **Same right-to-left stack as Prefix → Infix,** only the way we join changes: left + right + operator.\n   - L, K, A → / → \"AK/\" · − → \"AK/L-\"\n   - C, B → / → \"BC/\" · A → − → \"ABC/-\"\n   - * → \"ABC/-\" + \"AK/L-\" + \"*\" = \"ABC/-AK/L-*\".\n3. **Cost:** O(n).",
+  "hi": "**s = \"*-A/BC-/AKL\"** lete hain.\n1. **Chahiye kya?** Postfix → \"ABC/-AK/L-*\".\n2. **Prefix → Infix jaisa right-to-left stack,** bas jodne ka tareeka badla: left + right + operator.\n   - L, K, A → / → \"AK/\" · − → \"AK/L-\"\n   - C, B → / → \"BC/\" · A → − → \"ABC/-\"\n   - * → \"ABC/-\" + \"AK/L-\" + \"*\" = \"ABC/-AK/L-*\".\n3. **Cost:** O(n)."
  }
 }

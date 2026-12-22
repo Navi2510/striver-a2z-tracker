@@ -4,9 +4,9 @@ class MyStack {
     private Queue<Integer> q1 = new LinkedList<>(), q2 = new LinkedList<>();
 
     public void push(int x) {
-        q2.add(x);                                 // newest goes first in q2
-        while (!q1.isEmpty()) q2.add(q1.poll());   // then all the older ones
-        Queue<Integer> t = q1; q1 = q2; q2 = t;    // q1 now has the newest at its front
+        q2.add(x);   // Step 1: naya q2 me pehle
+        while (!q1.isEmpty()) q2.add(q1.poll());   // Step 2: purane sab uske peeche
+        Queue<Integer> t = q1; q1 = q2; q2 = t;   // Step 3: swap → q1 ke front pe naya
     }
     public int pop() { return q1.poll(); }
     public int top() { return q1.peek(); }

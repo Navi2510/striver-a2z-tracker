@@ -168,7 +168,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** Σ (max − min) over all subarrays.\n2. **Simplest:** O(n²) with running max/min.\n3. **Split by linearity:** Σmax − Σmin.\n4. **Each is a known contribution problem** (Sum of subarray minimum, and its mirror for maximum).\n5. **Plan:** brute → optimal (two contribution sums).",
-  "hi": "1. **Given kya hai, kya chahiye:** saare subarrays pe Σ (max − min).\n2. **Simple:** running max/min ke saath O(n²).\n3. **Linearity se todo:** Σmax − Σmin.\n4. **Dono known contribution problems** (Sum of subarray minimum, aur maximum ke liye uska mirror).\n5. **Plan:** brute → optimal (do contribution sums)."
+  "en": "Take **nums = [1, 2, 3]**.\n1. **What do we want?** Sum of (max − min) over all subarrays → [1,2] 1, [2,3] 1, [1,2,3] 2, singles 0 → 4.\n2. **Brute:** every subarray with running min and max → O(n²).\n3. **Unused fact:** Σ(max − min) = Σ max − Σ min. And \"sum of subarray minimums\" is the contribution trick (each element × number of subarrays where it is the min). Same trick for max.\n   - Σ max: 1 is max of 1 subarray, 2 of 2, 3 of 3 → 1 + 4 + 9 = 14\n   - Σ min: 1 is min of 3 subarrays, 2 of 2, 3 of 1 → 3 + 4 + 3 = 10\n   - 14 − 10 = 4 ✓.\n4. **Cost:** four monotonic-stack passes → O(n).",
+  "hi": "**nums = [1, 2, 3]** lete hain.\n1. **Chahiye kya?** Saare subarrays ka (max − min) ka sum → [1,2] 1, [2,3] 1, [1,2,3] 2, singles 0 → 4.\n2. **Brute:** har subarray running min aur max ke saath → O(n²).\n3. **Jo fact use nahi kiya:** Σ(max − min) = Σ max − Σ min. Aur \"sum of subarray minimums\" contribution trick hai (har element × kitne subarrays me wo min). Max ke liye wahi trick.\n   - Σ max: 1 ek subarray ka max, 2 do ka, 3 teen ka → 1 + 4 + 9 = 14\n   - Σ min: 1 teen ka min, 2 do ka, 3 ek ka → 3 + 4 + 3 = 10\n   - 14 − 10 = 4 ✓.\n4. **Cost:** chaar monotonic-stack passes → O(n)."
  }
 }

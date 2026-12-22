@@ -125,7 +125,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** LIFO behaviour on a plain array.\n2. **Key question:** where is the top? Keep its index in a variable.\n3. **LIFO on an array:** add and remove at the same end (the right end), so nothing ever shifts → O(1).\n4. **Edge states:** empty (top = −1) and full (top = capacity − 1).\n5. **Plan:** single implementation.",
-  "hi": "1. **Given kya hai, kya chahiye:** simple array pe LIFO behaviour.\n2. **Key sawal:** top kahan hai? Uska index ek variable me rakho.\n3. **Array pe LIFO:** same end (right end) pe add aur remove, to kuch shift nahi hota → O(1).\n4. **Edge states:** empty (top = −1) aur full (top = capacity − 1).\n5. **Plan:** ek implementation."
+  "en": "Take **capacity 3**: push 5, push 8, top, pop, pop, pop.\n1. **What do we want?** A stack (last in, first out) on a fixed array.\n2. **Keep one index `top`** = position of the last pushed element (−1 = empty):\n   - push 5 → top 0, arr [5, _, _]\n   - push 8 → top 1, arr [5, 8, _]\n   - top → arr[1] = 8\n   - pop → return 8, top 0 · pop → 5, top −1 · pop → empty → −1.\n3. **Overflow:** push when top == capacity − 1 → refuse.\n4. **Cost:** every operation O(1).",
+  "hi": "**capacity 3** lete hain: push 5, push 8, top, pop, pop, pop.\n1. **Chahiye kya?** Fixed array pe stack (last in, first out).\n2. **Ek index `top` rakho** = last push hue element ki position (−1 = khaali):\n   - push 5 → top 0, arr [5, _, _]\n   - push 8 → top 1, arr [5, 8, _]\n   - top → arr[1] = 8\n   - pop → 8 return, top 0 · pop → 5, top −1 · pop → khaali → −1.\n3. **Overflow:** top == capacity − 1 pe push → mana.\n4. **Cost:** har operation O(1)."
  }
 }

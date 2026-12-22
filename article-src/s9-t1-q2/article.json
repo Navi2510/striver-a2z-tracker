@@ -127,7 +127,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** FIFO on a fixed array with O(1) operations.\n2. **Naive:** keep the front at index 0 and shift everything on pop → O(n).\n3. **Better:** don't move data, move indices — front index `start`, back index `end`.\n4. **Problem:** both indices only grow; space at the start is wasted → wrap them around with `% capacity`.\n5. **Plan:** circular buffer with a count.",
-  "hi": "1. **Given kya hai, kya chahiye:** fixed array pe O(1) operations ke saath FIFO.\n2. **Naive:** front index 0 pe rakho aur pop pe sab shift → O(n).\n3. **Behtar:** data mat hilao, indices hilao — front index `start`, back index `end`.\n4. **Problem:** dono indices sirf badhte; start ki space waste → `% capacity` se wrap.\n5. **Plan:** count ke saath circular buffer."
+  "en": "Take **capacity 3**: push 1, 2, 3, pop, push 4, pop, pop, pop.\n1. **What do we want?** A queue (first in, first out) on a fixed array.\n2. **Trap:** if we only move start forward, freed slots at the front are wasted. So wrap around with % capacity (circular array).\n3. **Walk** (start = front, end = next free slot, count):\n   - push 1, 2, 3 → arr [1, 2, 3], end wraps to 0, count 3\n   - pop → 1, start 1, count 2\n   - push 4 → goes to slot 0 (end), arr [4, 2, 3], count 3\n   - pop → 2, pop → 3, pop → 4 (start wrapped to 0).\n4. **Cost:** O(1) per operation.",
+  "hi": "**capacity 3** lete hain: push 1, 2, 3, pop, push 4, pop, pop, pop.\n1. **Chahiye kya?** Fixed array pe queue (first in, first out).\n2. **Trap:** sirf start aage badhayenge to front ke khaali slots bekaar. Isliye % capacity se wrap (circular array).\n3. **Walk** (start = front, end = agla khaali slot, count):\n   - push 1, 2, 3 → arr [1, 2, 3], end wrap hoke 0, count 3\n   - pop → 1, start 1, count 2\n   - push 4 → slot 0 (end) me, arr [4, 2, 3], count 3\n   - pop → 2, pop → 3, pop → 4 (start wrap hoke 0).\n4. **Cost:** har operation O(1)."
  }
 }

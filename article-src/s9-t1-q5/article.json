@@ -113,7 +113,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** stack without a capacity limit.\n2. **Linked list:** grows node by node.\n3. **Where is O(1)?** In a singly list, inserting and removing at the head are O(1); at the tail removal is O(n).\n4. **So:** head = top. Both stack operations touch only the head.\n5. **Plan:** single implementation.",
-  "hi": "1. **Given kya hai, kya chahiye:** capacity limit ke bina stack.\n2. **Linked list:** node by node badhti.\n3. **O(1) kahan?** Singly list me head pe insert aur remove O(1); tail pe remove O(n).\n4. **To:** head = top. Dono stack operations sirf head chhoote.\n5. **Plan:** ek implementation."
+  "en": "Take **push 10, push 20, top, pop, size**.\n1. **What do we want?** A stack with no size limit, using linked nodes.\n2. **Unused fact:** inserting/removing at the **head** of a linked list is O(1). So the head is the top:\n   - push 10 → head 10\n   - push 20 → new node 20 → 10, head 20\n   - top → 20; pop → 20, head back to 10; size 1.\n3. **Cost:** O(1) per operation, memory grows with the elements.",
+  "hi": "**push 10, push 20, top, pop, size** lete hain.\n1. **Chahiye kya?** Bina size limit ka stack, linked nodes se.\n2. **Jo fact use nahi kiya:** linked list ke **head** pe insert/remove O(1). To head hi top:\n   - push 10 → head 10\n   - push 20 → naya node 20 → 10, head 20\n   - top → 20; pop → 20, head wapas 10; size 1.\n3. **Cost:** har operation O(1), memory elements ke saath badhti."
  }
 }

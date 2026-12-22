@@ -4,41 +4,41 @@ class LFUCache {
         Node *prev = nullptr, *next = nullptr;
         Node(int k, int v) : key(k), val(v) {}
     };
-    struct DList {                                     // doubly linked list with dummy ends
+    struct DList {
         Node* head = new Node(0, 0);
         Node* tail = new Node(0, 0);
         int size = 0;
         DList() { head->next = tail; tail->prev = head; }
-        void addFront(Node* n) { n->next = head->next; n->prev = head; head->next->prev = n; head->next = n; size++; }
+        void addFront(Node* n) { n->next = head->next; n->prev = head; head->next->prev = n; head->next = n; size++; }   // DList: front pe jodo (most recent)
         void remove(Node* n) { n->prev->next = n->next; n->next->prev = n->prev; size--; }
-        Node* removeLast() { Node* n = tail->prev; remove(n); return n; }
+        Node* removeLast() { Node* n = tail->prev; remove(n); return n; }   // DList: sabse purana hatao
     };
     int cap, minFreq = 0;
     unordered_map<int, Node*> keyMap;
-    unordered_map<int, DList*> freqMap;                // freq -> nodes, most recent first
+    unordered_map<int, DList*> freqMap;   // freq → us freq ke nodes (recent pehle)
     DList* listFor(int f) {
         if (!freqMap.count(f)) freqMap[f] = new DList();
         return freqMap[f];
     }
-    void touch(Node* n) {                              // used once more: move to freq + 1
+    void touch(Node* n) {   // ek baar aur use → freq+1 list me
         DList* lst = freqMap[n->freq];
         lst->remove(n);
-        if (n->freq == minFreq && lst->size == 0) minFreq++;
+        if (n->freq == minFreq && lst->size == 0) minFreq++;   // min freq wali list khaali → minFreq badhao
         n->freq++;
         listFor(n->freq)->addFront(n);
     }
 public:
     LFUCache(int capacity) : cap(capacity) {}
     int get(int key) {
-        if (!keyMap.count(key)) return -1;
+        if (!keyMap.count(key)) return -1;   // get: nahi hai
         Node* n = keyMap[key];
         touch(n);
         return n->val;
     }
     void put(int key, int value) {
-        if (cap == 0) return;
-        if (keyMap.count(key)) { Node* n = keyMap[key]; n->val = value; touch(n); return; }
-        if ((int)keyMap.size() == cap) {               // evict: lowest freq, least recent among them
+        if (cap == 0) return;   // capacity 0 → kuch nahi
+        if (keyMap.count(key)) { Node* n = keyMap[key]; n->val = value; touch(n); return; }   // put Step 1: key hai → update + touch
+        if ((int)keyMap.size() == cap) {   // put Step 2: full → minFreq list ka last (LFU, tie pe LRU) hatao
             Node* lfu = freqMap[minFreq]->removeLast();
             keyMap.erase(lfu->key);
             delete lfu;
@@ -46,6 +46,6 @@ public:
         Node* fresh = new Node(key, value);
         keyMap[key] = fresh;
         listFor(1)->addFront(fresh);
-        minFreq = 1;                                   // a brand-new key has freq 1
+        minFreq = 1;   // put Step 3: nayi key freq 1
     }
 };

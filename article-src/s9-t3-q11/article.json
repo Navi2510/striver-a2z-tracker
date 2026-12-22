@@ -123,7 +123,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** biggest all-1 rectangle in a grid.\n2. **Brute force over all rectangles** is O(R²C²) or worse.\n3. **Fix one degree of freedom:** the bottom row. Then each column's '1 streak' above it is a bar height.\n4. **The problem becomes 'largest rectangle in a histogram'** — already solved in O(C).\n5. **Plan:** single approach: R histograms.",
-  "hi": "1. **Given kya hai, kya chahiye:** grid me sabse bada all-1 rectangle.\n2. **Saare rectangles ka brute force** O(R²C²) ya usse bura.\n3. **Ek freedom fix karo:** bottom row. Tab har column ki upar wali '1 streak' ek bar height.\n4. **Problem 'largest rectangle in a histogram' ban jaata** — O(C) me pehle hi solve.\n5. **Plan:** ek approach: R histograms."
+  "en": "Take the matrix\n**1 0 1 0 0 / 1 0 1 1 1 / 1 1 1 1 1 / 1 0 0 1 0**.\n1. **What do we want?** The biggest all-1 rectangle → 6 (rows 1–2, columns 2–4).\n2. **Unused fact:** treat each row as the floor of a histogram: height[j] = how many consecutive 1s end at this row in column j.\n   - row 0 → [1, 0, 1, 0, 0] → best 1\n   - row 1 → [2, 0, 2, 1, 1] → best 3\n   - row 2 → [3, 1, 3, 2, 2] → best 6 (height 2 over columns 2–4)\n   - row 3 → [4, 0, 0, 3, 0] → best 4.\n3. **Each row = Largest Rectangle in Histogram** (one monotonic-stack pass).\n4. **Cost:** O(rows × cols).",
+  "hi": "Matrix lete hain\n**1 0 1 0 0 / 1 0 1 1 1 / 1 1 1 1 1 / 1 0 0 1 0**.\n1. **Chahiye kya?** Sabse bada sirf-1 wala rectangle → 6 (rows 1–2, columns 2–4).\n2. **Jo fact use nahi kiya:** har row ko histogram ka floor maano: height[j] = column j me is row pe khatam hone wale lagaataar 1s.\n   - row 0 → [1, 0, 1, 0, 0] → best 1\n   - row 1 → [2, 0, 2, 1, 1] → best 3\n   - row 2 → [3, 1, 3, 2, 2] → best 6 (columns 2–4 pe height 2)\n   - row 3 → [4, 0, 0, 3, 0] → best 4.\n3. **Har row = Largest Rectangle in Histogram** (ek monotonic-stack pass).\n4. **Cost:** O(rows × cols)."
  }
 }
