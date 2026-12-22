@@ -172,7 +172,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** sorted array and x; how many times does x occur?\n2. **Simplest idea:** count while scanning. O(N).\n3. **Reuse:** in a sorted array all copies of x sit together, so \"how many\" = \"how wide is the block\".\n4. **Width of a block from its ends:** if the block is `[first..last]`, its size is `last − first + 1`.\n5. **We already know how to get the ends in O(log N):** the previous problem (first and last occurrence). Absent x → 0.\n6. **Plan:** brute count → first/last binary searches + formula. (Equivalent: `upperBound(x) − lowerBound(x)`.)",
-  "hi": "1. **Diya / maanga:** sorted array aur x; x kitni baar aata hai?\n2. **Seedha idea:** scan karte hue gino. O(N).\n3. **Reuse:** sorted array me x ki saari copies saath baithti hain, to \"kitni\" = \"block kitna chauda\".\n4. **Kinaron se block ki chaudai:** block `[first..last]` ho to size `last − first + 1`.\n5. **Kinare O(log N) me nikalna aata hai:** pichla problem (first and last occurrence). x na ho → 0.\n6. **Plan:** brute count → first/last binary searches + formula. (Ya: `upperBound(x) − lowerBound(x)`.)"
+  "en": "Take **arr = [2, 2, 3, 3, 3, 3, 4], x = 3**.\n1. **What do we want?** How many 3s → 4.\n2. **Simplest:** scan and count → O(n).\n3. **Unused fact:** in a sorted array all 3s sit together. If we know the first index (2) and the last index (5), the count is 5 − 2 + 1 = 4.\n4. **Both found by binary search** (as in First and Last Occurrence) → O(log n). If the first search finds nothing, the count is 0.",
+  "hi": "**arr = [2, 2, 3, 3, 3, 3, 4], x = 3** lete hain.\n1. **Chahiye kya?** Kitne 3 → 4.\n2. **Sabse simple:** scan karke gino → O(n).\n3. **Jo fact use nahi kiya:** sorted array me saare 3 saath baithe hain. Pehla index (2) aur last index (5) pata ho to count = 5 − 2 + 1 = 4.\n4. **Dono binary search se** (First and Last Occurrence jaisa) → O(log n). Pehla search kuch na de to count 0."
  }
 }
