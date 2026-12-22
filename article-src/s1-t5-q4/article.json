@@ -164,7 +164,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** output n, n−1, …, 1 recursively.\n2. **Forward:** `f(i)`: print i, call `f(i − 1)`; stop at `i < 1`.\n3. **Backtracking:** `f(i)`: call `f(i + 1)` first, then print i; stop at `i > n`. The deepest call (i = n) prints first while returning.\n4. **Plan:** print-then-call going down → call-then-print going up.",
-  "hi": "1. **Given kya hai, kya chahiye:** recursion se n, n−1, …, 1 output.\n2. **Forward:** `f(i)`: i print, `f(i − 1)` call; `i < 1` pe stop.\n3. **Backtracking:** `f(i)`: pehle `f(i + 1)` call, phir i print; `i > n` pe stop. Sabse gehri call (i = n) return hote waqt sabse pehle print karti hai.\n4. **Plan:** neeche jaate hue print-phir-call → upar jaate hue call-phir-print."
+  "en": "Take **n = 5**.\n1. **What do we want?** 5, 4, 3, 2, 1 using recursion.\n2. **Forward:** f(5) prints 5, calls f(4) → prints 4 → … → f(1) prints 1 → f(0) stop. Printed on the way down.\n3. **Backtracking:** start at f(1). f(1) first calls f(2) … f(5) calls f(6) → 6 > 5 → stop. Returning: f(5) prints 5, then f(4) prints 4, … f(1) prints 1.\n4. **Mirror of Print 1 to N:** just swap the start and the direction.\n5. **Cost:** O(n) time, O(n) stack.",
+  "hi": "**n = 5** lete hain.\n1. **Chahiye kya?** Recursion se 5, 4, 3, 2, 1.\n2. **Forward:** f(5) 5 print, f(4) call → 4 print → … → f(1) 1 print → f(0) stop. Jaate waqt print.\n3. **Backtracking:** f(1) se shuru. f(1) pehle f(2) call … f(5) f(6) call → 6 > 5 → stop. Wapas aate: f(5) 5 print, phir f(4) 4, … f(1) 1.\n4. **Print 1 to N ka ulta:** bas start aur direction swap.\n5. **Cost:** O(n) time, O(n) stack."
  }
 }

@@ -1,10 +1,10 @@
 class Solution {
     public void bubbleSort(int[] arr) {
         int n = arr.length;
-        for (int i = n - 1; i >= 1; i--) {        // arr[i+1..n-1] is already in place
-            for (int j = 0; j < i; j++) {
-                if (arr[j] > arr[j + 1]) {        // neighbours out of order
-                    int t = arr[j];
+        for (int i = n - 1; i >= 1; i--) {   // Step 1: har pass ke baad last wala final, isliye range chhoti
+            for (int j = 0; j < i; j++) {   // Step 2: neighbours compare karte jao
+                if (arr[j] > arr[j + 1]) {   // galat order: 46 > 24
+                    int t = arr[j];   // swap → bada right ki taraf
                     arr[j] = arr[j + 1];
                     arr[j + 1] = t;
                 }

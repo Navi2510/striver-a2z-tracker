@@ -1,22 +1,22 @@
 class Solution {
 public:
-    // returns {highest-frequency element, lowest-frequency element}
-    // ties: the element that appears first in the array wins
+    // output {sabse zyada, sabse kam}; tie pe jo pehle aaya
     pair<int, int> highLowFreq(vector<int>& arr) {
         int n = arr.size();
         vector<bool> visited(n, false);
-        int maxFreq = 0, minFreq = n + 1, maxEle = 0, minEle = 0;
+        int maxFreq = 0, minFreq = n + 1, maxEle = 0, minEle = 0;   // Step 1: best/worst count yahan
+        // Step 2: har naye element ka count nested loop se
         for (int i = 0; i < n; i++) {
-            if (visited[i]) continue;
+            if (visited[i]) continue;   // pehle gin chuke
             int cnt = 1;
             for (int j = i + 1; j < n; j++) {
                 if (arr[j] == arr[i]) {
-                    visited[j] = true;
+                    visited[j] = true;   // is copy ko dobara mat gino
                     cnt++;
                 }
             }
-            if (cnt > maxFreq) { maxFreq = cnt; maxEle = arr[i]; }
-            if (cnt < minFreq) { minFreq = cnt; minEle = arr[i]; }
+            if (cnt > maxFreq) { maxFreq = cnt; maxEle = arr[i]; }   // Step 3: zyada count → naya max
+            if (cnt < minFreq) { minFreq = cnt; minEle = arr[i]; }   // kam count → naya min
         }
         return {maxEle, minEle};
     }

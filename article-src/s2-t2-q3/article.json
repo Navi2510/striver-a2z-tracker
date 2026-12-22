@@ -109,7 +109,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** insertion sort via recursion.\n2. **Repeating unit:** \"insert element i into the sorted prefix\" — the same step for i = 1, 2, …, n−1.\n3. **So:** `sort(i)`: if `i == n` return; slide `arr[i]` left into place; call `sort(i + 1)`.\n4. **Same costs as normal insertion sort**, plus O(n) recursion stack.\n5. **Plan:** one approach — insert, then recurse on i + 1.",
-  "hi": "1. **Given kya hai, kya chahiye:** recursion se insertion sort.\n2. **Repeat hone wala unit:** \"element i ko sorted prefix me insert karo\" — i = 1, 2, …, n−1 ke liye same step.\n3. **To:** `sort(i)`: `i == n` ho to return; `arr[i]` ko left slide karke sahi jagah; `sort(i + 1)` call.\n4. **Cost normal insertion sort jaisi**, plus O(n) recursion stack.\n5. **Plan:** ek approach — insert, phir i + 1 pe recurse."
+  "en": "Take **arr = [13, 46, 24, 52, 20, 9]**.\n1. **What do we want?** Insertion sort, with recursion instead of the outer loop.\n2. **Each call places one card:** insert(i) slides arr[i] left into the sorted part arr[0..i−1], then calls insert(i + 1).\n   - insert(1): 46 stays → [13, 46, …]\n   - insert(2): 24 slides past 46 → [13, 24, 46, …]\n   - insert(3): 52 stays; insert(4): 20 slides past 52, 46, 24; insert(5): 9 slides to the front.\n   - insert(6): i == n → stop.\n3. **Cost:** same as insertion sort — O(n²) worst, O(n) best — plus O(n) call stack.",
+  "hi": "**arr = [13, 46, 24, 52, 20, 9]** lete hain.\n1. **Chahiye kya?** Insertion sort, outer loop ki jagah recursion.\n2. **Har call ek patta lagati hai:** insert(i) arr[i] ko sorted part arr[0..i−1] me left khiskata hai, phir insert(i + 1) call.\n   - insert(1): 46 wahi → [13, 46, …]\n   - insert(2): 24, 46 ko cross → [13, 24, 46, …]\n   - insert(3): 52 wahi; insert(4): 20, 52/46/24 ko cross; insert(5): 9 front tak.\n   - insert(6): i == n → stop.\n3. **Cost:** insertion sort jaisa — worst O(n²), best O(n) — plus O(n) call stack."
  }
 }

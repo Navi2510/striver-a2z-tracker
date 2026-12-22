@@ -166,7 +166,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** the product 1·2·…·n.\n2. **Smaller copy of itself:** `n! = n × (n − 1)!`, and `0! = 1` → functional recursion with base case n ≤ 1.\n3. **Same thing with a loop:** start `ans = 1`, multiply by 2, 3, …, n. No call stack needed.\n4. **Watch the type:** the result exceeds int at 13!, so use long.\n5. **Plan:** recursion → iteration.",
-  "hi": "1. **Given kya hai, kya chahiye:** product 1·2·…·n.\n2. **Usi ki chhoti copy:** `n! = n × (n − 1)!`, aur `0! = 1` → functional recursion, base case n ≤ 1.\n3. **Loop se bhi same:** `ans = 1` se start, 2, 3, …, n se multiply. Call stack ki zaroorat nahi.\n4. **Type ka dhyan:** result 13! pe int se bada ho jaata hai, to long lo.\n5. **Plan:** recursion → iteration."
+  "en": "Take **n = 5**.\n1. **What do we want?** 5! = 1 × 2 × 3 × 4 × 5 = 120.\n2. **Spot the repeat:** 5! = 5 × 4!, 4! = 4 × 3!, … 1! = 1. Same question, one size smaller → recursion.\n   - fact(5) = 5 × fact(4) = 5 × 4 × fact(3) = 5 × 4 × 3 × fact(2) = 5 × 4 × 3 × 2 × fact(1) = 120.\n3. **Base case:** fact(1) = 1 (and fact(0) = 1).\n4. **Loop version:** start fact = 1, multiply by 2, 3, 4, 5 → 2, 6, 24, 120. Same O(n) time, but O(1) space (no call stack).\n5. **Watch out:** 21! is bigger than a long → keep n small or use BigInteger.",
+  "hi": "**n = 5** lete hain.\n1. **Chahiye kya?** 5! = 1 × 2 × 3 × 4 × 5 = 120.\n2. **Repeat dekho:** 5! = 5 × 4!, 4! = 4 × 3!, … 1! = 1. Same sawal, ek size chhota → recursion.\n   - fact(5) = 5 × fact(4) = 5 × 4 × fact(3) = 5 × 4 × 3 × fact(2) = 5 × 4 × 3 × 2 × fact(1) = 120.\n3. **Base case:** fact(1) = 1 (aur fact(0) = 1).\n4. **Loop version:** fact = 1 se shuru, 2, 3, 4, 5 se multiply → 2, 6, 24, 120. Same O(n) time, par O(1) space (call stack nahi).\n5. **Dhyan do:** 21! long se bada → n chhota rakho ya BigInteger."
  }
 }
