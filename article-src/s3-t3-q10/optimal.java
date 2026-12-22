@@ -6,9 +6,9 @@ class Solution {
         int left = low, right = mid + 1;
         long cnt = 0;
         while (left <= mid && right <= high) {
-            if (arr[left] <= arr[right]) temp.add(arr[left++]);
+            if (arr[left] <= arr[right]) temp.add(arr[left++]);   // merge: left chhota → koi pair nahi
             else {
-                cnt += (mid - left + 1);                  // arr[left..mid] are all > arr[right]
+                cnt += (mid - left + 1);   // left[left..mid] sab arr[right] se bade → ek saath count
                 temp.add(arr[right++]);
             }
         }
@@ -19,15 +19,15 @@ class Solution {
     }
 
     private long mergeSort(int[] arr, int low, int high) {
-        if (low >= high) return 0;
+        if (low >= high) return 0;   // Step 1: base case: 1 element → 0
         int mid = (low + high) / 2;
-        long cnt = mergeSort(arr, low, mid);
-        cnt += mergeSort(arr, mid + 1, high);
-        cnt += merge(arr, low, mid, high);
+        long cnt = mergeSort(arr, low, mid);   // Step 2: left half ke andar ke inversions
+        cnt += mergeSort(arr, mid + 1, high);   // right half ke andar ke
+        cnt += merge(arr, low, mid, high);   // Step 3: dono halves ke beech ke (merge karte waqt)
         return cnt;
     }
 
     public long numberOfInversions(int[] a) {
-        return mergeSort(a.clone(), 0, a.length - 1);    // clone: don't disturb the input
+        return mergeSort(a.clone(), 0, a.length - 1);   // copy pe kaam, input disturb na ho
     }
 }

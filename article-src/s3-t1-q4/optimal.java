@@ -1,13 +1,13 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
         if (nums.length == 0) return 0;
-        int i = 0;                        // last position of the unique part
-        for (int j = 1; j < nums.length; j++) {
-            if (nums[j] != nums[i]) {     // new value found
+        int i = 0;   // Step 1: i = unique part ka last index
+        for (int j = 1; j < nums.length; j++) {   // Step 2: j se baaki scan
+            if (nums[j] != nums[i]) {   // nayi value (2 ≠ 1)
                 i++;
-                nums[i] = nums[j];        // extend the unique part
+                nums[i] = nums[j];   // unique part me add
             }
         }
-        return i + 1;                     // count of unique elements
+        return i + 1;   // Step 3: unique count
     }
 }

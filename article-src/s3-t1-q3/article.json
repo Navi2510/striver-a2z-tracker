@@ -178,7 +178,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** is every element ≤ every element after it?\n2. **Simplest idea:** check that literally for all pairs (i, j) with i < j. O(n²).\n3. **Is every pair needed?** If each element is ≤ its **next** neighbour, then by chaining (a ≤ b ≤ c …) every earlier element is ≤ every later one. So checking only neighbours is enough. O(n).\n4. **Plan:** all pairs → neighbours only.",
-  "hi": "1. **Given kya hai, kya chahiye:** kya har element apne baad wale har element se ≤ hai?\n2. **Simple approach:** literally saare pairs (i, j), i < j, check karo. O(n²).\n3. **Har pair chahiye?** Agar har element apne **next** neighbour se ≤ hai, to chain (a ≤ b ≤ c …) se har pehla element har baad wale se ≤ hoga. To sirf neighbours check karna kaafi. O(n).\n4. **Plan:** saare pairs → sirf neighbours."
+  "en": "Take **arr = [1, 2, 2, 4, 5]**.\n1. **What do we want?** Is it in non-decreasing order? Yes.\n2. **Brute:** check every pair (i, j) with i < j → 1 ≤ 2, 1 ≤ 2, 1 ≤ 4 … 10 pairs → O(n²).\n3. **Unused fact:** if each element is ≤ the **next** one, the whole chain is ordered (1 ≤ 2 ≤ 2 ≤ 4 ≤ 5). So neighbours are enough:\n   - 2 ≥ 1 ✓, 2 ≥ 2 ✓, 4 ≥ 2 ✓, 5 ≥ 4 ✓ → true.\n   - For [1, 3, 2]: 2 < 3 → stop → false.\n4. **Gain:** n − 1 checks → O(n).",
+  "hi": "**arr = [1, 2, 2, 4, 5]** lete hain.\n1. **Chahiye kya?** Non-decreasing order me hai? Haan.\n2. **Brute:** har pair (i, j), i < j check → 1 ≤ 2, 1 ≤ 2, 1 ≤ 4 … 10 pairs → O(n²).\n3. **Jo fact use nahi kiya:** agar har element **agle** se ≤ hai to poori chain ordered (1 ≤ 2 ≤ 2 ≤ 4 ≤ 5). To sirf neighbours kaafi:\n   - 2 ≥ 1 ✓, 2 ≥ 2 ✓, 4 ≥ 2 ✓, 5 ≥ 4 ✓ → true.\n   - [1, 3, 2]: 2 < 3 → stop → false.\n4. **Fayda:** n − 1 checks → O(n)."
  }
 }

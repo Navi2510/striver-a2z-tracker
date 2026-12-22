@@ -1,9 +1,9 @@
 class Solution {
     int countPairs(vector<int>& arr, int low, int mid, int high) {
         int right = mid + 1, cnt = 0;
-        for (int i = low; i <= mid; i++) {                // both halves are sorted here
-            while (right <= high && (long long)arr[i] > 2LL * arr[right]) right++;
-            cnt += (right - (mid + 1));                   // all of arr[mid+1 .. right-1] pair with arr[i]
+        for (int i = low; i <= mid; i++) {   // countPairs: left ki har value (dono halves sorted)
+            while (right <= high && (long long)arr[i] > 2LL * arr[right]) right++;   // right pointer aage jab tak arr[i] > 2*arr[right]
+            cnt += (right - (mid + 1));   // arr[mid+1..right-1] sab arr[i] ke saath pair
         }
         return cnt;
     }
@@ -21,12 +21,12 @@ class Solution {
     }
 
     int mergeSort(vector<int>& arr, int low, int high) {
-        if (low >= high) return 0;
+        if (low >= high) return 0;   // Step 1: base case
         int mid = (low + high) / 2;
-        int cnt = mergeSort(arr, low, mid);
+        int cnt = mergeSort(arr, low, mid);   // Step 2: dono halves ke andar ke pairs
         cnt += mergeSort(arr, mid + 1, high);
-        cnt += countPairs(arr, low, mid, high);           // count before merging
-        merge(arr, low, mid, high);
+        cnt += countPairs(arr, low, mid, high);   // Step 3: beech ke pairs, merge se PEHLE gino
+        merge(arr, low, mid, high);   // Step 4: phir merge
         return cnt;
     }
 public:

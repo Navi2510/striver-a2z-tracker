@@ -1,28 +1,27 @@
 class Solution {
     public void setZeroes(int[][] matrix) {
         int n = matrix.length, m = matrix[0].length;
-        int col0 = 1;                                          // separate flag for column 0
-        // 1. use row 0 and column 0 as the marker arrays
+        int col0 = 1;   // column 0 ka alag flag
+        // Step 1: row 0 / column 0 ko marker banao
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
                 if (matrix[i][j] == 0) {
-                    matrix[i][0] = 0;                          // mark row i
-                    if (j != 0) matrix[0][j] = 0;              // mark column j
-                    else col0 = 0;
+                    matrix[i][0] = 0;   // row i mark
+                    if (j != 0) matrix[0][j] = 0;   // column j mark
+                    else col0 = 0;   // column 0 ka zero flag me
                 }
             }
         }
-        // 2. fill the inner cells from the markers
+        // Step 2: inner cells marks se bharo
         for (int i = 1; i < n; i++) {
             for (int j = 1; j < m; j++) {
                 if (matrix[i][0] == 0 || matrix[0][j] == 0) matrix[i][j] = 0;
             }
         }
-        // 3. row 0 depends on matrix[0][0]; do it before column 0
-        if (matrix[0][0] == 0) {
+        if (matrix[0][0] == 0) {   // Step 3: row 0 (column 0 se pehle, kyunki [0][0] ispe depend)
             for (int j = 0; j < m; j++) matrix[0][j] = 0;
         }
-        if (col0 == 0) {
+        if (col0 == 0) {   // Step 4: column 0
             for (int i = 0; i < n; i++) matrix[i][0] = 0;
         }
     }

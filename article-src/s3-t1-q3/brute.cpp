@@ -2,14 +2,13 @@ class Solution {
 public:
     bool isSorted(vector<int>& arr) {
         int n = arr.size();
-        // every element must be <= every element after it
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                if (arr[j] < arr[i]) {
+        for (int i = 0; i < n; i++) {   // Step 1: har element i
+            for (int j = i + 1; j < n; j++) {   // Step 2: uske baad wale har j se compare
+                if (arr[j] < arr[i]) {   // baad wala chhota → sorted nahi
                     return false;
                 }
             }
         }
-        return true;
+        return true;   // Step 3: koi galat pair nahi
     }
 };

@@ -2,7 +2,7 @@ import java.util.*;
 
 class Solution {
     private void gen(int[] a, boolean[] used, List<Integer> cur, TreeSet<List<Integer>> all) {
-        if (cur.size() == a.length) {
+        if (cur.size() == a.length) {   // saare permutations banao (recursion)
             all.add(new ArrayList<>(cur));
             return;
         }
@@ -23,12 +23,12 @@ class Solution {
             }
             return 0;
         };
-        TreeSet<List<Integer>> all = new TreeSet<>(lex);       // every permutation, sorted, no duplicates
+        TreeSet<List<Integer>> all = new TreeSet<>(lex);
         gen(nums, new boolean[nums.length], new ArrayList<>(), all);
         List<Integer> cur = new ArrayList<>();
         for (int x : nums) cur.add(x);
-        List<Integer> next = all.higher(cur);                  // the one right after the current
-        if (next == null) next = all.first();                  // last one wraps to the first
+        List<Integer> next = all.higher(cur);   // Step 2: current ke baad wala
+        if (next == null) next = all.first();   // last tha → pehle pe wrap
         for (int i = 0; i < nums.length; i++) nums[i] = next.get(i);
     }
 }

@@ -3,22 +3,22 @@ import java.util.*;
 class Solution {
     public List<Integer> findUnion(int[] a, int[] b) {
         int n = a.length, m = b.length;
-        int i = 0, j = 0;
+        int i = 0, j = 0;   // Step 1: i a pe, j b pe
         List<Integer> res = new ArrayList<>();
-        while (i < n && j < m) {
-            if (a[i] <= b[j]) {           // take the smaller (a wins ties)
-                if (res.isEmpty() || res.get(res.size() - 1) != a[i]) res.add(a[i]);
+        while (i < n && j < m) {   // Step 2: dono me element bache
+            if (a[i] <= b[j]) {   // chhota lo (tie pe a)
+                if (res.isEmpty() || res.get(res.size() - 1) != a[i]) res.add(a[i]);   // last added ke equal nahi tabhi add (duplicate skip)
                 i++;
             } else {
                 if (res.isEmpty() || res.get(res.size() - 1) != b[j]) res.add(b[j]);
                 j++;
             }
         }
-        while (i < n) {                   // leftovers of a
+        while (i < n) {   // Step 3: a ke bache hue
             if (res.isEmpty() || res.get(res.size() - 1) != a[i]) res.add(a[i]);
             i++;
         }
-        while (j < m) {                   // leftovers of b
+        while (j < m) {   // b ke bache hue
             if (res.isEmpty() || res.get(res.size() - 1) != b[j]) res.add(b[j]);
             j++;
         }

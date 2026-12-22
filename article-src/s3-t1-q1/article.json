@@ -430,7 +430,7 @@
   ]
  },
  "firstPrinciples": {
-  "en": "1. **Given / asked:** the maximum value of an array.\n2. **Simplest idea:** sort the array; the last element is the largest. O(n log n).\n3. **Do we really need everything in order?** No — only the single biggest value. One scan with a variable `largest` that is updated whenever we see something bigger is enough. O(n), and we must look at every element at least once, so this is optimal.\n4. **Plan:** sort → single pass.",
-  "hi": "1. **Given kya hai, kya chahiye:** array ki maximum value.\n2. **Simple approach:** array sort karo; last element sabse bada. O(n log n).\n3. **Kya sab order me chahiye?** Nahi — sirf ek sabse badi value. Ek scan kaafi hai, ek variable `largest` ke saath jo bada mile to update ho. O(n), aur har element ko kam se kam ek baar dekhna hi padega, to ye optimal hai.\n4. **Plan:** sort → single pass."
+  "en": "Take **arr = [2, 5, 1, 3, 0]**.\n1. **What do we want?** The biggest value → 5.\n2. **Brute:** sort → [0, 1, 2, 3, 5] → last = 5. Works, but sorting costs O(n log n) just to read one value.\n3. **Unused fact:** we never need the full order — only \"the biggest so far\". Walk once:\n   - start max = 2\n   - 5 > 2 → max = 5\n   - 1, 3, 0 are all < 5 → max stays 5.\n4. **Gain:** 4 comparisons → O(n), no sorting, array not changed.",
+  "hi": "**arr = [2, 5, 1, 3, 0]** lete hain.\n1. **Chahiye kya?** Sabse badi value → 5.\n2. **Brute:** sort → [0, 1, 2, 3, 5] → last = 5. Chalta hai, par ek value ke liye O(n log n) sort.\n3. **Jo fact use nahi kiya:** poora order chahiye hi nahi — sirf \"ab tak ka sabse bada\". Ek baar chalo:\n   - shuru max = 2\n   - 5 > 2 → max = 5\n   - 1, 3, 0 sab < 5 → max 5 hi.\n4. **Fayda:** 4 comparisons → O(n), sort nahi, array change nahi."
  }
 }

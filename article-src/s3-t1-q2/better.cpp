@@ -1,15 +1,13 @@
 class Solution {
 public:
     int secondLargestElement(vector<int>& arr) {
-        // pass 1: find the largest
-        int largest = arr[0];
+        int largest = arr[0];   // Step 1: pass 1 → largest dhoondo
         for (int i = 1; i < arr.size(); i++) {
             if (arr[i] > largest) largest = arr[i];
         }
-        // pass 2: biggest value that is strictly smaller than largest
-        int second = -1;
+        int second = -1;   // Step 2: pass 2 → largest ke alawa sabse badi
         for (int i = 0; i < arr.size(); i++) {
-            if (arr[i] > second && arr[i] != largest) {
+            if (arr[i] > second && arr[i] != largest) {   // largest ko skip karo
                 second = arr[i];
             }
         }

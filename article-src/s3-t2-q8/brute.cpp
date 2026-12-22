@@ -1,6 +1,6 @@
 class Solution {
     void gen(vector<int>& a, vector<bool>& used, vector<int>& cur, set<vector<int>>& all) {
-        if (cur.size() == a.size()) {
+        if (cur.size() == a.size()) {   // saare permutations banao (recursion)
             all.insert(cur);
             return;
         }
@@ -15,11 +15,11 @@ class Solution {
     }
 public:
     void nextPermutation(vector<int>& nums) {
-        set<vector<int>> all;                                  // every permutation, sorted, no duplicates
+        set<vector<int>> all;
         vector<bool> used(nums.size(), false);
         vector<int> cur;
         gen(nums, used, cur, all);
-        auto it = all.upper_bound(nums);                       // the one right after the current
-        nums = (it == all.end()) ? *all.begin() : *it;         // last one wraps to the first
+        auto it = all.upper_bound(nums);   // Step 2: current ke baad wala
+        nums = (it == all.end()) ? *all.begin() : *it;   // last tha → pehle pe wrap
     }
 };

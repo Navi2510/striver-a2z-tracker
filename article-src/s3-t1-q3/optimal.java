@@ -1,11 +1,10 @@
 class Solution {
     public boolean isSorted(int[] arr) {
-        // comparing neighbours is enough
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] < arr[i - 1]) {
-                return false;             // a drop breaks the order
+        for (int i = 1; i < arr.length; i++) {   // Step 1: sirf neighbours compare
+            if (arr[i] < arr[i - 1]) {   // drop mila (3 → 2) → false
+                return false;
             }
         }
-        return true;
+        return true;   // Step 2: koi drop nahi → sorted
     }
 }
