@@ -82,6 +82,34 @@
      "en": "All prices.",
      "hi": "Saari prices."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk back",
+     "steps": [
+      [
+       "ADD",
+       "store price"
+      ],
+      [
+       "COUNT",
+       "back while ≤ today"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "peeche chalo",
+     "steps": [
+      [
+       "ADD",
+       "price store"
+      ],
+      [
+       "COUNT",
+       "≤ aaj tak peeche"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,34 @@
     "why": {
      "en": "Stack.",
      "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "absorb spans",
+     "steps": [
+      [
+       "POP",
+       "price ≤ today → span += theirs"
+      ],
+      [
+       "PUSH",
+       "(price, span)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "spans absorb",
+     "steps": [
+      [
+       "POP",
+       "price ≤ aaj → unka span jodo"
+      ],
+      [
+       "PUSH",
+       "(price, span)"
+      ]
+     ]
     }
    }
   }

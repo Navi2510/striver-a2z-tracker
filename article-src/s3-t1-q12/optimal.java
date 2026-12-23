@@ -4,6 +4,7 @@ class Solution {
         for (int x : nums) {
             xr ^= x;   // Step 2: sab XOR: pairs cancel (a^a = 0)
         }
+
         return xr;   // Step 3: akela bacha
     }
 }

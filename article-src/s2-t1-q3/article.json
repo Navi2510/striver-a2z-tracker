@@ -80,6 +80,34 @@
      "en": "In place.",
      "hi": "In place."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "slide each card into place",
+     "steps": [
+      [
+       "TAKE",
+       "j = i (new card)"
+      ],
+      [
+       "SLIDE",
+       "left bigger → swap, j--"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har patta jagah pe khiskao",
+     "steps": [
+      [
+       "TAKE",
+       "j = i (naya patta)"
+      ],
+      [
+       "SLIDE",
+       "left bada → swap, j--"
+      ]
+     ]
+    }
    }
   }
  ],

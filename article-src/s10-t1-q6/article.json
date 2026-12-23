@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "odd == k → cnt++, > k → stop"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "odd == k → cnt++, > k → stop"
+      ]
+     ]
+    }
    }
   },
   {
@@ -127,6 +155,42 @@
    "formula": {
     "en": "**Exactly k = atMost(k) − atMost(k − 1).** Every subarray with sum (or count) exactly k is counted in atMost(k) but not in atMost(k − 1); every subarray with less than k is counted in both and cancels.\n\n**Why `cnt += r − l + 1`:** when [l..r] is the longest valid window ending at r, every window [i..r] with l ≤ i ≤ r is also valid (it's inside), and there are r − l + 1 of them.",
     "hi": "**Exactly k = atMost(k) − atMost(k − 1).** Exactly k sum (ya count) wala har subarray atMost(k) me count hota par atMost(k − 1) me nahi; k se kam wala dono me count hoke cancel.\n\n**`cnt += r − l + 1` kyun:** jab [l..r], r pe khatam hone wali sabse lambi valid window ho, to l ≤ i ≤ r wali har window [i..r] bhi valid (andar hai), aur aisi r − l + 1 hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "exactly = atMost(k) − atMost(k−1)",
+     "steps": [
+      [
+       "ADD",
+       "right in"
+      ],
+      [
+       "SHRINK",
+       "over the limit → left out"
+      ],
+      [
+       "COUNT",
+       "cnt += r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "exactly = atMost(k) − atMost(k−1)",
+     "steps": [
+      [
+       "ADD",
+       "right andar"
+      ],
+      [
+       "SHRINK",
+       "limit cross → left bahar"
+      ],
+      [
+       "COUNT",
+       "cnt += r − l + 1"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -80,6 +80,34 @@
      "en": "String copies.",
      "hi": "String copies."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "delete pairs",
+     "steps": [
+      [
+       "DELETE",
+       "\"()\", \"[]\", \"{}\""
+      ],
+      [
+       "REPEAT",
+       "till nothing changes → empty?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pairs hatao",
+     "steps": [
+      [
+       "DELETE",
+       "\"()\", \"[]\", \"{}\""
+      ],
+      [
+       "REPEAT",
+       "kuch na badle tab tak → khaali?"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,42 @@
     "why": {
      "en": "Stack.",
      "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack of openers",
+     "steps": [
+      [
+       "OPEN",
+       "push"
+      ],
+      [
+       "CLOSE",
+       "pop must match"
+      ],
+      [
+       "END",
+       "stack empty ?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "openers ka stack",
+     "steps": [
+      [
+       "OPEN",
+       "push"
+      ],
+      [
+       "CLOSE",
+       "pop match kare"
+      ],
+      [
+       "END",
+       "stack khaali ?"
+      ]
+     ]
     }
    }
   }

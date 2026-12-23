@@ -84,6 +84,42 @@
      "en": "Counter.",
      "hi": "Counter."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count, stop before middle",
+     "steps": [
+      [
+       "COUNT",
+       "n"
+      ],
+      [
+       "WALK",
+       "to n/2 − 1"
+      ],
+      [
+       "SKIP",
+       "skip middle"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino, middle se pehle ruko",
+     "steps": [
+      [
+       "COUNT",
+       "n"
+      ],
+      [
+       "WALK",
+       "n/2 − 1 tak"
+      ],
+      [
+       "SKIP",
+       "middle skip"
+      ]
+     ]
+    }
    }
   },
   {
@@ -137,6 +173,42 @@
    "formula": {
     "en": "**Why the head start of 2 moves slow back by 1:** fast starting 2 ahead is the same as fast having done one extra iteration while slow stayed put. So slow ends one step behind where the normal version would put it: index ⌊n/2⌋ − 1 ✅.\n\nn = 4 (1 2 3 4): slow = 1, fast = 3 → fast.next = 4 not null → slow = 2, fast = null → stop. slow = 2 (index 1), its next 3 is index 2 = middle ✅.",
     "hi": "**2 ka head start slow ko 1 peeche kyun karta:** fast ka 2 aage se start = fast ne ek extra iteration kar li jabki slow wahin raha. To slow normal version se ek step peeche rukta: index ⌊n/2⌋ − 1 ✅.\n\nn = 4 (1 2 3 4): slow = 1, fast = 3 → fast.next = 4 null nahi → slow = 2, fast = null → stop. slow = 2 (index 1), uska next 3 index 2 = middle ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "head-started fast",
+     "steps": [
+      [
+       "START",
+       "fast = head.next.next"
+      ],
+      [
+       "MOVE",
+       "slow 1, fast 2"
+      ],
+      [
+       "SKIP",
+       "slow.next = slow.next.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "fast ko head start",
+     "steps": [
+      [
+       "START",
+       "fast = head.next.next"
+      ],
+      [
+       "MOVE",
+       "slow 1, fast 2"
+      ],
+      [
+       "SKIP",
+       "slow.next = slow.next.next"
+      ]
+     ]
+    }
    }
   }
  ],

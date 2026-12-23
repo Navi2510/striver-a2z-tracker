@@ -80,6 +80,34 @@
      "en": "Merged array.",
      "hi": "Merged array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "merge and index",
+     "steps": [
+      [
+       "MERGE",
+       "into one array"
+      ],
+      [
+       "PICK",
+       "index k − 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge karke index",
+     "steps": [
+      [
+       "MERGE",
+       "ek array me"
+      ],
+      [
+       "PICK",
+       "index k − 1"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,34 @@
     "why": {
      "en": "Few variables.",
      "hi": "Kuch variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count while merging",
+     "steps": [
+      [
+       "WALK",
+       "merge pointers"
+      ],
+      [
+       "STOP",
+       "at the k-th"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge karte gino",
+     "steps": [
+      [
+       "WALK",
+       "merge pointers"
+      ],
+      [
+       "STOP",
+       "k-th pe stop"
+      ]
+     ]
     }
    }
   },
@@ -188,6 +244,42 @@
    "formula": {
     "en": "**Left part of size k:** the k-th smallest is the largest of the k smallest. So split the union into a left part of exactly **k** elements and a right part; answer = `max(l1, l2)` of a valid split.\n\n**Limits for mid1 (elements from a), derived:**\n- `mid1 ≤ n1` (a has only n1) and `mid1 ≤ k` (left has only k) → `high = min(k, n1)`.\n- b can supply at most n2, so `mid2 = k − mid1 ≤ n2` → `mid1 ≥ k − n2`; also `mid1 ≥ 0` → `low = max(0, k − n2)`.\n\nExample a = [2, 3, 6, 7, 9], b = [1, 4, 8, 10], k = 5 (search on b, n1 = 4, n2 = 5): low = max(0, 5 − 5) = 0, high = min(5, 4) = 4.\n\n**Validity and direction** are the same as in the median: `l1 ≤ r2` and `l2 ≤ r1`; `l1 > r2` → fewer from the small array.\n\nFor the example: mid1 = 2 → take [1, 4] from b and [2, 3, 6] from a → l = 4, 6; r = 8, 7 → `4 ≤ 7` and `6 ≤ 8` ✅ → answer max(4, 6) = **6**. Check: merged 1 2 3 4 **6** 7 8 9 10 ✅.",
     "hi": "**Size k ka left part:** k-th smallest = k sabse chhoton me sabse bada. To union ko exactly **k** elements ke left part aur right part me baanto; answer = valid split ka `max(l1, l2)`.\n\n**mid1 (a se elements) ki limits, derive karke:**\n- `mid1 ≤ n1` (a me sirf n1) aur `mid1 ≤ k` (left me sirf k) → `high = min(k, n1)`.\n- b zyada se zyada n2 de sakta, to `mid2 = k − mid1 ≤ n2` → `mid1 ≥ k − n2`; aur `mid1 ≥ 0` → `low = max(0, k − n2)`.\n\nExample a = [2, 3, 6, 7, 9], b = [1, 4, 8, 10], k = 5 (b pe search, n1 = 4, n2 = 5): low = max(0, 5 − 5) = 0, high = min(5, 4) = 4.\n\n**Validity aur direction** median jaisi: `l1 ≤ r2` aur `l2 ≤ r1`; `l1 > r2` → chhote array se kam.\n\nExample pe: mid1 = 2 → b se [1, 4] aur a se [2, 3, 6] → l = 4, 6; r = 8, 7 → `4 ≤ 7` aur `6 ≤ 8` ✅ → answer max(4, 6) = **6**. Check: merged 1 2 3 4 **6** 7 8 9 10 ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "split with left size k",
+     "steps": [
+      [
+       "RANGE",
+       "mid1 in max(0,k−m)..min(k,n)"
+      ],
+      [
+       "CHECK",
+       "l1 <= r2 && l2 <= r1"
+      ],
+      [
+       "ANSWER",
+       "max(l1, l2)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "left size k ka split",
+     "steps": [
+      [
+       "RANGE",
+       "mid1: max(0,k−m)..min(k,n)"
+      ],
+      [
+       "CHECK",
+       "l1 <= r2 && l2 <= r1"
+      ],
+      [
+       "ANSWER",
+       "max(l1, l2)"
+      ]
+     ]
+    }
    }
   }
  ],

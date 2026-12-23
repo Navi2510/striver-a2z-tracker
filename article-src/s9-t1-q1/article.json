@@ -86,6 +86,34 @@
      "en": "The array.",
      "hi": "Array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "top index",
+     "steps": [
+      [
+       "PUSH",
+       "full? else arr[++top] = x"
+      ],
+      [
+       "POP",
+       "empty? else arr[top--]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "top index",
+     "steps": [
+      [
+       "PUSH",
+       "full? warna arr[++top] = x"
+      ],
+      [
+       "POP",
+       "empty? warna arr[top--]"
+      ]
+     ]
+    }
    }
   }
  ],

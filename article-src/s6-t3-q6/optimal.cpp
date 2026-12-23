@@ -13,12 +13,18 @@ public:
             slow = slow->next;   // Step 1: slow 1, fast 2 step
             fast = fast->next->next;
             if (slow == fast) {   // loop ke andar mile
+
                 int cnt = 1;   // Step 2: wahan se ek chakkar
                 ListNode* t = slow->next;
-                while (t != slow) { cnt++; t = t->next; }   // wapas aane tak gino
+                while (t != slow) {   // wapas aane tak gino
+                    cnt++;
+                    t = t->next;
+                }
+
                 return cnt;
             }
         }
+
         return 0;
     }
 };

@@ -80,6 +80,34 @@
      "en": "The list.",
      "hi": "List."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pop all, push back",
+     "steps": [
+      [
+       "POP",
+       "into a list"
+      ],
+      [
+       "PUSH",
+       "same order"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sab pop, wapas push",
+     "steps": [
+      [
+       "POP",
+       "list me"
+      ],
+      [
+       "PUSH",
+       "same order"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,42 @@
     "why": {
      "en": "Recursion depth.",
      "hi": "Recursion depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pop, reverse rest, put at bottom",
+     "steps": [
+      [
+       "POP",
+       "top"
+      ],
+      [
+       "REVERSE",
+       "reverseStack(rest)"
+      ],
+      [
+       "BOTTOM",
+       "insertAtBottom(top)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pop, baaki ulta, neeche rakho",
+     "steps": [
+      [
+       "POP",
+       "top"
+      ],
+      [
+       "REVERSE",
+       "reverseStack(baaki)"
+      ],
+      [
+       "BOTTOM",
+       "insertAtBottom(top)"
+      ]
+     ]
     }
    }
   }

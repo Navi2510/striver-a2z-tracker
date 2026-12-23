@@ -4,9 +4,12 @@ class Solution {
         while (low <= high) {
             int mid = low + (high - low) / 2;
             if (row[mid] == target) return true;   // row me binary search
-            if (row[mid] < target) low = mid + 1;
-            else high = mid - 1;
+            if (row[mid] < target)
+                low = mid + 1;
+            else
+                high = mid - 1;
         }
+
         return false;
     }
 
@@ -14,6 +17,7 @@ class Solution {
         for (int[] row : matrix) {
             if (bs(row, target)) return true;   // Step 1: har row sorted → har row me search
         }
+
         return false;
     }
 }

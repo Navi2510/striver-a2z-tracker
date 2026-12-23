@@ -82,6 +82,42 @@
      "en": "Depth k.",
      "hi": "Depth k."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "increasing digits",
+     "steps": [
+      [
+       "BASE",
+       "k picked → save if sum 0"
+      ],
+      [
+       "LOOP",
+       "d from last + 1, d ≤ remaining"
+      ],
+      [
+       "RECURSE",
+       "take d, go on"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "badhte digits",
+     "steps": [
+      [
+       "BASE",
+       "k chun liye → sum 0 ho to save"
+      ],
+      [
+       "LOOP",
+       "last + 1 se d, d ≤ bacha"
+      ],
+      [
+       "RECURSE",
+       "d lo, aage"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -94,6 +94,42 @@
      "en": "Recursion stack; no extra array. O(N) stack in the worst case.",
      "hi": "Recursion stack; extra array nahi. Worst case me O(N) stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "fix the pivot, sort both sides",
+     "steps": [
+      [
+       "PIVOT",
+       "pivot = arr[low]"
+      ],
+      [
+       "PARTITION",
+       "≤ left, > right, pivot to j"
+      ],
+      [
+       "RECURSE",
+       "sort left of j and right of j"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pivot fix, dono side sort",
+     "steps": [
+      [
+       "PIVOT",
+       "pivot = arr[low]"
+      ],
+      [
+       "PARTITION",
+       "≤ left, > right, pivot j pe"
+      ],
+      [
+       "RECURSE",
+       "j ke left aur right sort"
+      ]
+     ]
+    }
    }
   }
  ],

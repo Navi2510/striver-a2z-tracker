@@ -90,6 +90,34 @@
      "en": "Stores all permutations.",
      "hi": "Saari permutations store."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "list them all",
+     "steps": [
+      [
+       "GENERATE",
+       "all permutations, sorted"
+      ],
+      [
+       "NEXT",
+       "the one after ours (wrap)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sab list karo",
+     "steps": [
+      [
+       "GENERATE",
+       "saare permutations, sorted"
+      ],
+      [
+       "NEXT",
+       "hamare baad wala (wrap)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -142,6 +170,42 @@
     "why": {
      "en": "In place.",
      "hi": "In place."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "break, swap, reverse",
+     "steps": [
+      [
+       "BREAK",
+       "from right, first a[i] < a[i+1]"
+      ],
+      [
+       "SWAP",
+       "with smallest bigger on the right"
+      ],
+      [
+       "REVERSE",
+       "the tail after i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "break, swap, reverse",
+     "steps": [
+      [
+       "BREAK",
+       "right se pehla a[i] < a[i+1]"
+      ],
+      [
+       "SWAP",
+       "right ke sabse chhote bade se"
+      ],
+      [
+       "REVERSE",
+       "i ke baad ki tail"
+      ]
+     ]
     }
    }
   }

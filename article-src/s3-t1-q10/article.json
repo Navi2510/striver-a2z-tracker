@@ -84,6 +84,34 @@
      "en": "One flag.",
      "hi": "Ek flag."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "search every number",
+     "steps": [
+      [
+       "TRY",
+       "x = 1..N"
+      ],
+      [
+       "SEARCH",
+       "not in array → x"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har number dhoondo",
+     "steps": [
+      [
+       "TRY",
+       "x = 1..N"
+      ],
+      [
+       "SEARCH",
+       "array me nahi → x"
+      ]
+     ]
+    }
    }
   },
   {
@@ -133,6 +161,34 @@
      "en": "The hash array.",
      "hi": "Hash array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "mark who is present",
+     "steps": [
+      [
+       "MARK",
+       "hash[v] = 1"
+      ],
+      [
+       "FIND",
+       "hash[x] == 0 → x"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "jo hai unhe mark",
+     "steps": [
+      [
+       "MARK",
+       "hash[v] = 1"
+      ],
+      [
+       "FIND",
+       "hash[x] == 0 → x"
+      ]
+     ]
+    }
    }
   },
   {
@@ -179,6 +235,34 @@
     "why": {
      "en": "Two variables.",
      "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "expected − actual",
+     "steps": [
+      [
+       "EXPECT",
+       "N(N+1)/2"
+      ],
+      [
+       "SUBTRACT",
+       "minus array sum"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "expected − actual",
+     "steps": [
+      [
+       "EXPECT",
+       "N(N+1)/2"
+      ],
+      [
+       "SUBTRACT",
+       "array sum ghatao"
+      ]
+     ]
     }
    }
   },
@@ -230,6 +314,34 @@
     "why": {
      "en": "Two variables.",
      "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pairs cancel",
+     "steps": [
+      [
+       "XOR",
+       "1..N and all values"
+      ],
+      [
+       "LEFT",
+       "what remains = missing"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pairs cancel",
+     "steps": [
+      [
+       "XOR",
+       "1..N aur saari values"
+      ],
+      [
+       "LEFT",
+       "jo bacha = missing"
+      ]
+     ]
     }
    }
   }

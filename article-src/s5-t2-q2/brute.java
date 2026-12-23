@@ -8,8 +8,10 @@ class Solution {
             if (c == '(') {   // Step 1: '(' → push
                 st.push(c);
                 ans = Math.max(ans, st.size());   // stack size = abhi ki depth
-            } else if (c == ')') st.pop();   // ')' → pop
+            } else if (c == ')')
+                st.pop();   // ')' → pop
         }
+
         return ans;
     }
 }

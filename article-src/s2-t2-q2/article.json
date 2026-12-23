@@ -86,6 +86,42 @@
      "en": "Recursion depth up to n.",
      "hi": "Recursion depth n tak."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one pass, then smaller problem",
+     "steps": [
+      [
+       "BASE",
+       "n == 1 → done"
+      ],
+      [
+       "PASS",
+       "bubble max to n − 1"
+      ],
+      [
+       "RECURSE",
+       "bubble(n − 1) (stop if no swap)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek pass, phir chhota problem",
+     "steps": [
+      [
+       "BASE",
+       "n == 1 → done"
+      ],
+      [
+       "PASS",
+       "max ko n − 1 tak"
+      ],
+      [
+       "RECURSE",
+       "bubble(n − 1) (swap nahi to stop)"
+      ]
+     ]
+    }
    }
   }
  ],

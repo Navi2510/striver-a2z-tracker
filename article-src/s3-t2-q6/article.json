@@ -80,6 +80,34 @@
      "en": "One variable.",
      "hi": "Ek variable."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every buy/sell",
+     "steps": [
+      [
+       "PAIR",
+       "buy i < sell j"
+      ],
+      [
+       "PROFIT",
+       "max of p[j] − p[i]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har buy/sell",
+     "steps": [
+      [
+       "PAIR",
+       "buy i < sell j"
+      ],
+      [
+       "PROFIT",
+       "p[j] − p[i] ka max"
+      ]
+     ]
+    }
    }
   },
   {
@@ -130,6 +158,42 @@
     "why": {
      "en": "Two variables.",
      "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "cheapest so far",
+     "steps": [
+      [
+       "SELL",
+       "profit = price − min"
+      ],
+      [
+       "BEST",
+       "update best"
+      ],
+      [
+       "MIN",
+       "update min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ab tak ka sabse sasta",
+     "steps": [
+      [
+       "SELL",
+       "profit = price − min"
+      ],
+      [
+       "BEST",
+       "best update"
+      ],
+      [
+       "MIN",
+       "min update"
+      ]
+     ]
     }
    }
   }

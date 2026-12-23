@@ -84,6 +84,34 @@
      "en": "Output list (worst case all are leaders).",
      "hi": "Output list (worst case sab leaders)."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "compare with the right",
+     "steps": [
+      [
+       "SCAN",
+       "everything right of i"
+      ],
+      [
+       "KEEP",
+       "none bigger → leader"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right se compare",
+     "steps": [
+      [
+       "SCAN",
+       "i ke right sab"
+      ],
+      [
+       "KEEP",
+       "koi bada nahi → leader"
+      ]
+     ]
+    }
    }
   },
   {
@@ -134,6 +162,42 @@
     "why": {
      "en": "Output list.",
      "hi": "Output list."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "right to left with max",
+     "steps": [
+      [
+       "CHECK",
+       "arr[i] >= max → leader"
+      ],
+      [
+       "UPDATE",
+       "max = arr[i]"
+      ],
+      [
+       "REVERSE",
+       "left-to-right order"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right se, max ke saath",
+     "steps": [
+      [
+       "CHECK",
+       "arr[i] >= max → leader"
+      ],
+      [
+       "UPDATE",
+       "max = arr[i]"
+      ],
+      [
+       "REVERSE",
+       "left-to-right order"
+      ]
+     ]
     }
    }
   }

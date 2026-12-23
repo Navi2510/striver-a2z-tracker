@@ -82,6 +82,34 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "CHECK",
+       "a[j] < a[i] → false"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "CHECK",
+       "a[j] < a[i] → false"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,34 @@
     "why": {
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "neighbours only",
+     "steps": [
+      [
+       "CHECK",
+       "a[i] < a[i − 1] → false"
+      ],
+      [
+       "DONE",
+       "no drop → true"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf neighbours",
+     "steps": [
+      [
+       "CHECK",
+       "a[i] < a[i − 1] → false"
+      ],
+      [
+       "DONE",
+       "drop nahi → true"
+      ]
+     ]
     }
    }
   }

@@ -80,6 +80,34 @@
      "en": "Depth.",
      "hi": "Depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pick / not pick",
+     "steps": [
+      [
+       "BASE",
+       "i == n → save"
+      ],
+      [
+       "BRANCH",
+       "with and without nums[i]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pick / not pick",
+     "steps": [
+      [
+       "BASE",
+       "i == n → save"
+      ],
+      [
+       "BRANCH",
+       "nums[i] ke saath aur bina"
+      ]
+     ]
+    }
    }
   },
   {
@@ -131,6 +159,34 @@
    "formula": {
     "en": "**Why 1 << n masks:** `1 << n` = 2ⁿ, and the numbers 0 … 2ⁿ − 1 are exactly all n-bit patterns. Distinct patterns ↔ distinct subsets, so nothing is missed or repeated.",
     "hi": "**1 << n masks kyun:** `1 << n` = 2ⁿ, aur 0 … 2ⁿ − 1 exactly saare n-bit patterns hain. Alag patterns ↔ alag subsets, to na kuch chhootta na repeat hota."
+   },
+   "approachBox": {
+    "en": {
+     "title": "mask = subset",
+     "steps": [
+      [
+       "LOOP",
+       "mask 0..2ⁿ − 1"
+      ],
+      [
+       "PICK",
+       "bit i set → nums[i]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "mask = subset",
+     "steps": [
+      [
+       "LOOP",
+       "mask 0..2ⁿ − 1"
+      ],
+      [
+       "PICK",
+       "bit i set → nums[i]"
+      ]
+     ]
+    }
    }
   }
  ],

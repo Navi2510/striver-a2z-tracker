@@ -82,6 +82,42 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "greedy match per start",
+     "steps": [
+      [
+       "START",
+       "s1[i] == s2[0]"
+      ],
+      [
+       "MATCH",
+       "walk forward through s2"
+      ],
+      [
+       "KEEP",
+       "shorter window"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start greedy match",
+     "steps": [
+      [
+       "START",
+       "s1[i] == s2[0]"
+      ],
+      [
+       "MATCH",
+       "s2 ke through aage"
+      ],
+      [
+       "KEEP",
+       "chhoti window"
+      ]
+     ]
+    }
    }
   },
   {
@@ -137,6 +173,42 @@
    "formula": {
     "en": "**Why the backward walk gives the tightest start:** going backwards from end and matching s2's last character first, each character is matched as late as possible. So the position where s2[0] is matched is the largest start from which s2 can still be completed by `end`. Any later start would miss some character.\n\n**Leftmost tie:** starts are discovered in increasing order and we replace the best only on a strictly shorter length.",
     "hi": "**Backward walk sabse tight start kyun deta:** end se peeche aur s2 ka last character pehle match karte hue, har character jitna late ho sake match hota. To jahan s2[0] match hua wahi sabse bada start jisse s2 `end` tak complete ho sakti. Isse baad ka koi start kisi character ko miss karega.\n\n**Leftmost tie:** starts increasing order me milte aur best sirf strictly chhoti length pe badalta."
+   },
+   "approachBox": {
+    "en": {
+     "title": "forward, then backward",
+     "steps": [
+      [
+       "FORWARD",
+       "match s2 → end"
+      ],
+      [
+       "BACKWARD",
+       "match s2 reversed → tight start"
+      ],
+      [
+       "RESTART",
+       "from start + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "forward, phir backward",
+     "steps": [
+      [
+       "FORWARD",
+       "s2 match → end"
+      ],
+      [
+       "BACKWARD",
+       "s2 ulta match → tight start"
+      ],
+      [
+       "RESTART",
+       "start + 1 se"
+      ]
+     ]
+    }
    }
   }
  ],

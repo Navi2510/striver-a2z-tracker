@@ -9,13 +9,22 @@ public:
             cout << "Stack Overflow\n";
             return;
         }
+
         arr[++topIdx] = x;   // top upar, phir rakho: [5] → [5,8]
     }
+
     int pop() {
         if (topIdx == -1) return -1;   // pop: khaali → -1
-        return arr[topIdx--];   // padho, phir top neeche
+        return arr[topIdx--];          // padho, phir top neeche
     }
-    int top() { return topIdx == -1 ? -1 : arr[topIdx]; }
-    bool isEmpty() { return topIdx == -1; }
-    int size() { return topIdx + 1; }
+
+    int top() {
+        return topIdx == -1 ? -1 : arr[topIdx];
+    }
+    bool isEmpty() {
+        return topIdx == -1;
+    }
+    int size() {
+        return topIdx + 1;
+    }
 };

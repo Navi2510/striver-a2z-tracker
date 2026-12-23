@@ -80,6 +80,34 @@
      "en": "The set can hold up to N values.",
      "hi": "Set me N tak values aa sakti hain."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "use a set",
+     "steps": [
+      [
+       "SET",
+       "insert all (unique + sorted)"
+      ],
+      [
+       "WRITE",
+       "copy back to the front"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "set use karo",
+     "steps": [
+      [
+       "SET",
+       "sab daalo (unique + sorted)"
+      ],
+      [
+       "WRITE",
+       "front me wapas likho"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,42 @@
     "why": {
      "en": "Two integer pointers, in place.",
      "hi": "Do integer pointers, in place."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "i = last unique, j scans",
+     "steps": [
+      [
+       "SCAN",
+       "j from 1"
+      ],
+      [
+       "NEW",
+       "nums[j] ≠ nums[i] → i++, nums[i] = nums[j]"
+      ],
+      [
+       "ANSWER",
+       "i + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "i = last unique, j scan",
+     "steps": [
+      [
+       "SCAN",
+       "j = 1 se"
+      ],
+      [
+       "NEW",
+       "nums[j] ≠ nums[i] → i++, nums[i] = nums[j]"
+      ],
+      [
+       "ANSWER",
+       "i + 1"
+      ]
+     ]
     }
    }
   }

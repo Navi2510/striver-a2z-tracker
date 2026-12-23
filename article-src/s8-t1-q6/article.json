@@ -78,6 +78,26 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "clear lowest 1",
+     "steps": [
+      [
+       "AND",
+       "n & (n − 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "lowest 1 hatao",
+     "steps": [
+      [
+       "AND",
+       "n & (n − 1)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -125,6 +145,26 @@
    "formula": {
     "en": "**Mirror image:** −1 borrows through trailing 0s up to the first 1; +1 carries through trailing 1s up to the first 0. 11 = 1011: 1011 − 1 = 1010, 1011 + 1 = 1100. AND with the −1 version clears that first 1; OR with the +1 version sets that first 0.",
     "hi": "**Mirror image:** −1 neeche ke 0s se pehle 1 tak borrow karta; +1 neeche ke 1s se pehle 0 tak carry karta. 11 = 1011: 1011 − 1 = 1010, 1011 + 1 = 1100. −1 wale version se AND pehla 1 clear karta; +1 wale se OR pehla 0 set karta."
+   },
+   "approachBox": {
+    "en": {
+     "title": "set lowest 0",
+     "steps": [
+      [
+       "OR",
+       "n | (n + 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "lowest 0 set",
+     "steps": [
+      [
+       "OR",
+       "n | (n + 1)"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -6,6 +6,7 @@ public:
         for (int v : a) {
             actual += v;   // Step 2: array ka sum = 12
         }
+
         return (int)(expected - actual);   // Step 3: 15 - 12 = 3
     }
 };

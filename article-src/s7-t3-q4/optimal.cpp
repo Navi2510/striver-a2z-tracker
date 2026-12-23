@@ -5,18 +5,26 @@ public:
     char DIR[4] = {'D', 'L', 'R', 'U'};
     void solve(int r, int c, vector<vector<int>>& m, vector<vector<bool>>& vis, string& path, vector<string>& ans) {
         int n = m.size();
-        if (r == n - 1 && c == n - 1) { ans.push_back(path); return; }   // base case: exit → save
+        if (r == n - 1 && c == n - 1) {   // base case: exit → save
+            ans.push_back(path);
+            return;
+        }
+
         vis[r][c] = true;   // Step 1: mark
+
         for (int k = 0; k < 4; k++) {   // Step 2: chaaron directions ek loop me
             int nr = r + DR[k], nc = c + DC[k];
-            if (nr >= 0 && nc >= 0 && nr < n && nc < n && !vis[nr][nc] && m[nr][nc] == 1) {   // andar, khula, aur visited nahi
+            // andar, khula, aur visited nahi
+            if (nr >= 0 && nc >= 0 && nr < n && nc < n && !vis[nr][nc] && m[nr][nc] == 1) {
                 path += DIR[k];
                 solve(nr, nc, m, vis, path, ans);
                 path.pop_back();
             }
         }
+
         vis[r][c] = false;   // Step 3: backtrack
     }
+
     vector<string> findPath(vector<vector<int>>& mat) {
         vector<string> ans;
         int n = mat.size();

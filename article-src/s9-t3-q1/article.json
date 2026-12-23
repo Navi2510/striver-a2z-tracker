@@ -80,6 +80,34 @@
      "en": "Besides output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan right",
+     "steps": [
+      [
+       "FIND",
+       "position in nums2"
+      ],
+      [
+       "SCAN",
+       "first bigger"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right scan",
+     "steps": [
+      [
+       "FIND",
+       "nums2 me position"
+      ],
+      [
+       "SCAN",
+       "pehla bada"
+      ]
+     ]
+    }
    }
   },
   {
@@ -133,6 +161,42 @@
    "formula": {
     "en": "**Why popped elements are never needed again:** if y ≤ x and y is to the right of x, then for any element z left of x, x is met before y and x ≥ y — so if y > z then x > z too, and x would be chosen first. y is useless forever.",
     "hi": "**Pop hue elements dobara kyun nahi chahiye:** agar y ≤ x aur y, x ke right me, to x ke left ke kisi z ke liye x, y se pehle milta aur x ≥ y — to agar y > z to x > z bhi, aur x pehle chuna jaayega. y hamesha ke liye bekaar."
+   },
+   "approachBox": {
+    "en": {
+     "title": "monotonic stack from the right",
+     "steps": [
+      [
+       "POP",
+       "≤ current"
+      ],
+      [
+       "ANSWER",
+       "top (or −1)"
+      ],
+      [
+       "PUSH",
+       "current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right se monotonic stack",
+     "steps": [
+      [
+       "POP",
+       "≤ current"
+      ],
+      [
+       "ANSWER",
+       "top (ya −1)"
+      ],
+      [
+       "PUSH",
+       "current"
+      ]
+     ]
+    }
    }
   }
  ],

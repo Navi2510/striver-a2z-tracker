@@ -11,15 +11,19 @@ public:
                     if (spf[j] == j) spf[j] = i;   // j tak pahunchne wala pehla prime = uska smallest
             }
         }
+
         vector<vector<int>> ans;
         for (int n : queries) {
             vector<int> f;
+
             while (n > 1) {   // Step 3: har query: spf se divide karte jao
                 f.push_back(spf[n]);
                 n /= spf[n];   // 12 → 6 → 3 → 1
             }
+
             ans.push_back(f);
         }
+
         return ans;
     }
 };

@@ -12,15 +12,19 @@ class Solution {
                     if (spf[j] == j) spf[j] = i;   // j tak pahunchne wala pehla prime = uska smallest
             }
         }
+
         List<List<Integer>> ans = new ArrayList<>();
         for (int n : queries) {
             List<Integer> f = new ArrayList<>();
+
             while (n > 1) {   // Step 3: har query: spf se divide karte jao
                 f.add(spf[n]);
                 n /= spf[n];   // 12 → 6 → 3 → 1
             }
+
             ans.add(f);
         }
+
         return ans;
     }
 }

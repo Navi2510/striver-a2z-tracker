@@ -159,6 +159,34 @@
      "en": "Sorting in place (ignoring the sort's internal stack).",
      "hi": "In-place sort (sort ki internal recursion stack ko ignore karke)."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort and read",
+     "steps": [
+      [
+       "SORT",
+       "ascending order"
+      ],
+      [
+       "READ",
+       "last element"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort karke padho",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "READ",
+       "last element"
+      ]
+     ]
+    }
    }
   },
   {
@@ -390,6 +418,34 @@
     "why": {
      "en": "Only one extra variable.",
      "hi": "Sirf ek extra variable."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one pass",
+     "steps": [
+      [
+       "START",
+       "max = arr[0]"
+      ],
+      [
+       "UPDATE",
+       "bigger → max"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek pass",
+     "steps": [
+      [
+       "START",
+       "max = arr[0]"
+      ],
+      [
+       "UPDATE",
+       "bada → max"
+      ]
+     ]
     }
    }
   }

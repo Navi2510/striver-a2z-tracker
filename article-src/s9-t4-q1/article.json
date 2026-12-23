@@ -78,6 +78,26 @@
      "en": "Besides output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan each window",
+     "steps": [
+      [
+       "MAX",
+       "max of k values"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har window scan",
+     "steps": [
+      [
+       "MAX",
+       "k values ka max"
+      ]
+     ]
+    }
    }
   },
   {
@@ -133,6 +153,42 @@
    "formula": {
     "en": "**Why smaller older values can go:** if j < i and nums[j] ≤ nums[i], every future window containing j also contains i (i leaves later), and i is at least as big — j can never be the maximum again.",
     "hi": "**Chhote purane values kyun hat sakte:** agar j < i aur nums[j] ≤ nums[i], to j wali har future window me i bhi hoga (i baad me niklega), aur i kam se kam utna bada — j kabhi max nahi banega."
+   },
+   "approachBox": {
+    "en": {
+     "title": "decreasing deque",
+     "steps": [
+      [
+       "EXPIRE",
+       "front out of window → drop"
+      ],
+      [
+       "POP",
+       "smaller/equal from back"
+      ],
+      [
+       "ANSWER",
+       "front after k − 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "decreasing deque",
+     "steps": [
+      [
+       "EXPIRE",
+       "front window se bahar → hatao"
+      ],
+      [
+       "POP",
+       "peeche se chhote/equal"
+      ],
+      [
+       "ANSWER",
+       "k − 1 ke baad front"
+      ]
+     ]
+    }
    }
   }
  ],

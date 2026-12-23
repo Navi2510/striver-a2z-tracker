@@ -5,14 +5,20 @@ public:
             st.push(x);
             return;
         }
-        int top = st.top(); st.pop();   // bada top side me rakho
+
+        int top = st.top();   // bada top side me rakho
+        st.pop();
         insertSorted(st, x);   // x ko neeche lagao
-        st.push(top);   // top wapas x ke upar
+        st.push(top);          // top wapas x ke upar
     }
+
     void sortStack(stack<int>& st) {
         if (st.empty()) return;   // Step 1: base case: khaali
-        int top = st.top(); st.pop();
+        int top = st.top();
+        st.pop();
+
         sortStack(st);   // Step 2: ek element nikaal ke baaki sort
+
         insertSorted(st, top);   // Step 3: use order me wapas
     }
 };

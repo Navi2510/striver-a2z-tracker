@@ -90,6 +90,34 @@
      "en": "Two variables.",
      "hi": "Do variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count every row",
+     "steps": [
+      [
+       "COUNT",
+       "sum of the row"
+      ],
+      [
+       "BEST",
+       "more → best row"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har row gino",
+     "steps": [
+      [
+       "COUNT",
+       "row ka sum"
+      ],
+      [
+       "BEST",
+       "zyada → best row"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,42 @@
    "formula": {
     "en": "**Ones in a sorted 0/1 row = m − (index of the first 1):** a sorted row looks like `0 0 … 0 1 1 … 1`. If the first 1 is at index `f`, the ones occupy indices `f..m−1`, which is `m − f` cells. The first 1 is exactly the **lower bound of 1**; if the row has no 1, lower bound = m → `m − m = 0` ones ✅.\n\nExample row `[0, 0, 1, 1, 1]`: lower bound of 1 = 2 → ones = 5 − 2 = **3**.\n\n**Staircase (O(n + m)) — why it works:** start at the top-right. In each row, walk left while you see 1s. The column pointer never moves right again, because a later row only matters if it has *more* ones, i.e. its first 1 is further left. Each step either moves left (≤ m times) or down (n times).\n\n```\n row 0: 0 0 0 1      col goes 3 → 2       (row 0 has 1 one)\n row 1: 0 1 1 1      col goes 2 → 0       (row 1 has 3 ones) ← answer\n row 2: 0 0 1 1      mat[2][0] = 0, stay  (cannot beat 3)\n```",
     "hi": "**Sorted 0/1 row me ones = m − (pehle 1 ka index):** sorted row `0 0 … 0 1 1 … 1` jaisi. Pehla 1 index `f` pe ho to ones indices `f..m−1` pe, yaani `m − f` cells. Pehla 1 exactly **1 ka lower bound** hai; row me koi 1 na ho to lower bound = m → `m − m = 0` ones ✅.\n\nExample row `[0, 0, 1, 1, 1]`: 1 ka lower bound = 2 → ones = 5 − 2 = **3**.\n\n**Staircase (O(n + m)) — kyun chalta:** top-right se shuru. Har row me jab tak 1 dikhe left chalo. Column pointer kabhi wapas right nahi jaata, kyunki agli row tabhi kaam ki jab usme *zyada* ones hon, yaani pehla 1 aur left me. Har step ya to left (≤ m baar) ya neeche (n baar).\n\n```\n row 0: 0 0 0 1      col 3 → 2            (row 0 me 1 one)\n row 1: 0 1 1 1      col 2 → 0            (row 1 me 3 ones) ← answer\n row 2: 0 0 1 1      mat[2][0] = 0, ruko  (3 ko beat nahi kar sakti)\n```"
+   },
+   "approachBox": {
+    "en": {
+     "title": "lower bound per row",
+     "steps": [
+      [
+       "FIND",
+       "first 1 by binary search"
+      ],
+      [
+       "COUNT",
+       "m − index"
+      ],
+      [
+       "BEST",
+       "more → best row"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har row ka lower bound",
+     "steps": [
+      [
+       "FIND",
+       "binary search se pehla 1"
+      ],
+      [
+       "COUNT",
+       "m − index"
+      ],
+      [
+       "BEST",
+       "zyada → best row"
+      ]
+     ]
+    }
    }
   },
   {
@@ -202,6 +266,42 @@
    "formula": {
     "en": "**Ones in a sorted 0/1 row = m − (index of the first 1):** a sorted row looks like `0 0 … 0 1 1 … 1`. If the first 1 is at index `f`, the ones occupy indices `f..m−1`, which is `m − f` cells. The first 1 is exactly the **lower bound of 1**; if the row has no 1, lower bound = m → `m − m = 0` ones ✅.\n\nExample row `[0, 0, 1, 1, 1]`: lower bound of 1 = 2 → ones = 5 − 2 = **3**.\n\n**Staircase (O(n + m)) — why it works:** start at the top-right. In each row, walk left while you see 1s. The column pointer never moves right again, because a later row only matters if it has *more* ones, i.e. its first 1 is further left. Each step either moves left (≤ m times) or down (n times).\n\n```\n row 0: 0 0 0 1      col goes 3 → 2       (row 0 has 1 one)\n row 1: 0 1 1 1      col goes 2 → 0       (row 1 has 3 ones) ← answer\n row 2: 0 0 1 1      mat[2][0] = 0, stay  (cannot beat 3)\n```",
     "hi": "**Sorted 0/1 row me ones = m − (pehle 1 ka index):** sorted row `0 0 … 0 1 1 … 1` jaisi. Pehla 1 index `f` pe ho to ones indices `f..m−1` pe, yaani `m − f` cells. Pehla 1 exactly **1 ka lower bound** hai; row me koi 1 na ho to lower bound = m → `m − m = 0` ones ✅.\n\nExample row `[0, 0, 1, 1, 1]`: 1 ka lower bound = 2 → ones = 5 − 2 = **3**.\n\n**Staircase (O(n + m)) — kyun chalta:** top-right se shuru. Har row me jab tak 1 dikhe left chalo. Column pointer kabhi wapas right nahi jaata, kyunki agli row tabhi kaam ki jab usme *zyada* ones hon, yaani pehla 1 aur left me. Har step ya to left (≤ m baar) ya neeche (n baar).\n\n```\n row 0: 0 0 0 1      col 3 → 2            (row 0 me 1 one)\n row 1: 0 1 1 1      col 2 → 0            (row 1 me 3 ones) ← answer\n row 2: 0 0 1 1      mat[2][0] = 0, ruko  (3 ko beat nahi kar sakti)\n```"
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk left from the top-right",
+     "steps": [
+      [
+       "START",
+       "col = m − 1"
+      ],
+      [
+       "WALK",
+       "1 → col--, this row is best"
+      ],
+      [
+       "NEXT",
+       "0 → next row"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "top-right se left",
+     "steps": [
+      [
+       "START",
+       "col = m − 1"
+      ],
+      [
+       "WALK",
+       "1 → col--, ye row best"
+      ],
+      [
+       "NEXT",
+       "0 → agli row"
+      ]
+     ]
+    }
    }
   }
  ],

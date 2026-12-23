@@ -84,6 +84,42 @@
      "en": "Stack depth n.",
      "hi": "Stack depth n."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "print on the way down",
+     "steps": [
+      [
+       "STOP",
+       "i > n → return"
+      ],
+      [
+       "PRINT",
+       "print i"
+      ],
+      [
+       "NEXT",
+       "f(i + 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "jaate waqt print",
+     "steps": [
+      [
+       "STOP",
+       "i > n → return"
+      ],
+      [
+       "PRINT",
+       "i print"
+      ],
+      [
+       "NEXT",
+       "f(i + 1)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -136,6 +172,42 @@
     "why": {
      "en": "Stack depth n.",
      "hi": "Stack depth n."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "print on the way back",
+     "steps": [
+      [
+       "STOP",
+       "i < 1 → return"
+      ],
+      [
+       "NEXT",
+       "f(i − 1) first"
+      ],
+      [
+       "PRINT",
+       "then print i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "wapas aate print",
+     "steps": [
+      [
+       "STOP",
+       "i < 1 → return"
+      ],
+      [
+       "NEXT",
+       "pehle f(i − 1)"
+      ],
+      [
+       "PRINT",
+       "phir i print"
+      ]
+     ]
     }
    }
   }

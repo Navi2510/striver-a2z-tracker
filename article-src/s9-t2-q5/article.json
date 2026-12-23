@@ -80,6 +80,42 @@
      "en": "Stack.",
      "hi": "Stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "string stack, left to right",
+     "steps": [
+      [
+       "SCAN",
+       "left to right"
+      ],
+      [
+       "OPERAND",
+       "push"
+      ],
+      [
+       "OPERATOR",
+       "pop two (first = right), push (l op r)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "string stack, left se right",
+     "steps": [
+      [
+       "SCAN",
+       "left se right"
+      ],
+      [
+       "OPERAND",
+       "push"
+      ],
+      [
+       "OPERATOR",
+       "do pop (pehla = right), (l op r) push"
+      ]
+     ]
+    }
    }
   }
  ],

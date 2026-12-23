@@ -78,6 +78,34 @@
      "en": "The flat list.",
      "hi": "Flat list."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "flatten and sort",
+     "steps": [
+      [
+       "FLAT",
+       "all values"
+      ],
+      [
+       "SORT",
+       "sort, take the middle"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "flatten, sort",
+     "steps": [
+      [
+       "FLAT",
+       "saari values"
+      ],
+      [
+       "SORT",
+       "sort, beech wala"
+      ]
+     ]
+    }
    }
   },
   {
@@ -139,6 +167,42 @@
    "formula": {
     "en": "**What makes x the median:** total `N = n · m` (odd). The median is the value at sorted position `N / 2` (0-based), so exactly `req = N / 2` values come before it. Equivalently: the median is the **smallest x such that more than `req` values are ≤ x**.\n\nWhy: for x just below the median, at most `req` values are ≤ x; at x = median, at least `req + 1` are (the median itself joins). So \"count(≤ x) > req\" is `F…F T…T` over x → binary search for the first T → that is `low` at the end.\n\n**Counting ≤ x quickly:** each row is sorted → values ≤ x in a row = **upper bound** of x (first index with value > x). Sum over rows: O(n log m).\n\n**Range of x:** smallest value in the matrix = min of first column; largest = max of last column.\n\n**Example** `[[1, 4, 9], [2, 5, 6], [3, 7, 8]]`. N = 9, req = 4. Sorted: 1 2 3 4 **5** 6 7 8 9.\n```\n x = 4: count(≤ 4) = 2 + 1 + 1 = 4  → not > 4 ❌\n x = 5: count(≤ 5) = 2 + 2 + 1 = 5  → > 4 ✅   first T → median 5\n```",
     "hi": "**x median kab hai:** total `N = n · m` (odd). Median sorted position `N / 2` (0-based) pe, to usse pehle exactly `req = N / 2` values. Yaani: median **sabse chhota x jahan `req` se zyada values ≤ x**.\n\nKyun: median se thoda chhote x pe zyada se zyada `req` values ≤ x; x = median pe kam se kam `req + 1` (median khud judta). To \"count(≤ x) > req\" x pe `F…F T…T` → pehle T ke liye binary search → end me `low`.\n\n**≤ x jaldi ginna:** har row sorted → row me ≤ x values = x ka **upper bound** (pehla index jiska value > x). Rows pe sum: O(n log m).\n\n**x ki range:** matrix ka sabse chhota = pehle column ka min; sabse bada = aakhri column ka max.\n\n**Example** `[[1, 4, 9], [2, 5, 6], [3, 7, 8]]`. N = 9, req = 4. Sorted: 1 2 3 4 **5** 6 7 8 9.\n```\n x = 4: count(≤ 4) = 2 + 1 + 1 = 4  → 4 se zyada nahi ❌\n x = 5: count(≤ 5) = 2 + 2 + 1 = 5  → > 4 ✅   pehla T → median 5\n```"
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the value",
+     "steps": [
+      [
+       "RANGE",
+       "min first .. max last"
+      ],
+      [
+       "COUNT",
+       "≤ mid per row (upper bound)"
+      ],
+      [
+       "MOVE",
+       "count <= n·m/2 → right, else left; answer low"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "value pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "min first .. max last"
+      ],
+      [
+       "COUNT",
+       "har row me ≤ mid (upper bound)"
+      ],
+      [
+       "MOVE",
+       "count <= n·m/2 → right, warna left; answer low"
+      ]
+     ]
+    }
    }
   }
  ],

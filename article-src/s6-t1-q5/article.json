@@ -80,6 +80,34 @@
      "en": "One pointer.",
      "hi": "Ek pointer."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk and compare",
+     "steps": [
+      [
+       "CHECK",
+       "val == key → true"
+      ],
+      [
+       "END",
+       "null → false"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chalo aur compare",
+     "steps": [
+      [
+       "CHECK",
+       "val == key → true"
+      ],
+      [
+       "END",
+       "null → false"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,42 @@
     "why": {
      "en": "Recursion stack.",
      "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "check here, then the rest",
+     "steps": [
+      [
+       "BASE",
+       "null → false"
+      ],
+      [
+       "CHECK",
+       "val == key → true"
+      ],
+      [
+       "RECURSE",
+       "search(next)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "yahan check, phir baaki",
+     "steps": [
+      [
+       "BASE",
+       "null → false"
+      ],
+      [
+       "CHECK",
+       "val == key → true"
+      ],
+      [
+       "RECURSE",
+       "search(next)"
+      ]
+     ]
     }
    }
   }

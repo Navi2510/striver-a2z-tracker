@@ -90,6 +90,42 @@
    "formula": {
     "en": "**Middle index:** the obvious formula is `mid = (low + high) / 2`. The problem: `low + high` can cross the int limit (2,147,483,647) before the division happens. Example: `low = 1,500,000,000`, `high = 2,000,000,000` → `low + high = 3,500,000,000` → overflows to a negative number → `mid` becomes negative → crash.\n\n**Safe form, derived:** `low + (high − low) / 2`. Expand it: `low + (high − low)/2 = (2·low + high − low)/2 = (low + high)/2`. Same value, but `high − low` is never bigger than the array size, so nothing overflows. Check with small numbers: `low = 4`, `high = 9` → `(4 + 9)/2 = 6` and `4 + (9 − 4)/2 = 4 + 2 = 6` ✅.\n\n**Why it is O(log N):** each step throws away half. After 1 step N/2 left, after 2 steps N/4, after k steps N/2ᵏ. We stop when one element is left: `N / 2ᵏ = 1` → `2ᵏ = N` → `k = log₂ N`. Example: N = 16 → 16 → 8 → 4 → 2 → 1, that is 4 halvings (+1 last check) = about 5 comparisons instead of 16.",
     "hi": "**Middle index:** seedha formula `mid = (low + high) / 2`. Dikkat: division se pehle hi `low + high` int limit (2,147,483,647) cross kar sakta hai. Example: `low = 1,500,000,000`, `high = 2,000,000,000` → `low + high = 3,500,000,000` → overflow hoke negative → `mid` negative → crash.\n\n**Safe form, derive karke:** `low + (high − low) / 2`. Kholo: `low + (high − low)/2 = (2·low + high − low)/2 = (low + high)/2`. Value same, par `high − low` kabhi array size se bada nahi hota, to overflow nahi. Chhote numbers se check: `low = 4`, `high = 9` → `(4 + 9)/2 = 6` aur `4 + (9 − 4)/2 = 4 + 2 = 6` ✅.\n\n**O(log N) kyun:** har step me aadha hatta hai. 1 step ke baad N/2 bache, 2 ke baad N/4, k ke baad N/2ᵏ. Ek element bachne pe rukte hain: `N / 2ᵏ = 1` → `2ᵏ = N` → `k = log₂ N`. Example: N = 16 → 16 → 8 → 4 → 2 → 1, yaani 4 halvings (+1 last check) = 16 ki jagah ~5 comparisons."
+   },
+   "approachBox": {
+    "en": {
+     "title": "halve the range",
+     "steps": [
+      [
+       "MID",
+       "look at the middle"
+      ],
+      [
+       "FOUND",
+       "== target → mid"
+      ],
+      [
+       "HALVE",
+       "smaller → right half, bigger → left half"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "range aadhi karo",
+     "steps": [
+      [
+       "MID",
+       "beech dekho"
+      ],
+      [
+       "FOUND",
+       "== target → mid"
+      ],
+      [
+       "HALVE",
+       "chhota → right half, bada → left half"
+      ]
+     ]
+    }
    }
   },
   {
@@ -149,6 +185,42 @@
    "formula": {
     "en": "**Middle index:** the obvious formula is `mid = (low + high) / 2`. The problem: `low + high` can cross the int limit (2,147,483,647) before the division happens. Example: `low = 1,500,000,000`, `high = 2,000,000,000` → `low + high = 3,500,000,000` → overflows to a negative number → `mid` becomes negative → crash.\n\n**Safe form, derived:** `low + (high − low) / 2`. Expand it: `low + (high − low)/2 = (2·low + high − low)/2 = (low + high)/2`. Same value, but `high − low` is never bigger than the array size, so nothing overflows. Check with small numbers: `low = 4`, `high = 9` → `(4 + 9)/2 = 6` and `4 + (9 − 4)/2 = 4 + 2 = 6` ✅.\n\n**Why it is O(log N):** each step throws away half. After 1 step N/2 left, after 2 steps N/4, after k steps N/2ᵏ. We stop when one element is left: `N / 2ᵏ = 1` → `2ᵏ = N` → `k = log₂ N`. Example: N = 16 → 16 → 8 → 4 → 2 → 1, that is 4 halvings (+1 last check) = about 5 comparisons instead of 16.",
     "hi": "**Middle index:** seedha formula `mid = (low + high) / 2`. Dikkat: division se pehle hi `low + high` int limit (2,147,483,647) cross kar sakta hai. Example: `low = 1,500,000,000`, `high = 2,000,000,000` → `low + high = 3,500,000,000` → overflow hoke negative → `mid` negative → crash.\n\n**Safe form, derive karke:** `low + (high − low) / 2`. Kholo: `low + (high − low)/2 = (2·low + high − low)/2 = (low + high)/2`. Value same, par `high − low` kabhi array size se bada nahi hota, to overflow nahi. Chhote numbers se check: `low = 4`, `high = 9` → `(4 + 9)/2 = 6` aur `4 + (9 − 4)/2 = 4 + 2 = 6` ✅.\n\n**O(log N) kyun:** har step me aadha hatta hai. 1 step ke baad N/2 bache, 2 ke baad N/4, k ke baad N/2ᵏ. Ek element bachne pe rukte hain: `N / 2ᵏ = 1` → `2ᵏ = N` → `k = log₂ N`. Example: N = 16 → 16 → 8 → 4 → 2 → 1, yaani 4 halvings (+1 last check) = 16 ki jagah ~5 comparisons."
+   },
+   "approachBox": {
+    "en": {
+     "title": "same, as calls",
+     "steps": [
+      [
+       "STOP",
+       "low > high → −1"
+      ],
+      [
+       "FOUND",
+       "== target → mid"
+      ],
+      [
+       "RECURSE",
+       "into the half that can have it"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "wahi, calls se",
+     "steps": [
+      [
+       "STOP",
+       "low > high → −1"
+      ],
+      [
+       "FOUND",
+       "== target → mid"
+      ],
+      [
+       "RECURSE",
+       "us half me jisme ho sakta"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -80,6 +80,34 @@
      "en": "No extra space.",
      "hi": "Extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "move head",
+     "steps": [
+      [
+       "MOVE",
+       "head = head.next"
+      ],
+      [
+       "CUT",
+       "head.prev = null, old.next = null"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "head aage",
+     "steps": [
+      [
+       "MOVE",
+       "head = head.next"
+      ],
+      [
+       "CUT",
+       "head.prev = null, old.next = null"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,34 @@
     "why": {
      "en": "No extra space.",
      "hi": "Extra space nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "cut the last",
+     "steps": [
+      [
+       "WALK",
+       "to tail"
+      ],
+      [
+       "CUT",
+       "tail.prev.next = null"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "last kaato",
+     "steps": [
+      [
+       "WALK",
+       "tail tak"
+      ],
+      [
+       "CUT",
+       "tail.prev.next = null"
+      ]
+     ]
     }
    }
   },
@@ -186,6 +242,42 @@
      "en": "No extra space.",
      "hi": "Extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "bypass node k",
+     "steps": [
+      [
+       "WALK",
+       "to node k"
+      ],
+      [
+       "EDGES",
+       "handle head / tail / alone"
+      ],
+      [
+       "BYPASS",
+       "back.next = front, front.prev = back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "node k bypass",
+     "steps": [
+      [
+       "WALK",
+       "node k tak"
+      ],
+      [
+       "EDGES",
+       "head / tail / akela handle"
+      ],
+      [
+       "BYPASS",
+       "back.next = front, front.prev = back"
+      ]
+     ]
+    }
    }
   },
   {
@@ -234,6 +326,34 @@
     "why": {
      "en": "No extra space.",
      "hi": "Extra space nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "bypass it",
+     "steps": [
+      [
+       "BYPASS",
+       "back.next = front"
+      ],
+      [
+       "FIX",
+       "front.prev = back (if front)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "bypass",
+     "steps": [
+      [
+       "BYPASS",
+       "back.next = front"
+      ],
+      [
+       "FIX",
+       "front.prev = back (front ho to)"
+      ]
+     ]
     }
    }
   }

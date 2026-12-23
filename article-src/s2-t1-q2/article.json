@@ -78,6 +78,42 @@
      "en": "In place.",
      "hi": "In place."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "bubble the biggest right",
+     "steps": [
+      [
+       "COMPARE",
+       "arr[j] vs arr[j + 1]"
+      ],
+      [
+       "SWAP",
+       "wrong order → swap"
+      ],
+      [
+       "SHRINK",
+       "last one fixed → i--"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sabse bada right khiskao",
+     "steps": [
+      [
+       "COMPARE",
+       "arr[j] vs arr[j + 1]"
+      ],
+      [
+       "SWAP",
+       "galat order → swap"
+      ],
+      [
+       "SHRINK",
+       "last fix → i--"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +162,34 @@
     "why": {
      "en": "In place.",
      "hi": "In place."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "same, but stop early",
+     "steps": [
+      [
+       "PASS",
+       "bubble pass, note any swap"
+      ],
+      [
+       "STOP",
+       "no swap → already sorted"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "wahi, par jaldi stop",
+     "steps": [
+      [
+       "PASS",
+       "bubble pass, swap hua? note"
+      ],
+      [
+       "STOP",
+       "swap nahi → sorted"
+      ]
+     ]
     }
    }
   }

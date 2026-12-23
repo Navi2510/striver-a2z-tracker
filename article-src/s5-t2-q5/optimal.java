@@ -6,12 +6,14 @@ class Solution {
         long count = 0;
         for (int right = 0; right < s.length(); right++) {
             if (freq[s.charAt(right) - 'a']++ == 0) distinct++;   // right ka char add, naya ho to distinct+1
-            while (distinct > k) {   // zyada distinct → left se hatao
+            while (distinct > k) {                                // zyada distinct → left se hatao
                 if (--freq[s.charAt(left) - 'a'] == 0) distinct--;
                 left++;
             }
+
             count += right - left + 1;   // right pe khatam hone wale saare valid substrings
         }
+
         return count;
     }
 

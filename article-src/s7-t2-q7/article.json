@@ -88,6 +88,42 @@
    "formula": {
     "en": "**Why no duplicate combinations:** candidates are distinct and we only ever move the index forward. So every combination is generated in the order c[0]-copies, c[1]-copies, … exactly once — [3, 2] can never be built after [2, 3].",
     "hi": "**Duplicate combinations kyun nahi:** candidates distinct hain aur index sirf aage badhta. To har combination c[0]-copies, c[1]-copies, … ke order me exactly ek baar banta — [2, 3] ke baad [3, 2] ban hi nahi sakta."
+   },
+   "approachBox": {
+    "en": {
+     "title": "stay or move on",
+     "steps": [
+      [
+       "DONE",
+       "target 0 → save"
+      ],
+      [
+       "PICK",
+       "c[i] ≤ target → take, stay at i"
+      ],
+      [
+       "MOVE",
+       "go to i + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ruko ya aage",
+     "steps": [
+      [
+       "DONE",
+       "target 0 → save"
+      ],
+      [
+       "PICK",
+       "c[i] ≤ target → lo, i pe ruko"
+      ],
+      [
+       "MOVE",
+       "i + 1 pe jao"
+      ]
+     ]
+    }
    }
   }
  ],

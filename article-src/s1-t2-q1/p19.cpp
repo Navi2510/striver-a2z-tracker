@@ -5,11 +5,12 @@ void pattern19(int n) {
     int iniS = 0;   // upper half: beech ke spaces 0 se
     for (int i = 0; i < n; i++) {
         for (int j = 1; j <= n - i; j++) cout << "*";   // left stars n-i
-        for (int j = 0; j < iniS; j++) cout << " ";   // beech ke spaces
+        for (int j = 0; j < iniS; j++) cout << " ";     // beech ke spaces
         for (int j = 1; j <= n - i; j++) cout << "*";
         iniS += 2;   // har row 2 spaces zyada
         cout << "\n";
     }
+
     iniS = 2 * n - 2;   // lower half: spaces 2n-2 se
     for (int i = 1; i <= n; i++) {
         for (int j = 1; j <= i; j++) cout << "*";

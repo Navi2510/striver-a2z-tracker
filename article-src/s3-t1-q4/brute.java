@@ -6,10 +6,12 @@ class Solution {
         for (int x : nums) {
             set.add(x);
         }
+
         int k = 0;   // Step 2: set ki values wapas front me
         for (int x : set) {
             nums[k++] = x;
         }
+
         return k;   // unique count
     }
 }

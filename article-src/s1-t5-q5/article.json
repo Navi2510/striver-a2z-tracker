@@ -82,6 +82,34 @@
      "en": "Stack depth.",
      "hi": "Stack depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "carry the sum",
+     "steps": [
+      [
+       "STOP",
+       "i < 1 → answer = sum"
+      ],
+      [
+       "CARRY",
+       "f(i − 1, sum + i)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sum saath le ke chalo",
+     "steps": [
+      [
+       "STOP",
+       "i < 1 → answer = sum"
+      ],
+      [
+       "CARRY",
+       "f(i − 1, sum + i)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +157,34 @@
      "en": "Stack depth.",
      "hi": "Stack depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "each call returns its part",
+     "steps": [
+      [
+       "BASE",
+       "sum(0) = 0"
+      ],
+      [
+       "RETURN",
+       "n + sum(n − 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har call apna part return",
+     "steps": [
+      [
+       "BASE",
+       "sum(0) = 0"
+      ],
+      [
+       "RETURN",
+       "n + sum(n − 1)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -173,6 +229,26 @@
     "why": {
      "en": "No stack.",
      "hi": "Koi stack nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Gauss",
+     "steps": [
+      [
+       "FORMULA",
+       "n(n + 1) / 2 in long"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Gauss",
+     "steps": [
+      [
+       "FORMULA",
+       "n(n + 1) / 2 long me"
+      ]
+     ]
     }
    }
   }

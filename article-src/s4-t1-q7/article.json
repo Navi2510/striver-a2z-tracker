@@ -78,6 +78,26 @@
      "en": "One counter.",
      "hi": "Ek counter."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count while scanning",
+     "steps": [
+      [
+       "COUNT",
+       "v == x → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "scan karte gino",
+     "steps": [
+      [
+       "COUNT",
+       "v == x → cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -133,6 +153,42 @@
    "formula": {
     "en": "**Count formula:** all copies of `x` sit in one contiguous block `[first..last]` (sorted array). The number of indices in a range `[a..b]` is `b − a + 1`.\n\nWhy `+1`: for `[3..5]` the indices are 3, 4, 5 → three elements, but `5 − 3 = 2`. Subtraction counts the *gaps* between indices; the number of indices is gaps + 1.\n\nExample: `arr = [2, 2, 3, 3, 3, 3, 4]`, x = 3 → first = 2, last = 5 → count = 5 − 2 + 1 = **4** ✅.",
     "hi": "**Count formula:** `x` ki saari copies ek contiguous block `[first..last]` me hoti hain (sorted array). Range `[a..b]` me indices ki ginti `b − a + 1`.\n\n`+1` kyun: `[3..5]` me indices 3, 4, 5 → teen elements, par `5 − 3 = 2`. Minus indices ke beech ke *gaps* ginta hai; indices = gaps + 1.\n\nExample: `arr = [2, 2, 3, 3, 3, 3, 4]`, x = 3 → first = 2, last = 5 → count = 5 − 2 + 1 = **4** ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "last − first + 1",
+     "steps": [
+      [
+       "FIRST",
+       "binary search first"
+      ],
+      [
+       "LAST",
+       "binary search last"
+      ],
+      [
+       "COUNT",
+       "last − first + 1 (0 if absent)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "last − first + 1",
+     "steps": [
+      [
+       "FIRST",
+       "binary search first"
+      ],
+      [
+       "LAST",
+       "binary search last"
+      ],
+      [
+       "COUNT",
+       "last − first + 1 (na ho to 0)"
+      ]
+     ]
+    }
    }
   }
  ],

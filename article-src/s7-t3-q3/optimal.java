@@ -9,16 +9,23 @@ class Solution {
             ans.add(board);
             return;
         }
+
         for (int row = 0; row < n; row++) {   // Step 1: is column ki har row
-            if (!rowUsed[row] && !lowerDiag[row + col] && !upperDiag[n - 1 + col - row]) {   // Step 2: O(1) check: row, "/" (row+col), "\\" (n-1+col-row)
+
+            // Step 2: O(1) check: row, "/" (row+col), "\\" (n-1+col-row)
+            if (!rowUsed[row] && !lowerDiag[row + col] && !upperDiag[n - 1 + col - row]) {
                 b[row][col] = 'Q';
-                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = true;   // teeno mark
+                // teeno mark
+                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = true;
                 solve(col + 1, b, rowUsed, lowerDiag, upperDiag, ans);   // agla column
                 b[row][col] = '.';
-                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = false;   // Step 3: backtrack: unmark
+
+                // Step 3: backtrack: unmark
+                rowUsed[row] = lowerDiag[row + col] = upperDiag[n - 1 + col - row] = false;
             }
         }
     }
+
     public List<List<String>> solveNQueens(int n) {
         char[][] b = new char[n][n];
         for (char[] row : b) Arrays.fill(row, '.');

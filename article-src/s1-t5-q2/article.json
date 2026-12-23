@@ -84,6 +84,42 @@
      "en": "Recursion stack of depth n+1.",
      "hi": "n+1 depth ka recursion stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one print per call",
+     "steps": [
+      [
+       "STOP",
+       "i > n → return"
+      ],
+      [
+       "PRINT",
+       "print the name"
+      ],
+      [
+       "NEXT",
+       "call f(i + 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har call ek print",
+     "steps": [
+      [
+       "STOP",
+       "i > n → return"
+      ],
+      [
+       "PRINT",
+       "name print"
+      ],
+      [
+       "NEXT",
+       "f(i + 1) call"
+      ]
+     ]
+    }
    }
   }
  ],

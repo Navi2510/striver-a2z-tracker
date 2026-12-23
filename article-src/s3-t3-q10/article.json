@@ -80,6 +80,34 @@
      "en": "Counter.",
      "hi": "Counter."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "COUNT",
+       "a[i] > a[j] → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "COUNT",
+       "a[i] > a[j] → cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -143,6 +171,42 @@
    "formula": {
     "en": "During merge sort we merge two **sorted** halves `arr[low..mid]` and `arr[mid+1..high]`. When `arr[left] > arr[right]`, every element from `arr[left]` to `arr[mid]` is **≥ arr[left]** (the left half is sorted), so **all of them** are also greater than `arr[right]`. That's `mid − left + 1` inversions found in one step.\n\nExample: left half `[2, 3, 5]`, right half `[1, 4]`. Compare 2 vs 1: 2 > 1 → 2, 3, 5 are all > 1 → count += 3 − 0 = **3** (with left = 0, mid = 2). Then 2 < 4 → take 2; 3 < 4 → take 3; 5 > 4 → only 5 > 4 → count += 2 − 2 + 1 = **1**. Total 4. Check by hand: (2,1), (3,1), (5,1), (5,4) ✅.",
     "hi": "Merge sort me do **sorted** halves `arr[low..mid]` aur `arr[mid+1..high]` merge hote hain. Jab `arr[left] > arr[right]`, to `arr[left]` se `arr[mid]` tak ka har element **≥ arr[left]** (left half sorted), isliye **sab** `arr[right]` se bhi bade. Ek step me `mid − left + 1` inversions.\n\nExample: left half `[2, 3, 5]`, right half `[1, 4]`. 2 vs 1: 2 > 1 → 2, 3, 5 sab > 1 → count += 3 − 0 = **3** (left = 0, mid = 2). Phir 2 < 4 → 2 lo; 3 < 4 → 3 lo; 5 > 4 → sirf 5 > 4 → count += 2 − 2 + 1 = **1**. Total 4. Haath se check: (2,1), (3,1), (5,1), (5,4) ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "count while merging",
+     "steps": [
+      [
+       "SPLIT",
+       "merge sort halves"
+      ],
+      [
+       "COUNT",
+       "left > right → cnt += mid − left + 1"
+      ],
+      [
+       "MERGE",
+       "normal merge"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge karte gino",
+     "steps": [
+      [
+       "SPLIT",
+       "merge sort halves"
+      ],
+      [
+       "COUNT",
+       "left > right → cnt += mid − left + 1"
+      ],
+      [
+       "MERGE",
+       "normal merge"
+      ]
+     ]
+    }
    }
   }
  ],

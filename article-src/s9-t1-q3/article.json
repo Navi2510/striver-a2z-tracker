@@ -80,6 +80,42 @@
      "en": "Two queues.",
      "hi": "Do queues."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two queues",
+     "steps": [
+      [
+       "NEW",
+       "x into q2"
+      ],
+      [
+       "MOVE",
+       "q1 into q2 behind it"
+      ],
+      [
+       "SWAP",
+       "q1 ↔ q2"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do queues",
+     "steps": [
+      [
+       "NEW",
+       "x q2 me"
+      ],
+      [
+       "MOVE",
+       "q1 uske peeche"
+      ],
+      [
+       "SWAP",
+       "q1 ↔ q2"
+      ]
+     ]
+    }
    }
   },
   {
@@ -124,6 +160,34 @@
     "why": {
      "en": "One queue.",
      "hi": "Ek queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one queue, rotate",
+     "steps": [
+      [
+       "ADD",
+       "x at the back"
+      ],
+      [
+       "ROTATE",
+       "size − 1 times front → back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek queue, rotate",
+     "steps": [
+      [
+       "ADD",
+       "x peeche"
+      ],
+      [
+       "ROTATE",
+       "size − 1 baar front → back"
+      ]
+     ]
     }
    }
   }

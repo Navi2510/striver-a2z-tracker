@@ -7,11 +7,14 @@ public:
             cnt[s[r] - 'A']++;   // Step 1: char add
             while (true) {
                 int maxf = *max_element(cnt.begin(), cnt.end());   // window ka asli max frequency
-                if ((r - l + 1) - maxf <= k) break;   // valid → shrink band
+                if ((r - l + 1) - maxf <= k) break;                // valid → shrink band
+
                 cnt[s[l++] - 'A']--;   // Step 2: invalid → left se hatao
             }
+
             best = max(best, r - l + 1);   // Step 3: best update
         }
+
         return best;
     }
 };

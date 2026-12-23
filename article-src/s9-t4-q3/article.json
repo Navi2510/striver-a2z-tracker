@@ -80,6 +80,34 @@
      "en": "Two count arrays.",
      "hi": "Do count arrays."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count knows",
+     "steps": [
+      [
+       "COUNT",
+       "knowsMe, iKnow"
+      ],
+      [
+       "FIND",
+       "n − 1 and 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "knows gino",
+     "steps": [
+      [
+       "COUNT",
+       "knowsMe, iKnow"
+      ],
+      [
+       "FIND",
+       "n − 1 aur 0"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,34 @@
     "why": {
      "en": "Two pointers.",
      "hi": "Do pointers."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "eliminate, verify",
+     "steps": [
+      [
+       "ASK",
+       "top knows down → top out, else down out"
+      ],
+      [
+       "VERIFY",
+       "row all 0, column all 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "hatao, verify",
+     "steps": [
+      [
+       "ASK",
+       "top down ko jaane → top out, warna down out"
+      ],
+      [
+       "VERIFY",
+       "row sab 0, column sab 1"
+      ]
+     ]
     }
    }
   }

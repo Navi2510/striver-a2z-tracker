@@ -78,6 +78,26 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "remainder",
+     "steps": [
+      [
+       "MOD",
+       "n % 2 != 0 → odd"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "remainder",
+     "steps": [
+      [
+       "MOD",
+       "n % 2 != 0 → odd"
+      ]
+     ]
+    }
    }
   },
   {
@@ -120,6 +140,26 @@
     "why": {
      "en": "—",
      "hi": "—"
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "last bit",
+     "steps": [
+      [
+       "AND",
+       "n & 1 == 1 → odd"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "last bit",
+     "steps": [
+      [
+       "AND",
+       "n & 1 == 1 → odd"
+      ]
+     ]
     }
    }
   }

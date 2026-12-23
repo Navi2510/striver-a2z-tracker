@@ -1,9 +1,11 @@
 class Solution {
     private int bs(int[] nums, int low, int high, int target) {
         if (low > high) return -1;   // Step 1: base case: range khaali
-        int mid = low + (high - low) / 2;   // Step 2: beech dekho
+
+        int mid = low + (high - low) / 2;      // Step 2: beech dekho
         if (nums[mid] == target) return mid;   // mila
-        if (nums[mid] < target) return bs(nums, mid + 1, high, target);   // chhota → right half me recursion
+        // chhota → right half me recursion
+        if (nums[mid] < target) return bs(nums, mid + 1, high, target);
         return bs(nums, low, mid - 1, target);   // bada → left half me
     }
 

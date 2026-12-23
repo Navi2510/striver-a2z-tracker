@@ -92,6 +92,34 @@
    "formula": {
     "en": "**Isomorphic ⇔ same \"shape of repeats\":** positions i and j must have equal chars in s **exactly when** they have equal chars in t. That is what a one-to-one character mapping means:\n- s has equal chars where t does not → one s-char would need two images ❌ (`\"aa\"` vs `\"ab\"`)\n- t has equal chars where s does not → two s-chars map to the same t-char ❌ (`\"ab\"` vs `\"aa\"`)\n\n**Last-seen trick:** store for every char the last index (+1) where it appeared, in s and in t separately. At position i, if `lastS[s[i]] != lastT[t[i]]`, the two chars have **different histories** — one was seen at a position where the other was not → not isomorphic. Then update both to `i + 1`.\n\n`+1` so that 0 means \"never seen\" (index 0 would otherwise look like \"never\").\n\n```\n s : e  g  g        t : a  d  d\n i=0: lastS[e]=0, lastT[a]=0 ✅ → both 1\n i=1: lastS[g]=0, lastT[d]=0 ✅ → both 2\n i=2: lastS[g]=2, lastT[d]=2 ✅ → both 3   → true\n```\n`\"foo\"` vs `\"bar\"`: at i=2 lastS[o]=2 but lastT[r]=0 ❌.",
     "hi": "**Isomorphic ⇔ repeats ka same \"shape\":** positions i aur j pe s me chars barabar **tabhi** jab t me barabar. One-to-one character mapping ka yahi matlab:\n- s me barabar jahan t me nahi → ek s-char ko do images chahiye ❌ (`\"aa\"` vs `\"ab\"`)\n- t me barabar jahan s me nahi → do s-chars ek hi t-char pe ❌ (`\"ab\"` vs `\"aa\"`)\n\n**Last-seen trick:** har char ka aakhri index (+1) jahan dikha, s aur t me alag store. Position i pe `lastS[s[i]] != lastT[t[i]]` → dono chars ki **history alag** — ek kisi position pe dikha jahan doosra nahi → isomorphic nahi. Phir dono `i + 1`.\n\n`+1` taaki 0 ka matlab \"kabhi nahi dikha\" (warna index 0 bhi \"kabhi nahi\" jaisa lagta).\n\n```\n s : e  g  g        t : a  d  d\n i=0: lastS[e]=0, lastT[a]=0 ✅ → dono 1\n i=1: lastS[g]=0, lastT[d]=0 ✅ → dono 2\n i=2: lastS[g]=2, lastT[d]=2 ✅ → dono 3   → true\n```\n`\"foo\"` vs `\"bar\"`: i=2 pe lastS[o]=2 par lastT[r]=0 ❌."
+   },
+   "approachBox": {
+    "en": {
+     "title": "every pair of positions",
+     "steps": [
+      [
+       "PAIR",
+       "(i, j)"
+      ],
+      [
+       "CHECK",
+       "s equal ≠ t equal → false"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pair positions",
+     "steps": [
+      [
+       "PAIR",
+       "(i, j)"
+      ],
+      [
+       "CHECK",
+       "s me equal ≠ t me equal → false"
+      ]
+     ]
+    }
    }
   },
   {
@@ -149,6 +177,34 @@
    "formula": {
     "en": "**Isomorphic ⇔ same \"shape of repeats\":** positions i and j must have equal chars in s **exactly when** they have equal chars in t. That is what a one-to-one character mapping means:\n- s has equal chars where t does not → one s-char would need two images ❌ (`\"aa\"` vs `\"ab\"`)\n- t has equal chars where s does not → two s-chars map to the same t-char ❌ (`\"ab\"` vs `\"aa\"`)\n\n**Last-seen trick:** store for every char the last index (+1) where it appeared, in s and in t separately. At position i, if `lastS[s[i]] != lastT[t[i]]`, the two chars have **different histories** — one was seen at a position where the other was not → not isomorphic. Then update both to `i + 1`.\n\n`+1` so that 0 means \"never seen\" (index 0 would otherwise look like \"never\").\n\n```\n s : e  g  g        t : a  d  d\n i=0: lastS[e]=0, lastT[a]=0 ✅ → both 1\n i=1: lastS[g]=0, lastT[d]=0 ✅ → both 2\n i=2: lastS[g]=2, lastT[d]=2 ✅ → both 3   → true\n```\n`\"foo\"` vs `\"bar\"`: at i=2 lastS[o]=2 but lastT[r]=0 ❌.",
     "hi": "**Isomorphic ⇔ repeats ka same \"shape\":** positions i aur j pe s me chars barabar **tabhi** jab t me barabar. One-to-one character mapping ka yahi matlab:\n- s me barabar jahan t me nahi → ek s-char ko do images chahiye ❌ (`\"aa\"` vs `\"ab\"`)\n- t me barabar jahan s me nahi → do s-chars ek hi t-char pe ❌ (`\"ab\"` vs `\"aa\"`)\n\n**Last-seen trick:** har char ka aakhri index (+1) jahan dikha, s aur t me alag store. Position i pe `lastS[s[i]] != lastT[t[i]]` → dono chars ki **history alag** — ek kisi position pe dikha jahan doosra nahi → isomorphic nahi. Phir dono `i + 1`.\n\n`+1` taaki 0 ka matlab \"kabhi nahi dikha\" (warna index 0 bhi \"kabhi nahi\" jaisa lagta).\n\n```\n s : e  g  g        t : a  d  d\n i=0: lastS[e]=0, lastT[a]=0 ✅ → dono 1\n i=1: lastS[g]=0, lastT[d]=0 ✅ → dono 2\n i=2: lastS[g]=2, lastT[d]=2 ✅ → dono 3   → true\n```\n`\"foo\"` vs `\"bar\"`: i=2 pe lastS[o]=2 par lastT[r]=0 ❌."
+   },
+   "approachBox": {
+    "en": {
+     "title": "same history",
+     "steps": [
+      [
+       "COMPARE",
+       "lastS[s[i]] vs lastT[t[i]]"
+      ],
+      [
+       "UPDATE",
+       "both = i + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "same history",
+     "steps": [
+      [
+       "COMPARE",
+       "lastS[s[i]] vs lastT[t[i]]"
+      ],
+      [
+       "UPDATE",
+       "dono = i + 1"
+      ]
+     ]
+    }
    }
   }
  ],

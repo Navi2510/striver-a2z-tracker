@@ -94,6 +94,50 @@
      "en": "Pointers only.",
      "hi": "Sirf pointers."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "cut, reverse, reconnect",
+     "steps": [
+      [
+       "FIND",
+       "k-th node; fewer → attach rest, stop"
+      ],
+      [
+       "CUT",
+       "save next group, kth.next = null"
+      ],
+      [
+       "REVERSE",
+       "group → kth is head, temp is tail"
+      ],
+      [
+       "JOIN",
+       "prevLast → kth, prevLast = temp"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "kaato, ulto, jodo",
+     "steps": [
+      [
+       "FIND",
+       "k-th node; kam → baaki jodo, stop"
+      ],
+      [
+       "CUT",
+       "agla group save, kth.next = null"
+      ],
+      [
+       "REVERSE",
+       "group → kth head, temp tail"
+      ],
+      [
+       "JOIN",
+       "prevLast → kth, prevLast = temp"
+      ]
+     ]
+    }
    }
   }
  ],

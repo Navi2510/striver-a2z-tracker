@@ -98,6 +98,34 @@
    "formula": {
     "en": "**Why at most 2 answers?** Each answer appears **more than n/3** times. If there were 3 of them, together they'd appear more than `3 · (n/3) = n` times — impossible in an array of n elements. So the answer list has size 0, 1 or 2.\n\n**Threshold in code:** \"more than ⌊n/3⌋\" = \"at least ⌊n/3⌋ + 1\". That's why the code uses `mini = n / 3 + 1` (integer division). n = 7 → ⌊7/3⌋ = 2 → an element needs **3** occurrences.\n\n**Why the voting works:** each time we see an element that is neither candidate, we cancel one vote from **both** candidates — that removes 3 distinct elements at once. A real answer (> n/3) can't be cancelled out completely, so it survives as a candidate. Survival doesn't prove it's an answer, so we **verify** by counting.",
     "hi": "**Maximum 2 answers kyun?** Har answer **n/3 se zyada** baar aata hai. 3 hote to milake `3 · (n/3) = n` se zyada baar — n elements ke array me impossible. To answer list ka size 0, 1 ya 2.\n\n**Code me threshold:** \"⌊n/3⌋ se zyada\" = \"kam se kam ⌊n/3⌋ + 1\". Isliye code me `mini = n / 3 + 1` (integer division). n = 7 → ⌊7/3⌋ = 2 → element ko **3** baar aana chahiye.\n\n**Voting kyun chalti hai:** jab bhi aisa element mile jo dono candidates nahi hai, **dono** candidates ka ek ek vote cancel — ek saath 3 alag elements hat jaate hain. Asli answer (> n/3) poora cancel nahi ho sakta, isliye candidate ban ke bachta hai. Bachna proof nahi hai, isliye count karke **verify** karte hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "count each",
+     "steps": [
+      [
+       "COUNT",
+       "scan for nums[i]"
+      ],
+      [
+       "ADD",
+       "> n/3 and new → add (max 2)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har ek gino",
+     "steps": [
+      [
+       "COUNT",
+       "nums[i] ke liye scan"
+      ],
+      [
+       "ADD",
+       "> n/3 aur naya → add (max 2)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -155,6 +183,34 @@
    "formula": {
     "en": "**Why at most 2 answers?** Each answer appears **more than n/3** times. If there were 3 of them, together they'd appear more than `3 · (n/3) = n` times — impossible in an array of n elements. So the answer list has size 0, 1 or 2.\n\n**Threshold in code:** \"more than ⌊n/3⌋\" = \"at least ⌊n/3⌋ + 1\". That's why the code uses `mini = n / 3 + 1` (integer division). n = 7 → ⌊7/3⌋ = 2 → an element needs **3** occurrences.\n\n**Why the voting works:** each time we see an element that is neither candidate, we cancel one vote from **both** candidates — that removes 3 distinct elements at once. A real answer (> n/3) can't be cancelled out completely, so it survives as a candidate. Survival doesn't prove it's an answer, so we **verify** by counting.",
     "hi": "**Maximum 2 answers kyun?** Har answer **n/3 se zyada** baar aata hai. 3 hote to milake `3 · (n/3) = n` se zyada baar — n elements ke array me impossible. To answer list ka size 0, 1 ya 2.\n\n**Code me threshold:** \"⌊n/3⌋ se zyada\" = \"kam se kam ⌊n/3⌋ + 1\". Isliye code me `mini = n / 3 + 1` (integer division). n = 7 → ⌊7/3⌋ = 2 → element ko **3** baar aana chahiye.\n\n**Voting kyun chalti hai:** jab bhi aisa element mile jo dono candidates nahi hai, **dono** candidates ka ek ek vote cancel — ek saath 3 alag elements hat jaate hain. Asli answer (> n/3) poora cancel nahi ho sakta, isliye candidate ban ke bachta hai. Bachna proof nahi hai, isliye count karke **verify** karte hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "map, add at n/3 + 1",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "ADD",
+       "== n/3 + 1 → add once"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map, n/3 + 1 pe add",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "ADD",
+       "== n/3 + 1 → ek baar add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -218,6 +274,42 @@
    "formula": {
     "en": "**Why at most 2 answers?** Each answer appears **more than n/3** times. If there were 3 of them, together they'd appear more than `3 · (n/3) = n` times — impossible in an array of n elements. So the answer list has size 0, 1 or 2.\n\n**Threshold in code:** \"more than ⌊n/3⌋\" = \"at least ⌊n/3⌋ + 1\". That's why the code uses `mini = n / 3 + 1` (integer division). n = 7 → ⌊7/3⌋ = 2 → an element needs **3** occurrences.\n\n**Why the voting works:** each time we see an element that is neither candidate, we cancel one vote from **both** candidates — that removes 3 distinct elements at once. A real answer (> n/3) can't be cancelled out completely, so it survives as a candidate. Survival doesn't prove it's an answer, so we **verify** by counting.",
     "hi": "**Maximum 2 answers kyun?** Har answer **n/3 se zyada** baar aata hai. 3 hote to milake `3 · (n/3) = n` se zyada baar — n elements ke array me impossible. To answer list ka size 0, 1 ya 2.\n\n**Code me threshold:** \"⌊n/3⌋ se zyada\" = \"kam se kam ⌊n/3⌋ + 1\". Isliye code me `mini = n / 3 + 1` (integer division). n = 7 → ⌊7/3⌋ = 2 → element ko **3** baar aana chahiye.\n\n**Voting kyun chalti hai:** jab bhi aisa element mile jo dono candidates nahi hai, **dono** candidates ka ek ek vote cancel — ek saath 3 alag elements hat jaate hain. Asli answer (> n/3) poora cancel nahi ho sakta, isliye candidate ban ke bachta hai. Bachna proof nahi hai, isliye count karke **verify** karte hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "two candidates",
+     "steps": [
+      [
+       "VOTE",
+       "empty slot → take, same → +1"
+      ],
+      [
+       "CANCEL",
+       "different from both → both −1"
+      ],
+      [
+       "VERIFY",
+       "recount, keep > n/3"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do candidates",
+     "steps": [
+      [
+       "VOTE",
+       "khaali slot → lo, same → +1"
+      ],
+      [
+       "CANCEL",
+       "dono se alag → dono −1"
+      ],
+      [
+       "VERIFY",
+       "dobara gino, > n/3 rakho"
+      ]
+     ]
+    }
    }
   }
  ],

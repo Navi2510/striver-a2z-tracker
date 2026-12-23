@@ -80,6 +80,42 @@
      "en": "temp can hold all elements.",
      "hi": "temp me saare elements aa sakte hain."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "collect, write, fill",
+     "steps": [
+      [
+       "COLLECT",
+       "non-zeros in order"
+      ],
+      [
+       "WRITE",
+       "at the front"
+      ],
+      [
+       "FILL",
+       "rest = 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "collect, likho, bharo",
+     "steps": [
+      [
+       "COLLECT",
+       "non-zeros order me"
+      ],
+      [
+       "WRITE",
+       "front me"
+      ],
+      [
+       "FILL",
+       "baaki = 0"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +164,42 @@
     "why": {
      "en": "Only swaps.",
      "hi": "Sirf swaps."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "j = first zero, swap into it",
+     "steps": [
+      [
+       "FIND",
+       "j = first zero"
+      ],
+      [
+       "SWAP",
+       "non-zero at i → swap with j"
+      ],
+      [
+       "MOVE",
+       "j++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "j = pehla zero, usme swap",
+     "steps": [
+      [
+       "FIND",
+       "j = pehla zero"
+      ],
+      [
+       "SWAP",
+       "i pe non-zero → j se swap"
+      ],
+      [
+       "MOVE",
+       "j++"
+      ]
+     ]
     }
    }
   }

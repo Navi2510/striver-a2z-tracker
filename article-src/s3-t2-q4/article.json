@@ -82,6 +82,34 @@
      "en": "Variables only.",
      "hi": "Sirf variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray, fresh sum",
+     "steps": [
+      [
+       "PICK",
+       "every (i, j)"
+      ],
+      [
+       "SUM",
+       "add i..j"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray, fresh sum",
+     "steps": [
+      [
+       "PICK",
+       "har (i, j)"
+      ],
+      [
+       "SUM",
+       "i..j jodo"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,34 @@
     "why": {
      "en": "Variables only.",
      "hi": "Sirf variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "running sum per start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "sum += nums[j], update best"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start pe running sum",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "sum += nums[j], best update"
+      ]
+     ]
     }
    }
   },
@@ -185,6 +241,42 @@
     "why": {
      "en": "Two variables.",
      "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "drop a negative past",
+     "steps": [
+      [
+       "ADD",
+       "sum += x"
+      ],
+      [
+       "BEST",
+       "update max"
+      ],
+      [
+       "RESET",
+       "sum < 0 → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "negative past chhodo",
+     "steps": [
+      [
+       "ADD",
+       "sum += x"
+      ],
+      [
+       "BEST",
+       "max update"
+      ],
+      [
+       "RESET",
+       "sum < 0 → 0"
+      ]
+     ]
     }
    }
   }

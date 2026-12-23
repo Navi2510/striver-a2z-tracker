@@ -90,6 +90,42 @@
      "en": "Stack + output.",
      "hi": "Stack + output."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "operator stack",
+     "steps": [
+      [
+       "OPERAND",
+       "straight to output"
+      ],
+      [
+       "BRACKET",
+       "( push, ) pop till ("
+      ],
+      [
+       "OPERATOR",
+       "pop stronger/equal (not ^), push"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "operator stack",
+     "steps": [
+      [
+       "OPERAND",
+       "seedha output"
+      ],
+      [
+       "BRACKET",
+       "( push, ) ( tak pop"
+      ],
+      [
+       "OPERATOR",
+       "zyada strong/equal pop (^ nahi), push"
+      ]
+     ]
+    }
    }
   }
  ],

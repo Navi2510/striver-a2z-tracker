@@ -92,6 +92,42 @@
      "en": "The string.",
      "hi": "String."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "go through a string",
+     "steps": [
+      [
+       "SIGN",
+       "remember minus, use |x|"
+      ],
+      [
+       "FLIP",
+       "\"123\" → \"321\""
+      ],
+      [
+       "CHECK",
+       "out of int range → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "string se ghoom ke",
+     "steps": [
+      [
+       "SIGN",
+       "minus yaad rakho, |x| lo"
+      ],
+      [
+       "FLIP",
+       "\"123\" → \"321\""
+      ],
+      [
+       "CHECK",
+       "int range ke bahar → 0"
+      ]
+     ]
+    }
    }
   },
   {
@@ -146,6 +182,42 @@
     "why": {
      "en": "Two variables.",
      "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "3 moves per digit",
+     "steps": [
+      [
+       "TAKE",
+       "digit = x % 10"
+      ],
+      [
+       "GUARD",
+       "rev > MAX/10 → return 0"
+      ],
+      [
+       "ADD",
+       "rev = rev*10 + digit, x /= 10"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har digit pe 3 kaam",
+     "steps": [
+      [
+       "TAKE",
+       "digit = x % 10"
+      ],
+      [
+       "GUARD",
+       "rev > MAX/10 → 0 return"
+      ],
+      [
+       "ADD",
+       "rev = rev*10 + digit, x /= 10"
+      ]
+     ]
     }
    }
   }

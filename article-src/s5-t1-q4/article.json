@@ -88,6 +88,34 @@
      "en": "Prefix copy.",
      "hi": "Prefix copy."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "shrink the prefix",
+     "steps": [
+      [
+       "START",
+       "prefix = first string"
+      ],
+      [
+       "SHRINK",
+       "doesn't fit → drop last char"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "prefix chhota karo",
+     "steps": [
+      [
+       "START",
+       "prefix = pehli string"
+      ],
+      [
+       "SHRINK",
+       "fit nahi → last char hatao"
+      ]
+     ]
+    }
    }
   },
   {
@@ -143,6 +171,34 @@
    "formula": {
     "en": "**Why sorting + comparing only first and last works:** after lexicographic sorting, strings that share a longer prefix sit closer together. The first and last strings are the **most different**. Any character position where the first and last agree, every string between them agrees too (a string in between must start with that same prefix to stay in sorted order between them). So `LCP(all) = LCP(first, last)`.\n\n```\n sorted : flight\n          flow\n          flower\n first = \"flight\", last = \"flower\" → common \"fl\"\n```\n\n**Vertical scan cost:** we compare column by column and stop at the first mismatch, so we read at most `n × (LCP length + 1)` characters — never more than the total input size.\n\n**Horizontal (brute):** start with `prefix = strs[0]` and shrink it while the next string does not start with it. Worst case each shrink re-checks the prefix → O(S · L) in the worst case (S = total characters).",
     "hi": "**Sort + sirf pehla aur aakhri compare kyun chalta:** lexicographic sort ke baad lambe common prefix wali strings paas aati hain. Pehli aur aakhri strings **sabse alag**. Jis position pe pehli aur aakhri match karti, beech ki har string bhi match karti (beech wali string ko sorted order me unke beech rehne ke liye wahi prefix chahiye). To `LCP(sab) = LCP(first, last)`.\n\n```\n sorted : flight\n          flow\n          flower\n first = \"flight\", last = \"flower\" → common \"fl\"\n```\n\n**Vertical scan cost:** column by column compare, pehle mismatch pe ruko, to zyada se zyada `n × (LCP length + 1)` characters padhte — input size se kabhi zyada nahi.\n\n**Horizontal (brute):** `prefix = strs[0]` se shuru, agli string usse shuru na ho to prefix chhota karo. Worst case har shrink pe prefix dobara check → worst case O(S · L) (S = total characters)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "column by column",
+     "steps": [
+      [
+       "READ",
+       "char of the first string"
+      ],
+      [
+       "STOP",
+       "any string ends or differs → prefix so far"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "column by column",
+     "steps": [
+      [
+       "READ",
+       "pehli string ka char"
+      ],
+      [
+       "STOP",
+       "koi string khatam/alag → ab tak ka prefix"
+      ]
+     ]
+    }
    }
   },
   {
@@ -196,6 +252,34 @@
    "formula": {
     "en": "**Why sorting + comparing only first and last works:** after lexicographic sorting, strings that share a longer prefix sit closer together. The first and last strings are the **most different**. Any character position where the first and last agree, every string between them agrees too (a string in between must start with that same prefix to stay in sorted order between them). So `LCP(all) = LCP(first, last)`.\n\n```\n sorted : flight\n          flow\n          flower\n first = \"flight\", last = \"flower\" → common \"fl\"\n```\n\n**Vertical scan cost:** we compare column by column and stop at the first mismatch, so we read at most `n × (LCP length + 1)` characters — never more than the total input size.\n\n**Horizontal (brute):** start with `prefix = strs[0]` and shrink it while the next string does not start with it. Worst case each shrink re-checks the prefix → O(S · L) in the worst case (S = total characters).",
     "hi": "**Sort + sirf pehla aur aakhri compare kyun chalta:** lexicographic sort ke baad lambe common prefix wali strings paas aati hain. Pehli aur aakhri strings **sabse alag**. Jis position pe pehli aur aakhri match karti, beech ki har string bhi match karti (beech wali string ko sorted order me unke beech rehne ke liye wahi prefix chahiye). To `LCP(sab) = LCP(first, last)`.\n\n```\n sorted : flight\n          flow\n          flower\n first = \"flight\", last = \"flower\" → common \"fl\"\n```\n\n**Vertical scan cost:** column by column compare, pehle mismatch pe ruko, to zyada se zyada `n × (LCP length + 1)` characters padhte — input size se kabhi zyada nahi.\n\n**Horizontal (brute):** `prefix = strs[0]` se shuru, agli string usse shuru na ho to prefix chhota karo. Worst case har shrink pe prefix dobara check → worst case O(S · L) (S = total characters)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "compare the extremes",
+     "steps": [
+      [
+       "SORT",
+       "strings"
+      ],
+      [
+       "COMPARE",
+       "first and last only"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do extremes compare",
+     "steps": [
+      [
+       "SORT",
+       "strings"
+      ],
+      [
+       "COMPARE",
+       "sirf first aur last"
+      ]
+     ]
+    }
    }
   }
  ],

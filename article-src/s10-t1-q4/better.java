@@ -9,11 +9,14 @@ class Solution {
             while (true) {
                 int maxf = 0;
                 for (int c : cnt) maxf = Math.max(maxf, c);   // window ka asli max frequency
-                if ((r - l + 1) - maxf <= k) break;   // valid → shrink band
+                if ((r - l + 1) - maxf <= k) break;           // valid → shrink band
+
                 cnt[s.charAt(l++) - 'A']--;   // Step 2: invalid → left se hatao
             }
+
             best = Math.max(best, r - l + 1);   // Step 3: best update
         }
+
         return best;
     }
 }

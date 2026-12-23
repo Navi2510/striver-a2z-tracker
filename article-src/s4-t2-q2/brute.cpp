@@ -5,15 +5,18 @@ class Solution {
             p *= i;
             if (p > m) return 2;   // m cross → aage multiply mat karo (overflow)
         }
+
         return p == m ? 1 : 0;
     }
+
 public:
     int nthRoot(int n, int m) {
         for (int i = 1; i <= m; i++) {   // Step 1: 1 se try
             int r = power(i, n, m);
             if (r == 1) return i;   // i^n == m → mila
-            if (r == 2) break;   // i^n > m → aage sab bade
+            if (r == 2) break;      // i^n > m → aage sab bade
         }
+
         return -1;
     }
 };

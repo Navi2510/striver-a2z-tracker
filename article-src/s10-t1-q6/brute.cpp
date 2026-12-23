@@ -2,14 +2,20 @@ class Solution {
 public:
     int numberOfSubarrays(vector<int>& nums, int k) {
         int n = nums.size(), cnt = 0;
+
         for (int i = 0; i < n; i++) {   // Step 1: har start
             int odd = 0;
             for (int j = i; j < n; j++) {
                 odd += nums[j] % 2;   // odd → +1
-                if (odd == k) cnt++;   // Step 2: exactly k
-                else if (odd > k) break;   // zyada → stop
+
+                if (odd == k)
+
+                    cnt++;   // Step 2: exactly k
+                else if (odd > k)
+                    break;   // zyada → stop
             }
         }
+
         return cnt;
     }
 };

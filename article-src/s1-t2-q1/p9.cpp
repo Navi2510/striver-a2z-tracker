@@ -8,9 +8,10 @@ void pattern9(int n) {
         for (int j = 0; j < 2 * i + 1; j++) cout << "*";   // stars 2i+1
         cout << "\n";
     }
+
     // lower half: ulta pyramid (pattern 8)
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < i; j++) cout << " ";   // spaces i
+        for (int j = 0; j < i; j++) cout << " ";                     // spaces i
         for (int j = 0; j < 2 * n - (2 * i + 1); j++) cout << "*";   // stars 2n-(2i+1)
         cout << "\n";
     }

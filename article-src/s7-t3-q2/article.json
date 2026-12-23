@@ -90,6 +90,42 @@
      "en": "Recursion depth.",
      "hi": "Recursion depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "DFS from every cell",
+     "steps": [
+      [
+       "MATCH",
+       "letter i matches → go on"
+      ],
+      [
+       "MARK",
+       "cell = # while on path"
+      ],
+      [
+       "SPREAD",
+       "4 directions, then restore"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har cell se DFS",
+     "steps": [
+      [
+       "MATCH",
+       "letter i match → aage"
+      ],
+      [
+       "MARK",
+       "path pe cell = #"
+      ],
+      [
+       "SPREAD",
+       "4 directions, phir restore"
+      ]
+     ]
+    }
    }
   }
  ],

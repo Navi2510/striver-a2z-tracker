@@ -92,6 +92,34 @@
    "formula": {
     "en": "**Why every rotation is inside s + s:** a rotation by k takes the suffix `s[k..n−1]` and puts the prefix `s[0..k−1]` after it. In `s + s` the first copy's suffix `s[k..n−1]` is immediately followed by the second copy's start `s[0..k−1]`. So the rotation by k is exactly the window of length n starting at index k of `s + s`.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Why the length check is needed:** `goal = \"cd\"` is inside `\"abcdeabcde\"` but is not a rotation; equal length rules that out.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` moves the first k characters to the end.",
     "hi": "**Har rotation s + s ke andar kyun:** k se rotation suffix `s[k..n−1]` leke uske baad prefix `s[0..k−1]` lagata. `s + s` me pehli copy ka suffix `s[k..n−1]` ke turant baad doosri copy ka start `s[0..k−1]` aata. To k wala rotation exactly `s + s` me index k se length n ki window hai.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Length check kyun zaroori:** `goal = \"cd\"` `\"abcdeabcde\"` me hai par rotation nahi; barabar length se ye case hatta.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` pehle k characters end me le jaata."
+   },
+   "approachBox": {
+    "en": {
+     "title": "every rotation",
+     "steps": [
+      [
+       "LENGTH",
+       "different → false"
+      ],
+      [
+       "ROTATE",
+       "k = 0..n − 1, compare"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har rotation",
+     "steps": [
+      [
+       "LENGTH",
+       "alag → false"
+      ],
+      [
+       "ROTATE",
+       "k = 0..n − 1, compare"
+      ]
+     ]
+    }
    }
   },
   {
@@ -139,6 +167,34 @@
    "formula": {
     "en": "**Why every rotation is inside s + s:** a rotation by k takes the suffix `s[k..n−1]` and puts the prefix `s[0..k−1]` after it. In `s + s` the first copy's suffix `s[k..n−1]` is immediately followed by the second copy's start `s[0..k−1]`. So the rotation by k is exactly the window of length n starting at index k of `s + s`.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Why the length check is needed:** `goal = \"cd\"` is inside `\"abcdeabcde\"` but is not a rotation; equal length rules that out.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` moves the first k characters to the end.",
     "hi": "**Har rotation s + s ke andar kyun:** k se rotation suffix `s[k..n−1]` leke uske baad prefix `s[0..k−1]` lagata. `s + s` me pehli copy ka suffix `s[k..n−1]` ke turant baad doosri copy ka start `s[0..k−1]` aata. To k wala rotation exactly `s + s` me index k se length n ki window hai.\n\n```\n s + s : a b c d e a b c d e\n k = 2 :     c d e a b          ← rotation \"cdeab\"\n```\n\n**Length check kyun zaroori:** `goal = \"cd\"` `\"abcdeabcde\"` me hai par rotation nahi; barabar length se ye case hatta.\n\n**Brute rotation formula:** `s.substring(k) + s.substring(0, k)` pehle k characters end me le jaata."
+   },
+   "approachBox": {
+    "en": {
+     "title": "s + s has every rotation",
+     "steps": [
+      [
+       "LENGTH",
+       "equal lengths"
+      ],
+      [
+       "SEARCH",
+       "goal inside s + s"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "s + s me har rotation",
+     "steps": [
+      [
+       "LENGTH",
+       "length equal"
+      ],
+      [
+       "SEARCH",
+       "s + s me goal"
+      ]
+     ]
+    }
    }
   }
  ],

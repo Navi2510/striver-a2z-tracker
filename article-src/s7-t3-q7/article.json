@@ -92,6 +92,42 @@
    "formula": {
     "en": "**Box index formula:** the box containing (r, c) starts at row `3·(r/3)` and column `3·(c/3)` (integer division). Inside a 9-step loop, `i/3` walks the 3 rows and `i%3` the 3 columns of the box.\n\n(r, c) = (4, 7): box start (3, 6); i = 0..8 visits (3,6) (3,7) (3,8) (4,6) … (5,8) ✅.",
     "hi": "**Box index formula:** (r, c) wala box row `3·(r/3)` aur column `3·(c/3)` se start hota (integer division). 9-step loop me `i/3` box ki 3 rows aur `i%3` 3 columns pe chalta.\n\n(r, c) = (4, 7): box start (3, 6); i = 0..8 visit karta (3,6) (3,7) (3,8) (4,6) … (5,8) ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "fill cell by cell",
+     "steps": [
+      [
+       "FIND",
+       "first empty cell"
+      ],
+      [
+       "TRY",
+       "1..9 valid in row/col/box"
+      ],
+      [
+       "UNDO",
+       "dead end → erase, next digit"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "cell by cell bharo",
+     "steps": [
+      [
+       "FIND",
+       "pehla khaali cell"
+      ],
+      [
+       "TRY",
+       "1..9 row/col/box me valid"
+      ],
+      [
+       "UNDO",
+       "dead end → mitao, agla digit"
+      ]
+     ]
+    }
    }
   }
  ],

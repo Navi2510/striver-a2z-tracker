@@ -80,6 +80,34 @@
      "en": "The temp array.",
      "hi": "Temp array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "temp array",
+     "steps": [
+      [
+       "SHIFT",
+       "temp[i−1] = arr[i]"
+      ],
+      [
+       "LAST",
+       "temp[n−1] = arr[0], copy back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "temp array",
+     "steps": [
+      [
+       "SHIFT",
+       "temp[i−1] = arr[i]"
+      ],
+      [
+       "LAST",
+       "temp[n−1] = arr[0], wapas copy"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,42 @@
     "why": {
      "en": "One variable (the array itself is the output, not extra space).",
      "hi": "Ek variable (array khud output hai, extra space nahi)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "save one, shift",
+     "steps": [
+      [
+       "SAVE",
+       "first = arr[0]"
+      ],
+      [
+       "SHIFT",
+       "arr[i−1] = arr[i]"
+      ],
+      [
+       "PUT",
+       "arr[n−1] = first"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek save, shift",
+     "steps": [
+      [
+       "SAVE",
+       "first = arr[0]"
+      ],
+      [
+       "SHIFT",
+       "arr[i−1] = arr[i]"
+      ],
+      [
+       "PUT",
+       "arr[n−1] = first"
+      ]
+     ]
     }
    }
   }

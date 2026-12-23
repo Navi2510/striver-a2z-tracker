@@ -80,6 +80,34 @@
      "en": "Counts.",
      "hi": "Counts."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "while len − maxf ≤ k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "jab tak len − maxf ≤ k"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,42 @@
     "why": {
      "en": "Counts.",
      "hi": "Counts."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "shrink with while",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SHRINK",
+       "while len − maxf > k → move left"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "while se shrink",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SHRINK",
+       "jab tak len − maxf > k → left aage"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
     }
    }
   },
@@ -178,6 +242,42 @@
    "formula": {
     "en": "**Why a stale maxf is safe:** best = maxf + k at the moment best last grew (length − maxf ≤ k). To beat best by 1 we need a window of length best + 1 with ≤ k changes, i.e. some letter with frequency ≥ best + 1 − k = maxf + 1. That increases maxf for real. Until then the window just slides at length best, which never wrongly increases the answer.",
     "hi": "**Purana maxf safe kyun:** jab best last baar badha tab best = maxf + k (length − maxf ≤ k). best ko 1 se harane ke liye length best + 1 ki window chahiye ≤ k changes ke saath, yaani kisi letter ki frequency ≥ best + 1 − k = maxf + 1. Ye maxf ko sach me badhata. Tab tak window bas length best pe slide karti, jo answer galat nahi badhati."
+   },
+   "approachBox": {
+    "en": {
+     "title": "maxf never drops",
+     "steps": [
+      [
+       "ADD",
+       "count++, maxf = max"
+      ],
+      [
+       "SLIDE",
+       "len − maxf > k → left once"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "maxf kabhi kam nahi",
+     "steps": [
+      [
+       "ADD",
+       "count++, maxf = max"
+      ],
+      [
+       "SLIDE",
+       "len − maxf > k → left ek baar"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    }
    }
   }
  ],

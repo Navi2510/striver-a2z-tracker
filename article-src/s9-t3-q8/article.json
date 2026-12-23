@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray",
+     "steps": [
+      [
+       "TRACK",
+       "running max and min"
+      ],
+      [
+       "ADD",
+       "max − min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray",
+     "steps": [
+      [
+       "TRACK",
+       "running max aur min"
+      ],
+      [
+       "ADD",
+       "max − min"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +157,42 @@
    "formula": {
     "en": "**Linearity:** Σ over subarrays of (max − min) = Σ max − Σ min because the sum of a difference is the difference of the sums. Each part is the contribution formula a[i] · (i − prev) · (next − i). For [1, 2, 3]: Σmax = 1·1 + 2·2 + 3·3 = 14, Σmin = 1·3 + 2·2 + 3·1 = 10 → 4 ✅.",
     "hi": "**Linearity:** subarrays pe Σ (max − min) = Σ max − Σ min kyunki difference ka sum = sums ka difference. Har part contribution formula a[i] · (i − prev) · (next − i). [1, 2, 3]: Σmax = 1·1 + 2·2 + 3·3 = 14, Σmin = 1·3 + 2·2 + 3·1 = 10 → 4 ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "Σ max − Σ min",
+     "steps": [
+      [
+       "MAX",
+       "contribution as max"
+      ],
+      [
+       "MIN",
+       "contribution as min"
+      ],
+      [
+       "SUBTRACT",
+       "max − min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Σ max − Σ min",
+     "steps": [
+      [
+       "MAX",
+       "max ka contribution"
+      ],
+      [
+       "MIN",
+       "min ka contribution"
+      ],
+      [
+       "SUBTRACT",
+       "max − min"
+      ]
+     ]
+    }
    }
   }
  ],

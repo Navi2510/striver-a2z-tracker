@@ -7,7 +7,7 @@ struct ListNode {
 class Solution {
 public:
     int getLength(ListNode* head) {
-        if (head == nullptr) return 0;   // base case: khaali list = 0
+        if (head == nullptr) return 0;      // base case: khaali list = 0
         return 1 + getLength(head->next);   // ye node + baaki ki length
     }
 };

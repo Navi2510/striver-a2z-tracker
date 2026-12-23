@@ -94,6 +94,42 @@
      "en": "A few variables.",
      "hi": "Kuch variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count, power, compare",
+     "steps": [
+      [
+       "COUNT",
+       "k = number of digits"
+      ],
+      [
+       "POWER",
+       "add each digit^k"
+      ],
+      [
+       "MATCH",
+       "sum == n ?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino, power, compare",
+     "steps": [
+      [
+       "COUNT",
+       "k = digits ki ginti"
+      ],
+      [
+       "POWER",
+       "har digit^k jodo"
+      ],
+      [
+       "MATCH",
+       "sum == n ?"
+      ]
+     ]
+    }
    }
   }
  ],

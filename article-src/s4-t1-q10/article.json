@@ -86,6 +86,26 @@
      "en": "One variable.",
      "hi": "Ek variable."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan for min",
+     "steps": [
+      [
+       "MIN",
+       "min of all"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "min scan",
+     "steps": [
+      [
+       "MIN",
+       "sab ka min"
+      ]
+     ]
+    }
    }
   },
   {
@@ -145,6 +165,42 @@
    "formula": {
     "en": "**Sorted half → its minimum is its first element:** in sorted `[low..mid]` the smallest is `nums[low]`; in sorted `[mid..high]` the smallest is `nums[mid]`.\n\n**Why we may discard the sorted half after recording:** everything else in it is ≥ the value we just recorded, so it can never improve `ans`. The other (unsorted) half contains the break, where the true minimum may be.\n\n**Shortcut `nums[low] <= nums[high]`:** if the first value of the window is ≤ the last, there is no break inside the window (a break would make the left end big and the right end small). So the window is sorted and `nums[low]` is its minimum — record and stop.\n\n**Example `[4, 5, 6, 7, 0, 1, 2]`:** low 0, high 6: 4 > 2, not sorted. mid 3: `4 <= 7` → left sorted → ans = 4, go right. low 4, high 6: `0 <= 2` → sorted → ans = min(4, 0) = 0, stop.",
     "hi": "**Sorted half → uska minimum pehla element:** sorted `[low..mid]` me sabse chhota `nums[low]`; sorted `[mid..high]` me sabse chhota `nums[mid]`.\n\n**Record ke baad sorted half kyun hata sakte:** usme baaki sab abhi record kiye value se ≥ hain, to `ans` kabhi better nahi karenge. Doosre (unsorted) half me break hai, jahan asli minimum ho sakta hai.\n\n**Shortcut `nums[low] <= nums[high]`:** window ka pehla value aakhri se ≤ ho to andar break nahi (break hota to left end bada aur right end chhota hota). To window sorted aur `nums[low]` uska minimum — record karke ruk jao.\n\n**Example `[4, 5, 6, 7, 0, 1, 2]`:** low 0, high 6: 4 > 2, sorted nahi. mid 3: `4 <= 7` → left sorted → ans = 4, right jao. low 4, high 6: `0 <= 2` → sorted → ans = min(4, 0) = 0, stop."
+   },
+   "approachBox": {
+    "en": {
+     "title": "take the sorted half's min, drop it",
+     "steps": [
+      [
+       "SORTED",
+       "arr[low] <= arr[high] → take arr[low], stop"
+      ],
+      [
+       "LEFT",
+       "left half sorted → take arr[low], go right"
+      ],
+      [
+       "RIGHT",
+       "else take arr[mid], go left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sorted half ka min lo, use hatao",
+     "steps": [
+      [
+       "SORTED",
+       "arr[low] <= arr[high] → arr[low] lo, stop"
+      ],
+      [
+       "LEFT",
+       "left half sorted → arr[low] lo, right jao"
+      ],
+      [
+       "RIGHT",
+       "warna arr[mid] lo, left jao"
+      ]
+     ]
+    }
    }
   }
  ],

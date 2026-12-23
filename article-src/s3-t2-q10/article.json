@@ -86,6 +86,34 @@
      "en": "Variables.",
      "hi": "Variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk from each x",
+     "steps": [
+      [
+       "START",
+       "each x"
+      ],
+      [
+       "SEARCH",
+       "x+1, x+2 … linear search"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har x se chalo",
+     "steps": [
+      [
+       "START",
+       "har x"
+      ],
+      [
+       "SEARCH",
+       "x+1, x+2 … linear search"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,34 @@
      "en": "In-place sort (or O(N) for a copy).",
      "hi": "In-place sort (copy ho to O(N))."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort and count runs",
+     "steps": [
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "RUN",
+       "+1 → extend, new value → restart"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort, runs gino",
+     "steps": [
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "RUN",
+       "+1 → badhao, nayi value → restart"
+      ]
+     ]
+    }
    }
   },
   {
@@ -195,6 +251,42 @@
     "why": {
      "en": "The set.",
      "hi": "Set."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "set, start only at run starts",
+     "steps": [
+      [
+       "SET",
+       "put all in a set"
+      ],
+      [
+       "START",
+       "x − 1 missing → start"
+      ],
+      [
+       "EXTEND",
+       "while x + 1 in set"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "set, sirf run start se",
+     "steps": [
+      [
+       "SET",
+       "sab set me"
+      ],
+      [
+       "START",
+       "x − 1 nahi → start"
+      ],
+      [
+       "EXTEND",
+       "jab tak x + 1 set me"
+      ]
+     ]
     }
    }
   }

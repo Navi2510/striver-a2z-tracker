@@ -88,6 +88,42 @@
      "en": "Adjacency list, colours, depth.",
      "hi": "Adjacency list, colours, depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "colour vertex by vertex",
+     "steps": [
+      [
+       "BASE",
+       "all coloured → true"
+      ],
+      [
+       "TRY",
+       "colour 1..m if no neighbour has it"
+      ],
+      [
+       "UNDO",
+       "fails → reset to 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "vertex by vertex rango",
+     "steps": [
+      [
+       "BASE",
+       "sab rang gaye → true"
+      ],
+      [
+       "TRY",
+       "1..m colour, neighbour ke paas na ho"
+      ],
+      [
+       "UNDO",
+       "fail → 0 pe reset"
+      ]
+     ]
+    }
    }
   }
  ],

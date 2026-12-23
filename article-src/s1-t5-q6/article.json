@@ -78,6 +78,34 @@
      "en": "Stack depth.",
      "hi": "Stack depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "n × smaller factorial",
+     "steps": [
+      [
+       "BASE",
+       "n <= 1 → 1"
+      ],
+      [
+       "RETURN",
+       "n × fact(n − 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "n × chhota factorial",
+     "steps": [
+      [
+       "BASE",
+       "n <= 1 → 1"
+      ],
+      [
+       "RETURN",
+       "n × fact(n − 1)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,34 @@
     "why": {
      "en": "No stack.",
      "hi": "Koi stack nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "multiply in a loop",
+     "steps": [
+      [
+       "START",
+       "fact = 1"
+      ],
+      [
+       "MULTIPLY",
+       "fact *= 2, 3 … n"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "loop me multiply",
+     "steps": [
+      [
+       "START",
+       "fact = 1"
+      ],
+      [
+       "MULTIPLY",
+       "fact *= 2, 3 … n"
+      ]
+     ]
     }
    }
   }

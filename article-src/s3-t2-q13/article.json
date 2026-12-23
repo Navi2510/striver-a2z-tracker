@@ -86,6 +86,50 @@
      "en": "Besides the output list.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "four walls, move inward",
+     "steps": [
+      [
+       "RIGHT",
+       "top row → top++"
+      ],
+      [
+       "DOWN",
+       "right col → right--"
+      ],
+      [
+       "LEFT",
+       "bottom row (if left) → bottom--"
+      ],
+      [
+       "UP",
+       "left col (if left) → left++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chaar diwaarein, andar",
+     "steps": [
+      [
+       "RIGHT",
+       "top row → top++"
+      ],
+      [
+       "DOWN",
+       "right col → right--"
+      ],
+      [
+       "LEFT",
+       "bottom row (bachi ho) → bottom--"
+      ],
+      [
+       "UP",
+       "left col (bacha ho) → left++"
+      ]
+     ]
+    }
    }
   }
  ],

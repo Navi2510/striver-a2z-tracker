@@ -80,6 +80,26 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "loop",
+     "steps": [
+      [
+       "XOR",
+       "x ^= i for L..R"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "loop",
+     "steps": [
+      [
+       "XOR",
+       "L..R pe x ^= i"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +149,34 @@
    "formula": {
     "en": "**Why the cycle of 4:** for even k, k and k+1 differ only in bit 0, so k ^ (k+1) = 1. Group 1..n from 0: (0^1)(2^3)(4^5)… each pair gives 1, and two pairs give 1^1 = 0. So f(4m − 1) = 0 → f(4m) = 4m, f(4m+1) = 4m ^ (4m+1) = 1, f(4m+2) = 1 ^ (4m+2) = 4m+3 = n+1, f(4m+3) = (4m+3) ^ (4m+3) = 0.\n\nCheck f(6) (6 % 4 = 2) = 7 ✅ (table).",
     "hi": "**4 ka cycle kyun:** even k ke liye k aur k+1 sirf bit 0 me alag, to k ^ (k+1) = 1. 0 se 1..n ko group karo: (0^1)(2^3)(4^5)… har pair 1 deta, aur do pairs 1^1 = 0. To f(4m − 1) = 0 → f(4m) = 4m, f(4m+1) = 4m ^ (4m+1) = 1, f(4m+2) = 1 ^ (4m+2) = 4m+3 = n+1, f(4m+3) = (4m+3) ^ (4m+3) = 0.\n\nCheck f(6) (6 % 4 = 2) = 7 ✅ (table)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "prefix XOR",
+     "steps": [
+      [
+       "PATTERN",
+       "xor(1..n) by n % 4: n, 1, n+1, 0"
+      ],
+      [
+       "RANGE",
+       "f(R) ^ f(L − 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "prefix XOR",
+     "steps": [
+      [
+       "PATTERN",
+       "n % 4 se xor(1..n): n, 1, n+1, 0"
+      ],
+      [
+       "RANGE",
+       "f(R) ^ f(L − 1)"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -84,6 +84,42 @@
      "en": "The board.",
      "hi": "Board."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "column by column, loop check",
+     "steps": [
+      [
+       "TRY",
+       "each row in this column"
+      ],
+      [
+       "SAFE",
+       "scan row + 2 diagonals left"
+      ],
+      [
+       "PLACE",
+       "place, recurse, remove"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "column by column, loop check",
+     "steps": [
+      [
+       "TRY",
+       "is column ki har row"
+      ],
+      [
+       "SAFE",
+       "row + 2 diagonals left scan"
+      ],
+      [
+       "PLACE",
+       "rakho, recurse, hatao"
+      ]
+     ]
+    }
    }
   },
   {
@@ -137,6 +173,42 @@
    "formula": {
     "en": "**Why `row + col` and `n − 1 + col − row`:** along a \"/\" diagonal, moving up-right decreases row by 1 and increases col by 1, so `row + col` stays constant — one index per \"/\" diagonal, values 0..2n−2. Along a \"\\\" diagonal both change together, so `col − row` is constant (−(n−1)..n−1); adding n − 1 shifts it to 0..2n−2.\n\nn = 4, cell (1, 2): row + col = 3, n−1+col−row = 4. Cell (3, 0) also has row + col = 3 → same \"/\" diagonal ✅.",
     "hi": "**`row + col` aur `n − 1 + col − row` kyun:** \"/\" diagonal pe up-right jaate row 1 ghatta aur col 1 badhta, to `row + col` constant — har \"/\" diagonal ka ek index, values 0..2n−2. \"\\\" diagonal pe dono saath badalte, to `col − row` constant (−(n−1)..n−1); n − 1 add karne se 0..2n−2.\n\nn = 4, cell (1, 2): row + col = 3, n−1+col−row = 4. Cell (3, 0) ka bhi row + col = 3 → same \"/\" diagonal ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "O(1) safety with arrays",
+     "steps": [
+      [
+       "TRY",
+       "each row"
+      ],
+      [
+       "SAFE",
+       "row, row+col, n−1+col−row free"
+      ],
+      [
+       "PLACE",
+       "mark, recurse, unmark"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "arrays se O(1) safety",
+     "steps": [
+      [
+       "TRY",
+       "har row"
+      ],
+      [
+       "SAFE",
+       "row, row+col, n−1+col−row free"
+      ],
+      [
+       "PLACE",
+       "mark, recurse, unmark"
+      ]
+     ]
+    }
    }
   }
  ],

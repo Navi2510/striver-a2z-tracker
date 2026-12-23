@@ -10,9 +10,11 @@ class Solution {
             for (int j = 0; j < n; j++) {
                 if (nums[j] == nums[i]) cnt++;   // Step 1: poore array me gino
             }
+
             if (cnt > n / 3) ls.add(nums[i]);   // Step 2: n/3 se zyada → answer
-            if (ls.size() == 2) break;   // max 2 hi ho sakte
+            if (ls.size() == 2) break;          // max 2 hi ho sakte
         }
+
         Collections.sort(ls);
         return ls;
     }

@@ -88,6 +88,34 @@
      "en": "Merged array.",
      "hi": "Merged array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "merge and pick",
+     "steps": [
+      [
+       "MERGE",
+       "into one array"
+      ],
+      [
+       "MIDDLE",
+       "odd → middle, even → avg of two"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge karke pick",
+     "steps": [
+      [
+       "MERGE",
+       "ek array me"
+      ],
+      [
+       "MIDDLE",
+       "odd → beech, even → do ka avg"
+      ]
+     ]
+    }
    }
   },
   {
@@ -142,6 +170,34 @@
     "why": {
      "en": "Few variables.",
      "hi": "Kuch variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count while merging",
+     "steps": [
+      [
+       "WALK",
+       "merge pointers, no array"
+      ],
+      [
+       "GRAB",
+       "values at n/2 − 1 and n/2"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge karte gino",
+     "steps": [
+      [
+       "WALK",
+       "merge pointers, array nahi"
+      ],
+      [
+       "GRAB",
+       "n/2 − 1 aur n/2 ki values"
+      ]
+     ]
     }
    }
   },
@@ -210,6 +266,42 @@
    "formula": {
     "en": "**Size of the left half:** total `n = n1 + n2`. We want `left = (n1 + n2 + 1) / 2` elements on the left. For even n this is exactly n/2; for odd n it is (n + 1)/2, i.e. the left half gets the **extra** element — so the median is simply the largest element of the left half.\nn = 6 → (6 + 1)/2 = 3 (3 | 3). n = 7 → (7 + 1)/2 = 4 (4 | 3).\n\n**Two numbers describe the split:** take `mid1` from a and `mid2 = left − mid1` from b. Borders:\n`l1 = a[mid1 − 1]`, `r1 = a[mid1]`, `l2 = b[mid2 − 1]`, `r2 = b[mid2]` (use −∞ / +∞ when an index is outside the array).\n\n**Valid split ⇔ `l1 ≤ r2` and `l2 ≤ r1`:** inside each array the order is already right (`l1 ≤ r1`, `l2 ≤ r2`). The only cross comparisons left are a's last-left vs b's first-right and vice versa. When both hold, every left element ≤ every right element.\n\n**Median from a valid split:** odd n → `max(l1, l2)` (largest on the left). Even n → `(max(l1, l2) + min(r1, r2)) / 2.0` (largest left + smallest right).\n\n**Direction:** `l1 > r2` → a gave too many big elements → fewer from a → `high = mid1 − 1`. Otherwise (`l2 > r1`) → take more from a → `low = mid1 + 1`.\n\n**Why search the smaller array:** mid1 ranges over `[0..n1]`; with n1 ≤ n2, `mid2 = left − mid1` is always in `[0..n2]`, and the cost is O(log(min(n1, n2))).\n\n**Example** a = [1, 3, 4, 7, 10, 12], b = [2, 3, 6, 15], left = (10 + 1)/2 = 5. Search on b (smaller): mid1 = 2 → take [2, 3] from b and [1, 3, 4] from a → l = 3, 4; r = 6, 7 → `3 ≤ 7` and `4 ≤ 6` ✅ → n even → (max(3, 4) + min(6, 7)) / 2 = (4 + 6)/2 = **5**.",
     "hi": "**Left half ka size:** total `n = n1 + n2`. Left me `left = (n1 + n2 + 1) / 2` elements chahiye. Even n pe exactly n/2; odd n pe (n + 1)/2, yaani left half ko **extra** element — to median bas left half ka sabse bada element.\nn = 6 → (6 + 1)/2 = 3 (3 | 3). n = 7 → (7 + 1)/2 = 4 (4 | 3).\n\n**Split do numbers se:** a se `mid1` aur b se `mid2 = left − mid1`. Kinare:\n`l1 = a[mid1 − 1]`, `r1 = a[mid1]`, `l2 = b[mid2 − 1]`, `r2 = b[mid2]` (index bahar ho to −∞ / +∞).\n\n**Valid split ⇔ `l1 ≤ r2` aur `l2 ≤ r1`:** har array ke andar order pehle se sahi (`l1 ≤ r1`, `l2 ≤ r2`). Bachi sirf cross comparisons: a ka aakhri-left vs b ka pehla-right aur ulta. Dono sahi → har left element ≤ har right element.\n\n**Valid split se median:** odd n → `max(l1, l2)` (left ka sabse bada). Even n → `(max(l1, l2) + min(r1, r2)) / 2.0` (left ka sabse bada + right ka sabse chhota).\n\n**Direction:** `l1 > r2` → a ne bahut bade elements diye → a se kam → `high = mid1 − 1`. Warna (`l2 > r1`) → a se zyada → `low = mid1 + 1`.\n\n**Chhote array pe search kyun:** mid1 `[0..n1]` me; n1 ≤ n2 ho to `mid2 = left − mid1` hamesha `[0..n2]` me, aur cost O(log(min(n1, n2))).\n\n**Example** a = [1, 3, 4, 7, 10, 12], b = [2, 3, 6, 15], left = (10 + 1)/2 = 5. b (chhota) pe search: mid1 = 2 → b se [2, 3] aur a se [1, 3, 4] → l = 3, 4; r = 6, 7 → `3 ≤ 7` aur `4 ≤ 6` ✅ → n even → (max(3, 4) + min(6, 7)) / 2 = (4 + 6)/2 = **5**."
+   },
+   "approachBox": {
+    "en": {
+     "title": "find the right split",
+     "steps": [
+      [
+       "TAKE",
+       "mid1 from a, left − mid1 from b"
+      ],
+      [
+       "CHECK",
+       "l1 <= r2 && l2 <= r1"
+      ],
+      [
+       "MOVE",
+       "l1 > r2 → fewer from a, else more"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sahi split dhoondo",
+     "steps": [
+      [
+       "TAKE",
+       "a se mid1, b se left − mid1"
+      ],
+      [
+       "CHECK",
+       "l1 <= r2 && l2 <= r1"
+      ],
+      [
+       "MOVE",
+       "l1 > r2 → a se kam, warna zyada"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -90,6 +90,34 @@
    "formula": {
     "en": "**Anagram ⇔ same multiset of letters:** the order is irrelevant, only how many times each letter occurs.\n\n**Sorting view:** sorting puts equal letters together in a fixed order, so two strings with the same letter counts produce the same sorted string.\n\n**Counting view (one array):** `freq[c]` = (count of c in s) − (count of c in t). Add for s, subtract for t in the same loop. Anagram ⇔ every entry ends at 0.\n\n**Index of a letter:** `c − 'a'` maps 'a'..'z' to 0..25 (ASCII codes are consecutive: 'a' = 97, so 'c' − 'a' = 99 − 97 = 2).\n\n```\n s = anagram, t = nagaram\n a: +3 −3 = 0   n: +1 −1 = 0   g: +1 −1 = 0   r: +1 −1 = 0   m: +1 −1 = 0  ✅\n```",
     "hi": "**Anagram ⇔ letters ka same multiset:** order maayne nahi rakhta, sirf har letter kitni baar.\n\n**Sorting view:** sort barabar letters ko fixed order me saath laata, to same letter counts wali do strings ki sorted string same.\n\n**Counting view (ek array):** `freq[c]` = (s me c ki ginti) − (t me c ki ginti). Ek hi loop me s ke liye jodo, t ke liye ghatao. Anagram ⇔ har entry end me 0.\n\n**Letter ka index:** `c − 'a'` 'a'..'z' ko 0..25 pe map karta (ASCII codes lagataar: 'a' = 97, to 'c' − 'a' = 99 − 97 = 2).\n\n```\n s = anagram, t = nagaram\n a: +3 −3 = 0   n: +1 −1 = 0   g: +1 −1 = 0   r: +1 −1 = 0   m: +1 −1 = 0  ✅\n```"
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort both",
+     "steps": [
+      [
+       "LENGTH",
+       "different → false"
+      ],
+      [
+       "SORT",
+       "equal after sorting?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "dono sort",
+     "steps": [
+      [
+       "LENGTH",
+       "alag → false"
+      ],
+      [
+       "SORT",
+       "sort ke baad equal?"
+      ]
+     ]
+    }
    }
   },
   {
@@ -143,6 +171,42 @@
    "formula": {
     "en": "**Anagram ⇔ same multiset of letters:** the order is irrelevant, only how many times each letter occurs.\n\n**Sorting view:** sorting puts equal letters together in a fixed order, so two strings with the same letter counts produce the same sorted string.\n\n**Counting view (one array):** `freq[c]` = (count of c in s) − (count of c in t). Add for s, subtract for t in the same loop. Anagram ⇔ every entry ends at 0.\n\n**Index of a letter:** `c − 'a'` maps 'a'..'z' to 0..25 (ASCII codes are consecutive: 'a' = 97, so 'c' − 'a' = 99 − 97 = 2).\n\n```\n s = anagram, t = nagaram\n a: +3 −3 = 0   n: +1 −1 = 0   g: +1 −1 = 0   r: +1 −1 = 0   m: +1 −1 = 0  ✅\n```",
     "hi": "**Anagram ⇔ letters ka same multiset:** order maayne nahi rakhta, sirf har letter kitni baar.\n\n**Sorting view:** sort barabar letters ko fixed order me saath laata, to same letter counts wali do strings ki sorted string same.\n\n**Counting view (ek array):** `freq[c]` = (s me c ki ginti) − (t me c ki ginti). Ek hi loop me s ke liye jodo, t ke liye ghatao. Anagram ⇔ har entry end me 0.\n\n**Letter ka index:** `c − 'a'` 'a'..'z' ko 0..25 pe map karta (ASCII codes lagataar: 'a' = 97, to 'c' − 'a' = 99 − 97 = 2).\n\n```\n s = anagram, t = nagaram\n a: +3 −3 = 0   n: +1 −1 = 0   g: +1 −1 = 0   r: +1 −1 = 0   m: +1 −1 = 0  ✅\n```"
+   },
+   "approachBox": {
+    "en": {
+     "title": "one count array",
+     "steps": [
+      [
+       "ADD",
+       "+1 for s"
+      ],
+      [
+       "SUB",
+       "−1 for t"
+      ],
+      [
+       "CHECK",
+       "all zero → anagram"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek count array",
+     "steps": [
+      [
+       "ADD",
+       "s ke liye +1"
+      ],
+      [
+       "SUB",
+       "t ke liye −1"
+      ],
+      [
+       "CHECK",
+       "sab 0 → anagram"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -10,8 +10,9 @@ public:
         unordered_set<ListNode*> seen;
         for (ListNode* t = head; t; t = t->next) {
             if (seen.count(t)) return t;   // Step 1: pehla node jo dobara dikhe = start
-            seen.insert(t);   // mark
+            seen.insert(t);                // mark
         }
+
         return nullptr;
     }
 };

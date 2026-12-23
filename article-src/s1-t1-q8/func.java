@@ -1,10 +1,10 @@
 public class Main {
     static void byValue(int num) {
-        num += 5;                 // changes only the copy
+        num += 5;   // changes only the copy
     }
 
     static void changeArray(int[] arr) {
-        arr[0] = 99;              // same array object as the caller's
+        arr[0] = 99;   // same array object as the caller's
     }
 
     public static void main(String[] args) {

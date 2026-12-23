@@ -90,6 +90,26 @@
    "formula": {
     "en": "**Why rotations = index of the minimum:** start with sorted `[1, 2, 3, 4, 5]` (min at index 0). One right rotation moves the last element to the front: `[5, 1, 2, 3, 4]` → min is now at index 1. Each rotation pushes the min one step right, so after k rotations (k < n) it is at index **k**:\n\n```\n k = 0 : 1 2 3 4 5     min at 0\n k = 1 : 5 1 2 3 4     min at 1\n k = 2 : 4 5 1 2 3     min at 2\n```\n\n**If n rotations happen** the array is back to sorted and the answer is 0 (n mod n).\n\nSo we run the minimum search and also remember the index where the current best came from.",
     "hi": "**Rotations = minimum ka index kyun:** sorted `[1, 2, 3, 4, 5]` se shuru (min index 0). Ek right rotation aakhri element ko aage laata hai: `[5, 1, 2, 3, 4]` → min ab index 1. Har rotation min ko ek step right khiskata hai, to k rotations (k < n) ke baad wo index **k** pe:\n\n```\n k = 0 : 1 2 3 4 5     min at 0\n k = 1 : 5 1 2 3 4     min at 1\n k = 2 : 4 5 1 2 3     min at 2\n```\n\n**n rotations ho to** array wapas sorted aur answer 0 (n mod n).\n\nTo minimum search chalao aur saath me wo index yaad rakho jahan se current best aaya."
+   },
+   "approachBox": {
+    "en": {
+     "title": "index of min",
+     "steps": [
+      [
+       "MIN",
+       "smallest value's index"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "min ka index",
+     "steps": [
+      [
+       "MIN",
+       "sabse chhoti value ka index"
+      ]
+     ]
+    }
    }
   },
   {
@@ -149,6 +169,50 @@
    "formula": {
     "en": "**Why rotations = index of the minimum:** start with sorted `[1, 2, 3, 4, 5]` (min at index 0). One right rotation moves the last element to the front: `[5, 1, 2, 3, 4]` → min is now at index 1. Each rotation pushes the min one step right, so after k rotations (k < n) it is at index **k**:\n\n```\n k = 0 : 1 2 3 4 5     min at 0\n k = 1 : 5 1 2 3 4     min at 1\n k = 2 : 4 5 1 2 3     min at 2\n```\n\n**If n rotations happen** the array is back to sorted and the answer is 0 (n mod n).\n\nSo we run the minimum search and also remember the index where the current best came from.",
     "hi": "**Rotations = minimum ka index kyun:** sorted `[1, 2, 3, 4, 5]` se shuru (min index 0). Ek right rotation aakhri element ko aage laata hai: `[5, 1, 2, 3, 4]` → min ab index 1. Har rotation min ko ek step right khiskata hai, to k rotations (k < n) ke baad wo index **k** pe:\n\n```\n k = 0 : 1 2 3 4 5     min at 0\n k = 1 : 5 1 2 3 4     min at 1\n k = 2 : 4 5 1 2 3     min at 2\n```\n\n**n rotations ho to** array wapas sorted aur answer 0 (n mod n).\n\nTo minimum search chalao aur saath me wo index yaad rakho jahan se current best aaya."
+   },
+   "approachBox": {
+    "en": {
+     "title": "min search with index",
+     "steps": [
+      [
+       "SORTED",
+       "arr[low] <= arr[high] → take arr[low], stop"
+      ],
+      [
+       "LEFT",
+       "left half sorted → take arr[low], go right"
+      ],
+      [
+       "RIGHT",
+       "else take arr[mid], go left"
+      ],
+      [
+       "ANSWER",
+       "rotations = index of min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "index ke saath min search",
+     "steps": [
+      [
+       "SORTED",
+       "arr[low] <= arr[high] → arr[low] lo, stop"
+      ],
+      [
+       "LEFT",
+       "left half sorted → arr[low] lo, right jao"
+      ],
+      [
+       "RIGHT",
+       "warna arr[mid] lo, left jao"
+      ],
+      [
+       "ANSWER",
+       "rotations = min ka index"
+      ]
+     ]
+    }
    }
   }
  ],

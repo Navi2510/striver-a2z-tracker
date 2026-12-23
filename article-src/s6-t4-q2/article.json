@@ -86,6 +86,34 @@
      "en": "Besides the answer.",
      "hi": "Answer ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every pair",
+     "steps": [
+      [
+       "PAIR",
+       "a, b after it"
+      ],
+      [
+       "CHECK",
+       "sum == target → add, > → break"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pair",
+     "steps": [
+      [
+       "PAIR",
+       "a, uske baad b"
+      ],
+      [
+       "CHECK",
+       "sum == target → add, > → break"
+      ]
+     ]
+    }
    }
   },
   {
@@ -145,6 +173,42 @@
    "formula": {
     "en": "**Why moving left is safe when the sum is too small:** `left + right < target`, and `right` is the largest value still available. So `left` plus *any* remaining value is also < target — `left` can't be in any pair; drop it. Symmetrically, when the sum is too big, `right` plus the smallest remaining value is already too big, so drop `right`.",
     "hi": "**Sum chhota ho to left move karna safe kyun:** `left + right < target`, aur `right` abhi available sabse badi value hai. To `left` plus *koi bhi* bachi value bhi < target — `left` kisi pair me nahi ho sakta; hata do. Isi tarah sum bada ho to `right` plus sabse chhoti bachi value bhi bada, to `right` hatao."
+   },
+   "approachBox": {
+    "en": {
+     "title": "two ends",
+     "steps": [
+      [
+       "TAIL",
+       "right = tail"
+      ],
+      [
+       "MOVE",
+       "< → left.next, > → right.prev"
+      ],
+      [
+       "MATCH",
+       "== → add, move both"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do ends",
+     "steps": [
+      [
+       "TAIL",
+       "right = tail"
+      ],
+      [
+       "MOVE",
+       "< → left.next, > → right.prev"
+      ],
+      [
+       "MATCH",
+       "== → add, dono move"
+      ]
+     ]
+    }
    }
   }
  ],

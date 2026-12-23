@@ -80,6 +80,34 @@
      "en": "The seen array.",
      "hi": "Seen array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "until a repeat → length"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "repeat tak → length"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,42 @@
     "why": {
      "en": "Counts.",
      "hi": "Counts."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "shrink with while",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SHRINK",
+       "while repeat → move left"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "while se shrink",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SHRINK",
+       "jab tak repeat → left aage"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
     }
    }
   },
@@ -178,6 +242,42 @@
    "formula": {
     "en": "**Why `last[c] ≥ l` and not just `last[c] ≠ −1`:** a character seen *before* the current window is not a repeat inside it. Example \"abba\": at the last 'a', last['a'] = 0 but l is already 2 (after the 'bb' jump) — moving l back to 1 would be wrong.",
     "hi": "**Sirf `last[c] ≠ −1` ki jagah `last[c] ≥ l` kyun:** current window se *pehle* dikha character uske andar repeat nahi. Example \"abba\": last 'a' pe last['a'] = 0 par l pehle se 2 hai ('bb' jump ke baad) — l ko wapas 1 karna galat hoga."
+   },
+   "approachBox": {
+    "en": {
+     "title": "jump l",
+     "steps": [
+      [
+       "JUMP",
+       "last[c] ≥ l → l = last[c] + 1"
+      ],
+      [
+       "SAVE",
+       "last[c] = r"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "l jump",
+     "steps": [
+      [
+       "JUMP",
+       "last[c] ≥ l → l = last[c] + 1"
+      ],
+      [
+       "SAVE",
+       "last[c] = r"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    }
    }
   }
  ],

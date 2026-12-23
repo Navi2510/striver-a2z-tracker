@@ -5,11 +5,17 @@ class Solution {
         int[] ans = new int[nums1.length];
         for (int i = 0; i < nums1.length; i++) {
             int j = 0;
+
             while (nums2[j] != nums1[i]) j++;   // Step 1: nums2 me position dhoondo
             ans[i] = -1;
             for (int k = j + 1; k < nums2.length; k++)
-                if (nums2[k] > nums1[i]) { ans[i] = nums2[k]; break; }   // Step 2: right me pehla bada
+
+                if (nums2[k] > nums1[i]) {   // Step 2: right me pehla bada
+                    ans[i] = nums2[k];
+                    break;
+                }
         }
+
         return ans;
     }
 }

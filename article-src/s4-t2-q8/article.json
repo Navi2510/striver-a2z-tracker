@@ -90,6 +90,34 @@
    "formula": {
     "en": "**Range `[1..max − min]`:** cows stand in different stalls, so the distance is ≥ 1. The farthest two cows can be is the two end stalls → `max − min`.\n\n**Greedy check for distance d:** sort; first cow at `st[0]`, `last = st[0]`; for each next stall, if `st[i] − last >= d` → place a cow there, `last = st[i]`. If we place ≥ k cows, d is possible.\n\nWhy the first stall: any valid placement can shift its first cow to `st[0]` without breaking anything (it only moves away from the second cow). Same argument for every next cow → greedy is optimal.\n\n**Why we return `high`:** the row is `T T … T F F …` (if d works, smaller d works). We move `low` right on T and `high` left on F. When the loop ends `low = high + 1`, `high` is on the **last T** and `low` on the first F → answer = `high`.\n\n**Example** `[0, 3, 4, 7, 10, 9]`, k = 4 → sorted `[0, 3, 4, 7, 9, 10]`:\n```\n d = 3: 0 → 3 → 7 → 10     4 cows ✅\n d = 4: 0 → 4 → 9          3 cows ❌\n```\nAnswer 3.",
     "hi": "**Range `[1..max − min]`:** gaayein alag stalls me, to doori ≥ 1. Do gaayein sabse door dono end stalls pe → `max − min`.\n\n**Doori d ka greedy check:** sort; pehli gaay `st[0]`, `last = st[0]`; har agle stall pe agar `st[i] − last >= d` → gaay rakho, `last = st[i]`. ≥ k gaayein rakh paaye → d possible.\n\nPehla stall kyun: kisi bhi valid placement ki pehli gaay ko `st[0]` pe khiska sakte hain bina kuch tode (wo doosri gaay se door hi jaati hai). Har agli gaay ke liye yahi argument → greedy optimal.\n\n**`high` return kyun:** row `T T … T F F …` (d chala to chhota bhi chalega). T pe `low` right, F pe `high` left. Loop khatam pe `low = high + 1`, `high` **aakhri T** pe aur `low` pehle F pe → answer = `high`.\n\n**Example** `[0, 3, 4, 7, 10, 9]`, k = 4 → sorted `[0, 3, 4, 7, 9, 10]`:\n```\n d = 3: 0 → 3 → 7 → 10     4 gaayein ✅\n d = 4: 0 → 4 → 9          3 gaayein ❌\n```\nAnswer 3."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try d = 1, 2, 3 …",
+     "steps": [
+      [
+       "SORT",
+       "stalls"
+      ],
+      [
+       "TRY",
+       "until cows don't fit → d − 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "d = 1, 2, 3 … try",
+     "steps": [
+      [
+       "SORT",
+       "stalls"
+      ],
+      [
+       "TRY",
+       "cows fit na ho tab tak → d − 1"
+      ]
+     ]
+    }
    }
   },
   {
@@ -149,6 +177,42 @@
    "formula": {
     "en": "**Range `[1..max − min]`:** cows stand in different stalls, so the distance is ≥ 1. The farthest two cows can be is the two end stalls → `max − min`.\n\n**Greedy check for distance d:** sort; first cow at `st[0]`, `last = st[0]`; for each next stall, if `st[i] − last >= d` → place a cow there, `last = st[i]`. If we place ≥ k cows, d is possible.\n\nWhy the first stall: any valid placement can shift its first cow to `st[0]` without breaking anything (it only moves away from the second cow). Same argument for every next cow → greedy is optimal.\n\n**Why we return `high`:** the row is `T T … T F F …` (if d works, smaller d works). We move `low` right on T and `high` left on F. When the loop ends `low = high + 1`, `high` is on the **last T** and `low` on the first F → answer = `high`.\n\n**Example** `[0, 3, 4, 7, 10, 9]`, k = 4 → sorted `[0, 3, 4, 7, 9, 10]`:\n```\n d = 3: 0 → 3 → 7 → 10     4 cows ✅\n d = 4: 0 → 4 → 9          3 cows ❌\n```\nAnswer 3.",
     "hi": "**Range `[1..max − min]`:** gaayein alag stalls me, to doori ≥ 1. Do gaayein sabse door dono end stalls pe → `max − min`.\n\n**Doori d ka greedy check:** sort; pehli gaay `st[0]`, `last = st[0]`; har agle stall pe agar `st[i] − last >= d` → gaay rakho, `last = st[i]`. ≥ k gaayein rakh paaye → d possible.\n\nPehla stall kyun: kisi bhi valid placement ki pehli gaay ko `st[0]` pe khiska sakte hain bina kuch tode (wo doosri gaay se door hi jaati hai). Har agli gaay ke liye yahi argument → greedy optimal.\n\n**`high` return kyun:** row `T T … T F F …` (d chala to chhota bhi chalega). T pe `low` right, F pe `high` left. Loop khatam pe `low = high + 1`, `high` **aakhri T** pe aur `low` pehle F pe → answer = `high`.\n\n**Example** `[0, 3, 4, 7, 10, 9]`, k = 4 → sorted `[0, 3, 4, 7, 9, 10]`:\n```\n d = 3: 0 → 3 → 7 → 10     4 gaayein ✅\n d = 4: 0 → 4 → 9          3 gaayein ❌\n```\nAnswer 3."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the answer",
+     "steps": [
+      [
+       "RANGE",
+       "1..(max − min)"
+      ],
+      [
+       "CHECK",
+       "greedy places k cows with gap mid ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, try bigger; ✗ → smaller"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "answer pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "1..(max − min)"
+      ],
+      [
+       "CHECK",
+       "gap mid se k cows lag jaati ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, bada try; ✗ → chhota"
+      ]
+     ]
+    }
    }
   }
  ],

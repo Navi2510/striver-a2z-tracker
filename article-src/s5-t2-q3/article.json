@@ -94,6 +94,34 @@
    "formula": {
     "en": "**Why \"smaller before bigger → subtract\":** Roman numerals are written largest to smallest, and their values are added. The only exceptions are the six subtractive pairs IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — and in each of them a **smaller symbol stands right before a bigger one**. In a normal additive position the next symbol is never bigger.\n\nSo for each symbol: if the next one is bigger → this symbol belongs to a subtractive pair → `−value`; else `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute's rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values written additively), then simply add every symbol.\n\n**Integer → Roman (greedy):** use the table of 13 values including the six pairs: 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Repeatedly take the largest value ≤ num. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\".",
     "hi": "**\"Chhota bade se pehle → minus\" kyun:** Roman numerals bade se chhote likhe jaate aur values jodi jaati. Sirf chhe subtractive pairs exception: IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — aur har ek me **chhota symbol bade ke just pehle**. Normal additive jagah agla symbol kabhi bada nahi hota.\n\nTo har symbol: agla bada → ye subtractive pair ka hissa → `−value`; warna `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute ki rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values additive likhe), phir har symbol jodo.\n\n**Integer → Roman (greedy):** 13 values ki table (chhe pairs samet): 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Baar-baar sabse bada value ≤ num lo. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\"."
+   },
+   "approachBox": {
+    "en": {
+     "title": "rewrite, then add",
+     "steps": [
+      [
+       "REWRITE",
+       "IV → IIII, CM → DCCCC …"
+      ],
+      [
+       "ADD",
+       "sum all symbols"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "badlo, phir jodo",
+     "steps": [
+      [
+       "REWRITE",
+       "IV → IIII, CM → DCCCC …"
+      ],
+      [
+       "ADD",
+       "saare symbols jodo"
+      ]
+     ]
+    }
    }
   },
   {
@@ -149,6 +177,34 @@
    "formula": {
     "en": "**Why \"smaller before bigger → subtract\":** Roman numerals are written largest to smallest, and their values are added. The only exceptions are the six subtractive pairs IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — and in each of them a **smaller symbol stands right before a bigger one**. In a normal additive position the next symbol is never bigger.\n\nSo for each symbol: if the next one is bigger → this symbol belongs to a subtractive pair → `−value`; else `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute's rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values written additively), then simply add every symbol.\n\n**Integer → Roman (greedy):** use the table of 13 values including the six pairs: 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Repeatedly take the largest value ≤ num. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\".",
     "hi": "**\"Chhota bade se pehle → minus\" kyun:** Roman numerals bade se chhote likhe jaate aur values jodi jaati. Sirf chhe subtractive pairs exception: IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — aur har ek me **chhota symbol bade ke just pehle**. Normal additive jagah agla symbol kabhi bada nahi hota.\n\nTo har symbol: agla bada → ye subtractive pair ka hissa → `−value`; warna `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute ki rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values additive likhe), phir har symbol jodo.\n\n**Integer → Roman (greedy):** 13 values ki table (chhe pairs samet): 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Baar-baar sabse bada value ≤ num lo. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\"."
+   },
+   "approachBox": {
+    "en": {
+     "title": "compare with the next",
+     "steps": [
+      [
+       "SMALLER",
+       "next bigger → subtract"
+      ],
+      [
+       "ELSE",
+       "add"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "agle se compare",
+     "steps": [
+      [
+       "SMALLER",
+       "agla bada → minus"
+      ],
+      [
+       "ELSE",
+       "add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -202,6 +258,34 @@
    "formula": {
     "en": "**Why \"smaller before bigger → subtract\":** Roman numerals are written largest to smallest, and their values are added. The only exceptions are the six subtractive pairs IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — and in each of them a **smaller symbol stands right before a bigger one**. In a normal additive position the next symbol is never bigger.\n\nSo for each symbol: if the next one is bigger → this symbol belongs to a subtractive pair → `−value`; else `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute's rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values written additively), then simply add every symbol.\n\n**Integer → Roman (greedy):** use the table of 13 values including the six pairs: 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Repeatedly take the largest value ≤ num. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\".",
     "hi": "**\"Chhota bade se pehle → minus\" kyun:** Roman numerals bade se chhote likhe jaate aur values jodi jaati. Sirf chhe subtractive pairs exception: IV (4), IX (9), XL (40), XC (90), CD (400), CM (900) — aur har ek me **chhota symbol bade ke just pehle**. Normal additive jagah agla symbol kabhi bada nahi hota.\n\nTo har symbol: agla bada → ye subtractive pair ka hissa → `−value`; warna `+value`.\n\n```\n M  C  M  X  C  I  V        (1994)\n +1000 −100 +1000 −10 +100 −1 +5 = 1994\n```\nCheck: CM = −100 + 1000 = 900 ✅, XC = 90 ✅, IV = 4 ✅.\n\n**Brute ki rewriting:** IV = IIII, IX = VIIII, XL = XXXX, XC = LXXXX, CD = CCCC, CM = DCCCC (same values additive likhe), phir har symbol jodo.\n\n**Integer → Roman (greedy):** 13 values ki table (chhe pairs samet): 1000 M, 900 CM, 500 D, 400 CD, 100 C, 90 XC, 50 L, 40 XL, 10 X, 9 IX, 5 V, 4 IV, 1 I. Baar-baar sabse bada value ≤ num lo. 1994 → M (994) → CM (94) → XC (4) → IV (0) → \"MCMXCIV\"."
+   },
+   "approachBox": {
+    "en": {
+     "title": "greedy biggest first",
+     "steps": [
+      [
+       "FIT",
+       "biggest value <= num"
+      ],
+      [
+       "TAKE",
+       "append symbol, subtract"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "greedy, bada pehle",
+     "steps": [
+      [
+       "FIT",
+       "sabse badi value <= num"
+      ],
+      [
+       "TAKE",
+       "symbol jodo, ghatao"
+      ]
+     ]
+    }
    }
   }
  ],

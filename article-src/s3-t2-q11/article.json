@@ -82,6 +82,34 @@
      "en": "The copy.",
      "hi": "Copy."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "read from a copy",
+     "steps": [
+      [
+       "COPY",
+       "copy the matrix"
+      ],
+      [
+       "CLEAR",
+       "zero in copy → clear row & col"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "copy se padho",
+     "steps": [
+      [
+       "COPY",
+       "matrix copy"
+      ],
+      [
+       "CLEAR",
+       "copy me zero → row & col clear"
+      ]
+     ]
+    }
    }
   },
   {
@@ -130,6 +158,34 @@
     "why": {
      "en": "The two marker arrays.",
      "hi": "Do marker arrays."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "row and col markers",
+     "steps": [
+      [
+       "MARK",
+       "row[i], col[j] = true"
+      ],
+      [
+       "FILL",
+       "row[i] || col[j] → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "row aur col markers",
+     "steps": [
+      [
+       "MARK",
+       "row[i], col[j] = true"
+      ],
+      [
+       "FILL",
+       "row[i] || col[j] → 0"
+      ]
+     ]
     }
    }
   },
@@ -185,6 +241,42 @@
     "why": {
      "en": "One extra variable.",
      "hi": "Ek extra variable."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "first row/col as markers",
+     "steps": [
+      [
+       "MARK",
+       "matrix[i][0], matrix[0][j] (+ col0)"
+      ],
+      [
+       "INNER",
+       "fill (1..,1..) from marks"
+      ],
+      [
+       "EDGES",
+       "row 0, then column 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pehli row/col markers",
+     "steps": [
+      [
+       "MARK",
+       "matrix[i][0], matrix[0][j] (+ col0)"
+      ],
+      [
+       "INNER",
+       "marks se (1..,1..) bharo"
+      ],
+      [
+       "EDGES",
+       "row 0, phir column 0"
+      ]
+     ]
     }
    }
   }

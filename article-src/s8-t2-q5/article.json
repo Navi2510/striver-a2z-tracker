@@ -82,6 +82,34 @@
      "en": "The map.",
      "hi": "Map."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "map counts",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "PICK",
+       "two odd counts, bigger first"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map counts",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "PICK",
+       "do odd counts, bada pehle"
+      ]
+     ]
+    }
    }
   },
   {
@@ -135,6 +163,42 @@
    "formula": {
     "en": "**Why `xr & −xr` is the lowest set bit:** −xr = ~xr + 1. ~xr flips everything; +1 carries through the trailing 1s of ~xr (the trailing 0s of xr) and stops at the lowest 1 of xr. So xr and −xr share only that bit. 4 = 100, −4 = …11100 → 4 & −4 = 100 ✅.\n\n**Why the groups work:** a value and its copies have the same bit → same group → they still cancel. a and b differ on that bit → different groups.",
     "hi": "**`xr & −xr` lowest set bit kyun:** −xr = ~xr + 1. ~xr sab flip karta; +1 ~xr ke trailing 1s (xr ke trailing 0s) se carry karke xr ke lowest 1 pe rukta. To xr aur −xr me sirf wahi bit common. 4 = 100, −4 = …11100 → 4 & −4 = 100 ✅.\n\n**Groups kyun chalte:** value aur uski copies ki same bit → same group → cancel hote. a aur b us bit pe alag → alag groups."
+   },
+   "approachBox": {
+    "en": {
+     "title": "XOR, then split",
+     "steps": [
+      [
+       "XOR",
+       "xr = a ^ b"
+      ],
+      [
+       "BIT",
+       "lowest set bit of xr"
+      ],
+      [
+       "SPLIT",
+       "XOR each group → a, b"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "XOR, phir split",
+     "steps": [
+      [
+       "XOR",
+       "xr = a ^ b"
+      ],
+      [
+       "BIT",
+       "xr ka lowest set bit"
+      ],
+      [
+       "SPLIT",
+       "har group XOR → a, b"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every range",
+     "steps": [
+      [
+       "MIN",
+       "running min height"
+      ],
+      [
+       "AREA",
+       "min × width"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har range",
+     "steps": [
+      [
+       "MIN",
+       "running min height"
+      ],
+      [
+       "AREA",
+       "min × width"
+      ]
+     ]
+    }
    }
   },
   {
@@ -124,6 +152,42 @@
     "why": {
      "en": "Two arrays.",
      "hi": "Do arrays."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pse and nse",
+     "steps": [
+      [
+       "LEFT",
+       "previous smaller"
+      ],
+      [
+       "RIGHT",
+       "next smaller"
+      ],
+      [
+       "AREA",
+       "h × (nse − pse − 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pse aur nse",
+     "steps": [
+      [
+       "LEFT",
+       "previous smaller"
+      ],
+      [
+       "RIGHT",
+       "next smaller"
+      ],
+      [
+       "AREA",
+       "h × (nse − pse − 1)"
+      ]
+     ]
     }
    }
   },
@@ -178,6 +242,42 @@
    "formula": {
     "en": "**Width = nse − pse − 1:** the rectangle covers indices pse + 1 … nse − 1. Count = (nse − 1) − (pse + 1) + 1 = nse − pse − 1. For bar 5 in [2,1,5,6,2,3]: pse = 1, nse = 4 → width 2 (indices 2, 3) ✅.",
     "hi": "**Width = nse − pse − 1:** rectangle indices pse + 1 … nse − 1 cover karta. Count = (nse − 1) − (pse + 1) + 1 = nse − pse − 1. [2,1,5,6,2,3] me bar 5: pse = 1, nse = 4 → width 2 (indices 2, 3) ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "area on pop",
+     "steps": [
+      [
+       "POP",
+       "top ≥ current height (0 at end)"
+      ],
+      [
+       "AREA",
+       "h × (i − newTop − 1)"
+      ],
+      [
+       "PUSH",
+       "i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pop pe area",
+     "steps": [
+      [
+       "POP",
+       "top ≥ current height (end pe 0)"
+      ],
+      [
+       "AREA",
+       "h × (i − newTop − 1)"
+      ],
+      [
+       "PUSH",
+       "i"
+      ]
+     ]
+    }
    }
   }
  ],

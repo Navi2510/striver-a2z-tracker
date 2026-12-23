@@ -86,6 +86,34 @@
    "formula": {
     "en": "**Range `[max..sum]`, derived:** a package cannot be split, so every day's load must hold the heaviest package → capacity ≥ `max(weights)`. With capacity = `sum(weights)` everything fits in one day, and `days ≥ 1`, so sum always works → the answer is ≤ sum.\n\n**Greedy day count for a capacity c:** `day = 1`, `load = 0`; for each weight w: if `load + w > c` → new day (`day++`, `load = w`), else `load += w`.\n\n**Example** weights `1..10`, c = 15:\n```\n day 1: 1 2 3 4 5  = 15\n day 2: 6 7        = 13\n day 3: 8          = 8\n day 4: 9          = 9\n day 5: 10         = 10   → 5 days ✅ (days = 5)\n```\nc = 14: day 1 holds only 1..4 (= 10, adding 5 → 15 > 14) → needs 6 days ❌. So the answer is 15.",
     "hi": "**Range `[max..sum]`, derive karke:** package toot nahi sakta, to har din ka load sabse bhaari package utha sake → capacity ≥ `max(weights)`. Capacity = `sum(weights)` pe sab ek din me, aur `days ≥ 1`, to sum hamesha chalta → answer ≤ sum.\n\n**Capacity c ke liye greedy din ginti:** `day = 1`, `load = 0`; har weight w: `load + w > c` → naya din (`day++`, `load = w`), warna `load += w`.\n\n**Example** weights `1..10`, c = 15:\n```\n day 1: 1 2 3 4 5  = 15\n day 2: 6 7        = 13\n day 3: 8          = 8\n day 4: 9          = 9\n day 5: 10         = 10   → 5 din ✅ (days = 5)\n```\nc = 14: din 1 me sirf 1..4 (= 10, 5 jodne pe 15 > 14) → 6 din ❌. To answer 15."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try capacities upward",
+     "steps": [
+      [
+       "TRY",
+       "cap = max weight .. total"
+      ],
+      [
+       "CHECK",
+       "days needed <= D → cap"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "capacity upar se try",
+     "steps": [
+      [
+       "TRY",
+       "cap = max weight .. total"
+      ],
+      [
+       "CHECK",
+       "days needed <= D → cap"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,42 @@
    "formula": {
     "en": "**Range `[max..sum]`, derived:** a package cannot be split, so every day's load must hold the heaviest package → capacity ≥ `max(weights)`. With capacity = `sum(weights)` everything fits in one day, and `days ≥ 1`, so sum always works → the answer is ≤ sum.\n\n**Greedy day count for a capacity c:** `day = 1`, `load = 0`; for each weight w: if `load + w > c` → new day (`day++`, `load = w`), else `load += w`.\n\n**Example** weights `1..10`, c = 15:\n```\n day 1: 1 2 3 4 5  = 15\n day 2: 6 7        = 13\n day 3: 8          = 8\n day 4: 9          = 9\n day 5: 10         = 10   → 5 days ✅ (days = 5)\n```\nc = 14: day 1 holds only 1..4 (= 10, adding 5 → 15 > 14) → needs 6 days ❌. So the answer is 15.",
     "hi": "**Range `[max..sum]`, derive karke:** package toot nahi sakta, to har din ka load sabse bhaari package utha sake → capacity ≥ `max(weights)`. Capacity = `sum(weights)` pe sab ek din me, aur `days ≥ 1`, to sum hamesha chalta → answer ≤ sum.\n\n**Capacity c ke liye greedy din ginti:** `day = 1`, `load = 0`; har weight w: `load + w > c` → naya din (`day++`, `load = w`), warna `load += w`.\n\n**Example** weights `1..10`, c = 15:\n```\n day 1: 1 2 3 4 5  = 15\n day 2: 6 7        = 13\n day 3: 8          = 8\n day 4: 9          = 9\n day 5: 10         = 10   → 5 din ✅ (days = 5)\n```\nc = 14: din 1 me sirf 1..4 (= 10, 5 jodne pe 15 > 14) → 6 din ❌. To answer 15."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the answer",
+     "steps": [
+      [
+       "RANGE",
+       "max weight..total"
+      ],
+      [
+       "CHECK",
+       "days(mid) <= D ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, try smaller; ✗ → bigger"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "answer pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "max weight..total"
+      ],
+      [
+       "CHECK",
+       "days(mid) <= D ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, chhota try; ✗ → bada"
+      ]
+     ]
+    }
    }
   }
  ],

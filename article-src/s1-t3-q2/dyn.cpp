@@ -3,7 +3,9 @@ using namespace std;
 
 int main() {
     vector<int> v;
-    v.push_back(3); v.push_back(1); v.push_back(2);
+    v.push_back(3);
+    v.push_back(1);
+    v.push_back(2);
     v[0] = 10;
     v.pop_back();
     cout << "[" << v[0] << ", " << v[1] << "] size=" << v.size() << "\n";

@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "until zeros > k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "zeros > k tak"
+      ]
+     ]
+    }
    }
   },
   {
@@ -124,6 +152,42 @@
     "why": {
      "en": "—",
      "hi": "—"
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "shrink with while",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SHRINK",
+       "while zeros > k → move left"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "while se shrink",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SHRINK",
+       "jab tak zeros > k → left aage"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
     }
    }
   },
@@ -176,6 +240,42 @@
    "formula": {
     "en": "**Why `if` is enough:** we want the maximum length. Once we've seen a valid window of length L, shorter windows are useless. Sliding by one keeps the length at L; if the window is invalid we don't record it, and it becomes valid (and can grow) again only when zeros drop. So the answer is still found, with fewer moves.",
     "hi": "**`if` kaafi kyun:** hume maximum length chahiye. Length L ki valid window dekh li to chhoti windows bekaar. Ek se slide karne se length L pe rehti; invalid ho to record nahi karte, aur zeros ghatne pe hi wapas valid (aur badi) hoti. To answer phir bhi milta, kam moves me."
+   },
+   "approachBox": {
+    "en": {
+     "title": "slide with if",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SLIDE",
+       "zeros > k → move left once"
+      ],
+      [
+       "BEST",
+       "only when valid"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "if se slide",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SLIDE",
+       "zeros > k → left ek baar"
+      ],
+      [
+       "BEST",
+       "sirf valid pe"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -92,6 +92,34 @@
      "en": "Two variables.",
      "hi": "Do variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan left to right",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "first and latest index of target"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "left se scan",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "target ka pehla aur latest index"
+      ]
+     ]
+    }
    }
   },
   {
@@ -153,6 +181,42 @@
    "formula": {
     "en": "**First occurrence:** when `nums[mid] == target`, mid is *an* occurrence, but there may be equal values to its left. So store `ans = mid` and continue with `high = mid − 1`.\n\n**Last occurrence:** same, but continue with `low = mid + 1` to find later copies.\n\n```\n nums  : 5  7  7  8  8  8  10     target = 8\n index : 0  1  2  3  4  5   6\n                  first ^     ^ last\n```\n\n**Link to bounds:** first = lower_bound(8) = 3 (only if nums[3] == 8), last = upper_bound(8) − 1 = 6 − 1 = 5. Both views give the same answer; the \"== target\" version avoids the extra check.",
     "hi": "**First occurrence:** `nums[mid] == target` pe mid *ek* occurrence hai, par uske left me bhi barabar values ho sakti hain. To `ans = mid` store karke `high = mid − 1` se aage.\n\n**Last occurrence:** wahi, par `low = mid + 1` se aage taaki baad ki copies mile.\n\n```\n nums  : 5  7  7  8  8  8  10     target = 8\n index : 0  1  2  3  4  5   6\n                  first ^     ^ last\n```\n\n**Bounds se rishta:** first = lower_bound(8) = 3 (sirf agar nums[3] == 8), last = upper_bound(8) − 1 = 6 − 1 = 5. Dono tareeke same answer; \"== target\" wala extra check bachata hai."
+   },
+   "approachBox": {
+    "en": {
+     "title": "search twice, keep going after a hit",
+     "steps": [
+      [
+       "FIRST",
+       "hit → save, go left"
+      ],
+      [
+       "LAST",
+       "hit → save, go right"
+      ],
+      [
+       "ABSENT",
+       "first == −1 → [−1, −1]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do baar search, hit ke baad bhi chalo",
+     "steps": [
+      [
+       "FIRST",
+       "hit → save, left"
+      ],
+      [
+       "LAST",
+       "hit → save, right"
+      ],
+      [
+       "ABSENT",
+       "first == −1 → [−1, −1]"
+      ]
+     ]
+    }
    }
   }
  ],

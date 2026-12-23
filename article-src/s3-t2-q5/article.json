@@ -86,6 +86,50 @@
      "en": "Besides the output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Kadane + remember the start",
+     "steps": [
+      [
+       "MARK",
+       "sum 0 → start = i"
+      ],
+      [
+       "ADD",
+       "sum += nums[i]"
+      ],
+      [
+       "BEST",
+       "new max → save (start, i)"
+      ],
+      [
+       "RESET",
+       "sum < 0 → 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Kadane + start yaad",
+     "steps": [
+      [
+       "MARK",
+       "sum 0 → start = i"
+      ],
+      [
+       "ADD",
+       "sum += nums[i]"
+      ],
+      [
+       "BEST",
+       "naya max → (start, i) save"
+      ],
+      [
+       "RESET",
+       "sum < 0 → 0"
+      ]
+     ]
+    }
    }
   }
  ],

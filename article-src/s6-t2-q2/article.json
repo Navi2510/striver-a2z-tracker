@@ -80,6 +80,34 @@
      "en": "One node.",
      "hi": "Ek node."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "new head",
+     "steps": [
+      [
+       "LINK",
+       "node.next = head, head.prev = node"
+      ],
+      [
+       "HEAD",
+       "return node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "naya head",
+     "steps": [
+      [
+       "LINK",
+       "node.next = head, head.prev = node"
+      ],
+      [
+       "HEAD",
+       "node return"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,42 @@
     "why": {
      "en": "One node.",
      "hi": "Ek node."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "four links around the tail",
+     "steps": [
+      [
+       "WALK",
+       "to tail, back = tail.prev"
+      ],
+      [
+       "LINK",
+       "new.prev = back, new.next = node"
+      ],
+      [
+       "HOOK",
+       "back.next = new, node.prev = new"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "tail ke around 4 links",
+     "steps": [
+      [
+       "WALK",
+       "tail tak, back = tail.prev"
+      ],
+      [
+       "LINK",
+       "new.prev = back, new.next = node"
+      ],
+      [
+       "HOOK",
+       "back.next = new, node.prev = new"
+      ]
+     ]
     }
    }
   },
@@ -186,6 +250,42 @@
      "en": "One node.",
      "hi": "Ek node."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "four links around node k",
+     "steps": [
+      [
+       "WALK",
+       "to node k, back = its prev"
+      ],
+      [
+       "LINK",
+       "new.prev = back, new.next = node"
+      ],
+      [
+       "HOOK",
+       "back.next = new, node.prev = new"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "node k ke around 4 links",
+     "steps": [
+      [
+       "WALK",
+       "node k tak, back = uska prev"
+      ],
+      [
+       "LINK",
+       "new.prev = back, new.next = node"
+      ],
+      [
+       "HOOK",
+       "back.next = new, node.prev = new"
+      ]
+     ]
+    }
    }
   },
   {
@@ -232,6 +332,42 @@
     "why": {
      "en": "One node.",
      "hi": "Ek node."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "node already given",
+     "steps": [
+      [
+       "BACK",
+       "back = node.prev"
+      ],
+      [
+       "LINK",
+       "new.prev = back, new.next = node"
+      ],
+      [
+       "HOOK",
+       "back.next = new, node.prev = new"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "node already diya",
+     "steps": [
+      [
+       "BACK",
+       "back = node.prev"
+      ],
+      [
+       "LINK",
+       "new.prev = back, new.next = node"
+      ],
+      [
+       "HOOK",
+       "back.next = new, node.prev = new"
+      ]
+     ]
     }
    }
   }

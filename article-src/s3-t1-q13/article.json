@@ -82,6 +82,42 @@
      "en": "Two variables.",
      "hi": "Do variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "sum += a[j]"
+      ],
+      [
+       "CHECK",
+       "sum == k → length"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "sum += a[j]"
+      ],
+      [
+       "CHECK",
+       "sum == k → length"
+      ]
+     ]
+    }
    }
   },
   {
@@ -137,6 +173,42 @@
      "en": "Up to N prefix sums stored.",
      "hi": "N tak prefix sums store."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "prefix sum + first index",
+     "steps": [
+      [
+       "PREFIX",
+       "sum += a[i]"
+      ],
+      [
+       "LOOK",
+       "sum − k seen → length i − index"
+      ],
+      [
+       "STORE",
+       "first time only"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "prefix sum + pehla index",
+     "steps": [
+      [
+       "PREFIX",
+       "sum += a[i]"
+      ],
+      [
+       "LOOK",
+       "sum − k dekha → length i − index"
+      ],
+      [
+       "STORE",
+       "sirf pehli baar"
+      ]
+     ]
+    }
    }
   },
   {
@@ -189,6 +261,42 @@
     "why": {
      "en": "A few variables.",
      "hi": "Kuch variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "grow right, shrink left",
+     "steps": [
+      [
+       "GROW",
+       "add a[right]"
+      ],
+      [
+       "SHRINK",
+       "sum > k → remove a[left]"
+      ],
+      [
+       "CHECK",
+       "sum == k → length"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right badhao, left ghatao",
+     "steps": [
+      [
+       "GROW",
+       "a[right] add"
+      ],
+      [
+       "SHRINK",
+       "sum > k → a[left] hatao"
+      ],
+      [
+       "CHECK",
+       "sum == k → length"
+      ]
+     ]
     }
    }
   }

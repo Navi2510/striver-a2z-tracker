@@ -90,6 +90,42 @@
    "formula": {
     "en": "**Why 2ⁿ⁻¹ partitions at most:** between each pair of neighbouring characters there is a gap where we cut or don't cut. n characters → n − 1 gaps → 2ⁿ⁻¹ ways. For \"aaa\" all 4 are valid: a|a|a, a|aa, aa|a, aaa.",
     "hi": "**Max 2ⁿ⁻¹ partitions kyun:** har do padosi characters ke beech ek gap hai jahan cut ya no-cut. n characters → n − 1 gaps → 2ⁿ⁻¹ tareeke. \"aaa\" me chaaron valid: a|a|a, a|aa, aa|a, aaa."
+   },
+   "approachBox": {
+    "en": {
+     "title": "cut only palindromes",
+     "steps": [
+      [
+       "BASE",
+       "start == n → save"
+      ],
+      [
+       "TRY",
+       "end = start..n − 1"
+      ],
+      [
+       "CUT",
+       "palindrome → add, recurse, remove"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf palindrome kaato",
+     "steps": [
+      [
+       "BASE",
+       "start == n → save"
+      ],
+      [
+       "TRY",
+       "end = start..n − 1"
+      ],
+      [
+       "CUT",
+       "palindrome → add, recurse, remove"
+      ]
+     ]
+    }
    }
   }
  ],

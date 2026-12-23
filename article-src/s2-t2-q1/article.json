@@ -92,6 +92,42 @@
      "en": "The temp array (+ O(log N) recursion stack).",
      "hi": "Temp array (+ O(log N) recursion stack)."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "divide, sort, merge",
+     "steps": [
+      [
+       "SPLIT",
+       "mid = (low + high) / 2"
+      ],
+      [
+       "SORT",
+       "sort both halves"
+      ],
+      [
+       "MERGE",
+       "take the smaller front each time"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "todo, sort, jodo",
+     "steps": [
+      [
+       "SPLIT",
+       "mid = (low + high) / 2"
+      ],
+      [
+       "SORT",
+       "dono halves sort"
+      ],
+      [
+       "MERGE",
+       "har baar chhota front lo"
+      ]
+     ]
+    }
    }
   }
  ],

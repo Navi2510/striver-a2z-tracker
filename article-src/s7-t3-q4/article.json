@@ -86,6 +86,42 @@
      "en": "Visited grid + depth.",
      "hi": "Visited grid + depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "four explicit moves",
+     "steps": [
+      [
+       "END",
+       "at exit → save path"
+      ],
+      [
+       "MARK",
+       "visited"
+      ],
+      [
+       "MOVE",
+       "D, L, R, U then unmark"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chaar moves likh ke",
+     "steps": [
+      [
+       "END",
+       "exit pe → path save"
+      ],
+      [
+       "MARK",
+       "visited"
+      ],
+      [
+       "MOVE",
+       "D, L, R, U phir unmark"
+      ]
+     ]
+    }
    }
   },
   {
@@ -136,6 +172,42 @@
     "why": {
      "en": "Visited grid + depth.",
      "hi": "Visited grid + depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "loop over directions",
+     "steps": [
+      [
+       "END",
+       "at exit → save path"
+      ],
+      [
+       "MARK",
+       "visited"
+      ],
+      [
+       "MOVE",
+       "4 arrays in D L R U order, unmark"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "directions pe loop",
+     "steps": [
+      [
+       "END",
+       "exit pe → path save"
+      ],
+      [
+       "MARK",
+       "visited"
+      ],
+      [
+       "MOVE",
+       "D L R U order me 4 arrays, unmark"
+      ]
+     ]
     }
    }
   }

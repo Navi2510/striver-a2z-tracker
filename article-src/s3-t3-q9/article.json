@@ -84,6 +84,34 @@
      "en": "Variables.",
      "hi": "Variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count each number",
+     "steps": [
+      [
+       "COUNT",
+       "x = 1..n"
+      ],
+      [
+       "CLASSIFY",
+       "2 → repeating, 0 → missing"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har number gino",
+     "steps": [
+      [
+       "COUNT",
+       "x = 1..n"
+      ],
+      [
+       "CLASSIFY",
+       "2 → repeating, 0 → missing"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,34 @@
     "why": {
      "en": "The hash array.",
      "hi": "Hash array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "hash counts",
+     "steps": [
+      [
+       "COUNT",
+       "hash[v]++"
+      ],
+      [
+       "CLASSIFY",
+       "2 → repeating, 0 → missing"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "hash counts",
+     "steps": [
+      [
+       "COUNT",
+       "hash[v]++"
+      ],
+      [
+       "CLASSIFY",
+       "2 → repeating, 0 → missing"
+      ]
+     ]
     }
    }
   },
@@ -190,6 +246,42 @@
    "formula": {
     "en": "Let **X** = repeating, **Y** = missing, n = array size.\n\n**Equation 1 (sums).** The array is `1..n` with Y replaced by X. So `S − Sn = X − Y`, where `S` = array sum and `Sn = 1 + … + n = n(n+1)/2`.\n\n**Equation 2 (sums of squares).** Similarly `S2 − S2n = X² − Y²`, where `S2n = 1² + … + n² = n(n+1)(2n+1)/6`.\n\n**Solve.** `X² − Y² = (X − Y)(X + Y)`, so `X + Y = (S2 − S2n) / (X − Y)`. Now we know `X − Y` (val1) and `X + Y` (val2):\n- `X = (val1 + val2) / 2`\n- `Y = X − val1`\n\n**Example** `[3, 1, 2, 5, 3]` (n = 5): S = 14, Sn = 15 → X − Y = **−1**. S2 = 9+1+4+25+9 = 48, S2n = 55 → X² − Y² = −7 → X + Y = −7 / −1 = **7**. X = (−1 + 7)/2 = **3**, Y = 3 − (−1) = **4** ✅.\n\nUse `long`: for n = 10⁵, S2n ≈ 3.3×10¹⁴.",
     "hi": "Maan lo **X** = repeating, **Y** = missing, n = array size.\n\n**Equation 1 (sums).** Array `1..n` hai bas Y ki jagah X. To `S − Sn = X − Y`, jahan `S` = array sum aur `Sn = 1 + … + n = n(n+1)/2`.\n\n**Equation 2 (squares ka sum).** Waise hi `S2 − S2n = X² − Y²`, jahan `S2n = 1² + … + n² = n(n+1)(2n+1)/6`.\n\n**Solve.** `X² − Y² = (X − Y)(X + Y)`, to `X + Y = (S2 − S2n) / (X − Y)`. Ab `X − Y` (val1) aur `X + Y` (val2) pata:\n- `X = (val1 + val2) / 2`\n- `Y = X − val1`\n\n**Example** `[3, 1, 2, 5, 3]` (n = 5): S = 14, Sn = 15 → X − Y = **−1**. S2 = 9+1+4+25+9 = 48, S2n = 55 → X² − Y² = −7 → X + Y = −7 / −1 = **7**. X = (−1 + 7)/2 = **3**, Y = 3 − (−1) = **4** ✅.\n\n`long` lo: n = 10⁵ pe S2n ≈ 3.3×10¹⁴."
+   },
+   "approachBox": {
+    "en": {
+     "title": "two equations",
+     "steps": [
+      [
+       "SUM",
+       "X − Y = S − Sn"
+      ],
+      [
+       "SQUARES",
+       "X + Y = (S2 − S2n) / (X − Y)"
+      ],
+      [
+       "SOLVE",
+       "X, then Y"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do equations",
+     "steps": [
+      [
+       "SUM",
+       "X − Y = S − Sn"
+      ],
+      [
+       "SQUARES",
+       "X + Y = (S2 − S2n) / (X − Y)"
+      ],
+      [
+       "SOLVE",
+       "X, phir Y"
+      ]
+     ]
+    }
    }
   },
   {
@@ -249,6 +341,42 @@
    "formula": {
     "en": "XOR all array values **and** all numbers 1..n: every number that appears once in each cancels, leaving **`xr = X ^ Y`**.\n\nSince X ≠ Y, `xr` has at least one set bit; take the lowest one with `xr & -xr` (two's complement trick: e.g. xr = 0b0111 → −xr = …1001 → AND = 0b0001). X and Y differ at that bit, so split **all** values (array + 1..n) into two groups by that bit and XOR each group: one group gives X, the other Y. Finally count which one appears twice in the array.\n\nExample `[3, 1, 2, 5, 3]`: xr = 3 ^ 4 = 7 → bit 1. Values with bit 1 set (odd) XOR → 3; even ones → 4. 3 appears twice → X = 3, Y = 4.",
     "hi": "Array ke saare values **aur** 1..n ke saare numbers ka XOR lo: jo number dono me ek ek baar hai wo cancel, bachta **`xr = X ^ Y`**.\n\nX ≠ Y hai, to `xr` me kam se kam ek set bit; sabse neeche wala `xr & -xr` se (two's complement trick: jaise xr = 0b0111 → −xr = …1001 → AND = 0b0001). X aur Y us bit pe alag hain, to **saare** values (array + 1..n) ko us bit se do groups me baanto aur har group ka XOR: ek group X deta hai, doosra Y. End me gino kaun array me do baar hai.\n\nExample `[3, 1, 2, 5, 3]`: xr = 3 ^ 4 = 7 → bit 1. Bit 1 set wale (odd) ka XOR → 3; even wale → 4. 3 do baar → X = 3, Y = 4."
+   },
+   "approachBox": {
+    "en": {
+     "title": "XOR and split",
+     "steps": [
+      [
+       "XOR",
+       "values ^ 1..n = X ^ Y"
+      ],
+      [
+       "SPLIT",
+       "by its lowest set bit"
+      ],
+      [
+       "CHECK",
+       "count to see which repeats"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "XOR aur split",
+     "steps": [
+      [
+       "XOR",
+       "values ^ 1..n = X ^ Y"
+      ],
+      [
+       "SPLIT",
+       "uske lowest set bit se"
+      ],
+      [
+       "CHECK",
+       "gin ke dekho kaun repeat"
+      ]
+     ]
+    }
    }
   }
  ],

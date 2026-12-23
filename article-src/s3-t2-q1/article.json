@@ -80,6 +80,34 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "CHECK",
+       "sum == target → [i, j]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "CHECK",
+       "sum == target → [i, j]"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,42 @@
     "why": {
      "en": "The map.",
      "hi": "Map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "need the partner",
+     "steps": [
+      [
+       "NEED",
+       "target − x"
+      ],
+      [
+       "LOOK",
+       "seen → answer"
+      ],
+      [
+       "STORE",
+       "map[x] = i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "partner chahiye",
+     "steps": [
+      [
+       "NEED",
+       "target − x"
+      ],
+      [
+       "LOOK",
+       "dekha → answer"
+      ],
+      [
+       "STORE",
+       "map[x] = i"
+      ]
+     ]
     }
    }
   },
@@ -187,6 +251,34 @@
     "why": {
      "en": "The index array (O(1) for the yes/no variant that sorts in place).",
      "hi": "Index array (yes/no variant me in-place sort se O(1))."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two ends of sorted",
+     "steps": [
+      [
+       "SORT",
+       "indices by value"
+      ],
+      [
+       "MOVE",
+       "sum < target → left++, > → right--"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sorted ke do ends",
+     "steps": [
+      [
+       "SORT",
+       "value se indices"
+      ],
+      [
+       "MOVE",
+       "sum < target → left++, > → right--"
+      ]
+     ]
     }
    }
   }

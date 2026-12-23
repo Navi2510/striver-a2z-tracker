@@ -82,6 +82,34 @@
      "en": "Stack.",
      "hi": "Stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack of values",
+     "steps": [
+      [
+       "PUSH",
+       "all values"
+      ],
+      [
+       "POP",
+       "write back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "values ka stack",
+     "steps": [
+      [
+       "PUSH",
+       "saari values"
+      ],
+      [
+       "POP",
+       "wapas likho"
+      ]
+     ]
+    }
    }
   },
   {
@@ -134,6 +162,42 @@
     "why": {
      "en": "Three pointers.",
      "hi": "Teen pointers."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "flip arrows one by one",
+     "steps": [
+      [
+       "SAVE",
+       "front = temp.next"
+      ],
+      [
+       "FLIP",
+       "temp.next = prev"
+      ],
+      [
+       "MOVE",
+       "prev = temp, temp = front"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek arrow ulto",
+     "steps": [
+      [
+       "SAVE",
+       "front = temp.next"
+      ],
+      [
+       "FLIP",
+       "temp.next = prev"
+      ],
+      [
+       "MOVE",
+       "prev = temp, temp = front"
+      ]
+     ]
     }
    }
   }

@@ -88,6 +88,34 @@
      "en": "One counter.",
      "hi": "Ek counter."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count all divisors",
+     "steps": [
+      [
+       "COUNT",
+       "divisors from 1..n"
+      ],
+      [
+       "CHECK",
+       "count == 2 → prime"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "saare divisors gino",
+     "steps": [
+      [
+       "COUNT",
+       "1..n me divisors"
+      ],
+      [
+       "CHECK",
+       "count == 2 → prime"
+      ]
+     ]
+    }
    }
   },
   {
@@ -136,6 +164,42 @@
     "why": {
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "check only till √n",
+     "steps": [
+      [
+       "EDGE",
+       "n < 2 → not prime"
+      ],
+      [
+       "TRY",
+       "i = 2 while i*i <= n"
+      ],
+      [
+       "FAIL",
+       "n % i == 0 → not prime"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf √n tak check",
+     "steps": [
+      [
+       "EDGE",
+       "n < 2 → prime nahi"
+      ],
+      [
+       "TRY",
+       "i = 2, jab tak i*i <= n"
+      ],
+      [
+       "FAIL",
+       "n % i == 0 → prime nahi"
+      ]
+     ]
     }
    }
   }

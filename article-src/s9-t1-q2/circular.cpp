@@ -9,10 +9,12 @@ public:
             cout << "Queue Overflow\n";
             return;
         }
-        arr[end] = x;   // end pe rakho
+
+        arr[end] = x;                   // end pe rakho
         end = (end + 1) % arr.size();   // wrap around (circular)
         cnt++;
     }
+
     int pop() {
         if (cnt == 0) return -1;   // pop: khaali → -1
         int x = arr[start];
@@ -20,7 +22,14 @@ public:
         cnt--;
         return x;
     }
-    int front() { return cnt == 0 ? -1 : arr[start]; }
-    bool isEmpty() { return cnt == 0; }
-    int size() { return cnt; }
+
+    int front() {
+        return cnt == 0 ? -1 : arr[start];
+    }
+    bool isEmpty() {
+        return cnt == 0;
+    }
+    int size() {
+        return cnt;
+    }
 };

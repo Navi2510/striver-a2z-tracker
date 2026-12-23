@@ -82,6 +82,34 @@
      "en": "The two lists.",
      "hi": "Do lists."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "split and interleave",
+     "steps": [
+      [
+       "SPLIT",
+       "pos list, neg list"
+      ],
+      [
+       "PLACE",
+       "pos[i] → 2i, neg[i] → 2i + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "todo aur milao",
+     "steps": [
+      [
+       "SPLIT",
+       "pos list, neg list"
+      ],
+      [
+       "PLACE",
+       "pos[i] → 2i, neg[i] → 2i + 1"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,34 @@
     "why": {
      "en": "The answer array.",
      "hi": "Answer array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two write positions",
+     "steps": [
+      [
+       "POS",
+       "to posIndex, += 2"
+      ],
+      [
+       "NEG",
+       "to negIndex, += 2"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do write positions",
+     "steps": [
+      [
+       "POS",
+       "posIndex pe, += 2"
+      ],
+      [
+       "NEG",
+       "negIndex pe, += 2"
+      ]
+     ]
     }
    }
   }

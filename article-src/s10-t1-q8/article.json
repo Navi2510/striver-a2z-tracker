@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every split",
+     "steps": [
+      [
+       "SPLIT",
+       "L from front, k − L from back"
+      ],
+      [
+       "SUM",
+       "add from scratch"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har split",
+     "steps": [
+      [
+       "SPLIT",
+       "front se L, back se k − L"
+      ],
+      [
+       "SUM",
+       "fresh jodo"
+      ]
+     ]
+    }
    }
   },
   {
@@ -127,6 +155,42 @@
    "formula": {
     "en": "**Equivalent view:** the cards you DON'T take form one contiguous block of length n − k in the middle. Maximising what you take = total − (minimum-sum window of length n − k). Both views give O(n) / O(k).",
     "hi": "**Equivalent view:** jo cards NAHI lete wo beech me length n − k ka ek contiguous block banate. Liye hue ko maximise = total − (length n − k ki minimum-sum window). Dono views O(n) / O(k) dete."
+   },
+   "approachBox": {
+    "en": {
+     "title": "swap one card at a time",
+     "steps": [
+      [
+       "START",
+       "all k from the front"
+      ],
+      [
+       "SWAP",
+       "front card out, back card in"
+      ],
+      [
+       "BEST",
+       "max sum"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek card badlo",
+     "steps": [
+      [
+       "START",
+       "saare k front se"
+      ],
+      [
+       "SWAP",
+       "front card bahar, back card andar"
+      ],
+      [
+       "BEST",
+       "max sum"
+      ]
+     ]
+    }
    }
   }
  ],

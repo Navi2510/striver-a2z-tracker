@@ -82,6 +82,34 @@
    "formula": {
     "en": "**Range `[max..sum]`, derived:** a book cannot be split, so the student holding the thickest book has at least `max(arr)` pages → answer ≥ max. If one student took everything, the load is `sum(arr)` → answer ≤ sum.\n\n**Greedy count for a limit L:** `parts = 1`, `cur = 0`; for each value v: if `cur + v <= L` → `cur += v`; else → `parts++`, `cur = v`. (L ≥ max, so v alone always fits a new part.)\n\n**Why returning `low` is right:** the row \"parts(L) ≤ k?\" is `F F … F T T …` over L. We move `low` right on F and `high` left on T. At the end `low` stands on the **first T** — the smallest feasible limit.\n\n**Why \"≤ k\" and not \"== k\":** if a limit works with fewer than k parts, we can break any part into smaller ones (sums only drop) until there are exactly k parts — possible whenever k ≤ n. So \"≤ k\" is exactly feasibility.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71.",
     "hi": "**Range `[max..sum]`, derive karke:** book toot nahi sakti, to sabse moti book wale ke paas kam se kam `max(arr)` pages → answer ≥ max. Ek hi student sab le to load `sum(arr)` → answer ≤ sum.\n\n**Limit L ke liye greedy count:** `parts = 1`, `cur = 0`; har value v: `cur + v <= L` → `cur += v`; warna → `parts++`, `cur = v`. (L ≥ max, to v akela naye part me hamesha fit.)\n\n**`low` return karna sahi kyun:** \"parts(L) ≤ k?\" row L pe `F F … F T T …`. F pe `low` right, T pe `high` left. End me `low` **pehle T** pe — sabse chhoti feasible limit.\n\n**\"== k\" nahi \"≤ k\" kyun:** koi limit k se kam parts me chal gayi to kisi part ko aur tod sakte (sum sirf kam) jab tak exactly k na ho — jab tak k ≤ n. To \"≤ k\" hi feasibility hai.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every limit",
+     "steps": [
+      [
+       "TRY",
+       "limit = max .. total"
+      ],
+      [
+       "CHECK",
+       "parts needed <= k → limit"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har limit try",
+     "steps": [
+      [
+       "TRY",
+       "limit = max .. total"
+      ],
+      [
+       "CHECK",
+       "parts needed <= k → limit"
+      ]
+     ]
+    }
    }
   },
   {
@@ -143,6 +171,42 @@
    "formula": {
     "en": "**Range `[max..sum]`, derived:** a book cannot be split, so the student holding the thickest book has at least `max(arr)` pages → answer ≥ max. If one student took everything, the load is `sum(arr)` → answer ≤ sum.\n\n**Greedy count for a limit L:** `parts = 1`, `cur = 0`; for each value v: if `cur + v <= L` → `cur += v`; else → `parts++`, `cur = v`. (L ≥ max, so v alone always fits a new part.)\n\n**Why returning `low` is right:** the row \"parts(L) ≤ k?\" is `F F … F T T …` over L. We move `low` right on F and `high` left on T. At the end `low` stands on the **first T** — the smallest feasible limit.\n\n**Why \"≤ k\" and not \"== k\":** if a limit works with fewer than k parts, we can break any part into smaller ones (sums only drop) until there are exactly k parts — possible whenever k ≤ n. So \"≤ k\" is exactly feasibility.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71.",
     "hi": "**Range `[max..sum]`, derive karke:** book toot nahi sakti, to sabse moti book wale ke paas kam se kam `max(arr)` pages → answer ≥ max. Ek hi student sab le to load `sum(arr)` → answer ≤ sum.\n\n**Limit L ke liye greedy count:** `parts = 1`, `cur = 0`; har value v: `cur + v <= L` → `cur += v`; warna → `parts++`, `cur = v`. (L ≥ max, to v akela naye part me hamesha fit.)\n\n**`low` return karna sahi kyun:** \"parts(L) ≤ k?\" row L pe `F F … F T T …`. F pe `low` right, T pe `high` left. End me `low` **pehle T** pe — sabse chhoti feasible limit.\n\n**\"== k\" nahi \"≤ k\" kyun:** koi limit k se kam parts me chal gayi to kisi part ko aur tod sakte (sum sirf kam) jab tak exactly k na ho — jab tak k ≤ n. To \"≤ k\" hi feasibility hai.\n\n**Example** `[25, 46, 28, 49, 24]`, k = 4, range [49..172]:\n```\n L = 71: [25,46] [28] [49] [24]        → 4 parts ✅\n L = 70: [25] [46] [28] [49] [24]      → 5 parts ❌\n```\nAnswer 71."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the answer",
+     "steps": [
+      [
+       "RANGE",
+       "max element..total"
+      ],
+      [
+       "CHECK",
+       "greedy parts(mid) <= k ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, try smaller; ✗ → bigger"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "answer pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "max element..total"
+      ],
+      [
+       "CHECK",
+       "greedy parts(mid) <= k ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, chhota try; ✗ → bada"
+      ]
+     ]
+    }
    }
   }
  ],

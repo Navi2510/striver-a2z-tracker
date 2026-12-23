@@ -94,6 +94,42 @@
      "en": "Cleaned copy + recursion stack.",
      "hi": "Saaf copy + recursion stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "clean, then mirror check",
+     "steps": [
+      [
+       "CLEAN",
+       "keep letters/digits, lowercase"
+      ],
+      [
+       "COMPARE",
+       "s[i] vs s[n − 1 − i]"
+      ],
+      [
+       "RECURSE",
+       "check(i + 1) till the middle"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "clean, phir mirror check",
+     "steps": [
+      [
+       "CLEAN",
+       "letters/digits rakho, lowercase"
+      ],
+      [
+       "COMPARE",
+       "s[i] vs s[n − 1 − i]"
+      ],
+      [
+       "RECURSE",
+       "middle tak check(i + 1)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -148,6 +184,42 @@
     "why": {
      "en": "Two pointers.",
      "hi": "Do pointers."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two ends, skip junk",
+     "steps": [
+      [
+       "SKIP",
+       "move l / r past non-alphanumerics"
+      ],
+      [
+       "COMPARE",
+       "lowercase differ → false"
+      ],
+      [
+       "MOVE",
+       "l++, r-- till they meet"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do ends, junk skip",
+     "steps": [
+      [
+       "SKIP",
+       "l / r ko junk ke paar le jao"
+      ],
+      [
+       "COMPARE",
+       "lowercase alag → false"
+      ],
+      [
+       "MOVE",
+       "l++, r-- milne tak"
+      ]
+     ]
     }
    }
   }

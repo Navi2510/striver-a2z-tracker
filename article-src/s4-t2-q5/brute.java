@@ -8,9 +8,11 @@ class Solution {
     public int smallestDivisor(int[] nums, int threshold) {
         int maxi = 0;   // Step 1: max value
         for (int v : nums) maxi = Math.max(maxi, v);
-        for (int x = 1; x <= maxi; x++) {   // Step 2: d = 1 se try
+
+        for (int x = 1; x <= maxi; x++) {                 // Step 2: d = 1 se try
             if (divSum(nums, x) <= threshold) return x;   // pehla d jo threshold me aaye
         }
+
         return -1;
     }
 }

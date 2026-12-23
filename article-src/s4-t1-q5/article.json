@@ -90,6 +90,34 @@
      "en": "Two variables.",
      "hi": "Do variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one pass",
+     "steps": [
+      [
+       "FLOOR",
+       "v <= x → floor = v"
+      ],
+      [
+       "CEIL",
+       "first v >= x → ceil"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek pass",
+     "steps": [
+      [
+       "FLOOR",
+       "v <= x → floor = v"
+      ],
+      [
+       "CEIL",
+       "pehla v >= x → ceil"
+      ]
+     ]
+    }
    }
   },
   {
@@ -153,6 +181,34 @@
    "formula": {
     "en": "**Floor** = largest value `<= x`. In the sorted T/F picture for `arr[i] <= x` the pattern is `T T … T F … F` — the answer is the **last T**. So when mid is a T we store it and go **right** (`low = mid + 1`) to find a later T.\n\n**Ceil** = smallest value `>= x` = the element at the lower bound. Pattern `F … F T … T`, answer = **first T** → store and go **left**.\n\n```\n arr       : 10  20  30  40  50      x = 25\n arr <= 25 :  T   T   F   F   F   → last T  = 20 (floor)\n arr >= 25 :  F   F   T   T   T   → first T = 30 (ceil)\n```\n\nIf `x` is present, floor = ceil = x.",
     "hi": "**Floor** = sabse bada value `<= x`. `arr[i] <= x` ke sorted T/F picture me pattern `T T … T F … F` — answer **aakhri T**. Isliye mid T ho to store karke **right** jao (`low = mid + 1`) aage ka T dhoondne.\n\n**Ceil** = sabse chhota value `>= x` = lower bound wala element. Pattern `F … F T … T`, answer = **pehla T** → store karke **left**.\n\n```\n arr       : 10  20  30  40  50      x = 25\n arr <= 25 :  T   T   F   F   F   → aakhri T = 20 (floor)\n arr >= 25 :  F   F   T   T   T   → pehla T  = 30 (ceil)\n```\n\n`x` maujood ho to floor = ceil = x."
+   },
+   "approachBox": {
+    "en": {
+     "title": "two binary searches",
+     "steps": [
+      [
+       "FLOOR",
+       "arr[mid] <= x → save, go right"
+      ],
+      [
+       "CEIL",
+       "arr[mid] >= x → save, go left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do binary search",
+     "steps": [
+      [
+       "FLOOR",
+       "arr[mid] <= x → save, right"
+      ],
+      [
+       "CEIL",
+       "arr[mid] >= x → save, left"
+      ]
+     ]
+    }
    }
   }
  ],

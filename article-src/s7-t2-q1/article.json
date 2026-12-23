@@ -82,6 +82,34 @@
      "en": "Besides the output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "all masks, filter",
+     "steps": [
+      [
+       "GEN",
+       "2ⁿ strings"
+      ],
+      [
+       "FILTER",
+       "no \"11\""
+      ]
+     ]
+    },
+    "hi": {
+     "title": "saare masks, filter",
+     "steps": [
+      [
+       "GEN",
+       "2ⁿ strings"
+      ],
+      [
+       "FILTER",
+       "\"11\" nahi"
+      ]
+     ]
+    }
    }
   },
   {
@@ -135,6 +163,42 @@
    "formula": {
     "en": "**Why the count is Fibonacci:** let f(n) = valid strings of length n. A valid string either ends in 0 (anything valid of length n−1, then 0) or in 01 (anything valid of length n−2, then 01). So f(n) = f(n−1) + f(n−2), with f(1) = 2, f(2) = 3 → 2, 3, 5, 8, … For n = 3: 5 strings ✅.",
     "hi": "**Count Fibonacci kyun:** maan lo f(n) = length n ki valid strings. Valid string ya to 0 pe khatam (length n−1 ki koi valid, phir 0) ya 01 pe (length n−2 ki koi valid, phir 01). To f(n) = f(n−1) + f(n−2), f(1) = 2, f(2) = 3 → 2, 3, 5, 8, … n = 3: 5 strings ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "build only valid",
+     "steps": [
+      [
+       "ZERO",
+       "add 0 always"
+      ],
+      [
+       "ONE",
+       "add 1 if empty or last is 0"
+      ],
+      [
+       "UNDO",
+       "remove after the call"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf valid banao",
+     "steps": [
+      [
+       "ZERO",
+       "0 hamesha"
+      ],
+      [
+       "ONE",
+       "1 sirf khaali ya last 0"
+      ],
+      [
+       "UNDO",
+       "call ke baad hatao"
+      ]
+     ]
+    }
    }
   }
  ],

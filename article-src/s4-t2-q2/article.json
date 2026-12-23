@@ -94,6 +94,34 @@
    "formula": {
     "en": "**Early-stopping power:** compute `p = mid · mid · … · mid` (n times), but after each multiplication check `p > m`; if so, return \"too big\" at once.\n\nWhy it is safe: before the check, `p ≤ m` and `mid ≤ m`, so the next product is at most `m · m ≤ 10⁹ · 10⁹ = 10¹⁸` — fits in a long. The loop never reaches a value that could overflow.\n\n**Three-way result:** 1 = exactly m, 0 = smaller, 2 = bigger. It gives binary search all three directions in one call.\n\nExample n = 3, m = 27: mid 14 → 14, 196, 2744 > 27 → stop after 3 multiplications, \"bigger\". mid 3 → 3, 9, 27 = 27 → \"equal\".",
     "hi": "**Early-stopping power:** `p = mid · mid · … · mid` (n baar) nikaalo, par har multiplication ke baad `p > m` check; ho to turant \"bada\" return.\n\nSafe kyun: check se pehle `p ≤ m` aur `mid ≤ m`, to agla product zyada se zyada `m · m ≤ 10⁹ · 10⁹ = 10¹⁸` — long me fit. Loop kabhi overflow wali value tak nahi pahunchta.\n\n**Teen-tarah ka result:** 1 = exactly m, 0 = chhota, 2 = bada. Ek call me binary search ko teeno direction mil jaati hain.\n\nExample n = 3, m = 27: mid 14 → 14, 196, 2744 > 27 → 3 multiplications ke baad ruko, \"bada\". mid 3 → 3, 9, 27 = 27 → \"barabar\"."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try 1, 2, 3 …",
+     "steps": [
+      [
+       "POWER",
+       "x^n with early stop"
+      ],
+      [
+       "CHECK",
+       "== m → x, > m → −1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "1, 2, 3 … try",
+     "steps": [
+      [
+       "POWER",
+       "x^n, jaldi stop"
+      ],
+      [
+       "CHECK",
+       "== m → x, > m → −1"
+      ]
+     ]
+    }
    }
   },
   {
@@ -155,6 +183,42 @@
    "formula": {
     "en": "**Early-stopping power:** compute `p = mid · mid · … · mid` (n times), but after each multiplication check `p > m`; if so, return \"too big\" at once.\n\nWhy it is safe: before the check, `p ≤ m` and `mid ≤ m`, so the next product is at most `m · m ≤ 10⁹ · 10⁹ = 10¹⁸` — fits in a long. The loop never reaches a value that could overflow.\n\n**Three-way result:** 1 = exactly m, 0 = smaller, 2 = bigger. It gives binary search all three directions in one call.\n\nExample n = 3, m = 27: mid 14 → 14, 196, 2744 > 27 → stop after 3 multiplications, \"bigger\". mid 3 → 3, 9, 27 = 27 → \"equal\".",
     "hi": "**Early-stopping power:** `p = mid · mid · … · mid` (n baar) nikaalo, par har multiplication ke baad `p > m` check; ho to turant \"bada\" return.\n\nSafe kyun: check se pehle `p ≤ m` aur `mid ≤ m`, to agla product zyada se zyada `m · m ≤ 10⁹ · 10⁹ = 10¹⁸` — long me fit. Loop kabhi overflow wali value tak nahi pahunchta.\n\n**Teen-tarah ka result:** 1 = exactly m, 0 = chhota, 2 = bada. Ek call me binary search ko teeno direction mil jaati hain.\n\nExample n = 3, m = 27: mid 14 → 14, 196, 2744 > 27 → 3 multiplications ke baad ruko, \"bada\". mid 3 → 3, 9, 27 = 27 → \"barabar\"."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search x",
+     "steps": [
+      [
+       "RANGE",
+       "1..m"
+      ],
+      [
+       "POWER",
+       "mid^n vs m (stop once > m)"
+      ],
+      [
+       "MOVE",
+       "== → mid, < → right, > → left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "x pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "1..m"
+      ],
+      [
+       "POWER",
+       "mid^n vs m (> m pe stop)"
+      ],
+      [
+       "MOVE",
+       "== → mid, < → right, > → left"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -10,18 +10,24 @@ public class Main {
             if (sum == k) System.out.println(cur);
             return;
         }
+
         cur.add(arr[i]);
-        printAll(i + 1, cur, sum + arr[i]);       // pick
+        printAll(i + 1, cur, sum + arr[i]);   // pick
         cur.remove(cur.size() - 1);
-        printAll(i + 1, cur, sum);                // not pick
+        printAll(i + 1, cur, sum);   // not pick
     }
 
     // Pattern 2: print only ONE -> return true to stop the other calls
     static boolean printOne(int i, List<Integer> cur, int sum) {
         if (i == arr.length) {
-            if (sum == k) { System.out.println(cur); return true; }
+            if (sum == k) {
+                System.out.println(cur);
+                return true;
+            }
+
             return false;
         }
+
         cur.add(arr[i]);
         if (printOne(i + 1, cur, sum + arr[i])) return true;   // found -> don't explore more
         cur.remove(cur.size() - 1);

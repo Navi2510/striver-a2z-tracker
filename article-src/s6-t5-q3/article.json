@@ -84,6 +84,42 @@
      "en": "Array + new nodes.",
      "hi": "Array + naye nodes."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "collect, sort, rebuild",
+     "steps": [
+      [
+       "COLLECT",
+       "all values"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "BUILD",
+       "child chain"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "collect, sort, rebuild",
+     "steps": [
+      [
+       "COLLECT",
+       "saari values"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "BUILD",
+       "child chain"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +177,34 @@
    "formula": {
     "en": "**Where O(N·k) comes from:** with k columns we do k − 1 merges, from the right. Merge cost = size of the two lists, and the merged list keeps growing up to N. So the total is at most about N per merge × k merges = **O(N·k)**. (A heap of column heads would give O(N log k), but this is the standard expected solution.)",
     "hi": "**O(N·k) kahan se:** k columns pe right se k − 1 merges. Merge cost = dono lists ka size, aur merged list N tak badhti. To total max lagbhag N per merge × k merges = **O(N·k)**. (Column heads ka heap O(N log k) deta, par ye standard expected solution hai.)"
+   },
+   "approachBox": {
+    "en": {
+     "title": "merge from the right",
+     "steps": [
+      [
+       "RECURSE",
+       "flatten(root.next)"
+      ],
+      [
+       "MERGE",
+       "this column with it (child pointers)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right se merge",
+     "steps": [
+      [
+       "RECURSE",
+       "flatten(root.next)"
+      ],
+      [
+       "MERGE",
+       "is column ko usse (child pointers)"
+      ]
+     ]
+    }
    }
   }
  ],

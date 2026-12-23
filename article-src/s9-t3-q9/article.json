@@ -90,6 +90,42 @@
    "formula": {
     "en": "**Why the greedy is right:** two numbers of the same length compare by the first differing digit. If at position p we can make the digit smaller (by removing a bigger one before it), that beats any choice made later. So we always remove the leftmost 'peak' (a digit larger than the next one).",
     "hi": "**Greedy sahi kyun:** same length ke do numbers pehle alag digit se compare hote. Agar position p pe digit chhota kar sakte (uske pehle ka bada hata ke), wo baad ke kisi bhi choice se behtar. To hamesha sabse left wala 'peak' (agle se bada digit) hatao."
+   },
+   "approachBox": {
+    "en": {
+     "title": "increasing digit stack",
+     "steps": [
+      [
+       "POP",
+       "bigger before smaller (k > 0)"
+      ],
+      [
+       "TRIM",
+       "k left → cut the end"
+      ],
+      [
+       "CLEAN",
+       "strip leading zeros, empty → \"0\""
+      ]
+     ]
+    },
+    "hi": {
+     "title": "badhte digits ka stack",
+     "steps": [
+      [
+       "POP",
+       "chhote se pehle bade (k > 0)"
+      ],
+      [
+       "TRIM",
+       "k bacha → end kaato"
+      ],
+      [
+       "CLEAN",
+       "leading zeros hatao, khaali → \"0\""
+      ]
+     ]
+    }
    }
   }
  ],

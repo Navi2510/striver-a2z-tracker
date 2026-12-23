@@ -86,6 +86,34 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan left to right",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "found → true"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "left se scan",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "mila → true"
+      ]
+     ]
+    }
    }
   },
   {
@@ -155,6 +183,50 @@
    "formula": {
     "en": "**Where the sorted-half test fails:** `[3, 1, 2, 3, 3, 3, 3]`, low 0, mid 3, high 6. `nums[low] = 3 <= nums[mid] = 3` claims \"left sorted\", but `[3, 1, 2, 3]` is not sorted. With duplicates, `nums[low] == nums[mid]` no longer proves anything.\n\n**When exactly is it ambiguous?** Only when `nums[low] == nums[mid] == nums[high]`. If `nums[low] < nums[mid]` the old argument still works (strictly increasing from low to mid ⇒ no break), and if `nums[mid] < nums[high]` the right side is provably sorted.\n\n**Why shrinking is safe:** mid ≠ target (just checked) and `nums[low] = nums[high] = nums[mid]`, so neither end is the target. Removing them cannot remove the answer.\n\n**Worst case:** `[1, 1, 1, 1, 1, 1, 0, 1]` keeps hitting \"all equal\", each time removing only 2 elements → about N/2 steps → O(N/2).",
     "hi": "**Sorted-half test kahan fail:** `[3, 1, 2, 3, 3, 3, 3]`, low 0, mid 3, high 6. `nums[low] = 3 <= nums[mid] = 3` kehta \"left sorted\", par `[3, 1, 2, 3]` sorted nahi. Duplicates ke saath `nums[low] == nums[mid]` kuch prove nahi karta.\n\n**Exactly kab confusion?** Sirf jab `nums[low] == nums[mid] == nums[high]`. `nums[low] < nums[mid]` ho to purana argument chalta hai (low se mid strictly badh raha ⇒ break nahi), aur `nums[mid] < nums[high]` ho to right side sorted pakka.\n\n**Shrink safe kyun:** mid ≠ target (abhi check kiya) aur `nums[low] = nums[high] = nums[mid]`, to dono end bhi target nahi. Unhe hatane se answer nahi hatega.\n\n**Worst case:** `[1, 1, 1, 1, 1, 1, 0, 1]` baar-baar \"sab barabar\" pe aata hai, har baar sirf 2 hatte → ~N/2 steps → O(N/2)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "rotated search + shrink",
+     "steps": [
+      [
+       "FOUND",
+       "nums[mid] == target → done"
+      ],
+      [
+       "SHRINK",
+       "low == mid == high → low++, high--"
+      ],
+      [
+       "SORTED",
+       "find the sorted half"
+      ],
+      [
+       "RANGE",
+       "target in its range → go there, else other half"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "rotated search + shrink",
+     "steps": [
+      [
+       "FOUND",
+       "nums[mid] == target → done"
+      ],
+      [
+       "SHRINK",
+       "low == mid == high → low++, high--"
+      ],
+      [
+       "SORTED",
+       "sorted half dhoondo"
+      ],
+      [
+       "RANGE",
+       "target uski range me → wahan, warna dusra half"
+      ]
+     ]
+    }
    }
   }
  ],

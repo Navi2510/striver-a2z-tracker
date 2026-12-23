@@ -82,6 +82,26 @@
      "en": "One variable.",
      "hi": "Ek variable."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "position by position",
+     "steps": [
+      [
+       "MULTIPLY",
+       "even idx ×5, odd idx ×4 (mod)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "position by position",
+     "steps": [
+      [
+       "MULTIPLY",
+       "even idx ×5, odd idx ×4 (mod)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -139,6 +159,34 @@
    "formula": {
     "en": "**Counting positions:** indices 0..n−1. Even indices are 0, 2, 4, … — there are ⌈n/2⌉ = `(n + 1) / 2` of them; the rest, ⌊n/2⌋ = `n / 2`, are odd. n = 5: even = 3 (0, 2, 4), odd = 2 (1, 3) → 5³ · 4² = 125 · 16 = 2000.\n\n**Why mod at every step:** (a · b) mod M = ((a mod M) · (b mod M)) mod M, so reducing early never changes the answer, and keeps numbers below M² ≈ 10¹⁸, which fits in a long.",
     "hi": "**Positions count:** indices 0..n−1. Even indices 0, 2, 4, … — ye ⌈n/2⌉ = `(n + 1) / 2` hain; baaki ⌊n/2⌋ = `n / 2` odd. n = 5: even = 3 (0, 2, 4), odd = 2 (1, 3) → 5³ · 4² = 125 · 16 = 2000.\n\n**Har step pe mod kyun:** (a · b) mod M = ((a mod M) · (b mod M)) mod M, to jaldi reduce karne se answer nahi badalta, aur numbers M² ≈ 10¹⁸ ke neeche rehte, jo long me fit hai."
+   },
+   "approachBox": {
+    "en": {
+     "title": "two fast powers",
+     "steps": [
+      [
+       "COUNT",
+       "even = (n+1)/2, odd = n/2"
+      ],
+      [
+       "POWER",
+       "5^even × 4^odd mod"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do fast powers",
+     "steps": [
+      [
+       "COUNT",
+       "even = (n+1)/2, odd = n/2"
+      ],
+      [
+       "POWER",
+       "5^even × 4^odd mod"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -90,6 +90,34 @@
      "en": "Two pointers.",
      "hi": "Do pointers."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "skip each run",
+     "steps": [
+      [
+       "RUN",
+       "next while equal"
+      ],
+      [
+       "LINK",
+       "temp.next = next different (+ prev)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har run skip",
+     "steps": [
+      [
+       "RUN",
+       "equal ho tab tak next"
+      ],
+      [
+       "LINK",
+       "temp.next = agla alag (+ prev)"
+      ]
+     ]
+    }
    }
   }
  ],

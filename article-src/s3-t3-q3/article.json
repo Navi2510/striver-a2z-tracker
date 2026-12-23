@@ -86,6 +86,34 @@
    "formula": {
     "en": "**Hashing step:** we need `nums[i] + nums[j] + third = 0`, so `third = −(nums[i] + nums[j])`. For i = 0 (value −1) and j with value 2: third = −(−1 + 2) = −1.\n\n**Two-pointer step (after sorting):** fix `a[i]`, then look for `a[j] + a[k] = −a[i]`. If the current sum `a[i] + a[j] + a[k]` is **< 0**, the only way to increase it is to move `j` right (to a bigger value); if **> 0**, move `k` left. Sorting is what makes this direction rule valid.",
     "hi": "**Hashing step:** chahiye `nums[i] + nums[j] + third = 0`, to `third = −(nums[i] + nums[j])`. i = 0 (value −1) aur j value 2 ke liye: third = −(−1 + 2) = −1.\n\n**Two-pointer step (sort ke baad):** `a[i]` fix karo, phir `a[j] + a[k] = −a[i]` dhoondo. Current sum `a[i] + a[j] + a[k]` **< 0** ho to badhane ka ek hi tareeka — `j` right (bada value); **> 0** ho to `k` left. Sorting ki wajah se hi ye direction rule sahi hai."
+   },
+   "approachBox": {
+    "en": {
+     "title": "three loops",
+     "steps": [
+      [
+       "TRIPLE",
+       "every (i, j, k)"
+      ],
+      [
+       "SAVE",
+       "sum 0 → sorted into a set"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teen loops",
+     "steps": [
+      [
+       "TRIPLE",
+       "har (i, j, k)"
+      ],
+      [
+       "SAVE",
+       "sum 0 → sort karke set me"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,34 @@
    "formula": {
     "en": "**Hashing step:** we need `nums[i] + nums[j] + third = 0`, so `third = −(nums[i] + nums[j])`. For i = 0 (value −1) and j with value 2: third = −(−1 + 2) = −1.\n\n**Two-pointer step (after sorting):** fix `a[i]`, then look for `a[j] + a[k] = −a[i]`. If the current sum `a[i] + a[j] + a[k]` is **< 0**, the only way to increase it is to move `j` right (to a bigger value); if **> 0**, move `k` left. Sorting is what makes this direction rule valid.",
     "hi": "**Hashing step:** chahiye `nums[i] + nums[j] + third = 0`, to `third = −(nums[i] + nums[j])`. i = 0 (value −1) aur j value 2 ke liye: third = −(−1 + 2) = −1.\n\n**Two-pointer step (sort ke baad):** `a[i]` fix karo, phir `a[j] + a[k] = −a[i]` dhoondo. Current sum `a[i] + a[j] + a[k]` **< 0** ho to badhane ka ek hi tareeka — `j` right (bada value); **> 0** ho to `k` left. Sorting ki wajah se hi ye direction rule sahi hai."
+   },
+   "approachBox": {
+    "en": {
+     "title": "hash the third",
+     "steps": [
+      [
+       "FIX",
+       "i and j"
+      ],
+      [
+       "LOOK",
+       "−(a + b) in the set between them"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teesra hash se",
+     "steps": [
+      [
+       "FIX",
+       "i aur j"
+      ],
+      [
+       "LOOK",
+       "−(a + b) beech ke set me"
+      ]
+     ]
+    }
    }
   },
   {
@@ -212,6 +268,42 @@
    "formula": {
     "en": "**Hashing step:** we need `nums[i] + nums[j] + third = 0`, so `third = −(nums[i] + nums[j])`. For i = 0 (value −1) and j with value 2: third = −(−1 + 2) = −1.\n\n**Two-pointer step (after sorting):** fix `a[i]`, then look for `a[j] + a[k] = −a[i]`. If the current sum `a[i] + a[j] + a[k]` is **< 0**, the only way to increase it is to move `j` right (to a bigger value); if **> 0**, move `k` left. Sorting is what makes this direction rule valid.",
     "hi": "**Hashing step:** chahiye `nums[i] + nums[j] + third = 0`, to `third = −(nums[i] + nums[j])`. i = 0 (value −1) aur j value 2 ke liye: third = −(−1 + 2) = −1.\n\n**Two-pointer step (sort ke baad):** `a[i]` fix karo, phir `a[j] + a[k] = −a[i]` dhoondo. Current sum `a[i] + a[j] + a[k]` **< 0** ho to badhane ka ek hi tareeka — `j` right (bada value); **> 0** ho to `k` left. Sorting ki wajah se hi ye direction rule sahi hai."
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort, fix one, two pointers",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "FIX",
+       "i (skip same value)"
+      ],
+      [
+       "SQUEEZE",
+       "j/k: < 0 → j++, > 0 → k--, 0 → save and skip dupes"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort, ek fix, two pointers",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "FIX",
+       "i (same value skip)"
+      ],
+      [
+       "SQUEEZE",
+       "j/k: < 0 → j++, > 0 → k--, 0 → save, dupes skip"
+      ]
+     ]
+    }
    }
   }
  ],

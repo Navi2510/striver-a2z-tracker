@@ -80,6 +80,26 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "bit by bit",
+     "steps": [
+      [
+       "COMPARE",
+       "bits differ → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "bit by bit",
+     "steps": [
+      [
+       "COMPARE",
+       "bits alag → cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +146,34 @@
     "why": {
      "en": "—",
      "hi": "—"
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "XOR then count",
+     "steps": [
+      [
+       "XOR",
+       "x = start ^ goal"
+      ],
+      [
+       "COUNT",
+       "set bits of x"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "XOR phir gino",
+     "steps": [
+      [
+       "XOR",
+       "x = start ^ goal"
+      ],
+      [
+       "COUNT",
+       "x ke set bits"
+      ]
+     ]
     }
    }
   }

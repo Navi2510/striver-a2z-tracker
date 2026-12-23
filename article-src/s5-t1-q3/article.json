@@ -94,6 +94,34 @@
    "formula": {
     "en": "**Why the answer is a prefix:** a number is odd iff its **last digit** is odd. Among odd substrings, a longer one (no leading zeros — `num` has none) is always a larger number. The longest substring that ends at a given position starts at index 0, so the best candidate ending at position i is the **prefix** `num[0..i]`.\n\n**Why the rightmost odd digit:** the longer the prefix, the bigger the number. So we want the largest i with `num[i]` odd → scan from the right, stop at the first odd digit.\n\nExample `num = \"35427\"`: from the right, 7 is odd → whole string \"35427\". `num = \"4206\"` → no odd digit → \"\".\n\n**Brute's comparison of two number-strings:** without leading zeros, the longer string is the bigger number; with equal lengths, plain string comparison (`compareTo`) matches numeric order because digits '0'..'9' are in order.",
     "hi": "**Answer prefix kyun:** number odd tabhi jab **aakhri digit** odd. Odd substrings me lamba wala (leading zeros nahi — `num` me nahi hote) hamesha bada number. Kisi position pe khatam hone wala sabse lamba substring index 0 se shuru, to position i pe khatam best candidate **prefix** `num[0..i]`.\n\n**Sabse right odd digit kyun:** prefix jitna lamba, number utna bada. To sabse bada i chahiye jahan `num[i]` odd → right se scan, pehle odd digit pe ruko.\n\nExample `num = \"35427\"`: right se 7 odd → poori string \"35427\". `num = \"4206\"` → koi odd digit nahi → \"\".\n\n**Brute me do number-strings compare:** leading zeros na hon to lambi string bada number; barabar length pe normal string comparison (`compareTo`) numeric order jaisa, kyunki digits '0'..'9' order me hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "every substring",
+     "steps": [
+      [
+       "PICK",
+       "num[i..j]"
+      ],
+      [
+       "KEEP",
+       "odd last digit, biggest"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har substring",
+     "steps": [
+      [
+       "PICK",
+       "num[i..j]"
+      ],
+      [
+       "KEEP",
+       "odd last digit, sabse bada"
+      ]
+     ]
+    }
    }
   },
   {
@@ -145,6 +173,34 @@
    "formula": {
     "en": "**Why the answer is a prefix:** a number is odd iff its **last digit** is odd. Among odd substrings, a longer one (no leading zeros — `num` has none) is always a larger number. The longest substring that ends at a given position starts at index 0, so the best candidate ending at position i is the **prefix** `num[0..i]`.\n\n**Why the rightmost odd digit:** the longer the prefix, the bigger the number. So we want the largest i with `num[i]` odd → scan from the right, stop at the first odd digit.\n\nExample `num = \"35427\"`: from the right, 7 is odd → whole string \"35427\". `num = \"4206\"` → no odd digit → \"\".\n\n**Brute's comparison of two number-strings:** without leading zeros, the longer string is the bigger number; with equal lengths, plain string comparison (`compareTo`) matches numeric order because digits '0'..'9' are in order.",
     "hi": "**Answer prefix kyun:** number odd tabhi jab **aakhri digit** odd. Odd substrings me lamba wala (leading zeros nahi — `num` me nahi hote) hamesha bada number. Kisi position pe khatam hone wala sabse lamba substring index 0 se shuru, to position i pe khatam best candidate **prefix** `num[0..i]`.\n\n**Sabse right odd digit kyun:** prefix jitna lamba, number utna bada. To sabse bada i chahiye jahan `num[i]` odd → right se scan, pehle odd digit pe ruko.\n\nExample `num = \"35427\"`: right se 7 odd → poori string \"35427\". `num = \"4206\"` → koi odd digit nahi → \"\".\n\n**Brute me do number-strings compare:** leading zeros na hon to lambi string bada number; barabar length pe normal string comparison (`compareTo`) numeric order jaisa, kyunki digits '0'..'9' order me hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "rightmost odd digit",
+     "steps": [
+      [
+       "SCAN",
+       "from the right"
+      ],
+      [
+       "CUT",
+       "first odd → num[0..i]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sabse right odd digit",
+     "steps": [
+      [
+       "SCAN",
+       "right se"
+      ],
+      [
+       "CUT",
+       "pehla odd → num[0..i]"
+      ]
+     ]
+    }
    }
   }
  ],

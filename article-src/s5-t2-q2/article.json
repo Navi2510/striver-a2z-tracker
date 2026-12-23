@@ -94,6 +94,34 @@
    "formula": {
     "en": "**Depth = number of currently open brackets:** at any moment, the brackets that have been opened but not closed are exactly the ones \"around\" the current position. A stack would hold exactly those `(` — so its size is the depth. Since we never need *which* brackets are open (only one type), a counter replaces the stack.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (around the 8)\n```\n\nUpdate the maximum right after an opening bracket — that is the only moment depth increases.",
     "hi": "**Depth = abhi khule brackets ki ginti:** kisi bhi pal jo brackets khule par band nahi hue, wahi current position ke \"around\" hain. Stack exactly wahi `(` rakhta — uska size hi depth. Kaunse bracket khule ye kabhi nahi chahiye (ek hi type), to counter stack ki jagah.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (8 ke around)\n```\n\nMaximum opening bracket ke turant baad update karo — sirf usi pal depth badhti."
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack size",
+     "steps": [
+      [
+       "PUSH",
+       "( → push, depth = size"
+      ],
+      [
+       "POP",
+       ") → pop"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "stack size",
+     "steps": [
+      [
+       "PUSH",
+       "( → push, depth = size"
+      ],
+      [
+       "POP",
+       ") → pop"
+      ]
+     ]
+    }
    }
   },
   {
@@ -149,6 +177,34 @@
    "formula": {
     "en": "**Depth = number of currently open brackets:** at any moment, the brackets that have been opened but not closed are exactly the ones \"around\" the current position. A stack would hold exactly those `(` — so its size is the depth. Since we never need *which* brackets are open (only one type), a counter replaces the stack.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (around the 8)\n```\n\nUpdate the maximum right after an opening bracket — that is the only moment depth increases.",
     "hi": "**Depth = abhi khule brackets ki ginti:** kisi bhi pal jo brackets khule par band nahi hue, wahi current position ke \"around\" hain. Stack exactly wahi `(` rakhta — uska size hi depth. Kaunse bracket khule ye kabhi nahi chahiye (ek hi type), to counter stack ki jagah.\n\n```\n s     : ( 1 + ( 2 * 3 ) + ( ( 8 ) / 4 ) ) + 1\n depth : 1     2       1   2 3   2     1 0\n max = 3 (8 ke around)\n```\n\nMaximum opening bracket ke turant baad update karo — sirf usi pal depth badhti."
+   },
+   "approachBox": {
+    "en": {
+     "title": "just a counter",
+     "steps": [
+      [
+       "OPEN",
+       "( → depth++, update max"
+      ],
+      [
+       "CLOSE",
+       ") → depth--"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf counter",
+     "steps": [
+      [
+       "OPEN",
+       "( → depth++, max update"
+      ],
+      [
+       "CLOSE",
+       ") → depth--"
+      ]
+     ]
+    }
    }
   }
  ],

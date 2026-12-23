@@ -90,6 +90,34 @@
      "en": "In-place sort, a couple of variables.",
      "hi": "In-place sort, bas 2 variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort, walk back",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "WALK",
+       "from n − 2, first ≠ largest"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort, peeche chalo",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "WALK",
+       "n − 2 se, pehla ≠ largest"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,34 @@
      "en": "Two variables.",
      "hi": "Do variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two passes",
+     "steps": [
+      [
+       "PASS1",
+       "largest"
+      ],
+      [
+       "PASS2",
+       "biggest ≠ largest"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do pass",
+     "steps": [
+      [
+       "PASS1",
+       "largest"
+      ],
+      [
+       "PASS2",
+       "largest ke alawa sabse bada"
+      ]
+     ]
+    }
    }
   },
   {
@@ -191,6 +247,34 @@
     "why": {
      "en": "Two variables.",
      "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one pass, two boxes",
+     "steps": [
+      [
+       "BIGGER",
+       "x > largest → second = largest, largest = x"
+      ],
+      [
+       "MIDDLE",
+       "second < x < largest → second = x"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek pass, do box",
+     "steps": [
+      [
+       "BIGGER",
+       "x > largest → second = largest, largest = x"
+      ],
+      [
+       "MIDDLE",
+       "second < x < largest → second = x"
+      ]
+     ]
     }
    }
   }

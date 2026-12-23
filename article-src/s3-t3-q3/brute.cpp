@@ -3,6 +3,7 @@ public:
     vector<vector<int>> threeSum(vector<int>& nums) {
         int n = nums.size();
         set<vector<int>> st;
+
         // Step 1: har triple (i, j, k)
         for (int i = 0; i < n; i++) {
             for (int j = i + 1; j < n; j++) {
@@ -15,6 +16,7 @@ public:
                 }
             }
         }
+
         return vector<vector<int>>(st.begin(), st.end());
     }
 };

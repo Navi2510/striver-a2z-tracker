@@ -92,6 +92,42 @@
    "formula": {
     "en": "**Why minFreq only ever goes +1 (or resets to 1):** a touch moves one node from f to f + 1. If that emptied the minFreq list, the node itself now lives at f + 1, so the new minimum is exactly f + 1. The only other change is inserting a new key at freq 1, which is the smallest possible.",
     "hi": "**minFreq sirf +1 kyun (ya 1 pe reset):** touch ek node ko f se f + 1 le jaata. Agar isse minFreq list khaali hui, to wo node ab f + 1 pe hai, to naya minimum exactly f + 1. Doosra badlav sirf nayi key freq 1 pe insert, jo sabse chhoti possible."
+   },
+   "approachBox": {
+    "en": {
+     "title": "freq lists + minFreq",
+     "steps": [
+      [
+       "TOUCH",
+       "node f → f + 1 list (minFreq++ if emptied)"
+      ],
+      [
+       "EVICT",
+       "full → last of minFreq list"
+      ],
+      [
+       "NEW",
+       "freq 1, minFreq = 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "freq lists + minFreq",
+     "steps": [
+      [
+       "TOUCH",
+       "node f → f + 1 list (khaali hui to minFreq++)"
+      ],
+      [
+       "EVICT",
+       "full → minFreq list ka last"
+      ],
+      [
+       "NEW",
+       "freq 1, minFreq = 1"
+      ]
+     ]
+    }
    }
   }
  ],

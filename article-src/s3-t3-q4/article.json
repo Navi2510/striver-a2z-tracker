@@ -86,6 +86,34 @@
    "formula": {
     "en": "**Fourth value:** `nums[i] + nums[j] + nums[k] + fourth = target` → `fourth = target − nums[i] − nums[j] − nums[k]`.\n\n**Overflow:** four values up to 10⁹ can sum to 4×10⁹ > 2.1×10⁹ (int max). Example: `[10⁹, 10⁹, 10⁹, 10⁹]` sums to 4×10⁹, which wraps to −294967296 in an int. So compute every sum in `long`.\n\n**Why two loops + two pointers:** after sorting, fixing `i` and `j` reduces it to 2Sum on the rest with target `target − a[i] − a[j]`, which two pointers solve in O(N).",
     "hi": "**Chautha value:** `nums[i] + nums[j] + nums[k] + fourth = target` → `fourth = target − nums[i] − nums[j] − nums[k]`.\n\n**Overflow:** 10⁹ tak ke chaar values ka sum 4×10⁹ > 2.1×10⁹ (int max). Example: `[10⁹, 10⁹, 10⁹, 10⁹]` ka sum 4×10⁹, int me −294967296 ban jaata hai. Isliye har sum `long` me.\n\n**Do loops + two pointers kyun:** sort ke baad `i` aur `j` fix karne se baaki pe 2Sum bachta hai, target `target − a[i] − a[j]`, jo two pointers O(N) me karte hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "four loops",
+     "steps": [
+      [
+       "QUAD",
+       "every (i, j, k, l)"
+      ],
+      [
+       "SAVE",
+       "sum == target → set"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chaar loops",
+     "steps": [
+      [
+       "QUAD",
+       "har (i, j, k, l)"
+      ],
+      [
+       "SAVE",
+       "sum == target → set"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,34 @@
    "formula": {
     "en": "**Fourth value:** `nums[i] + nums[j] + nums[k] + fourth = target` → `fourth = target − nums[i] − nums[j] − nums[k]`.\n\n**Overflow:** four values up to 10⁹ can sum to 4×10⁹ > 2.1×10⁹ (int max). Example: `[10⁹, 10⁹, 10⁹, 10⁹]` sums to 4×10⁹, which wraps to −294967296 in an int. So compute every sum in `long`.\n\n**Why two loops + two pointers:** after sorting, fixing `i` and `j` reduces it to 2Sum on the rest with target `target − a[i] − a[j]`, which two pointers solve in O(N).",
     "hi": "**Chautha value:** `nums[i] + nums[j] + nums[k] + fourth = target` → `fourth = target − nums[i] − nums[j] − nums[k]`.\n\n**Overflow:** 10⁹ tak ke chaar values ka sum 4×10⁹ > 2.1×10⁹ (int max). Example: `[10⁹, 10⁹, 10⁹, 10⁹]` ka sum 4×10⁹, int me −294967296 ban jaata hai. Isliye har sum `long` me.\n\n**Do loops + two pointers kyun:** sort ke baad `i` aur `j` fix karne se baaki pe 2Sum bachta hai, target `target − a[i] − a[j]`, jo two pointers O(N) me karte hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "hash the fourth",
+     "steps": [
+      [
+       "FIX",
+       "i, j, k"
+      ],
+      [
+       "LOOK",
+       "target − three in the set"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chautha hash se",
+     "steps": [
+      [
+       "FIX",
+       "i, j, k"
+      ],
+      [
+       "LOOK",
+       "target − teeno set me"
+      ]
+     ]
+    }
    }
   },
   {
@@ -208,6 +264,42 @@
    "formula": {
     "en": "**Fourth value:** `nums[i] + nums[j] + nums[k] + fourth = target` → `fourth = target − nums[i] − nums[j] − nums[k]`.\n\n**Overflow:** four values up to 10⁹ can sum to 4×10⁹ > 2.1×10⁹ (int max). Example: `[10⁹, 10⁹, 10⁹, 10⁹]` sums to 4×10⁹, which wraps to −294967296 in an int. So compute every sum in `long`.\n\n**Why two loops + two pointers:** after sorting, fixing `i` and `j` reduces it to 2Sum on the rest with target `target − a[i] − a[j]`, which two pointers solve in O(N).",
     "hi": "**Chautha value:** `nums[i] + nums[j] + nums[k] + fourth = target` → `fourth = target − nums[i] − nums[j] − nums[k]`.\n\n**Overflow:** 10⁹ tak ke chaar values ka sum 4×10⁹ > 2.1×10⁹ (int max). Example: `[10⁹, 10⁹, 10⁹, 10⁹]` ka sum 4×10⁹, int me −294967296 ban jaata hai. Isliye har sum `long` me.\n\n**Do loops + two pointers kyun:** sort ke baad `i` aur `j` fix karne se baaki pe 2Sum bachta hai, target `target − a[i] − a[j]`, jo two pointers O(N) me karte hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort, fix two, two pointers",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "FIX",
+       "i and j (skip same values)"
+      ],
+      [
+       "SQUEEZE",
+       "k/l with a long sum"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort, do fix, two pointers",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "FIX",
+       "i aur j (same values skip)"
+      ],
+      [
+       "SQUEEZE",
+       "k/l, long sum ke saath"
+      ]
+     ]
+    }
    }
   }
  ],

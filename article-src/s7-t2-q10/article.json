@@ -82,6 +82,42 @@
      "en": "The set.",
      "hi": "Set."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "all subsets into a set",
+     "steps": [
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "TREE",
+       "pick / not pick"
+      ],
+      [
+       "DEDUP",
+       "set"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "saare subsets set me",
+     "steps": [
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "TREE",
+       "pick / not pick"
+      ],
+      [
+       "DEDUP",
+       "set"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +168,42 @@
     "why": {
      "en": "Depth (besides output).",
      "hi": "Depth (output ke alawa)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every node is a subset",
+     "steps": [
+      [
+       "SAVE",
+       "current list"
+      ],
+      [
+       "LOOP",
+       "next element from start"
+      ],
+      [
+       "SKIP",
+       "equal to previous at this level"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har node ek subset",
+     "steps": [
+      [
+       "SAVE",
+       "current list"
+      ],
+      [
+       "LOOP",
+       "start se agla element"
+      ],
+      [
+       "SKIP",
+       "is level pe pichhle ke equal"
+      ]
+     ]
     }
    }
   }

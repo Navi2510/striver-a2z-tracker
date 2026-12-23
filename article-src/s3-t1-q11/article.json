@@ -82,6 +82,34 @@
      "en": "Two counters.",
      "hi": "Do counters."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "running streak",
+     "steps": [
+      [
+       "ONE",
+       "1 → cnt++, update best"
+      ],
+      [
+       "ZERO",
+       "0 → cnt = 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chalti streak",
+     "steps": [
+      [
+       "ONE",
+       "1 → cnt++, best update"
+      ],
+      [
+       "ZERO",
+       "0 → cnt = 0"
+      ]
+     ]
+    }
    }
   }
  ],

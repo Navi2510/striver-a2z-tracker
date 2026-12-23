@@ -159,6 +159,7 @@ svg .pt{fill:var(--accentInk);font:700 11px var(--mono);text-anchor:middle}
 .ascii{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;line-height:1.4}
 .lk{stroke:#64748b;stroke-width:1.6;fill:none}.lk.cy{stroke:#dc2626;stroke-dasharray:4 3}.nl{font:12px ui-monospace,monospace;fill:#94a3b8;dominant-baseline:middle}
 .fp li .ascii{margin:6px 0}
+.apbox{font-size:14.5px;line-height:1.9;padding:14px 18px;border-radius:12px;white-space:pre-wrap}
 .fp{border-left:4px solid #7c3aed;background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px;border-radius:10px;margin:10px 0}
 .formula{border-left:4px solid #2563eb}
 .artload{padding:60px 0;text-align:center;color:var(--muted)}
@@ -405,6 +406,7 @@ function dryHtml(d){
 function approachHtml(a,i){
   const id='ap'+i;let h=`<h2 id="${id}"><span class="apphd"><span class="tag ${esc(a.level||a.key)}">${esc(a.level||a.key)}</span>${esc(T(a.name))}</span></h2>`;
   h+=`<h3>💡 ${L('Intuition / Thought Process','Intuition / Soch kya hai')}</h3>${md(a.intuition)}`;
+  if(a.approachBox){const B=T(a.approachBox),w=Math.max(...B.steps.map(x=>x[0].length));h+=`<h3>🎯 ${L('Approach','Approach')}: ${esc(B.title)}</h3>`+'<pre class="ascii apbox">'+B.steps.map((x,i)=>`${i+1}. <b>${esc(x[0].padEnd(w))}</b> → ${esc(x[1])}`).join('\n')+'</pre>';}
   if(a.formula)h+=`<h3>📐 ${L('Formula & how it is derived','Formula kaise bana (Derivation)')}</h3><div class="box formula">${md(a.formula)}</div>`;
   h+=`<h3>🧭 ${L('Simple Algorithm','Simple Algo')}</h3>`+pre(T(a.algo).map((x,i)=>{const ind=x.match(/^ */)[0];return ind+`${String(i+1).padStart(2)}. `+x.trim().replace(/[`*]/g,'')}).join('\n'),'');
   if(a.oneLiner)h+=`<div class="oneliner">🔥 ${L('One-liner','Ek line me')}: ${esc(T(a.oneLiner))}</div>`;

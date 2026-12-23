@@ -90,6 +90,42 @@
    "formula": {
     "en": "**Where does `len − n + 1` come from?** Position from the front + position from the back = len + 1 for every node (first node: 1 + len). So front = len + 1 − back. With back = n: front = **len − n + 1**. The node before it is at len − n, reached from the head (position 1) in len − n − 1 moves.\n\nlen = 5, n = 2: target = 4th, stop at the 3rd after 2 moves ✅.",
     "hi": "**`len − n + 1` kahan se aaya?** Har node ke liye front se position + back se position = len + 1 (pehla node: 1 + len). To front = len + 1 − back. back = n: front = **len − n + 1**. Uske pehle wala len − n pe hai, head (position 1) se len − n − 1 moves me.\n\nlen = 5, n = 2: target = 4th, 2 moves ke baad 3rd pe ruko ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "count, then delete",
+     "steps": [
+      [
+       "COUNT",
+       "len"
+      ],
+      [
+       "WALK",
+       "to node len − n"
+      ],
+      [
+       "SKIP",
+       "t.next = t.next.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino, phir delete",
+     "steps": [
+      [
+       "COUNT",
+       "len"
+      ],
+      [
+       "WALK",
+       "node len − n tak"
+      ],
+      [
+       "SKIP",
+       "t.next = t.next.next"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +183,42 @@
    "formula": {
     "en": "**Why slow ends right before the target:** when the loop stops, fast is the last node (1st from the back). slow is n nodes behind it, i.e. the (n + 1)-th from the back — exactly the node before the n-th from the back ✅.\n\n1..5, n = 2: fast starts at 3 (2 ahead). Both move until fast = 5: slow = 3. 3 is the 3rd from the back, its next (4) is the 2nd ✅.",
     "hi": "**slow theek target ke pehle kyun rukta:** loop rukta tab fast last node (back se 1st) hai. slow usse n nodes peeche, yaani back se (n + 1)-th — exactly back se n-th ke pehle wala node ✅.\n\n1..5, n = 2: fast 3 se start (2 aage). Dono chalte jab tak fast = 5: slow = 3. 3 back se 3rd, uska next (4) 2nd ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "fast n ahead",
+     "steps": [
+      [
+       "AHEAD",
+       "fast moves n"
+      ],
+      [
+       "WALK",
+       "both till fast.next null"
+      ],
+      [
+       "SKIP",
+       "slow.next = slow.next.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "fast n aage",
+     "steps": [
+      [
+       "AHEAD",
+       "fast n chalo"
+      ],
+      [
+       "WALK",
+       "dono, fast.next null tak"
+      ],
+      [
+       "SKIP",
+       "slow.next = slow.next.next"
+      ]
+     ]
+    }
    }
   }
  ],

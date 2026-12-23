@@ -82,6 +82,34 @@
      "en": "Set of A.",
      "hi": "A ka set."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "set of A",
+     "steps": [
+      [
+       "STORE",
+       "all nodes of A"
+      ],
+      [
+       "FIND",
+       "first node of B in set"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "A ka set",
+     "steps": [
+      [
+       "STORE",
+       "A ke saare nodes"
+      ],
+      [
+       "FIND",
+       "B ka pehla node jo set me"
+      ]
+     ]
+    }
    }
   },
   {
@@ -130,6 +158,42 @@
     "why": {
      "en": "Counters.",
      "hi": "Counters."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "equal lengths, walk together",
+     "steps": [
+      [
+       "COUNT",
+       "lengths"
+      ],
+      [
+       "SKIP",
+       "difference on the longer"
+      ],
+      [
+       "WALK",
+       "till same node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "barabar length, saath chalo",
+     "steps": [
+      [
+       "COUNT",
+       "lengths"
+      ],
+      [
+       "SKIP",
+       "lambi me farak skip"
+      ],
+      [
+       "WALK",
+       "same node tak"
+      ]
+     ]
     }
    }
   },
@@ -188,6 +252,42 @@
    "formula": {
     "en": "**Why they meet at the join:** let A = `x` private nodes + `c` shared, B = `y` private + `c` shared. Pointer a walks x + c, switches, walks y → total x + c + y before reaching the join from B's side. Pointer b walks y + c + x → same total. So both arrive at the join after x + y + c steps.\n\nNo intersection (c = 0): both reach null after x + y steps at the same time → `a == b == null` ends the loop.\n\nExample A = 1 → 2 → [7 → 8] (x = 2), B = 3 → [7 → 8] (y = 1), c = 2: both reach 7 after 2 + 1 + 2 = 5 steps ✅.",
     "hi": "**Join pe kyun milte:** maan lo A = `x` private nodes + `c` shared, B = `y` private + `c` shared. Pointer a x + c chalta, switch, y chalta → B ki side se join tak total x + c + y. Pointer b y + c + x chalta → same total. To dono x + y + c steps ke baad join pe.\n\nIntersection nahi (c = 0): dono x + y steps ke baad ek saath null → `a == b == null` loop khatam.\n\nExample A = 1 → 2 → [7 → 8] (x = 2), B = 3 → [7 → 8] (y = 1), c = 2: dono 2 + 1 + 2 = 5 steps ke baad 7 pe ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "switch lists at the end",
+     "steps": [
+      [
+       "WALK",
+       "a, b one step each"
+      ],
+      [
+       "SWITCH",
+       "null → other head"
+      ],
+      [
+       "MEET",
+       "same node or both null"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "end pe list badlo",
+     "steps": [
+      [
+       "WALK",
+       "a, b ek-ek step"
+      ],
+      [
+       "SWITCH",
+       "null → dusra head"
+      ],
+      [
+       "MEET",
+       "same node ya dono null"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -4,11 +4,13 @@ public class Main {
         if (n == 0) return "0";
         StringBuilder sb = new StringBuilder();
         while (n > 0) {
-            sb.append(n % 2);          // remainder = next bit from the right
+            sb.append(n % 2);   // remainder = next bit from the right
             n /= 2;
         }
+
         return sb.reverse().toString();
     }
+
     // binary string -> decimal (each bit times its power of 2)
     static int toDecimal(String s) {
         int num = 0, p2 = 1;
@@ -16,12 +18,14 @@ public class Main {
             if (s.charAt(i) == '1') num += p2;
             p2 *= 2;
         }
+
         return num;
     }
+
     public static void main(String[] args) {
         System.out.println("13 -> " + toBinary(13));
         System.out.println("1101 -> " + toDecimal("1101"));
-        int a = 13, b = 7;             // 1101, 0111
+        int a = 13, b = 7;   // 1101, 0111
         System.out.println("a & b = " + (a & b));
         System.out.println("a | b = " + (a | b));
         System.out.println("a ^ b = " + (a ^ b));

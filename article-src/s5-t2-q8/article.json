@@ -78,6 +78,42 @@
      "en": "Word list and copies.",
      "hi": "Word list aur copies."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "split, reverse, join",
+     "steps": [
+      [
+       "SPLIT",
+       "by spaces"
+      ],
+      [
+       "REVERSE",
+       "each word"
+      ],
+      [
+       "JOIN",
+       "with spaces"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "todo, ulta, jodo",
+     "steps": [
+      [
+       "SPLIT",
+       "spaces se"
+      ],
+      [
+       "REVERSE",
+       "har word"
+      ],
+      [
+       "JOIN",
+       "spaces ke saath"
+      ]
+     ]
+    }
    }
   },
   {
@@ -135,6 +171,42 @@
    "formula": {
     "en": "**Reverse a segment in place with two pointers:** swap `a[l]` and `a[r]`, then `l++`, `r--`, until they meet. Each swap fixes two positions, so a word of length w needs ⌊w/2⌋ swaps.\n\n**Finding word boundaries in one pass:** let `start` be the first index of the current word. When we reach a space at index i — or the end of the string (`i == n`) — the word is `a[start .. i−1]`. Reverse it, then the next word starts at `i + 1`.\n\nTreating `i == n` like a space is what handles the **last word**, which has no space after it.\n\n```\n \"Let's take\"\n i = 5 (space): reverse a[0..4] \"Let's\" → \"s'teL\", start = 6\n i = 10 (end) : reverse a[6..9] \"take\"  → \"ekat\"\n result \"s'teL ekat\"\n```",
     "hi": "**Two pointers se segment in place reverse:** `a[l]` aur `a[r]` swap, phir `l++`, `r--`, jab tak mil na jaayein. Har swap do positions theek karta, to length w ke word ko ⌊w/2⌋ swaps.\n\n**Ek pass me word boundaries:** `start` = current word ka pehla index. Index i pe space — ya string ka end (`i == n`) — aane pe word `a[start .. i−1]`. Use reverse karo, agla word `i + 1` se.\n\n`i == n` ko space jaisa maanna hi **aakhri word** handle karta, jiske baad space nahi.\n\n```\n \"Let's take\"\n i = 5 (space): a[0..4] \"Let's\" reverse → \"s'teL\", start = 6\n i = 10 (end) : a[6..9] \"take\" reverse  → \"ekat\"\n result \"s'teL ekat\"\n```"
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse each word in place",
+     "steps": [
+      [
+       "FIND",
+       "space or end → word ends"
+      ],
+      [
+       "REVERSE",
+       "two pointers on that word"
+      ],
+      [
+       "NEXT",
+       "start = i + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har word in place ulta",
+     "steps": [
+      [
+       "FIND",
+       "space ya end → word khatam"
+      ],
+      [
+       "REVERSE",
+       "us word pe two pointers"
+      ],
+      [
+       "NEXT",
+       "start = i + 1"
+      ]
+     ]
+    }
    }
   }
  ],

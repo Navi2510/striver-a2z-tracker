@@ -9,6 +9,7 @@ class Solution {
                 cnt = 0;   // Step 3: 0 → streak reset
             }
         }
+
         return maxi;
     }
 }

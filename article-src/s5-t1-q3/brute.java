@@ -7,14 +7,18 @@ class Solution {
     public String largestOddNumber(String num) {
         String best = "";
         int n = num.length();
+
         for (int i = 0; i < n; i++) {   // Step 1: har substring num[i..j]
             for (int j = i; j < n; j++) {
                 if ((num.charAt(j) - '0') % 2 == 1) {   // last digit odd → odd number
                     String cur = num.substring(i, j + 1);
-                    if (best.isEmpty() || bigger(cur, best)) best = cur;   // Step 2: bada mila → best
+
+                    // Step 2: bada mila → best
+                    if (best.isEmpty() || bigger(cur, best)) best = cur;
                 }
             }
         }
+
         return best;
     }
 }

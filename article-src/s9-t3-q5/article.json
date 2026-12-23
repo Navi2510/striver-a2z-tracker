@@ -80,6 +80,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "both maxima per bar",
+     "steps": [
+      [
+       "MAX",
+       "left max, right max"
+      ],
+      [
+       "ADD",
+       "min − height"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har bar ke dono max",
+     "steps": [
+      [
+       "MAX",
+       "left max, right max"
+      ],
+      [
+       "ADD",
+       "min − height"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,42 @@
     "why": {
      "en": "Two arrays.",
      "hi": "Do arrays."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "precompute maxima",
+     "steps": [
+      [
+       "PREFIX",
+       "left max array"
+      ],
+      [
+       "SUFFIX",
+       "right max array"
+      ],
+      [
+       "ADD",
+       "min − height"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "max pehle se",
+     "steps": [
+      [
+       "PREFIX",
+       "left max array"
+      ],
+      [
+       "SUFFIX",
+       "right max array"
+      ],
+      [
+       "ADD",
+       "min − height"
+      ]
+     ]
     }
    }
   },
@@ -182,6 +246,42 @@
    "formula": {
     "en": "**Why only leftMax matters when h[l] ≤ h[r]:** the true water at l is min(leftMax, trueRightMax) − h[l]. We know trueRightMax ≥ h[r] ≥ h[l]. Also leftMax ≤ ... the pointer moved past every left bar only while it was the smaller side, so leftMax ≤ h[r] at this moment. Hence min(leftMax, trueRightMax) = leftMax.",
     "hi": "**h[l] ≤ h[r] pe sirf leftMax kyun matter karta:** l pe asli paani min(leftMax, trueRightMax) − h[l]. Pata hai trueRightMax ≥ h[r] ≥ h[l]. Aur pointer har left bar se tabhi aage gaya jab wo chhoti side thi, to is waqt leftMax ≤ h[r]. Isliye min(leftMax, trueRightMax) = leftMax."
+   },
+   "approachBox": {
+    "en": {
+     "title": "lower side moves",
+     "steps": [
+      [
+       "SIDE",
+       "h[l] ≤ h[r] → left side"
+      ],
+      [
+       "WATER",
+       "leftMax − h[l] (or update max)"
+      ],
+      [
+       "MOVE",
+       "l++ (mirror for right)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "neechi side chalti",
+     "steps": [
+      [
+       "SIDE",
+       "h[l] ≤ h[r] → left side"
+      ],
+      [
+       "WATER",
+       "leftMax − h[l] (ya max update)"
+      ],
+      [
+       "MOVE",
+       "l++ (right ke liye ulta)"
+      ]
+     ]
+    }
    }
   }
  ],

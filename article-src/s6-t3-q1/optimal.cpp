@@ -9,10 +9,12 @@ public:
     ListNode* middleNode(ListNode* head) {
         ListNode* slow = head;   // Step 1: dono head pe
         ListNode* fast = head;
+
         while (fast != nullptr && fast->next != nullptr) {   // Step 2: fast end tak
-            slow = slow->next;   // slow 1 step
-            fast = fast->next->next;   // fast 2 step
+            slow = slow->next;                               // slow 1 step
+            fast = fast->next->next;                         // fast 2 step
         }
+
         return slow;   // Step 3: fast end pe → slow beech me
     }
 };

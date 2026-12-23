@@ -86,6 +86,34 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan left to right",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "first arr[i] >= target → i (else n)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "left se scan",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "pehla arr[i] >= target → i (warna n)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,42 @@
    "formula": {
     "en": "**Why `high = mid − 1` after storing (and not stop):** the condition is true for a whole block at the end of the sorted array — once `arr[i] >= x`, every later element is also `>= x`:\n\n```\n arr      : 1  2  2  3  3  5      x = 3\n arr >= 3 : F  F  F  T  T  T\n                     ^ first T  = answer\n```\n\nIf mid lands on a T, the first T is at mid **or to its left**, so we save mid and keep searching left. If mid lands on an F, the first T is to the right. This F…F T…T shape (monotonic) is what makes binary search possible.\n\n**Why `ans = n` initially:** if every element is `< x`, there is no T; the bound by definition is n (the position just after the end).",
     "hi": "**Store ke baad `high = mid − 1` kyun (rukte kyun nahi):** condition sorted array ke end me ek poore block pe true hoti hai — ek baar `arr[i] >= x` ho gaya to aage ke saare bhi `>= x`:\n\n```\n arr      : 1  2  2  3  3  5      x = 3\n arr >= 3 : F  F  F  T  T  T\n                     ^ pehla T = answer\n```\n\nmid T pe gira to pehla T mid pe **ya uske left** me hai, isliye mid save karke left me dhoondhte rehte hain. F pe gira to pehla T right me. Ye F…F T…T shape (monotonic) hi binary search possible banata hai.\n\n**Shuru me `ans = n` kyun:** saare element `< x` hon to koi T nahi; definition se bound n hai (end ke just baad ki position)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search for the first ✓",
+     "steps": [
+      [
+       "MID",
+       "mid = low + (high − low)/2"
+      ],
+      [
+       "HIT",
+       "arr[mid] >= x → ans = mid, go left"
+      ],
+      [
+       "MISS",
+       "else go right"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pehle ✓ ka binary search",
+     "steps": [
+      [
+       "MID",
+       "mid = low + (high − low)/2"
+      ],
+      [
+       "HIT",
+       "arr[mid] >= x → ans = mid, left jao"
+      ],
+      [
+       "MISS",
+       "warna right jao"
+      ]
+     ]
+    }
    }
   }
  ],

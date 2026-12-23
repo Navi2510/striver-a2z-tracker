@@ -7,8 +7,10 @@ public class Main {
             for (int j = 1; j <= spaces; j++) System.out.print(" ");   // beech ke spaces
             for (int j = 1; j <= stars; j++) System.out.print("*");
             System.out.println();
-            if (i < n) spaces -= 2;   // upar: spaces kam
-            else spaces += 2;   // neeche: spaces zyada
+            if (i < n)
+                spaces -= 2;   // upar: spaces kam
+            else
+                spaces += 2;   // neeche: spaces zyada
         }
     }
 

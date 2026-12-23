@@ -82,6 +82,34 @@
      "en": "Three counters.",
      "hi": "Teen counters."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count and overwrite",
+     "steps": [
+      [
+       "COUNT",
+       "0s, 1s, 2s"
+      ],
+      [
+       "WRITE",
+       "in order"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino aur overwrite",
+     "steps": [
+      [
+       "COUNT",
+       "0s, 1s, 2s"
+      ],
+      [
+       "WRITE",
+       "order me"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,34 @@
     "why": {
      "en": "Three dummies.",
      "hi": "Teen dummies."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "three dummy lists",
+     "steps": [
+      [
+       "APPEND",
+       "node to its list"
+      ],
+      [
+       "JOIN",
+       "0s → 1s (or 2s) → 2s → null"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teen dummy lists",
+     "steps": [
+      [
+       "APPEND",
+       "node apni list me"
+      ],
+      [
+       "JOIN",
+       "0s → 1s (ya 2s) → 2s → null"
+      ]
+     ]
     }
    }
   }

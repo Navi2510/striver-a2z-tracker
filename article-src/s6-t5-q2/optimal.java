@@ -1,7 +1,9 @@
 class ListNode {
     int val;
     ListNode next;
-    ListNode(int val) { this.val = val; }
+    ListNode(int val) {
+        this.val = val;
+    }
 }
 
 class Solution {
@@ -9,13 +11,21 @@ class Solution {
         if (head == null || head.next == null || k == 0) return head;   // khaali/1 node/k=0
         int len = 1;
         ListNode tail = head;
-        while (tail.next != null) { tail = tail.next; len++; }   // Step 1: tail aur length
+
+        while (tail.next != null) {   // Step 1: tail aur length
+            tail = tail.next;
+            len++;
+        }
+
         k %= len;   // extra rotations hatao
         if (k == 0) return head;
+
         tail.next = head;   // Step 2: circle banao
         ListNode newTail = head;
+
         for (int i = 1; i < len - k; i++) newTail = newTail.next;   // Step 3: (len-k)-th node = naya tail
-        ListNode newHead = newTail.next;   // uske baad wala naya head
+        ListNode newHead = newTail.next;                            // uske baad wala naya head
+
         newTail.next = null;   // Step 4: circle todo
         return newHead;
     }

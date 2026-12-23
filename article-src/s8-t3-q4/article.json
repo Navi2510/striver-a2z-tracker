@@ -80,6 +80,34 @@
      "en": "Besides output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "trial division per query",
+     "steps": [
+      [
+       "DIVIDE",
+       "each i while divisible"
+      ],
+      [
+       "LEFT",
+       "n > 1 → add n"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har query trial division",
+     "steps": [
+      [
+       "DIVIDE",
+       "har i, jab tak divide"
+      ],
+      [
+       "LEFT",
+       "n > 1 → n add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -133,6 +161,34 @@
    "formula": {
     "en": "**Why each query is O(log n):** every step divides n by a prime ≥ 2, so after k steps n ≤ original / 2ᵏ → at most log₂ n steps. 64 takes 6 steps, 97 takes 1.",
     "hi": "**Har query O(log n) kyun:** har step n ko ≥ 2 wale prime se divide karta, to k steps ke baad n ≤ original / 2ᵏ → max log₂ n steps. 64 me 6 steps, 97 me 1."
+   },
+   "approachBox": {
+    "en": {
+     "title": "spf sieve once",
+     "steps": [
+      [
+       "SIEVE",
+       "spf[j] = first prime reaching j"
+      ],
+      [
+       "DIVIDE",
+       "add spf[n], n /= spf[n]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek baar spf sieve",
+     "steps": [
+      [
+       "SIEVE",
+       "spf[j] = j tak pahuncha pehla prime"
+      ],
+      [
+       "DIVIDE",
+       "spf[n] add, n /= spf[n]"
+      ]
+     ]
+    }
    }
   }
  ],

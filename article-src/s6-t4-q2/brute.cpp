@@ -7,14 +7,17 @@ struct Node {
 
 class Solution {
 public:
-    vector<pair<int,int>> findPairsWithGivenSum(Node* head, int target) {
-        vector<pair<int,int>> ans;
+    vector<pair<int, int>> findPairsWithGivenSum(Node* head, int target) {
+        vector<pair<int, int>> ans;
+
         for (Node* a = head; a; a = a->next) {   // Step 1: har pair (a, b)
             for (Node* b = a->next; b; b = b->next) {
-                if (a->data + b->data == target) ans.push_back({a->data, b->data});   // sum mila → pair
+                // sum mila → pair
+                if (a->data + b->data == target) ans.push_back({a->data, b->data});
                 if (a->data + b->data > target) break;   // sorted: aage aur bade → stop
             }
         }
+
         return ans;
     }
 };

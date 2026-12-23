@@ -84,6 +84,34 @@
      "en": "Visited array.",
      "hi": "Visited array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count, then compare",
+     "steps": [
+      [
+       "COUNT",
+       "nested scan per value"
+      ],
+      [
+       "UPDATE",
+       "bigger → max, smaller → min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino, phir compare",
+     "steps": [
+      [
+       "COUNT",
+       "har value ka nested scan"
+      ],
+      [
+       "UPDATE",
+       "bada → max, chhota → min"
+      ]
+     ]
+    }
    }
   },
   {
@@ -136,6 +164,34 @@
     "why": {
      "en": "The map.",
      "hi": "Map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "map counts, one more pass",
+     "steps": [
+      [
+       "COUNT",
+       "map of value → count"
+      ],
+      [
+       "SCAN",
+       "track max and min count (strict)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map counts, ek aur pass",
+     "steps": [
+      [
+       "COUNT",
+       "value → count map"
+      ],
+      [
+       "SCAN",
+       "max aur min count track (strict)"
+      ]
+     ]
     }
    }
   }

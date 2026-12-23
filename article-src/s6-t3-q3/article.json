@@ -86,6 +86,42 @@
      "en": "Recursion depth n.",
      "hi": "Recursion depth n."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse the rest, fix one link",
+     "steps": [
+      [
+       "BASE",
+       "0/1 node → return"
+      ],
+      [
+       "RECURSE",
+       "newHead = reverse(head.next)"
+      ],
+      [
+       "FIX",
+       "head.next.next = head, head.next = null"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "baaki reverse, ek link theek",
+     "steps": [
+      [
+       "BASE",
+       "0/1 node → return"
+      ],
+      [
+       "RECURSE",
+       "newHead = reverse(head.next)"
+      ],
+      [
+       "FIX",
+       "head.next.next = head, head.next = null"
+      ]
+     ]
+    }
    }
   }
  ],

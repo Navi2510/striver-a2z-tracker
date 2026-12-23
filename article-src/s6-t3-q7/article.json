@@ -82,6 +82,34 @@
      "en": "Stack.",
      "hi": "Stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack compare",
+     "steps": [
+      [
+       "PUSH",
+       "all values"
+      ],
+      [
+       "COMPARE",
+       "walk again vs pops"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "stack compare",
+     "steps": [
+      [
+       "PUSH",
+       "saari values"
+      ],
+      [
+       "COMPARE",
+       "dobara chalo vs pops"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,42 @@
    "formula": {
     "en": "**Why the loop uses `fast.next.next`:** we want slow at the **end of the first half** (the 1st middle), so that `slow.next` starts the second half. n = 4 (1 2 2 1): slow stops at index 1 → second half = 2 1. n = 5 (1 2 3 2 1): slow stops at index 2 (the middle 3) → second half = 2 1; the middle is ignored, which is right — it pairs with itself.",
     "hi": "**Loop `fast.next.next` kyun use karta:** hume slow **first half ke end** (1st middle) pe chahiye, taaki `slow.next` se second half start ho. n = 4 (1 2 2 1): slow index 1 pe rukta → second half = 2 1. n = 5 (1 2 3 2 1): slow index 2 (middle 3) pe → second half = 2 1; middle ignore hota, jo sahi hai — wo khud se pair hota."
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse half, compare, restore",
+     "steps": [
+      [
+       "MIDDLE",
+       "slow at first-half end"
+      ],
+      [
+       "REVERSE",
+       "second half"
+      ],
+      [
+       "COMPARE",
+       "both halves, then reverse back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "aadha ulta, compare, wapas",
+     "steps": [
+      [
+       "MIDDLE",
+       "slow pehle half ke end pe"
+      ],
+      [
+       "REVERSE",
+       "second half"
+      ],
+      [
+       "COMPARE",
+       "dono halves, phir wapas ulta"
+      ]
+     ]
+    }
    }
   }
  ],

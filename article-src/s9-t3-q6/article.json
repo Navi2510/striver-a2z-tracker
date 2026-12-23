@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray",
+     "steps": [
+      [
+       "MIN",
+       "running min"
+      ],
+      [
+       "ADD",
+       "sum += min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray",
+     "steps": [
+      [
+       "MIN",
+       "running min"
+      ],
+      [
+       "ADD",
+       "sum += min"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +157,42 @@
    "formula": {
     "en": "**Counting:** a subarray [L, R] has arr[i] as its min iff pse[i] < L ≤ i ≤ R < nse[i]. L has i − pse[i] choices, R has nse[i] − i choices → product.\n\n**Ties:** in [1, 1] both 1s are minima of the full subarray. With pse strict (<) and nse non-strict (≤), only the right 1 \"owns\" it: first 1 has nse = 1 → right choices 1; second 1 has pse = −1 → left choices 2. Total 1·1 + 1·2 = 3 subarrays ✅ ([1], [1], [1,1]).",
     "hi": "**Counting:** subarray [L, R] ka min arr[i] tab hai jab pse[i] < L ≤ i ≤ R < nse[i]. L ke i − pse[i] choices, R ke nse[i] − i → product.\n\n**Ties:** [1, 1] me poore subarray ke dono 1 minima. pse strict (<) aur nse non-strict (≤) se sirf right wala 1 use \"own\" karta: pehle 1 ka nse = 1 → right choices 1; doosre 1 ka pse = −1 → left choices 2. Total 1·1 + 1·2 = 3 subarrays ✅ ([1], [1], [1,1])."
+   },
+   "approachBox": {
+    "en": {
+     "title": "contribution",
+     "steps": [
+      [
+       "LEFT",
+       "previous smaller (strict)"
+      ],
+      [
+       "RIGHT",
+       "next smaller-or-equal"
+      ],
+      [
+       "ADD",
+       "arr[i] × left × right"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "contribution",
+     "steps": [
+      [
+       "LEFT",
+       "previous smaller (strict)"
+      ],
+      [
+       "RIGHT",
+       "next smaller-or-equal"
+      ],
+      [
+       "ADD",
+       "arr[i] × left × right"
+      ]
+     ]
+    }
    }
   }
  ],

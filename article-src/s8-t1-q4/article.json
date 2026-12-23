@@ -82,6 +82,42 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "divide out 2s",
+     "steps": [
+      [
+       "CHECK",
+       "n <= 0 → false"
+      ],
+      [
+       "DIVIDE",
+       "while even: n /= 2"
+      ],
+      [
+       "END",
+       "n == 1 ?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "2s hatao",
+     "steps": [
+      [
+       "CHECK",
+       "n <= 0 → false"
+      ],
+      [
+       "DIVIDE",
+       "even ho tab tak n /= 2"
+      ],
+      [
+       "END",
+       "n == 1 ?"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +165,26 @@
    "formula": {
     "en": "**Why `n − 1` flips the lowest 1 and the zeros after it:** subtracting 1 borrows from the lowest set bit. Example 12 = 1100 → 11 = 1011: the lowest 1 (bit 2) became 0 and bits 1, 0 became 1. Bits above stay the same, so `n & (n−1)` = n with its lowest set bit removed (1000).",
     "hi": "**`n − 1` lowest 1 aur uske baad ke zeros kyun flip karta:** 1 subtract karne pe lowest set bit se borrow hota. Example 12 = 1100 → 11 = 1011: lowest 1 (bit 2) 0 bana aur bit 1, 0 ban gaye 1. Upar ki bits same, to `n & (n−1)` = n jisme lowest set bit hat gaya (1000)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "one set bit",
+     "steps": [
+      [
+       "TEST",
+       "n > 0 && (n & (n − 1)) == 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek set bit",
+     "steps": [
+      [
+       "TEST",
+       "n > 0 && (n & (n − 1)) == 0"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -84,6 +84,34 @@
      "en": "The map (besides the copy).",
      "hi": "Map (copy ke alawa)."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "map original → copy",
+     "steps": [
+      [
+       "COPY",
+       "new node per original"
+      ],
+      [
+       "WIRE",
+       "next / random from the map"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map original → copy",
+     "steps": [
+      [
+       "COPY",
+       "har original ka naya node"
+      ],
+      [
+       "WIRE",
+       "map se next / random"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,42 @@
    "formula": {
     "en": "**Why `t.random.next` is the right copy:** after pass 1 every original node is immediately followed by its own copy. `t.random` is some original node R, so `R.next` is R's copy R'. Example: A.random = C → A'.random = C.next = C' ✅.",
     "hi": "**`t.random.next` sahi copy kyun:** pass 1 ke baad har original node ke theek baad uski apni copy hai. `t.random` koi original node R hai, to `R.next` R ki copy R' hai. Example: A.random = C → A'.random = C.next = C' ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "weave, wire, unweave",
+     "steps": [
+      [
+       "WEAVE",
+       "copy right after each original"
+      ],
+      [
+       "RANDOM",
+       "copy.random = orig.random.next"
+      ],
+      [
+       "SPLIT",
+       "separate the two lists"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "weave, wire, unweave",
+     "steps": [
+      [
+       "WEAVE",
+       "har original ke baad copy"
+      ],
+      [
+       "RANDOM",
+       "copy.random = orig.random.next"
+      ],
+      [
+       "SPLIT",
+       "dono lists alag"
+      ]
+     ]
+    }
    }
   }
  ],

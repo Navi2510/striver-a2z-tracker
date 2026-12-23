@@ -80,6 +80,34 @@
      "en": "No extra space.",
      "hi": "Extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "drop k digits",
+     "steps": [
+      [
+       "DIVIDE",
+       "n /= 2, k times"
+      ],
+      [
+       "READ",
+       "n % 2 == 1 ?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "k digits hatao",
+     "steps": [
+      [
+       "DIVIDE",
+       "n /= 2, k baar"
+      ],
+      [
+       "READ",
+       "n % 2 == 1 ?"
+      ]
+     ]
+    }
    }
   },
   {
@@ -124,6 +152,34 @@
     "why": {
      "en": "—",
      "hi": "—"
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "mask the bit",
+     "steps": [
+      [
+       "MASK",
+       "1 << k"
+      ],
+      [
+       "AND",
+       "n & mask != 0 ?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "bit ka mask",
+     "steps": [
+      [
+       "MASK",
+       "1 << k"
+      ],
+      [
+       "AND",
+       "n & mask != 0 ?"
+      ]
+     ]
     }
    }
   },
@@ -172,6 +228,34 @@
    "formula": {
     "en": "**Why `n >> k` equals k divisions by 2:** shifting right by one drops the last bit, which is exactly ⌊n / 2⌋. Doing it k times gives ⌊n / 2ᵏ⌋, whose last bit is the original bit k. 13 >> 2 = 3 = 11₂ → last bit 1 ✅.",
     "hi": "**`n >> k` = 2 se k divisions kyun:** ek right shift last bit gira deta, jo exactly ⌊n / 2⌋ hai. k baar karne se ⌊n / 2ᵏ⌋, jiski last bit original bit k hai. 13 >> 2 = 3 = 11₂ → last bit 1 ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "bring bit k to the end",
+     "steps": [
+      [
+       "SHIFT",
+       "n >> k"
+      ],
+      [
+       "AND",
+       "& 1 == 1 ?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "bit k ko end pe lao",
+     "steps": [
+      [
+       "SHIFT",
+       "n >> k"
+      ],
+      [
+       "AND",
+       "& 1 == 1 ?"
+      ]
+     ]
+    }
    }
   }
  ],

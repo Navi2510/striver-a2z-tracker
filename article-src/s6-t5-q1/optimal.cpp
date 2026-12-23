@@ -8,32 +8,50 @@ class Solution {
 public:
     ListNode* reverse(ListNode* head) {
         ListNode* prev = nullptr;
-        while (head) { ListNode* f = head->next; head->next = prev; prev = head; head = f; }   // reverse helper
+        while (head) {   // reverse helper
+            ListNode* f = head->next;
+            head->next = prev;
+            prev = head;
+            head = f;
+        }
+
         return prev;
     }
+
     ListNode* kthNode(ListNode* t, int k) {
         k--;
-        while (t && k > 0) { t = t->next; k--; }   // t se k-th node
+        while (t && k > 0) {   // t se k-th node
+            t = t->next;
+            k--;
+        }
+
         return t;
     }
+
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
         ListNode* temp = head;   // Step 1: temp = group start, prevLast = pichhle group ka tail
         ListNode* prevLast = nullptr;
         while (temp != nullptr) {
             ListNode* kth = kthNode(temp, k);   // Step 2: group ka k-th node
-            if (kth == nullptr) {   // k se kam bache → waisa hi jodo, stop
+            if (kth == nullptr) {               // k se kam bache → waisa hi jodo, stop
                 if (prevLast) prevLast->next = temp;
                 break;
             }
+
             ListNode* nextGroup = kth->next;   // agla group yaad
-            kth->next = nullptr;   // group alag
+            kth->next = nullptr;               // group alag
+
             reverse(temp);   // Step 3: reverse → temp tail, kth head
-            if (temp == head) head = kth;   // pehla group → naya head
-            else prevLast->next = kth;   // pichhla group is group se jode
+            if (temp == head)
+                head = kth;   // pehla group → naya head
+            else
+                prevLast->next = kth;   // pichhla group is group se jode
+
             prevLast = temp;   // Step 4: aage badho
             temp = nextGroup;
         }
+
         return head;
     }
 };

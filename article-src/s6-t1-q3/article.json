@@ -92,6 +92,26 @@
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "move head",
+     "steps": [
+      [
+       "MOVE",
+       "head = head.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "head aage",
+     "steps": [
+      [
+       "MOVE",
+       "head = head.next"
+      ]
+     ]
+    }
    }
   },
   {
@@ -138,6 +158,34 @@
     "why": {
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stop at second-last",
+     "steps": [
+      [
+       "WALK",
+       "till temp.next.next == null"
+      ],
+      [
+       "CUT",
+       "temp.next = null"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "second-last pe ruko",
+     "steps": [
+      [
+       "WALK",
+       "jab tak temp.next.next == null"
+      ],
+      [
+       "CUT",
+       "temp.next = null"
+      ]
+     ]
     }
    }
   },
@@ -190,6 +238,34 @@
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "prev skips temp",
+     "steps": [
+      [
+       "WALK",
+       "prev, temp till count k"
+      ],
+      [
+       "SKIP",
+       "prev.next = temp.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "prev temp ko skip",
+     "steps": [
+      [
+       "WALK",
+       "prev, temp count k tak"
+      ],
+      [
+       "SKIP",
+       "prev.next = temp.next"
+      ]
+     ]
+    }
    }
   },
   {
@@ -241,6 +317,34 @@
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "find and skip",
+     "steps": [
+      [
+       "WALK",
+       "till temp.val == x"
+      ],
+      [
+       "SKIP",
+       "prev.next = temp.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "dhoondo aur skip",
+     "steps": [
+      [
+       "WALK",
+       "jab tak temp.val == x"
+      ],
+      [
+       "SKIP",
+       "prev.next = temp.next"
+      ]
+     ]
+    }
    }
   },
   {
@@ -285,6 +389,34 @@
     "why": {
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "copy next, delete next",
+     "steps": [
+      [
+       "COPY",
+       "node.val = next.val"
+      ],
+      [
+       "SKIP",
+       "node.next = next.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "agla copy, agla delete",
+     "steps": [
+      [
+       "COPY",
+       "node.val = next.val"
+      ],
+      [
+       "SKIP",
+       "node.next = next.next"
+      ]
+     ]
     }
    }
   }

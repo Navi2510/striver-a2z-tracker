@@ -86,6 +86,42 @@
      "en": "The visited array.",
      "hi": "Visited array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count each value by scanning",
+     "steps": [
+      [
+       "SKIP",
+       "already visited → skip"
+      ],
+      [
+       "COUNT",
+       "scan the rest, mark copies"
+      ],
+      [
+       "SAVE",
+       "add [value, count]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har value scan karke gino",
+     "steps": [
+      [
+       "SKIP",
+       "visited → skip"
+      ],
+      [
+       "COUNT",
+       "baaki scan, copies mark"
+      ],
+      [
+       "SAVE",
+       "[value, count] add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -134,6 +170,34 @@
     "why": {
      "en": "Up to N distinct keys.",
      "hi": "N tak distinct keys."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one pass with a map",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++ for every x"
+      ],
+      [
+       "LIST",
+       "read the map into pairs"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map ke saath ek pass",
+     "steps": [
+      [
+       "COUNT",
+       "har x pe map[x]++"
+      ],
+      [
+       "LIST",
+       "map se pairs banao"
+      ]
+     ]
     }
    }
   }

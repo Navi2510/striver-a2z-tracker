@@ -84,6 +84,34 @@
    "formula": {
     "en": "**Why `k++` works:** start assuming the answer is k (as if nothing were present). Walk the sorted array: if a value `v ≤ k` is present, it occupies one of the first k slots, so the k-th missing number moves one step right → `k++`. Once `v > k`, no later value can affect the first k missing numbers → stop.\n\nExample `[2, 3, 4, 7, 11]`, k = 5: 2 ≤ 5 → 6; 3 ≤ 6 → 7; 4 ≤ 7 → 8; 7 ≤ 8 → 9; 11 > 9 → stop → **9**.",
     "hi": "**`k++` kyun chalta hai:** maan ke chalo answer k hai (jaise kuch present hi nahi). Sorted array pe chalo: koi value `v ≤ k` present hai to wo pehle k slots me se ek le leta hai, to k-th missing number ek step right → `k++`. Jaise hi `v > k`, aage ka koi value pehle k missing numbers ko affect nahi karta → ruko.\n\nExample `[2, 3, 4, 7, 11]`, k = 5: 2 ≤ 5 → 6; 3 ≤ 6 → 7; 4 ≤ 7 → 8; 7 ≤ 8 → 9; 11 > 9 → stop → **9**."
+   },
+   "approachBox": {
+    "en": {
+     "title": "shift k past present numbers",
+     "steps": [
+      [
+       "SHIFT",
+       "v <= k → k++"
+      ],
+      [
+       "STOP",
+       "v > k → answer k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "present numbers ke paar k khiskao",
+     "steps": [
+      [
+       "SHIFT",
+       "v <= k → k++"
+      ],
+      [
+       "STOP",
+       "v > k → answer k"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,42 @@
    "formula": {
     "en": "**Missing count at index i:** with nothing missing, `arr[i]` would be `i + 1`. Every missing number before `arr[i]` pushes it up by one, so `missing(i) = arr[i] − (i + 1)`.\n\n```\n i        : 0  1  2  3  4\n arr[i]   : 2  3  4  7  11\n i + 1    : 1  2  3  4  5\n missing  : 1  1  1  3  6      k = 5\n```\n\n**After the loop:** we move `low` right while `missing(mid) < k`. At the end `high` = last index with missing < k, `low = high + 1`.\n\n**Answer = high + 1 + k, derived:** the k-th missing number comes after `arr[high]`. Before `arr[high]`, `missing(high)` numbers are missing; we need `more = k − missing(high)` further ones after it, so\n`answer = arr[high] + more = arr[high] + k − (arr[high] − (high + 1)) = high + 1 + k`.\n`arr[high]` cancels! And `high + 1 = low`, so **answer = low + k**.\n\n**Example** k = 5: missing ≥ 5 first at index 4 → high = 3 (arr = 7, missing 3). Answer = 3 + 1 + 5 = **9**. Check: missing numbers are 1, 5, 6, 8, **9** ✅.\n\n**Edge:** if even index 0 has missing ≥ k, high = −1 → answer = 0 + k = k (all of 1..k are missing) ✅.",
     "hi": "**Index i pe missing count:** kuch missing na ho to `arr[i]` = `i + 1` hota. `arr[i]` se pehle har missing number use ek upar dhakelta hai, to `missing(i) = arr[i] − (i + 1)`.\n\n```\n i        : 0  1  2  3  4\n arr[i]   : 2  3  4  7  11\n i + 1    : 1  2  3  4  5\n missing  : 1  1  1  3  6      k = 5\n```\n\n**Loop ke baad:** jab tak `missing(mid) < k`, `low` right jaata hai. End me `high` = aakhri index jahan missing < k, `low = high + 1`.\n\n**Answer = high + 1 + k, derive karke:** k-th missing number `arr[high]` ke baad aata hai. `arr[high]` se pehle `missing(high)` numbers missing; uske baad `more = k − missing(high)` aur chahiye, to\n`answer = arr[high] + more = arr[high] + k − (arr[high] − (high + 1)) = high + 1 + k`.\n`arr[high]` cancel! Aur `high + 1 = low`, to **answer = low + k**.\n\n**Example** k = 5: missing ≥ 5 pehli baar index 4 pe → high = 3 (arr = 7, missing 3). Answer = 3 + 1 + 5 = **9**. Check: missing numbers 1, 5, 6, 8, **9** ✅.\n\n**Edge:** index 0 pe hi missing ≥ k ho to high = −1 → answer = 0 + k = k (1..k sab missing) ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "missing count is sorted",
+     "steps": [
+      [
+       "MISSING",
+       "arr[mid] − (mid + 1)"
+      ],
+      [
+       "MOVE",
+       "< k → right, else left"
+      ],
+      [
+       "ANSWER",
+       "low + k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "missing count sorted hai",
+     "steps": [
+      [
+       "MISSING",
+       "arr[mid] − (mid + 1)"
+      ],
+      [
+       "MOVE",
+       "< k → right, warna left"
+      ],
+      [
+       "ANSWER",
+       "low + k"
+      ]
+     ]
+    }
    }
   }
  ],

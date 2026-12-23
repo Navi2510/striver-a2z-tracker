@@ -84,6 +84,42 @@
      "en": "heights + stack.",
      "hi": "heights + stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "histogram per row",
+     "steps": [
+      [
+       "HEIGHT",
+       "1 → +1, 0 → 0"
+      ],
+      [
+       "AREA",
+       "largest rectangle of the row"
+      ],
+      [
+       "BEST",
+       "max over rows"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har row histogram",
+     "steps": [
+      [
+       "HEIGHT",
+       "1 → +1, 0 → 0"
+      ],
+      [
+       "AREA",
+       "row ka largest rectangle"
+      ],
+      [
+       "BEST",
+       "rows ka max"
+      ]
+     ]
+    }
    }
   }
  ],

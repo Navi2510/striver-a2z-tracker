@@ -86,6 +86,34 @@
      "en": "One variable.",
      "hi": "Ek variable."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "rotate by one, d times",
+     "steps": [
+      [
+       "TRIM",
+       "d = d % n"
+      ],
+      [
+       "REPEAT",
+       "rotate-by-one d times"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek, d baar",
+     "steps": [
+      [
+       "TRIM",
+       "d = d % n"
+      ],
+      [
+       "REPEAT",
+       "rotate-by-one d baar"
+      ]
+     ]
+    }
    }
   },
   {
@@ -134,6 +162,42 @@
     "why": {
      "en": "The temp array.",
      "hi": "Temp array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "store d, shift, place",
+     "steps": [
+      [
+       "SAVE",
+       "temp = first d"
+      ],
+      [
+       "SHIFT",
+       "rest d steps left"
+      ],
+      [
+       "PUT",
+       "temp at the end"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "d save, shift, rakho",
+     "steps": [
+      [
+       "SAVE",
+       "temp = pehle d"
+      ],
+      [
+       "SHIFT",
+       "baaki d step left"
+      ],
+      [
+       "PUT",
+       "temp end me"
+      ]
+     ]
     }
    }
   },
@@ -185,6 +249,42 @@
     "why": {
      "en": "Only swaps.",
      "hi": "Sirf swaps."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "three reversals",
+     "steps": [
+      [
+       "REV1",
+       "reverse [0..d−1]"
+      ],
+      [
+       "REV2",
+       "reverse [d..n−1]"
+      ],
+      [
+       "REV3",
+       "reverse whole array"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teen reverse",
+     "steps": [
+      [
+       "REV1",
+       "[0..d−1] reverse"
+      ],
+      [
+       "REV2",
+       "[d..n−1] reverse"
+      ],
+      [
+       "REV3",
+       "poora reverse"
+      ]
+     ]
     }
    }
   }

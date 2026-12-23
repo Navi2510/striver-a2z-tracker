@@ -1,7 +1,9 @@
 class ListNode {
     int val;
     ListNode next;
-    ListNode(int val) { this.val = val; }
+    ListNode(int val) {
+        this.val = val;
+    }
 }
 
 class Solution {
@@ -11,18 +13,23 @@ class Solution {
             node.next = head;
             return node;
         }
+
         int cnt = 0;
         ListNode temp = head;
+
         while (temp != null) {   // Step 1: k-1 th node dhoondo
             cnt++;
             if (cnt == k - 1) {   // temp = position k se pehle wala
                 ListNode node = new ListNode(val);
+
                 node.next = temp.next;   // Step 2: pehle naya node aage wale ko pakde
-                temp.next = node;   // phir temp naye ko point kare
+                temp.next = node;        // phir temp naye ko point kare
                 break;
             }
+
             temp = temp.next;
         }
+
         return head;   // k bada → list same
     }
 }

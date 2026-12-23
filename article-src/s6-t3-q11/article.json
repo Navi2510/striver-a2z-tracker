@@ -84,6 +84,42 @@
      "en": "The array.",
      "hi": "Array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "values out, sort, back",
+     "steps": [
+      [
+       "COPY",
+       "values"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "WRITE",
+       "back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "values bahar, sort, wapas",
+     "steps": [
+      [
+       "COPY",
+       "values"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "WRITE",
+       "wapas"
+      ]
+     ]
+    }
    }
   },
   {
@@ -143,6 +179,42 @@
    "formula": {
     "en": "**Why O(n log n):** each split halves the list, so there are log₂ n levels. On every level the merges together touch all n nodes once → n per level → n · log₂ n. For n = 8: 3 levels × 8 = 24 node moves.",
     "hi": "**O(n log n) kyun:** har split list aadhi karta, to log₂ n levels. Har level pe saare merges milke n nodes ek baar chhoote → per level n → n · log₂ n. n = 8: 3 levels × 8 = 24 node moves."
+   },
+   "approachBox": {
+    "en": {
+     "title": "merge sort the list",
+     "steps": [
+      [
+       "SPLIT",
+       "first middle, cut"
+      ],
+      [
+       "SORT",
+       "both halves"
+      ],
+      [
+       "MERGE",
+       "relink by smaller"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "list ka merge sort",
+     "steps": [
+      [
+       "SPLIT",
+       "pehla middle, kaato"
+      ],
+      [
+       "SORT",
+       "dono halves"
+      ],
+      [
+       "MERGE",
+       "chhote se relink"
+      ]
+     ]
+    }
    }
   }
  ],

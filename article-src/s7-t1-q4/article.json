@@ -82,6 +82,42 @@
      "en": "The list.",
      "hi": "List."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "dump, sort, push",
+     "steps": [
+      [
+       "DUMP",
+       "pop all"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "PUSH",
+       "smallest first"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "bahar, sort, push",
+     "steps": [
+      [
+       "DUMP",
+       "sab pop"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "PUSH",
+       "chhota pehle"
+      ]
+     ]
+    }
    }
   },
   {
@@ -134,6 +170,42 @@
     "why": {
      "en": "Recursion depth (no extra data structure).",
      "hi": "Recursion depth (extra data structure nahi)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pop, sort rest, insert",
+     "steps": [
+      [
+       "POP",
+       "top"
+      ],
+      [
+       "SORT",
+       "sortStack(rest)"
+      ],
+      [
+       "INSERT",
+       "insertSorted(top)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pop, baaki sort, insert",
+     "steps": [
+      [
+       "POP",
+       "top"
+      ],
+      [
+       "SORT",
+       "sortStack(baaki)"
+      ],
+      [
+       "INSERT",
+       "insertSorted(top)"
+      ]
+     ]
     }
    }
   }

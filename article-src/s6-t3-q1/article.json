@@ -88,6 +88,34 @@
    "formula": {
     "en": "**Why `n/2` (integer division) gives the 2nd middle:** positions are 0-based. n = 5 → 5/2 = 2 → index 2 is the exact middle. n = 6 → 6/2 = 3 → index 3; the middles are indices 2 and 3, so index 3 is the second one ✅.",
     "hi": "**`n/2` (integer division) 2nd middle kyun deta:** positions 0-based hain. n = 5 → 5/2 = 2 → index 2 exact middle. n = 6 → 6/2 = 3 → index 3; middles index 2 aur 3 hain, to index 3 second wala ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "count, then walk half",
+     "steps": [
+      [
+       "COUNT",
+       "n"
+      ],
+      [
+       "WALK",
+       "n/2 steps"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino, phir aadha chalo",
+     "steps": [
+      [
+       "COUNT",
+       "n"
+      ],
+      [
+       "WALK",
+       "n/2 steps"
+      ]
+     ]
+    }
    }
   },
   {
@@ -143,6 +171,34 @@
    "formula": {
     "en": "**Why slow lands on the middle:** after `t` iterations slow is at index `t` and fast at index `2t`. The loop stops when fast can't take 2 more steps: odd n → fast at the last index n−1 = 2t → t = (n−1)/2 = middle. Even n → fast becomes null at index n = 2t → t = n/2 = second middle ✅.\n\nn = 6: t = 1 (fast 2), t = 2 (fast 4), t = 3 (fast 6 = null) → slow at index 3 = value 4.",
     "hi": "**slow middle pe kyun aata:** `t` iterations ke baad slow index `t` pe aur fast index `2t` pe. Loop tab rukta jab fast 2 aur steps na le sake: odd n → fast last index n−1 = 2t pe → t = (n−1)/2 = middle. Even n → fast index n = 2t pe null → t = n/2 = second middle ✅.\n\nn = 6: t = 1 (fast 2), t = 2 (fast 4), t = 3 (fast 6 = null) → slow index 3 = value 4."
+   },
+   "approachBox": {
+    "en": {
+     "title": "slow and fast",
+     "steps": [
+      [
+       "MOVE",
+       "slow 1, fast 2"
+      ],
+      [
+       "STOP",
+       "fast at end → slow is middle"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "slow aur fast",
+     "steps": [
+      [
+       "MOVE",
+       "slow 1, fast 2"
+      ],
+      [
+       "STOP",
+       "fast end pe → slow middle"
+      ]
+     ]
+    }
    }
   }
  ],

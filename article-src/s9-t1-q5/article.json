@@ -84,6 +84,34 @@
      "en": "One node per element.",
      "hi": "Har element ek node."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "head is top",
+     "steps": [
+      [
+       "PUSH",
+       "head = new Node(x, head)"
+      ],
+      [
+       "POP",
+       "value, head = head.next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "head = top",
+     "steps": [
+      [
+       "PUSH",
+       "head = new Node(x, head)"
+      ],
+      [
+       "POP",
+       "value, head = head.next"
+      ]
+     ]
+    }
    }
   }
  ],

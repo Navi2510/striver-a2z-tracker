@@ -4,6 +4,7 @@ class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
         int n = nums.length;
         Set<List<Integer>> st = new HashSet<>();
+
         // Step 1: har triple (i, j, k)
         for (int i = 0; i < n; i++) {
             for (int j = i + 1; j < n; j++) {
@@ -16,6 +17,7 @@ class Solution {
                 }
             }
         }
+
         return new ArrayList<>(st);
     }
 }

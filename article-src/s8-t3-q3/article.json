@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "test each",
+     "steps": [
+      [
+       "TEST",
+       "trial division till √x"
+      ],
+      [
+       "COUNT",
+       "prime → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har ek test",
+     "steps": [
+      [
+       "TEST",
+       "√x tak trial division"
+      ],
+      [
+       "COUNT",
+       "prime → cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -131,6 +159,42 @@
    "formula": {
     "en": "**Why start at i·i:** any smaller multiple k·i with k < i has a smaller prime factor and was already crossed by that prime (e.g. 6 = 2·3 was crossed by 2 before we reach 3). **Why stop at √n:** a composite below n has a factor ≤ √n, so it gets crossed by then.\n\n**Why log log n:** the work is n/2 + n/3 + n/5 + … (one term per prime), and the sum of 1/p over primes up to n grows like log log n.",
     "hi": "**i·i se start kyun:** k < i wala koi chhota multiple k·i ka chhota prime factor hai aur wo us prime se pehle hi cross ho chuka (jaise 6 = 2·3, 3 tak pahunchne se pehle 2 ne cross kiya). **√n pe stop kyun:** n se chhote composite ka ek factor ≤ √n hota, to tab tak cross ho jaata.\n\n**log log n kyun:** kaam n/2 + n/3 + n/5 + … (har prime ka ek term), aur n tak ke primes ka Σ 1/p log log n jaisa badhta."
+   },
+   "approachBox": {
+    "en": {
+     "title": "cross out multiples",
+     "steps": [
+      [
+       "PRIME",
+       "i not crossed → prime"
+      ],
+      [
+       "CROSS",
+       "from i·i step i"
+      ],
+      [
+       "COUNT",
+       "survivors"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "multiples kaato",
+     "steps": [
+      [
+       "PRIME",
+       "i kata nahi → prime"
+      ],
+      [
+       "CROSS",
+       "i·i se, step i"
+      ],
+      [
+       "COUNT",
+       "jo bache"
+      ]
+     ]
+    }
    }
   }
  ],

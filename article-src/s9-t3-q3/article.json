@@ -78,6 +78,26 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan right",
+     "steps": [
+      [
+       "FIND",
+       "first smaller"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right scan",
+     "steps": [
+      [
+       "FIND",
+       "pehla chhota"
+      ]
+     ]
+    }
    }
   },
   {
@@ -120,6 +140,42 @@
     "why": {
      "en": "Stack.",
      "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "monotonic stack from the right",
+     "steps": [
+      [
+       "POP",
+       "≥ current"
+      ],
+      [
+       "ANSWER",
+       "top (or −1)"
+      ],
+      [
+       "PUSH",
+       "current"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right se monotonic stack",
+     "steps": [
+      [
+       "POP",
+       "≥ current"
+      ],
+      [
+       "ANSWER",
+       "top (ya −1)"
+      ],
+      [
+       "PUSH",
+       "current"
+      ]
+     ]
     }
    }
   }

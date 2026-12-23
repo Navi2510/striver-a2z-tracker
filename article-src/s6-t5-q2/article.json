@@ -88,6 +88,34 @@
      "en": "Pointers.",
      "hi": "Pointers."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "rotate by one, k times",
+     "steps": [
+      [
+       "TRIM",
+       "k %= n"
+      ],
+      [
+       "MOVE",
+       "last node to the front"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek, k baar",
+     "steps": [
+      [
+       "TRIM",
+       "k %= n"
+      ],
+      [
+       "MOVE",
+       "last node front pe"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,42 @@
    "formula": {
     "en": "**Why `k % len` and why the (len − k)-th node:** every `len` rotations return the list to where it started, so only `k % len` rotations matter (k = 7, len = 5 → 2). After rotating by k, the last k nodes are in front, so the new tail is the node just before them: position `len − k` from the front. From the head (position 1) that's `len − k − 1` moves.\n\nlen = 5, k = 2: new tail = 3rd node (value 3), new head = 4 ✅.",
     "hi": "**`k % len` kyun aur (len − k)-th node kyun:** har `len` rotations list ko wapas start jaisa kar dete, to sirf `k % len` rotations matter karte (k = 7, len = 5 → 2). k se rotate ke baad last k nodes aage hote, to naya tail unke theek pehle wala node: front se position `len − k`. Head (position 1) se `len − k − 1` moves.\n\nlen = 5, k = 2: naya tail = 3rd node (value 3), naya head = 4 ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "circle and cut",
+     "steps": [
+      [
+       "TAIL",
+       "len and tail; k %= len"
+      ],
+      [
+       "CIRCLE",
+       "tail.next = head"
+      ],
+      [
+       "CUT",
+       "at node len − k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "circle aur cut",
+     "steps": [
+      [
+       "TAIL",
+       "len aur tail; k %= len"
+      ],
+      [
+       "CIRCLE",
+       "tail.next = head"
+      ],
+      [
+       "CUT",
+       "node len − k pe"
+      ]
+     ]
+    }
    }
   }
  ],

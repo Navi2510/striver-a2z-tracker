@@ -82,6 +82,42 @@
      "en": "Stack depth n/2.",
      "hi": "Stack depth n/2."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "swap ends, go inside",
+     "steps": [
+      [
+       "STOP",
+       "l >= r → done"
+      ],
+      [
+       "SWAP",
+       "arr[l] ↔ arr[r]"
+      ],
+      [
+       "INSIDE",
+       "f(l + 1, r − 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ends swap, andar jao",
+     "steps": [
+      [
+       "STOP",
+       "l >= r → done"
+      ],
+      [
+       "SWAP",
+       "arr[l] ↔ arr[r]"
+      ],
+      [
+       "INSIDE",
+       "f(l + 1, r − 1)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +168,42 @@
     "why": {
      "en": "Stack depth n/2.",
      "hi": "Stack depth n/2."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "i and its mirror",
+     "steps": [
+      [
+       "STOP",
+       "i >= n/2 → done"
+      ],
+      [
+       "SWAP",
+       "arr[i] ↔ arr[n − i − 1]"
+      ],
+      [
+       "NEXT",
+       "f(i + 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "i aur uska mirror",
+     "steps": [
+      [
+       "STOP",
+       "i >= n/2 → done"
+      ],
+      [
+       "SWAP",
+       "arr[i] ↔ arr[n − i − 1]"
+      ],
+      [
+       "NEXT",
+       "f(i + 1)"
+      ]
+     ]
     }
    }
   }

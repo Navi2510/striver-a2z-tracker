@@ -80,6 +80,34 @@
      "en": "Besides output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count per query",
+     "steps": [
+      [
+       "SCAN",
+       "right of idx"
+      ],
+      [
+       "COUNT",
+       "bigger → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har query gino",
+     "steps": [
+      [
+       "SCAN",
+       "idx ke right"
+      ],
+      [
+       "COUNT",
+       "bada → cnt++"
+      ]
+     ]
+    }
    }
   }
  ],

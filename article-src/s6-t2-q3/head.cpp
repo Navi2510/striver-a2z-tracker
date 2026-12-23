@@ -8,10 +8,14 @@ struct Node {
 class Solution {
 public:
     Node* deleteHead(Node* head) {
-        if (head == nullptr || head->next == nullptr) { delete head; return nullptr; }   // 0/1 node → khaali
+        if (head == nullptr || head->next == nullptr) {   // 0/1 node → khaali
+            delete head;
+            return nullptr;
+        }
+
         Node* newHead = head->next;   // Step 1: dusra node naya head
-        newHead->prev = nullptr;   // uske peeche kuch nahi
-        delete head;   // purana head alag/free
+        newHead->prev = nullptr;      // uske peeche kuch nahi
+        delete head;                  // purana head alag/free
         return newHead;
     }
 };

@@ -86,6 +86,34 @@
      "en": "The set.",
      "hi": "Set."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "first repeated node",
+     "steps": [
+      [
+       "SEEN",
+       "in set → start"
+      ],
+      [
+       "ADD",
+       "add node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pehla repeat node",
+     "steps": [
+      [
+       "SEEN",
+       "set me → start"
+      ],
+      [
+       "ADD",
+       "node add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,42 @@
    "formula": {
     "en": "**Derivation.** Let `L1` = distance head → loop start, `d` = distance loop start → meeting point, `C` = loop length.\n\nAt the meeting: slow walked `L1 + d`; fast walked twice that, `2(L1 + d)`. Fast also walked slow's path plus some whole laps: `2(L1 + d) = L1 + d + kC` → `L1 + d = kC` → **`L1 = kC − d`**.\n\n`kC − d` steps from the meeting point = go back `d` (to the start) plus whole laps → you land exactly on the loop start. So a pointer from head (walking L1) and one from the meeting point (walking kC − d) meet at the start.\n\n**Example** 1 → 2 → 3 → 4 → 5 → 6 with 6 → 3: L1 = 2 (1 → 2 → 3), C = 4 (3, 4, 5, 6). Floyd meets at node 5, so d = 2 (3 → 4 → 5). Check: L1 = kC − d = 4 − 2 = 2 ✅. From 5, two steps (5 → 6 → 3) reach 3 — exactly when the head pointer (1 → 2 → 3) does.",
     "hi": "**Derivation.** Maan lo `L1` = head → loop start distance, `d` = loop start → meeting point distance, `C` = loop length.\n\nMeeting pe: slow chala `L1 + d`; fast usse double, `2(L1 + d)`. Fast ne slow ka path plus kuch poore laps bhi kiye: `2(L1 + d) = L1 + d + kC` → `L1 + d = kC` → **`L1 = kC − d`**.\n\nMeeting point se `kC − d` steps = `d` peeche (start tak) plus poore laps → exactly loop start pe pahunchte. To head se pointer (L1 chalta) aur meeting point se pointer (kC − d chalta) start pe milte.\n\n**Example** 1 → 2 → 3 → 4 → 5 → 6, 6 → 3: L1 = 2 (1 → 2 → 3), C = 4 (3, 4, 5, 6). Floyd node 5 pe milta, to d = 2 (3 → 4 → 5). Check: L1 = kC − d = 4 − 2 = 2 ✅. 5 se do steps (5 → 6 → 3) me 3 pe — usi waqt head wala pointer (1 → 2 → 3) bhi pahunchta."
+   },
+   "approachBox": {
+    "en": {
+     "title": "meet, reset, walk together",
+     "steps": [
+      [
+       "MEET",
+       "slow/fast meet"
+      ],
+      [
+       "RESET",
+       "slow = head"
+      ],
+      [
+       "WALK",
+       "both 1 step → meet at start"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "milo, reset, saath chalo",
+     "steps": [
+      [
+       "MEET",
+       "slow/fast milte"
+      ],
+      [
+       "RESET",
+       "slow = head"
+      ],
+      [
+       "WALK",
+       "dono 1 step → start pe milte"
+      ]
+     ]
+    }
    }
   }
  ],

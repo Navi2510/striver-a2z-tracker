@@ -4,6 +4,7 @@ class Solution {
         for (int i = 1; i < arr.length; i++) {
             if (arr[i] < arr[idx]) idx = i;   // Step 1: minimum ka index
         }
+
         return idx;
     }
 }

@@ -78,6 +78,26 @@
      "en": "Besides output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try all",
+     "steps": [
+      [
+       "TRY",
+       "1..n, n % i == 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sab try",
+     "steps": [
+      [
+       "TRY",
+       "1..n, n % i == 0"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +149,42 @@
    "formula": {
     "en": "**Why one of each pair is ≤ √n:** if i · j = n and both i, j > √n, then i · j > √n · √n = n — impossible. So looping i up to √n meets every pair once. When n is a perfect square, i = √n pairs with itself — add it once.",
     "hi": "**Har pair me ek ≤ √n kyun:** agar i · j = n aur dono i, j > √n, to i · j > √n · √n = n — impossible. To i ko √n tak loop karne se har pair ek baar milta. n perfect square ho to i = √n khud se pair — ek baar add."
+   },
+   "approachBox": {
+    "en": {
+     "title": "pairs till √n",
+     "steps": [
+      [
+       "SMALL",
+       "i ≤ √n divisor"
+      ],
+      [
+       "PAIR",
+       "n/i if different"
+      ],
+      [
+       "ORDER",
+       "small + reversed partners"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "√n tak pairs",
+     "steps": [
+      [
+       "SMALL",
+       "i ≤ √n divisor"
+      ],
+      [
+       "PAIR",
+       "n/i agar alag"
+      ],
+      [
+       "ORDER",
+       "small + ulte partners"
+      ]
+     ]
+    }
    }
   }
  ],

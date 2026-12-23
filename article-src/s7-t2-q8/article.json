@@ -86,6 +86,42 @@
      "en": "The set holds s combinations.",
      "hi": "Set s combinations rakhta."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pick/not pick + set",
+     "steps": [
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "TREE",
+       "pick once / skip"
+      ],
+      [
+       "DEDUP",
+       "set removes repeats"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pick/not pick + set",
+     "steps": [
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "TREE",
+       "ek baar pick / skip"
+      ],
+      [
+       "DEDUP",
+       "set repeats hatata"
+      ]
+     ]
+    }
    }
   },
   {
@@ -143,6 +179,42 @@
    "formula": {
     "en": "**Why `i > start` and not `i > 0`:** the skip must only stop the same value being chosen *again for the same position*. When we go one level deeper (start = i + 1), the next copy of the value is allowed — that's how [1, 1, 6] is built. With `i > 0` we would also block the second 1 at the deeper level and lose [1, 1, 6].",
     "hi": "**`i > 0` ki jagah `i > start` kyun:** skip sirf same value ko *same position ke liye dobara* chunne se rokna chahiye. Ek level neeche jaate (start = i + 1) to value ki agli copy allowed hai — aise hi [1, 1, 6] banta. `i > 0` likhne se neeche wale level pe doosra 1 bhi block hoga aur [1, 1, 6] kho jaayega."
+   },
+   "approachBox": {
+    "en": {
+     "title": "choose the next slot",
+     "steps": [
+      [
+       "LOOP",
+       "i from start"
+      ],
+      [
+       "SKIP",
+       "same value as i − 1 at this level → skip"
+      ],
+      [
+       "BREAK",
+       "c[i] > target → stop"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "agla slot chuno",
+     "steps": [
+      [
+       "LOOP",
+       "start se i"
+      ],
+      [
+       "SKIP",
+       "is level pe i − 1 jaisi value → skip"
+      ],
+      [
+       "BREAK",
+       "c[i] > target → stop"
+      ]
+     ]
+    }
    }
   }
  ],

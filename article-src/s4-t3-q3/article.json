@@ -76,6 +76,26 @@
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every cell",
+     "steps": [
+      [
+       "CHECK",
+       "== target → true"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har cell",
+     "steps": [
+      [
+       "CHECK",
+       "== target → true"
+      ]
+     ]
+    }
    }
   },
   {
@@ -120,6 +140,26 @@
     "why": {
      "en": "Few variables.",
      "hi": "Kuch variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "search each row",
+     "steps": [
+      [
+       "SEARCH",
+       "binary search every row"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har row search",
+     "steps": [
+      [
+       "SEARCH",
+       "har row binary search"
+      ]
+     ]
     }
    }
   },
@@ -178,6 +218,42 @@
    "formula": {
     "en": "**Why start at the top-right (row 0, col m − 1):** that cell is the **largest in its row** and the **smallest in its column**. So one comparison removes a whole line:\n- `cell < target` → everything to its left in this row is even smaller → the whole row is useless → `row++`.\n- `cell > target` → everything below it in this column is even bigger → the whole column is useless → `col--`.\n\n```\n  1   4   7  [11]  15        target 5:  11 > 5 → col--\n  2   5   8   12   19\n  3   6   9   16   22\n```\nThen 7 > 5 → col--, 4 < 5 → row++, 5 == 5 ✅.\n\n**Why not the top-left?** It is the smallest in both its row and column — if `cell < target` both directions (right and down) are possible, so nothing is eliminated. Bottom-left also works (largest in column, smallest in row).\n\n**Steps:** row only increases (≤ n), col only decreases (≤ m) → at most n + m steps.",
     "hi": "**Top-right (row 0, col m − 1) se kyun:** wo cell **apni row me sabse bada** aur **apne column me sabse chhota**. To ek comparison poori line hata deta:\n- `cell < target` → is row me uske left sab aur chhote → poori row bekaar → `row++`.\n- `cell > target` → is column me uske neeche sab aur bade → poora column bekaar → `col--`.\n\n```\n  1   4   7  [11]  15        target 5:  11 > 5 → col--\n  2   5   8   12   19\n  3   6   9   16   22\n```\nPhir 7 > 5 → col--, 4 < 5 → row++, 5 == 5 ✅.\n\n**Top-left kyun nahi?** Wo row aur column dono me sabse chhota — `cell < target` pe right aur neeche dono possible, kuch nahi hatta. Bottom-left bhi chalta (column me sabse bada, row me sabse chhota).\n\n**Steps:** row sirf badhta (≤ n), col sirf ghatta (≤ m) → zyada se zyada n + m steps."
+   },
+   "approachBox": {
+    "en": {
+     "title": "staircase",
+     "steps": [
+      [
+       "START",
+       "top-right"
+      ],
+      [
+       "SMALL",
+       "< target → row++"
+      ],
+      [
+       "BIG",
+       "> target → col--"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "staircase",
+     "steps": [
+      [
+       "START",
+       "top-right"
+      ],
+      [
+       "SMALL",
+       "< target → row++"
+      ],
+      [
+       "BIG",
+       "> target → col--"
+      ]
+     ]
+    }
    }
   }
  ],

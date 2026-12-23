@@ -88,6 +88,42 @@
    "formula": {
     "en": "**Best split of one gap:** a gap of length d with c new stations → `c + 1` sections. To make the largest section smallest, make them equal: each `d / (c + 1)`. (If one section were longer than average, another is shorter; moving a station evens them out.)\n\n**Stations needed so that no section exceeds `dist` (optimal check):** we need `d / (c + 1) <= dist` → `c + 1 >= d / dist` → `c = ceil(d / dist) − 1`.\nIn code: `inBetween = floor(d / dist)`; if `d` is an exact multiple of dist, `ceil = floor`, so subtract 1. Otherwise `ceil = floor + 1`, and `ceil − 1 = floor`.\n\nExample d = 10: dist = 3 → floor(3.33) = 3 stations → sections 2.5 ≤ 3 ✅ (and ceil(3.33) − 1 = 3). dist = 2.5 → 10/2.5 = 4 exactly → 4 − 1 = **3** stations → four sections of 2.5 ✅.\n\n**Binary search on real numbers:** there is no \"mid + 1\" for doubles. We keep `low` (too small) and `high` (achievable) and stop when `high − low ≤ 10⁻⁶`: `needed(mid) > k` → `low = mid`, else `high = mid`. About log₂(range / 10⁻⁶) ≈ 30–50 iterations.\n\n**Heap derivation (better):** after adding a station to gap i, its section becomes `d / (howMany[i] + 1)`. Only that one gap changes, so we pop it and push its new value — O(log n) per station instead of rescanning all n gaps.",
     "hi": "**Ek gap ka best split:** length d ke gap me c naye stations → `c + 1` sections. Sabse bada section sabse chhota karne ke liye barabar karo: har ek `d / (c + 1)`. (Ek section average se lamba ho to koi doosra chhota; station khiskane se barabar ho jaate.)\n\n**Koi section `dist` se bada na ho, iske liye stations (optimal check):** chahiye `d / (c + 1) <= dist` → `c + 1 >= d / dist` → `c = ceil(d / dist) − 1`.\nCode me: `inBetween = floor(d / dist)`; d agar dist ka exact multiple ho to `ceil = floor`, to 1 ghatao. Warna `ceil = floor + 1`, aur `ceil − 1 = floor`.\n\nExample d = 10: dist = 3 → floor(3.33) = 3 stations → sections 2.5 ≤ 3 ✅ (aur ceil(3.33) − 1 = 3). dist = 2.5 → 10/2.5 = exactly 4 → 4 − 1 = **3** stations → chaar sections 2.5 ✅.\n\n**Real numbers pe binary search:** doubles me \"mid + 1\" nahi hota. `low` (chhota) aur `high` (achievable) rakho, `high − low ≤ 10⁻⁶` pe ruko: `needed(mid) > k` → `low = mid`, warna `high = mid`. Lagbhag log₂(range / 10⁻⁶) ≈ 30–50 iterations.\n\n**Heap derivation (better):** gap i me station jodne pe uska section `d / (howMany[i] + 1)` ho jaata. Sirf wahi gap badalta, to use pop karke naya value push — har station O(log n), saare n gaps dobara scan nahi."
+   },
+   "approachBox": {
+    "en": {
+     "title": "one station at a time",
+     "steps": [
+      [
+       "PICK",
+       "gap with the longest section"
+      ],
+      [
+       "ADD",
+       "one more station there"
+      ],
+      [
+       "REPEAT",
+       "k times"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek station",
+     "steps": [
+      [
+       "PICK",
+       "sabse lambe section wala gap"
+      ],
+      [
+       "ADD",
+       "wahan ek station"
+      ],
+      [
+       "REPEAT",
+       "k baar"
+      ]
+     ]
+    }
    }
   },
   {
@@ -145,6 +181,42 @@
    "formula": {
     "en": "**Best split of one gap:** a gap of length d with c new stations → `c + 1` sections. To make the largest section smallest, make them equal: each `d / (c + 1)`. (If one section were longer than average, another is shorter; moving a station evens them out.)\n\n**Stations needed so that no section exceeds `dist` (optimal check):** we need `d / (c + 1) <= dist` → `c + 1 >= d / dist` → `c = ceil(d / dist) − 1`.\nIn code: `inBetween = floor(d / dist)`; if `d` is an exact multiple of dist, `ceil = floor`, so subtract 1. Otherwise `ceil = floor + 1`, and `ceil − 1 = floor`.\n\nExample d = 10: dist = 3 → floor(3.33) = 3 stations → sections 2.5 ≤ 3 ✅ (and ceil(3.33) − 1 = 3). dist = 2.5 → 10/2.5 = 4 exactly → 4 − 1 = **3** stations → four sections of 2.5 ✅.\n\n**Binary search on real numbers:** there is no \"mid + 1\" for doubles. We keep `low` (too small) and `high` (achievable) and stop when `high − low ≤ 10⁻⁶`: `needed(mid) > k` → `low = mid`, else `high = mid`. About log₂(range / 10⁻⁶) ≈ 30–50 iterations.\n\n**Heap derivation (better):** after adding a station to gap i, its section becomes `d / (howMany[i] + 1)`. Only that one gap changes, so we pop it and push its new value — O(log n) per station instead of rescanning all n gaps.",
     "hi": "**Ek gap ka best split:** length d ke gap me c naye stations → `c + 1` sections. Sabse bada section sabse chhota karne ke liye barabar karo: har ek `d / (c + 1)`. (Ek section average se lamba ho to koi doosra chhota; station khiskane se barabar ho jaate.)\n\n**Koi section `dist` se bada na ho, iske liye stations (optimal check):** chahiye `d / (c + 1) <= dist` → `c + 1 >= d / dist` → `c = ceil(d / dist) − 1`.\nCode me: `inBetween = floor(d / dist)`; d agar dist ka exact multiple ho to `ceil = floor`, to 1 ghatao. Warna `ceil = floor + 1`, aur `ceil − 1 = floor`.\n\nExample d = 10: dist = 3 → floor(3.33) = 3 stations → sections 2.5 ≤ 3 ✅ (aur ceil(3.33) − 1 = 3). dist = 2.5 → 10/2.5 = exactly 4 → 4 − 1 = **3** stations → chaar sections 2.5 ✅.\n\n**Real numbers pe binary search:** doubles me \"mid + 1\" nahi hota. `low` (chhota) aur `high` (achievable) rakho, `high − low ≤ 10⁻⁶` pe ruko: `needed(mid) > k` → `low = mid`, warna `high = mid`. Lagbhag log₂(range / 10⁻⁶) ≈ 30–50 iterations.\n\n**Heap derivation (better):** gap i me station jodne pe uska section `d / (howMany[i] + 1)` ho jaata. Sirf wahi gap badalta, to use pop karke naya value push — har station O(log n), saare n gaps dobara scan nahi."
+   },
+   "approachBox": {
+    "en": {
+     "title": "max-heap of sections",
+     "steps": [
+      [
+       "HEAP",
+       "all gaps (section, index)"
+      ],
+      [
+       "POP",
+       "longest → add a station → push back"
+      ],
+      [
+       "ANSWER",
+       "top after k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sections ka max-heap",
+     "steps": [
+      [
+       "HEAP",
+       "saare gaps (section, index)"
+      ],
+      [
+       "POP",
+       "sabse lamba → station → wapas push"
+      ],
+      [
+       "ANSWER",
+       "k ke baad top"
+      ]
+     ]
+    }
    }
   },
   {
@@ -208,6 +280,42 @@
    "formula": {
     "en": "**Best split of one gap:** a gap of length d with c new stations → `c + 1` sections. To make the largest section smallest, make them equal: each `d / (c + 1)`. (If one section were longer than average, another is shorter; moving a station evens them out.)\n\n**Stations needed so that no section exceeds `dist` (optimal check):** we need `d / (c + 1) <= dist` → `c + 1 >= d / dist` → `c = ceil(d / dist) − 1`.\nIn code: `inBetween = floor(d / dist)`; if `d` is an exact multiple of dist, `ceil = floor`, so subtract 1. Otherwise `ceil = floor + 1`, and `ceil − 1 = floor`.\n\nExample d = 10: dist = 3 → floor(3.33) = 3 stations → sections 2.5 ≤ 3 ✅ (and ceil(3.33) − 1 = 3). dist = 2.5 → 10/2.5 = 4 exactly → 4 − 1 = **3** stations → four sections of 2.5 ✅.\n\n**Binary search on real numbers:** there is no \"mid + 1\" for doubles. We keep `low` (too small) and `high` (achievable) and stop when `high − low ≤ 10⁻⁶`: `needed(mid) > k` → `low = mid`, else `high = mid`. About log₂(range / 10⁻⁶) ≈ 30–50 iterations.\n\n**Heap derivation (better):** after adding a station to gap i, its section becomes `d / (howMany[i] + 1)`. Only that one gap changes, so we pop it and push its new value — O(log n) per station instead of rescanning all n gaps.",
     "hi": "**Ek gap ka best split:** length d ke gap me c naye stations → `c + 1` sections. Sabse bada section sabse chhota karne ke liye barabar karo: har ek `d / (c + 1)`. (Ek section average se lamba ho to koi doosra chhota; station khiskane se barabar ho jaate.)\n\n**Koi section `dist` se bada na ho, iske liye stations (optimal check):** chahiye `d / (c + 1) <= dist` → `c + 1 >= d / dist` → `c = ceil(d / dist) − 1`.\nCode me: `inBetween = floor(d / dist)`; d agar dist ka exact multiple ho to `ceil = floor`, to 1 ghatao. Warna `ceil = floor + 1`, aur `ceil − 1 = floor`.\n\nExample d = 10: dist = 3 → floor(3.33) = 3 stations → sections 2.5 ≤ 3 ✅ (aur ceil(3.33) − 1 = 3). dist = 2.5 → 10/2.5 = exactly 4 → 4 − 1 = **3** stations → chaar sections 2.5 ✅.\n\n**Real numbers pe binary search:** doubles me \"mid + 1\" nahi hota. `low` (chhota) aur `high` (achievable) rakho, `high − low ≤ 10⁻⁶` pe ruko: `needed(mid) > k` → `low = mid`, warna `high = mid`. Lagbhag log₂(range / 10⁻⁶) ≈ 30–50 iterations.\n\n**Heap derivation (better):** gap i me station jodne pe uska section `d / (howMany[i] + 1)` ho jaata. Sirf wahi gap badalta, to use pop karke naya value push — har station O(log n), saare n gaps dobara scan nahi."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on a double",
+     "steps": [
+      [
+       "RANGE",
+       "0..biggest gap"
+      ],
+      [
+       "COUNT",
+       "stations needed for mid"
+      ],
+      [
+       "MOVE",
+       "> k → low = mid, else high = mid (till 1e-6)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "double pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "0..sabse bada gap"
+      ],
+      [
+       "COUNT",
+       "mid ke liye stations"
+      ],
+      [
+       "MOVE",
+       "> k → low = mid, warna high = mid (1e-6 tak)"
+      ]
+     ]
+    }
    }
   }
  ],

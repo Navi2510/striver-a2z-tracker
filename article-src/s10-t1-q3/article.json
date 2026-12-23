@@ -78,6 +78,34 @@
      "en": "The set holds ≤ 3 types.",
      "hi": "Set me ≤ 3 types."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "until a 3rd type"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "3rd type tak"
+      ]
+     ]
+    }
    }
   },
   {
@@ -125,6 +153,42 @@
      "en": "Map ≤ 3 keys.",
      "hi": "Map ≤ 3 keys."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "shrink with while",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SHRINK",
+       "while types > 2 → move left"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "while se shrink",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SHRINK",
+       "jab tak types > 2 → left aage"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    }
    }
   },
   {
@@ -169,6 +233,42 @@
     "why": {
      "en": "Map.",
      "hi": "Map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "slide with if",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SLIDE",
+       "types > 2 → move left once"
+      ],
+      [
+       "BEST",
+       "only when valid"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "if se slide",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SLIDE",
+       "types > 2 → left ek baar"
+      ],
+      [
+       "BEST",
+       "sirf valid pe"
+      ]
+     ]
     }
    }
   }

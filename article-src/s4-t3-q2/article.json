@@ -76,6 +76,26 @@
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every cell",
+     "steps": [
+      [
+       "CHECK",
+       "== target → true"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har cell",
+     "steps": [
+      [
+       "CHECK",
+       "== target → true"
+      ]
+     ]
+    }
    }
   },
   {
@@ -127,6 +147,34 @@
    "formula": {
     "en": "**1D index → 2D cell:** read the matrix row by row as one array of length `n · m`. Row r starts at 1D index `r · m`, so the cell (r, c) has 1D index `idx = r · m + c` with `0 ≤ c < m`. Reverse it: `r = idx / m` (how many full rows fit before idx) and `c = idx % m` (position inside that row).\n\nExample m = 4: idx 6 → r = 6 / 4 = 1, c = 6 % 4 = 2 → cell (1, 2). Check: 1·4 + 2 = 6 ✅.\n\n```\n          col: 0   1   2   3\n row 0:        1   3   5   7      idx 0..3\n row 1:       10  11  16  20      idx 4..7\n row 2:       23  30  34  60      idx 8..11\n```\n\n**Why the flattened array is sorted:** each row is sorted and every row's first value > previous row's last value, so reading row after row never goes down.\n\n**Better approach range check:** target can only be in row r if `row[0] ≤ target ≤ row[m−1]`; at most one row satisfies it (rows don't overlap).",
     "hi": "**1D index → 2D cell:** matrix ko row by row ek array (length `n · m`) ki tarah padho. Row r 1D index `r · m` se shuru, to cell (r, c) ka 1D index `idx = r · m + c`, `0 ≤ c < m`. Ulta: `r = idx / m` (idx se pehle kitni poori rows) aur `c = idx % m` (us row ke andar position).\n\nExample m = 4: idx 6 → r = 6 / 4 = 1, c = 6 % 4 = 2 → cell (1, 2). Check: 1·4 + 2 = 6 ✅.\n\n```\n          col: 0   1   2   3\n row 0:        1   3   5   7      idx 0..3\n row 1:       10  11  16  20      idx 4..7\n row 2:       23  30  34  60      idx 8..11\n```\n\n**Flattened array sorted kyun:** har row sorted aur har row ka pehla value pichli row ke aakhri se bada, to row ke baad row padhne pe value kabhi neeche nahi jaati.\n\n**Better approach ka range check:** target row r me tabhi jab `row[0] ≤ target ≤ row[m−1]`; zyada se zyada ek row (rows overlap nahi karti)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "pick the row",
+     "steps": [
+      [
+       "ROW",
+       "first ≤ target ≤ last"
+      ],
+      [
+       "SEARCH",
+       "binary search in it"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "row chuno",
+     "steps": [
+      [
+       "ROW",
+       "first ≤ target ≤ last"
+      ],
+      [
+       "SEARCH",
+       "usme binary search"
+      ]
+     ]
+    }
    }
   },
   {
@@ -184,6 +232,42 @@
    "formula": {
     "en": "**1D index → 2D cell:** read the matrix row by row as one array of length `n · m`. Row r starts at 1D index `r · m`, so the cell (r, c) has 1D index `idx = r · m + c` with `0 ≤ c < m`. Reverse it: `r = idx / m` (how many full rows fit before idx) and `c = idx % m` (position inside that row).\n\nExample m = 4: idx 6 → r = 6 / 4 = 1, c = 6 % 4 = 2 → cell (1, 2). Check: 1·4 + 2 = 6 ✅.\n\n```\n          col: 0   1   2   3\n row 0:        1   3   5   7      idx 0..3\n row 1:       10  11  16  20      idx 4..7\n row 2:       23  30  34  60      idx 8..11\n```\n\n**Why the flattened array is sorted:** each row is sorted and every row's first value > previous row's last value, so reading row after row never goes down.\n\n**Better approach range check:** target can only be in row r if `row[0] ≤ target ≤ row[m−1]`; at most one row satisfies it (rows don't overlap).",
     "hi": "**1D index → 2D cell:** matrix ko row by row ek array (length `n · m`) ki tarah padho. Row r 1D index `r · m` se shuru, to cell (r, c) ka 1D index `idx = r · m + c`, `0 ≤ c < m`. Ulta: `r = idx / m` (idx se pehle kitni poori rows) aur `c = idx % m` (us row ke andar position).\n\nExample m = 4: idx 6 → r = 6 / 4 = 1, c = 6 % 4 = 2 → cell (1, 2). Check: 1·4 + 2 = 6 ✅.\n\n```\n          col: 0   1   2   3\n row 0:        1   3   5   7      idx 0..3\n row 1:       10  11  16  20      idx 4..7\n row 2:       23  30  34  60      idx 8..11\n```\n\n**Flattened array sorted kyun:** har row sorted aur har row ka pehla value pichli row ke aakhri se bada, to row ke baad row padhne pe value kabhi neeche nahi jaati.\n\n**Better approach ka range check:** target row r me tabhi jab `row[0] ≤ target ≤ row[m−1]`; zyada se zyada ek row (rows overlap nahi karti)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "one flat binary search",
+     "steps": [
+      [
+       "RANGE",
+       "0..n·m − 1"
+      ],
+      [
+       "MAP",
+       "row = mid / m, col = mid % m"
+      ],
+      [
+       "MOVE",
+       "normal binary search"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek flat binary search",
+     "steps": [
+      [
+       "RANGE",
+       "0..n·m − 1"
+      ],
+      [
+       "MAP",
+       "row = mid / m, col = mid % m"
+      ],
+      [
+       "MOVE",
+       "normal binary search"
+      ]
+     ]
+    }
    }
   }
  ],

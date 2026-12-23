@@ -94,6 +94,42 @@
    "formula": {
     "en": "**Impossible check:** m bouquets × k flowers = `m · k` flowers needed. If `m · k > n` → −1. With m, k up to 10⁶, `m · k` reaches 10¹² → overflow in int → compute in long.\n\n**Counting bouquets for day d (one pass):** keep `cnt` = length of the current run of bloomed flowers. A non-bloomed flower ends the run → add `cnt / k` (integer division: a run of 7 with k = 3 gives 2 bouquets, 1 flower wasted), reset cnt. Add the last run after the loop.\n\n**Example** `[7, 7, 7, 7, 13, 11, 12, 7]`, m = 2, k = 3, day 12:\n```\n bloomDay : 7  7  7  7  13 11 12 7\n ≤ 12 ?   : Y  Y  Y  Y  N  Y  Y  Y\n runs     : [  4 → 1  ]    [ 3 → 1 ]   → 2 bouquets ✅\n```\nDay 11: the 12 is not bloomed → runs 4 and 1 and 1 → only 1 bouquet ❌. So the answer is 12.\n\n**Range `[min..max]`:** before min no flower; at max all flowers.",
     "hi": "**Impossible check:** m bouquets × k flowers = `m · k` flowers chahiye. `m · k > n` → −1. m, k 10⁶ tak ho to `m · k` 10¹² tak → int me overflow → long me nikaalo.\n\n**Din d ke bouquets ginna (ek pass):** `cnt` = current khile flowers ke run ki length. Na-khila flower run todta hai → `cnt / k` jodo (integer division: 7 ka run, k = 3 → 2 bouquets, 1 flower waste), cnt reset. Loop ke baad aakhri run bhi jodo.\n\n**Example** `[7, 7, 7, 7, 13, 11, 12, 7]`, m = 2, k = 3, din 12:\n```\n bloomDay : 7  7  7  7  13 11 12 7\n ≤ 12 ?   : Y  Y  Y  Y  N  Y  Y  Y\n runs     : [  4 → 1  ]    [ 3 → 1 ]   → 2 bouquets ✅\n```\nDin 11: 12 nahi khila → runs 4, 1, 1 → sirf 1 bouquet ❌. To answer 12.\n\n**Range `[min..max]`:** min se pehle koi flower nahi; max pe sab."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every day",
+     "steps": [
+      [
+       "FILTER",
+       "m·k > n → −1"
+      ],
+      [
+       "TRY",
+       "day = min .. max"
+      ],
+      [
+       "CHECK",
+       "runs of bloomed / k >= m → day"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har din try",
+     "steps": [
+      [
+       "FILTER",
+       "m·k > n → −1"
+      ],
+      [
+       "TRY",
+       "day = min .. max"
+      ],
+      [
+       "CHECK",
+       "khile runs / k >= m → day"
+      ]
+     ]
+    }
    }
   },
   {
@@ -157,6 +193,42 @@
    "formula": {
     "en": "**Impossible check:** m bouquets × k flowers = `m · k` flowers needed. If `m · k > n` → −1. With m, k up to 10⁶, `m · k` reaches 10¹² → overflow in int → compute in long.\n\n**Counting bouquets for day d (one pass):** keep `cnt` = length of the current run of bloomed flowers. A non-bloomed flower ends the run → add `cnt / k` (integer division: a run of 7 with k = 3 gives 2 bouquets, 1 flower wasted), reset cnt. Add the last run after the loop.\n\n**Example** `[7, 7, 7, 7, 13, 11, 12, 7]`, m = 2, k = 3, day 12:\n```\n bloomDay : 7  7  7  7  13 11 12 7\n ≤ 12 ?   : Y  Y  Y  Y  N  Y  Y  Y\n runs     : [  4 → 1  ]    [ 3 → 1 ]   → 2 bouquets ✅\n```\nDay 11: the 12 is not bloomed → runs 4 and 1 and 1 → only 1 bouquet ❌. So the answer is 12.\n\n**Range `[min..max]`:** before min no flower; at max all flowers.",
     "hi": "**Impossible check:** m bouquets × k flowers = `m · k` flowers chahiye. `m · k > n` → −1. m, k 10⁶ tak ho to `m · k` 10¹² tak → int me overflow → long me nikaalo.\n\n**Din d ke bouquets ginna (ek pass):** `cnt` = current khile flowers ke run ki length. Na-khila flower run todta hai → `cnt / k` jodo (integer division: 7 ka run, k = 3 → 2 bouquets, 1 flower waste), cnt reset. Loop ke baad aakhri run bhi jodo.\n\n**Example** `[7, 7, 7, 7, 13, 11, 12, 7]`, m = 2, k = 3, din 12:\n```\n bloomDay : 7  7  7  7  13 11 12 7\n ≤ 12 ?   : Y  Y  Y  Y  N  Y  Y  Y\n runs     : [  4 → 1  ]    [ 3 → 1 ]   → 2 bouquets ✅\n```\nDin 11: 12 nahi khila → runs 4, 1, 1 → sirf 1 bouquet ❌. To answer 12.\n\n**Range `[min..max]`:** min se pehle koi flower nahi; max pe sab."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the answer",
+     "steps": [
+      [
+       "RANGE",
+       "min..max bloom day"
+      ],
+      [
+       "CHECK",
+       "bouquets on day mid >= m ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, try smaller; ✗ → bigger"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "answer pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "min..max din"
+      ],
+      [
+       "CHECK",
+       "mid din pe bouquets >= m ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, chhota try; ✗ → bada"
+      ]
+     ]
+    }
    }
   }
  ],

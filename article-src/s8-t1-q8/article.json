@@ -84,6 +84,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "subtract one at a time",
+     "steps": [
+      [
+       "SETUP",
+       "sign, |values| in long, overflow case"
+      ],
+      [
+       "COUNT",
+       "while fits: q++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek ghatao",
+     "steps": [
+      [
+       "SETUP",
+       "sign, |values| long me, overflow case"
+      ],
+      [
+       "COUNT",
+       "fit ho tab tak q++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -139,6 +167,42 @@
    "formula": {
     "en": "**Why this is division:** any quotient q can be written in binary, q = Σ 2ᵏ over its set bits, so n = d·q + r = Σ d·2ᵏ + r. Removing the biggest d·2ᵏ that fits is exactly finding the highest remaining set bit of q. `d << k` = d·2ᵏ, so no multiplication is used.\n\n22 / 3: 12 (k=2), 6 (k=1), 3 (k=0) → q = 4 + 2 + 1 = 7, remainder 1 ✅. Use `long`: |−2³¹| doesn't fit in int and `d << (cnt+1)` may exceed 2³¹.",
     "hi": "**Ye division kyun hai:** koi bhi quotient q binary me likha ja sakta, q = Σ 2ᵏ uske set bits pe, to n = d·q + r = Σ d·2ᵏ + r. Fit hone wala sabse bada d·2ᵏ hatana exactly q ka sabse upar bacha set bit dhundhna hai. `d << k` = d·2ᵏ, to multiplication use nahi hua.\n\n22 / 3: 12 (k=2), 6 (k=1), 3 (k=0) → q = 4 + 2 + 1 = 7, remainder 1 ✅. `long` use karo: |−2³¹| int me fit nahi aur `d << (cnt+1)` 2³¹ se upar ja sakta."
+   },
+   "approachBox": {
+    "en": {
+     "title": "subtract big chunks",
+     "steps": [
+      [
+       "SETUP",
+       "sign, |values| in long, overflow case"
+      ],
+      [
+       "CHUNK",
+       "biggest d·2^k ≤ n"
+      ],
+      [
+       "TAKE",
+       "q += 2^k, n −= d·2^k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "bade chunks ghatao",
+     "steps": [
+      [
+       "SETUP",
+       "sign, |values| long me, overflow case"
+      ],
+      [
+       "CHUNK",
+       "sabse bada d·2^k ≤ n"
+      ],
+      [
+       "TAKE",
+       "q += 2^k, n −= d·2^k"
+      ]
+     ]
+    }
    }
   }
  ],

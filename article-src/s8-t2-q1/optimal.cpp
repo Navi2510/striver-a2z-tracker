@@ -6,6 +6,7 @@ public:
             x &= x - 1;   // Step 2: set bits gino (ek-ek hatao)
             cnt++;
         }
+
         return cnt;
     }
 };

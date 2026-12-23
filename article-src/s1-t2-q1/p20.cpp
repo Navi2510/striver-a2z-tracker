@@ -9,8 +9,10 @@ void pattern20(int n) {
         for (int j = 1; j <= spaces; j++) cout << " ";   // beech ke spaces
         for (int j = 1; j <= stars; j++) cout << "*";
         cout << "\n";
-        if (i < n) spaces -= 2;   // upar: spaces kam
-        else spaces += 2;   // neeche: spaces zyada
+        if (i < n)
+            spaces -= 2;   // upar: spaces kam
+        else
+            spaces += 2;   // neeche: spaces zyada
     }
 }
 

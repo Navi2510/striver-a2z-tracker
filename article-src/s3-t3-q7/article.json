@@ -88,6 +88,42 @@
      "en": "Answer list.",
      "hi": "Answer list."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan ahead from each",
+     "steps": [
+      [
+       "SORT",
+       "by start"
+      ],
+      [
+       "EXTEND",
+       "next start ≤ end → end = max"
+      ],
+      [
+       "SKIP",
+       "already covered → skip"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har ek se aage scan",
+     "steps": [
+      [
+       "SORT",
+       "start se"
+      ],
+      [
+       "EXTEND",
+       "agla start ≤ end → end = max"
+      ],
+      [
+       "SKIP",
+       "already covered → skip"
+      ]
+     ]
+    }
    }
   },
   {
@@ -140,6 +176,42 @@
     "why": {
      "en": "Answer list.",
      "hi": "Answer list."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "compare with the last merged",
+     "steps": [
+      [
+       "SORT",
+       "by start"
+      ],
+      [
+       "NEW",
+       "start > last end → add"
+      ],
+      [
+       "MERGE",
+       "else last end = max"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "last merged se compare",
+     "steps": [
+      [
+       "SORT",
+       "start se"
+      ],
+      [
+       "NEW",
+       "start > last end → add"
+      ],
+      [
+       "MERGE",
+       "warna last end = max"
+      ]
+     ]
     }
    }
   }

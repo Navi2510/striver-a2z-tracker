@@ -78,6 +78,42 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "check one by one",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "MATCH",
+       "arr[i] == target → i"
+      ],
+      [
+       "MISS",
+       "end → −1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek check",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "MATCH",
+       "arr[i] == target → i"
+      ],
+      [
+       "MISS",
+       "end → −1"
+      ]
+     ]
+    }
    }
   }
  ],

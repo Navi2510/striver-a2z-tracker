@@ -82,6 +82,34 @@
      "en": "Nodes.",
      "hi": "Nodes."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "front and rear",
+     "steps": [
+      [
+       "PUSH",
+       "after rear (or both if empty)"
+      ],
+      [
+       "POP",
+       "front = front.next (rear null if empty)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "front aur rear",
+     "steps": [
+      [
+       "PUSH",
+       "rear ke baad (khaali ho to dono)"
+      ],
+      [
+       "POP",
+       "front = front.next (khaali → rear null)"
+      ]
+     ]
+    }
    }
   }
  ],

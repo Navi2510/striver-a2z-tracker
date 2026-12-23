@@ -80,6 +80,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "read binary digits",
+     "steps": [
+      [
+       "COUNT",
+       "n % 2 == 1 → cnt++"
+      ],
+      [
+       "DIVIDE",
+       "n /= 2"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "binary digits padho",
+     "steps": [
+      [
+       "COUNT",
+       "n % 2 == 1 → cnt++"
+      ],
+      [
+       "DIVIDE",
+       "n /= 2"
+      ]
+     ]
+    }
    }
   },
   {
@@ -125,6 +153,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "bit ops",
+     "steps": [
+      [
+       "ADD",
+       "cnt += n & 1"
+      ],
+      [
+       "SHIFT",
+       "n >>= 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "bit ops",
+     "steps": [
+      [
+       "ADD",
+       "cnt += n & 1"
+      ],
+      [
+       "SHIFT",
+       "n >>= 1"
+      ]
+     ]
+    }
    }
   },
   {
@@ -169,6 +225,34 @@
     "why": {
      "en": "—",
      "hi": "—"
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "drop lowest 1 each time",
+     "steps": [
+      [
+       "DROP",
+       "n &= n − 1"
+      ],
+      [
+       "COUNT",
+       "cnt++ until 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har baar lowest 1 hatao",
+     "steps": [
+      [
+       "DROP",
+       "n &= n − 1"
+      ],
+      [
+       "COUNT",
+       "0 tak cnt++"
+      ]
+     ]
     }
    }
   }

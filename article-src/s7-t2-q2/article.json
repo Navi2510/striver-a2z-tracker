@@ -84,6 +84,34 @@
      "en": "Depth 2n.",
      "hi": "Depth 2n."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "all strings, validate",
+     "steps": [
+      [
+       "GEN",
+       "2²ⁿ strings"
+      ],
+      [
+       "CHECK",
+       "balance never < 0, ends 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "saari strings, validate",
+     "steps": [
+      [
+       "GEN",
+       "2²ⁿ strings"
+      ],
+      [
+       "CHECK",
+       "balance kabhi < 0 nahi, end 0"
+      ]
+     ]
+    }
    }
   },
   {
@@ -135,6 +163,42 @@
    "formula": {
     "en": "**Why the two rules are exactly 'valid':** a prefix is valid iff `close ≤ open` at every point and `open ≤ n`. Adding `)` keeps `close ≤ open` only when `close < open` before adding. At length 2n with open ≤ n and close ≤ open, we must have open = close = n — balanced.\n\nCount check n = 3: C₃ = (1/(3+1)) · C(6,3) = 20/4 = 5 ✅.",
     "hi": "**Do rules exactly 'valid' kyun:** prefix valid hai agar har point pe `close ≤ open` aur `open ≤ n`. `)` add karne se `close ≤ open` tabhi bana rehta jab add se pehle `close < open` ho. Length 2n pe open ≤ n aur close ≤ open ho, to open = close = n hona hi chahiye — balanced.\n\nCount check n = 3: C₃ = (1/(3+1)) · C(6,3) = 20/4 = 5 ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "two rules",
+     "steps": [
+      [
+       "OPEN",
+       "( if open < n"
+      ],
+      [
+       "CLOSE",
+       ") if close < open"
+      ],
+      [
+       "SAVE",
+       "length 2n → save"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do rules",
+     "steps": [
+      [
+       "OPEN",
+       "( agar open < n"
+      ],
+      [
+       "CLOSE",
+       ") agar close < open"
+      ],
+      [
+       "SAVE",
+       "length 2n → save"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -84,6 +84,34 @@
      "en": "One variable.",
      "hi": "Ek variable."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "multiply n times",
+     "steps": [
+      [
+       "SIGN",
+       "n < 0 → x = 1/x"
+      ],
+      [
+       "MULTIPLY",
+       "ans *= x, |n| times"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "n baar multiply",
+     "steps": [
+      [
+       "SIGN",
+       "n < 0 → x = 1/x"
+      ],
+      [
+       "MULTIPLY",
+       "ans *= x, |n| baar"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,42 @@
    "formula": {
     "en": "**Derivation:** for even n, xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). For odd n, n = 2·⌊n/2⌋ + 1, so xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` gives ⌊n/2⌋ in both cases.\n\n**Why log n:** n → n/2 → n/4 → … → 0 takes ⌊log₂ n⌋ + 1 steps. For n = 2³¹ − 1 that is 31 calls instead of 2 billion multiplications.\n\n**Important:** call `power(x, n/2)` once and reuse it. Writing `power(x, n/2) * power(x, n/2)` makes two calls each time → back to O(n).",
     "hi": "**Derivation:** even n pe xⁿ = x^(n/2 + n/2) = x^(n/2) · x^(n/2). Odd n pe n = 2·⌊n/2⌋ + 1, to xⁿ = x^⌊n/2⌋ · x^⌊n/2⌋ · x. Integer division `n / 2` dono cases me ⌊n/2⌋ deta.\n\n**log n kyun:** n → n/2 → n/4 → … → 0 me ⌊log₂ n⌋ + 1 steps. n = 2³¹ − 1 pe 2 billion multiplications ki jagah 31 calls.\n\n**Important:** `power(x, n/2)` ek baar call karke reuse karo. `power(x, n/2) * power(x, n/2)` likhne se har baar do calls → wapas O(n)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "square the half",
+     "steps": [
+      [
+       "BASE",
+       "n == 0 → 1"
+      ],
+      [
+       "HALF",
+       "half = pow(x, n/2)"
+      ],
+      [
+       "COMBINE",
+       "even → half², odd → half²·x"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "aadhe ka square",
+     "steps": [
+      [
+       "BASE",
+       "n == 0 → 1"
+      ],
+      [
+       "HALF",
+       "half = pow(x, n/2)"
+      ],
+      [
+       "COMBINE",
+       "even → half², odd → half²·x"
+      ]
+     ]
+    }
    }
   }
  ],

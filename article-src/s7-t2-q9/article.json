@@ -80,6 +80,34 @@
      "en": "The output.",
      "hi": "Output."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every mask",
+     "steps": [
+      [
+       "SUM",
+       "subset sum"
+      ],
+      [
+       "SORT",
+       "sort the sums"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har mask",
+     "steps": [
+      [
+       "SUM",
+       "subset sum"
+      ],
+      [
+       "SORT",
+       "sums sort"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,42 @@
     "why": {
      "en": "Output; depth n.",
      "hi": "Output; depth n."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "carry the sum",
+     "steps": [
+      [
+       "BASE",
+       "i == n → save sum"
+      ],
+      [
+       "BRANCH",
+       "sum + arr[i] / sum"
+      ],
+      [
+       "SORT",
+       "sort the sums"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sum saath le jao",
+     "steps": [
+      [
+       "BASE",
+       "i == n → sum save"
+      ],
+      [
+       "BRANCH",
+       "sum + arr[i] / sum"
+      ],
+      [
+       "SORT",
+       "sums sort"
+      ]
+     ]
     }
    }
   }

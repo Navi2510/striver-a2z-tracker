@@ -92,6 +92,42 @@
      "en": "A few variables.",
      "hi": "Kuch variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse and compare",
+     "steps": [
+      [
+       "REJECT",
+       "negative → false"
+      ],
+      [
+       "REVERSE",
+       "build rev of the whole number"
+      ],
+      [
+       "MATCH",
+       "rev == x ?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ulta karke compare",
+     "steps": [
+      [
+       "REJECT",
+       "negative → false"
+      ],
+      [
+       "REVERSE",
+       "poore number ka rev banao"
+      ],
+      [
+       "MATCH",
+       "rev == x ?"
+      ]
+     ]
+    }
    }
   },
   {
@@ -144,6 +180,42 @@
     "why": {
      "en": "One extra variable.",
      "hi": "Ek extra variable."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse only half",
+     "steps": [
+      [
+       "REJECT",
+       "negative or ends in 0 → false"
+      ],
+      [
+       "HALF",
+       "move digits to rev while x > rev"
+      ],
+      [
+       "MATCH",
+       "x == rev or x == rev/10"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf aadha ulta",
+     "steps": [
+      [
+       "REJECT",
+       "negative ya 0 pe khatam → false"
+      ],
+      [
+       "HALF",
+       "jab tak x > rev, digits rev me"
+      ],
+      [
+       "MATCH",
+       "x == rev ya x == rev/10"
+      ]
+     ]
     }
    }
   }

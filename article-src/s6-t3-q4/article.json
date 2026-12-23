@@ -86,6 +86,34 @@
      "en": "The set.",
      "hi": "Set."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "remember nodes",
+     "steps": [
+      [
+       "SEEN",
+       "in set → loop"
+      ],
+      [
+       "ADD",
+       "add node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "nodes yaad rakho",
+     "steps": [
+      [
+       "SEEN",
+       "set me → loop"
+      ],
+      [
+       "ADD",
+       "node add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,34 @@
    "formula": {
     "en": "**Why they must meet (and can't jump over each other):** once both are in the loop, let `d` = how many steps fast is *behind* slow (going forward around the loop). Each iteration slow moves +1 and fast +2, so `d` decreases by exactly 1: d → d−1 → … → 0. It never skips 0, so they land on the same node. d < loop length L, so this takes < L iterations.",
     "hi": "**Wo milenge hi kyun (aur ek doosre ko jump kyun nahi karte):** dono loop me aa gaye, maan lo `d` = fast slow se kitne steps *peeche* hai (loop me aage ki direction me). Har iteration slow +1 aur fast +2 chalta, to `d` exactly 1 se ghatta: d → d−1 → … → 0. 0 skip nahi hota, to dono same node pe aate. d < loop length L, to < L iterations lagte."
+   },
+   "approachBox": {
+    "en": {
+     "title": "slow and fast",
+     "steps": [
+      [
+       "MOVE",
+       "slow 1, fast 2"
+      ],
+      [
+       "MEET",
+       "equal → loop, null → none"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "slow aur fast",
+     "steps": [
+      [
+       "MOVE",
+       "slow 1, fast 2"
+      ],
+      [
+       "MEET",
+       "equal → loop, null → nahi"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -1,7 +1,9 @@
 class ListNode {
     int val;
     ListNode next;
-    ListNode(int val) { this.val = val; }
+    ListNode(int val) {
+        this.val = val;
+    }
 }
 
 class Solution {
@@ -10,8 +12,10 @@ class Solution {
         while (fast != null && fast.next != null) {
             slow = slow.next;   // slow 1, fast 2 step
             fast = fast.next.next;
+
             if (slow == fast) return true;   // Step 2: mile → loop
         }
+
         return false;   // fast end pe → loop nahi
     }
 }

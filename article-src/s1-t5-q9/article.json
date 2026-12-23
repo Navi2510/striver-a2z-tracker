@@ -78,6 +78,34 @@
      "en": "Max depth of the tree.",
      "hi": "Tree ki max depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two calls each time",
+     "steps": [
+      [
+       "BASE",
+       "n <= 1 → n"
+      ],
+      [
+       "SPLIT",
+       "fib(n − 1) + fib(n − 2)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har baar do calls",
+     "steps": [
+      [
+       "BASE",
+       "n <= 1 → n"
+      ],
+      [
+       "SPLIT",
+       "fib(n − 1) + fib(n − 2)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -130,6 +158,42 @@
     "why": {
      "en": "Three variables.",
      "hi": "Teen variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "keep the last two",
+     "steps": [
+      [
+       "START",
+       "prev2 = 0, prev = 1"
+      ],
+      [
+       "NEXT",
+       "cur = prev + prev2"
+      ],
+      [
+       "SHIFT",
+       "prev2 = prev, prev = cur"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "last do rakho",
+     "steps": [
+      [
+       "START",
+       "prev2 = 0, prev = 1"
+      ],
+      [
+       "NEXT",
+       "cur = prev + prev2"
+      ],
+      [
+       "SHIFT",
+       "prev2 = prev, prev = cur"
+      ]
+     ]
     }
    }
   }

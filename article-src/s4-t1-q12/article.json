@@ -90,6 +90,34 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "compare with neighbours",
+     "steps": [
+      [
+       "EDGES",
+       "first / last: one neighbour"
+      ],
+      [
+       "MIDDLE",
+       "differs from both → answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "neighbours se compare",
+     "steps": [
+      [
+       "EDGES",
+       "first / last: ek neighbour"
+      ],
+      [
+       "MIDDLE",
+       "dono se alag → answer"
+      ]
+     ]
+    }
    }
   },
   {
@@ -155,6 +183,42 @@
    "formula": {
     "en": "**Parity rule, derived:** before the single element, the array is `(a a)(b b)…`, so pairs occupy indices (0,1), (2,3), … → the **first** of each pair is at an even index, the **second** at an odd index. The single element takes one slot, so after it every pair is shifted by one: (5,6), (7,8) → first at odd, second at even.\n\n```\n index : 0 1 2 3 4 5 6 7 8\n value : 1 1 2 2 3 4 4 5 5\n         e o e o * o e o e     (e = even, o = odd)\n left side : pair = (even, odd)\n right side: pair = (odd, even)\n```\n\n**Turning it into a test at mid:**\n- mid odd and `nums[mid] == nums[mid − 1]` → pair (even, odd) → left side → answer is right → `low = mid + 1`.\n- mid even and `nums[mid] == nums[mid + 1]` → pair (even, odd) → left side → `low = mid + 1`.\n- Otherwise → right side → `high = mid − 1`.\n\n**Example:** mid = 4 → `3` differs from both 2 and 4 → answer. mid = 2 (even), `nums[3] = 2` equal → left side → go right. mid = 6 (even), `nums[6] = 4`, `nums[7] = 5` not equal → right side → go left.\n\n**Why search only `[1..n−2]`:** the test reads `mid − 1` and `mid + 1`. Checking index 0 (`nums[0] != nums[1]`) and n−1 (`nums[n−1] != nums[n−2]`) up front keeps every access in range.",
     "hi": "**Parity rule, derive karke:** single element se pehle array `(a a)(b b)…`, to pairs indices (0,1), (2,3), … pe → har pair ka **pehla** even index pe, **doosra** odd pe. Single element ek slot leta hai, to uske baad har pair ek se khisak jaata hai: (5,6), (7,8) → pehla odd, doosra even.\n\n```\n index : 0 1 2 3 4 5 6 7 8\n value : 1 1 2 2 3 4 4 5 5\n         e o e o * o e o e     (e = even, o = odd)\n left side : pair = (even, odd)\n right side: pair = (odd, even)\n```\n\n**Mid pe test banao:**\n- mid odd aur `nums[mid] == nums[mid − 1]` → pair (even, odd) → left side → answer right me → `low = mid + 1`.\n- mid even aur `nums[mid] == nums[mid + 1]` → pair (even, odd) → left side → `low = mid + 1`.\n- Warna → right side → `high = mid − 1`.\n\n**Example:** mid = 4 → `3` dono 2 aur 4 se alag → answer. mid = 2 (even), `nums[3] = 2` barabar → left side → right jao. mid = 6 (even), `nums[6] = 4`, `nums[7] = 5` barabar nahi → right side → left jao.\n\n**Sirf `[1..n−2]` me search kyun:** test `mid − 1` aur `mid + 1` padhta hai. Index 0 (`nums[0] != nums[1]`) aur n−1 (`nums[n−1] != nums[n−2]`) pehle check karne se har access range me rehta hai."
+   },
+   "approachBox": {
+    "en": {
+     "title": "pair parity",
+     "steps": [
+      [
+       "EDGES",
+       "check index 0 and n − 1 first"
+      ],
+      [
+       "SINGLE",
+       "differs from both → answer"
+      ],
+      [
+       "SIDE",
+       "pair starts at even → left side → go right, else go left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pair ki parity",
+     "steps": [
+      [
+       "EDGES",
+       "pehle 0 aur n − 1 check"
+      ],
+      [
+       "SINGLE",
+       "dono se alag → answer"
+      ],
+      [
+       "SIDE",
+       "pair even se shuru → left side → right jao, warna left"
+      ]
+     ]
+    }
    }
   }
  ],

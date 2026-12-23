@@ -80,6 +80,34 @@
      "en": "The list.",
      "hi": "List."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "list by recency",
+     "steps": [
+      [
+       "GET",
+       "find, move to end"
+      ],
+      [
+       "PUT",
+       "update or add; full → remove front"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recency list",
+     "steps": [
+      [
+       "GET",
+       "dhoondo, end pe"
+      ],
+      [
+       "PUT",
+       "update ya add; full → front hatao"
+      ]
+     ]
+    }
    }
   },
   {
@@ -135,6 +163,42 @@
    "formula": {
     "en": "**Why a doubly linked list:** removing a node from the middle needs its predecessor. A singly list would need an O(n) walk to find it; a DLL stores `prev`, so removal is O(1). The node also stores its key, so after evicting from the list we can delete it from the map.",
     "hi": "**Doubly linked list kyun:** beech ka node hatane ke liye predecessor chahiye. Singly list me use dhundhne ko O(n) walk; DLL `prev` rakhti, to removal O(1). Node apni key bhi rakhta, taaki list se evict ke baad map se bhi delete kar sakein."
+   },
+   "approachBox": {
+    "en": {
+     "title": "map + DLL",
+     "steps": [
+      [
+       "GET",
+       "map → node, move to front"
+      ],
+      [
+       "PUT",
+       "exists → update + front"
+      ],
+      [
+       "EVICT",
+       "full → remove tail.prev"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map + DLL",
+     "steps": [
+      [
+       "GET",
+       "map → node, front pe"
+      ],
+      [
+       "PUT",
+       "hai → update + front"
+      ],
+      [
+       "EVICT",
+       "full → tail.prev hatao"
+      ]
+     ]
+    }
    }
   }
  ],

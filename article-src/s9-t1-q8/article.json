@@ -82,6 +82,34 @@
      "en": "Two numbers per element.",
      "hi": "Har element do numbers."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pairs",
+     "steps": [
+      [
+       "PUSH",
+       "(v, min(v, top.min))"
+      ],
+      [
+       "MIN",
+       "top.min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pairs",
+     "steps": [
+      [
+       "PUSH",
+       "(v, min(v, top.min))"
+      ],
+      [
+       "MIN",
+       "top.min"
+      ]
+     ]
+    }
    }
   },
   {
@@ -139,6 +167,42 @@
    "formula": {
     "en": "**Why the code works:** when v < mini we store e = 2v − mini. Since v < mini, e = v + (v − mini) < v = new mini — so an encoded entry is always below the current mini, while a normal entry is ≥ mini. That's how pop/top recognise it.\n\n**Decoding:** e = 2·newMin − oldMin ⇒ oldMin = 2·newMin − e.\n\nExample: mini −2, push −3 → store 2(−3) − (−2) = −4, mini = −3. Pop: −4 < −3 → mini = 2(−3) − (−4) = −2 ✅. Values near ±2³¹ make 2v − mini exceed int → use long.",
     "hi": "**Code kyun chalta:** v < mini pe e = 2v − mini store. v < mini, to e = v + (v − mini) < v = naya mini — encoded entry hamesha current mini se neeche, normal entry ≥ mini. Isse pop/top pehchaante.\n\n**Decoding:** e = 2·newMin − oldMin ⇒ oldMin = 2·newMin − e.\n\nExample: mini −2, push −3 → store 2(−3) − (−2) = −4, mini = −3. Pop: −4 < −3 → mini = 2(−3) − (−4) = −2 ✅. ±2³¹ ke paas values pe 2v − mini int se bahar → long use karo."
+   },
+   "approachBox": {
+    "en": {
+     "title": "encode new minimums",
+     "steps": [
+      [
+       "PUSH",
+       "v < min → push 2v − min, min = v"
+      ],
+      [
+       "POP",
+       "x < min → min = 2·min − x"
+      ],
+      [
+       "TOP",
+       "x < min → min else x"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "naye min encode",
+     "steps": [
+      [
+       "PUSH",
+       "v < min → 2v − min push, min = v"
+      ],
+      [
+       "POP",
+       "x < min → min = 2·min − x"
+      ],
+      [
+       "TOP",
+       "x < min → min warna x"
+      ]
+     ]
+    }
    }
   }
  ],

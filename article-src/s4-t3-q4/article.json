@@ -78,6 +78,26 @@
      "en": "Nothing extra.",
      "hi": "Kuch extra nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every cell",
+     "steps": [
+      [
+       "CHECK",
+       "bigger than 4 neighbours"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har cell",
+     "steps": [
+      [
+       "CHECK",
+       "4 neighbours se bada"
+      ]
+     ]
+    }
    }
   },
   {
@@ -139,6 +159,42 @@
    "formula": {
     "en": "**Why the column maximum beats up and down:** in column mid we pick the row with the largest value — by definition it is ≥ everything above and below it in that column (strictly, since adjacent values differ). So only **left** and **right** remain to check.\n\n**Why moving towards the bigger side is safe (same slope idea as 1D peak):** suppose `mat[row][mid + 1] > mat[row][mid]`. Look at column mid+1: its maximum is ≥ `mat[row][mid+1]` > every value in column mid (because `mat[row][mid]` was column mid's maximum). Keep climbing like this to the right; values keep increasing column by column and the grid ends, so a peak must exist in columns `mid+1 … m−1`. Mirror argument for the left.\n\n```\n col:      0   1   2   3\n row 0:    4   2   5   1\n row 1:    9   3   2   7       mid = 1 → column max 3 (row 1)\n row 2:    3   1   8   6       left 9 > 3 → go left → column 0 max 9 → peak ✅\n```\n\n**Cost:** log m columns visited, each needs an O(n) scan for its max → O(n log m). (Binary search on rows with a row-max scan gives O(m log n); pick the smaller.)",
     "hi": "**Column max upar-neeche ko kyun beat karta:** column mid me sabse bade value wali row chunte hain — definition se wo us column me upar-neeche sabse ≥ (strictly, kyunki padosi values alag). To sirf **left** aur **right** check bachte.\n\n**Bade side ki taraf jaana safe kyun (1D peak wala slope idea):** maano `mat[row][mid + 1] > mat[row][mid]`. Column mid+1 dekho: uska max ≥ `mat[row][mid+1]` > column mid ki har value (kyunki `mat[row][mid]` column mid ka max tha). Aise hi right chadhte raho; values column dar column badhti, aur grid khatam hoti, to columns `mid+1 … m−1` me peak pakka. Left ke liye mirror argument.\n\n```\n col:      0   1   2   3\n row 0:    4   2   5   1\n row 1:    9   3   2   7       mid = 1 → column max 3 (row 1)\n row 2:    3   1   8   6       left 9 > 3 → left jao → column 0 max 9 → peak ✅\n```\n\n**Cost:** log m columns, har ek ka max O(n) scan → O(n log m). (Rows pe binary search + row-max scan = O(m log n); jo chhota ho lo.)"
+   },
+   "approachBox": {
+    "en": {
+     "title": "columns + column max",
+     "steps": [
+      [
+       "MAX",
+       "max of the mid column"
+      ],
+      [
+       "PEAK",
+       "bigger than left/right → answer"
+      ],
+      [
+       "MOVE",
+       "toward the bigger neighbour"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "columns + column max",
+     "steps": [
+      [
+       "MAX",
+       "mid column ka max"
+      ],
+      [
+       "PEAK",
+       "left/right se bada → answer"
+      ],
+      [
+       "MOVE",
+       "bade neighbour ki taraf"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -88,6 +88,42 @@
    "formula": {
     "en": "**Count of answers:** product of the letter counts: \"23\" → 3 × 3 = 9; \"79\" → 4 × 4 = 16. That's why the time is at most 4ⁿ · n.",
     "hi": "**Answers ki count:** letter counts ka product: \"23\" → 3 × 3 = 9; \"79\" → 4 × 4 = 16. Isliye time max 4ⁿ · n."
+   },
+   "approachBox": {
+    "en": {
+     "title": "one level per digit",
+     "steps": [
+      [
+       "BASE",
+       "all digits used → save"
+      ],
+      [
+       "LOOP",
+       "each letter of this digit"
+      ],
+      [
+       "RECURSE",
+       "next digit, then undo"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har digit ek level",
+     "steps": [
+      [
+       "BASE",
+       "saare digits → save"
+      ],
+      [
+       "LOOP",
+       "is digit ka har letter"
+      ],
+      [
+       "RECURSE",
+       "agla digit, phir undo"
+      ]
+     ]
+    }
    }
   }
  ],

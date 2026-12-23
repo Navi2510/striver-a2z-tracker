@@ -86,6 +86,34 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan left to right",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "nums[i] == target → i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "left se scan",
+     "steps": [
+      [
+       "SCAN",
+       "i = 0 .. n−1"
+      ],
+      [
+       "STOP",
+       "nums[i] == target → i"
+      ]
+     ]
+    }
    }
   },
   {
@@ -151,6 +179,42 @@
    "formula": {
     "en": "**Why `nums[low] <= nums[mid]` means \"left half is sorted\":** a rotated array is two increasing runs, and every value of the second run is smaller than every value of the first: `[4 5 6 7 | 0 1 2]`. If the break were between low and mid, then `nums[low]` would be in the first (big) run and `nums[mid]` in the second (small) run, so `nums[low] > nums[mid]`. So `nums[low] <= nums[mid]` ⇒ no break inside `[low..mid]` ⇒ sorted. (`=` covers low == mid.)\n\n**Range check inside a sorted half:** in sorted `[low..mid]` the values go from `nums[low]` up to `nums[mid]`, so target can be there only if `nums[low] <= target < nums[mid]` (strict `<` because mid was already checked). Same for the right half: `nums[mid] < target <= nums[high]`.\n\n**Example:** `[4, 5, 6, 7, 0, 1, 2]`, target 0. low 0, mid 3: `4 <= 7` → left sorted; is `4 <= 0 < 7`? No → go right (low = 4). low 4, high 6, mid 5: `0 <= 1` → left `[0, 1]` sorted; `0 <= 0 < 1` ✅ → high = 4. mid 4 → found.",
     "hi": "**`nums[low] <= nums[mid]` matlab \"left half sorted\" kyun:** rotated array do badhte runs hai, aur doosre run ka har value pehle run ke har value se chhota: `[4 5 6 7 | 0 1 2]`. Agar break low aur mid ke beech hota to `nums[low]` pehle (bade) run me aur `nums[mid]` doosre (chhote) run me, yaani `nums[low] > nums[mid]`. To `nums[low] <= nums[mid]` ⇒ `[low..mid]` me break nahi ⇒ sorted. (`=` low == mid ke liye.)\n\n**Sorted half me range check:** sorted `[low..mid]` me values `nums[low]` se `nums[mid]` tak, to target wahan tabhi ho sakta hai jab `nums[low] <= target < nums[mid]` (strict `<` kyunki mid check ho chuka). Right half ke liye: `nums[mid] < target <= nums[high]`.\n\n**Example:** `[4, 5, 6, 7, 0, 1, 2]`, target 0. low 0, mid 3: `4 <= 7` → left sorted; kya `4 <= 0 < 7`? Nahi → right (low = 4). low 4, high 6, mid 5: `0 <= 1` → left `[0, 1]` sorted; `0 <= 0 < 1` ✅ → high = 4. mid 4 → mil gaya."
+   },
+   "approachBox": {
+    "en": {
+     "title": "one half is always sorted",
+     "steps": [
+      [
+       "FOUND",
+       "nums[mid] == target → done"
+      ],
+      [
+       "SORTED",
+       "find the sorted half"
+      ],
+      [
+       "RANGE",
+       "target in its range → go there, else other half"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek half hamesha sorted",
+     "steps": [
+      [
+       "FOUND",
+       "nums[mid] == target → done"
+      ],
+      [
+       "SORTED",
+       "sorted half dhoondo"
+      ],
+      [
+       "RANGE",
+       "target uski range me → wahan, warna dusra half"
+      ]
+     ]
+    }
    }
   }
  ],

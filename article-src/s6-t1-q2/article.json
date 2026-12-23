@@ -86,6 +86,34 @@
      "en": "One node.",
      "hi": "Ek node."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "new node in front",
+     "steps": [
+      [
+       "LINK",
+       "node.next = head"
+      ],
+      [
+       "HEAD",
+       "head = node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "naya node aage",
+     "steps": [
+      [
+       "LINK",
+       "node.next = head"
+      ],
+      [
+       "HEAD",
+       "head = node"
+      ]
+     ]
+    }
    }
   },
   {
@@ -134,6 +162,42 @@
     "why": {
      "en": "One node.",
      "hi": "Ek node."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk to the end, attach",
+     "steps": [
+      [
+       "EMPTY",
+       "no list → node is head"
+      ],
+      [
+       "WALK",
+       "to the node with next null"
+      ],
+      [
+       "LINK",
+       "last.next = node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "end tak, jodo",
+     "steps": [
+      [
+       "EMPTY",
+       "list nahi → node hi head"
+      ],
+      [
+       "WALK",
+       "next null wale node tak"
+      ],
+      [
+       "LINK",
+       "last.next = node"
+      ]
+     ]
     }
    }
   },
@@ -188,6 +252,42 @@
      "en": "One node.",
      "hi": "Ek node."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stop at k − 1, link",
+     "steps": [
+      [
+       "WALK",
+       "to node k − 1"
+      ],
+      [
+       "LINK",
+       "node.next = temp.next"
+      ],
+      [
+       "HOOK",
+       "temp.next = node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "k − 1 pe ruko, link",
+     "steps": [
+      [
+       "WALK",
+       "node k − 1 tak"
+      ],
+      [
+       "LINK",
+       "node.next = temp.next"
+      ],
+      [
+       "HOOK",
+       "temp.next = node"
+      ]
+     ]
+    }
    }
   },
   {
@@ -240,6 +340,42 @@
     "why": {
      "en": "One node.",
      "hi": "Ek node."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "look one ahead",
+     "steps": [
+      [
+       "WALK",
+       "until temp.next.val == x"
+      ],
+      [
+       "LINK",
+       "node.next = temp.next"
+      ],
+      [
+       "HOOK",
+       "temp.next = node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek aage dekho",
+     "steps": [
+      [
+       "WALK",
+       "jab tak temp.next.val == x"
+      ],
+      [
+       "LINK",
+       "node.next = temp.next"
+      ],
+      [
+       "HOOK",
+       "temp.next = node"
+      ]
+     ]
     }
    }
   }

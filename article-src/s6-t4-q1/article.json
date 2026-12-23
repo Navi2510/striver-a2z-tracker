@@ -96,6 +96,42 @@
      "en": "A few pointers.",
      "hi": "Kuch pointers."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "unlink every match",
+     "steps": [
+      [
+       "SAVE",
+       "next first"
+      ],
+      [
+       "UNLINK",
+       "fix prev.next and next.prev (head if needed)"
+      ],
+      [
+       "MOVE",
+       "temp = saved next"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har match unlink",
+     "steps": [
+      [
+       "SAVE",
+       "pehle next"
+      ],
+      [
+       "UNLINK",
+       "prev.next aur next.prev theek (zaroorat ho to head)"
+      ],
+      [
+       "MOVE",
+       "temp = saved next"
+      ]
+     ]
+    }
    }
   }
  ],

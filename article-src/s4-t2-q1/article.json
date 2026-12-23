@@ -88,6 +88,34 @@
      "en": "One variable.",
      "hi": "Ek variable."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try 1, 2, 3 …",
+     "steps": [
+      [
+       "TRY",
+       "while i·i <= n"
+      ],
+      [
+       "KEEP",
+       "last valid i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "1, 2, 3 … try",
+     "steps": [
+      [
+       "TRY",
+       "jab tak i·i <= n"
+      ],
+      [
+       "KEEP",
+       "last valid i"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,42 @@
    "formula": {
     "en": "**Why check `mid <= n / mid` instead of `mid * mid <= n`:** for n up to 10¹², mid can be about 5×10¹¹ in the first steps, and `mid * mid` ≈ 2.5×10²³ overflows even a long (max ≈ 9.2×10¹⁸).\n\n**Derivation:** for positive mid, `mid · mid ≤ n` ⇔ `mid ≤ n / mid` (divide both sides by mid). With integer division `n / mid` = ⌊n/mid⌋, and since mid is an integer, `mid ≤ n/mid` ⇔ `mid ≤ ⌊n/mid⌋`. So the test is exact and never multiplies big numbers.\n\nExample n = 28: mid = 5 → 28/5 = 5 → `5 <= 5` ✅ (25 ≤ 28). mid = 6 → 28/6 = 4 → `6 <= 4` ❌ (36 > 28).\n\n**Why the answer is the last T (also `high` at the end):** the T/F row is `T T T T T F F …`. We store `ans` on every T and move right; when the loop ends, `high` sits exactly on the last T, so returning `high` also works.",
     "hi": "**`mid * mid <= n` ki jagah `mid <= n / mid` kyun:** n 10¹² tak ho to shuru me mid ~5×10¹¹, aur `mid * mid` ≈ 2.5×10²³ long (max ≈ 9.2×10¹⁸) ko bhi overflow kar deta hai.\n\n**Derivation:** positive mid ke liye `mid · mid ≤ n` ⇔ `mid ≤ n / mid` (dono side mid se divide). Integer division `n / mid` = ⌊n/mid⌋, aur mid integer hai, to `mid ≤ n/mid` ⇔ `mid ≤ ⌊n/mid⌋`. Test exact hai aur bade numbers multiply nahi karta.\n\nExample n = 28: mid = 5 → 28/5 = 5 → `5 <= 5` ✅ (25 ≤ 28). mid = 6 → 28/6 = 4 → `6 <= 4` ❌ (36 > 28).\n\n**Answer aakhri T kyun (end me `high` bhi):** T/F row `T T T T T F F …`. Har T pe `ans` store karke right jaate hain; loop khatam hone pe `high` exactly aakhri T pe hota hai, to `high` return karna bhi chalega."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the answer",
+     "steps": [
+      [
+       "RANGE",
+       "1..n"
+      ],
+      [
+       "CHECK",
+       "mid <= n / mid ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, try bigger; ✗ → smaller"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "answer pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "1..n"
+      ],
+      [
+       "CHECK",
+       "mid <= n / mid ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, bada try; ✗ → chhota"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -80,6 +80,34 @@
      "en": "Besides the output list.",
      "hi": "Output list ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "test every number",
+     "steps": [
+      [
+       "TRY",
+       "i = 1 .. n"
+      ],
+      [
+       "ADD",
+       "n % i == 0 → add i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har number test",
+     "steps": [
+      [
+       "TRY",
+       "i = 1 .. n"
+      ],
+      [
+       "ADD",
+       "n % i == 0 → i add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -132,6 +160,42 @@
     "why": {
      "en": "The divisor list.",
      "hi": "Divisors ki list."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pairs till √n",
+     "steps": [
+      [
+       "TRY",
+       "i while i*i <= n"
+      ],
+      [
+       "PAIR",
+       "add i and n/i (once if equal)"
+      ],
+      [
+       "SORT",
+       "sort the list"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "√n tak pairs",
+     "steps": [
+      [
+       "TRY",
+       "i jab tak i*i <= n"
+      ],
+      [
+       "PAIR",
+       "i aur n/i add (equal ho to ek baar)"
+      ],
+      [
+       "SORT",
+       "list sort"
+      ]
+     ]
     }
    }
   }

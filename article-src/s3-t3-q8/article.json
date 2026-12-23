@@ -80,6 +80,34 @@
      "en": "The extra array.",
      "hi": "Extra array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "third array",
+     "steps": [
+      [
+       "MERGE",
+       "into c"
+      ],
+      [
+       "SPLIT",
+       "first n → a, rest → b"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teesra array",
+     "steps": [
+      [
+       "MERGE",
+       "c me"
+      ],
+      [
+       "SPLIT",
+       "pehle n → a, baaki → b"
+      ]
+     ]
+    }
    }
   },
   {
@@ -130,6 +158,42 @@
     "why": {
      "en": "In place.",
      "hi": "In place."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "swap across, sort both",
+     "steps": [
+      [
+       "COMPARE",
+       "a from end vs b from start"
+      ],
+      [
+       "SWAP",
+       "a bigger → swap, else stop"
+      ],
+      [
+       "SORT",
+       "a and b separately"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "cross swap, dono sort",
+     "steps": [
+      [
+       "COMPARE",
+       "a end se vs b start se"
+      ],
+      [
+       "SWAP",
+       "a bada → swap, warna stop"
+      ],
+      [
+       "SORT",
+       "a aur b alag"
+      ]
+     ]
     }
    }
   },
@@ -194,6 +258,42 @@
    "formula": {
     "en": "**What the gap method is:** treat `a` and `b` as **one** array of length `len = n + m` (index `i ≥ n` means `b[i − n]`). Compare elements that are `gap` apart and swap if out of order, like Shell sort. Start with a big gap and halve it until it becomes 1; after the gap-1 pass everything is sorted.\n\n**Why `ceil(len / 2)` and not `len / 2`?** Integer division rounds **down**, which can skip a pass. We need to round **up** so the sequence of gaps always ends exactly at 1 without missing comparisons.\n\n**How ceil is written without a library:** `ceil(x / 2) = x / 2 + x % 2`.\n- If x is even, `x % 2 = 0` → same as `x / 2`. Example `x = 10` → 5 + 0 = **5**.\n- If x is odd, `x % 2 = 1` → one more than the rounded-down value. Example `x = 7` → 3 + 1 = **4** (7/2 = 3.5 → ceil 4).\n\n(Equivalent form: `(x + 1) / 2`.)\n\n**Example:** a = [1, 4, 8, 10] and b = [2, 3, 9] → len 7 → gaps **4 → 2 → 1** (7 → ceil 3.5 = 4, 4 → 2, 2 → 1).\n\n**Why stop after gap 1:** `ceil(1 / 2) = 0 + 1 = 1` would loop forever, so the code breaks right after the gap-1 pass.",
     "hi": "**Gap method kya hai:** `a` aur `b` ko **ek** array samjho, length `len = n + m` (index `i ≥ n` matlab `b[i − n]`). `gap` doori wale elements compare karo aur galat order ho to swap, Shell sort jaisa. Bade gap se shuru karo aur aadha karte jao jab tak 1 na ho; gap-1 pass ke baad sab sorted.\n\n**`len / 2` ki jagah `ceil(len / 2)` kyun?** Integer division **neeche** round karta hai, jisse pass chhoot sakta hai. **Upar** round karna hai taaki gaps ka sequence bina comparisons chhode theek 1 pe khatam ho.\n\n**Library ke bina ceil:** `ceil(x / 2) = x / 2 + x % 2`.\n- x even ho to `x % 2 = 0` → `x / 2` jaisa hi. Example `x = 10` → 5 + 0 = **5**.\n- x odd ho to `x % 2 = 1` → neeche wale se ek zyada. Example `x = 7` → 3 + 1 = **4** (7/2 = 3.5 → ceil 4).\n\n(Doosra form: `(x + 1) / 2`.)\n\n**Example:** a = [1, 4, 8, 10] aur b = [2, 3, 9] → len 7 → gaps **4 → 2 → 1** (7 → ceil 3.5 = 4, 4 → 2, 2 → 1).\n\n**Gap 1 ke baad kyun rukna:** `ceil(1 / 2) = 0 + 1 = 1` hamesha 1 hi rahega (infinite loop), isliye gap-1 pass ke turant baad break."
+   },
+   "approachBox": {
+    "en": {
+     "title": "gap method",
+     "steps": [
+      [
+       "GAP",
+       "ceil((n + m) / 2)"
+      ],
+      [
+       "SWAP",
+       "pairs gap apart out of order"
+      ],
+      [
+       "HALVE",
+       "gap = ceil(gap / 2) till 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gap method",
+     "steps": [
+      [
+       "GAP",
+       "ceil((n + m) / 2)"
+      ],
+      [
+       "SWAP",
+       "gap door ke galat pairs"
+      ],
+      [
+       "HALVE",
+       "gap = ceil(gap / 2) 1 tak"
+      ]
+     ]
+    }
    }
   }
  ],

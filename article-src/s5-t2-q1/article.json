@@ -88,6 +88,42 @@
      "en": "Map + output.",
      "hi": "Map + output."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count, then sort",
+     "steps": [
+      [
+       "COUNT",
+       "char → count"
+      ],
+      [
+       "SORT",
+       "by count, high first"
+      ],
+      [
+       "WRITE",
+       "each char count times"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino, phir sort",
+     "steps": [
+      [
+       "COUNT",
+       "char → count"
+      ],
+      [
+       "SORT",
+       "count se, bada pehle"
+      ],
+      [
+       "WRITE",
+       "har char count baar"
+      ]
+     ]
+    }
    }
   },
   {
@@ -145,6 +181,42 @@
    "formula": {
     "en": "**Bucket sort by frequency — why buckets 1..n are enough:** a character can occur at most n times (n = length of s) and at least once if it appears at all. So make buckets `0..n`; put each character into `bucket[freq]`. Reading buckets from `n` down to `1` lists characters from most to least frequent — no comparison sort needed.\n\n```\n s = \"tree\"   freq: t=1, r=1, e=2\n bucket[2] = [e]\n bucket[1] = [r, t]\n read 4 → 1: \"ee\" + \"r\" + \"t\" = \"eert\"\n```\n\n**Cost:** counting O(n) + filling ≤ 128 chars into buckets + writing n chars = O(n). The sort-based brute is O(n + k log k) with k distinct chars.\n\n**Ties:** characters with equal frequency may come in any order (\"eetr\" is also accepted), but all copies of one character must stay together.",
     "hi": "**Frequency pe bucket sort — buckets 1..n kaafi kyun:** koi character zyada se zyada n baar (n = s ki length) aur dikhe to kam se kam ek baar. To buckets `0..n`; har character `bucket[freq]` me. Buckets `n` se `1` tak padhne pe characters sabse zyada se sabse kam frequency me — comparison sort ki zaroorat nahi.\n\n```\n s = \"tree\"   freq: t=1, r=1, e=2\n bucket[2] = [e]\n bucket[1] = [r, t]\n 4 → 1 padho: \"ee\" + \"r\" + \"t\" = \"eert\"\n```\n\n**Cost:** counting O(n) + ≤ 128 chars buckets me + n chars likhna = O(n). Sort wala brute O(n + k log k), k = distinct chars.\n\n**Ties:** barabar frequency wale characters kisi bhi order me (\"eetr\" bhi accept), par ek character ki saari copies saath rehni chahiye."
+   },
+   "approachBox": {
+    "en": {
+     "title": "buckets by count",
+     "steps": [
+      [
+       "COUNT",
+       "freq[c]++"
+      ],
+      [
+       "BUCKET",
+       "char into bucket[count]"
+      ],
+      [
+       "READ",
+       "from n down to 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "count ke buckets",
+     "steps": [
+      [
+       "COUNT",
+       "freq[c]++"
+      ],
+      [
+       "BUCKET",
+       "char bucket[count] me"
+      ],
+      [
+       "READ",
+       "n se 1 tak"
+      ]
+     ]
+    }
    }
   }
  ],

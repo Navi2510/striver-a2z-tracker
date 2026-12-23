@@ -5,6 +5,7 @@ class Solution {
             p *= mid;
             if (p > m) return 2;   // m cross → stop (overflow se bacho)
         }
+
         return p == m ? 1 : 0;
     }
 
@@ -13,10 +14,14 @@ class Solution {
         while (low <= high) {
             int mid = low + (high - low) / 2;
             int r = check(mid, n, m);
+
             if (r == 1) return mid;   // Step 2: mid^n == m → mila
-            if (r == 0) low = mid + 1;   // chhota → right
-            else high = mid - 1;   // bada → left
+            if (r == 0)
+                low = mid + 1;   // chhota → right
+            else
+                high = mid - 1;   // bada → left
         }
+
         return -1;
     }
 }

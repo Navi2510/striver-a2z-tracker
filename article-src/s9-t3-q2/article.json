@@ -78,6 +78,34 @@
      "en": "Besides output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "next n − 1, wrapping",
+     "steps": [
+      [
+       "SCAN",
+       "(i + k) % n"
+      ],
+      [
+       "FIND",
+       "first bigger"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "agle n − 1, wrap",
+     "steps": [
+      [
+       "SCAN",
+       "(i + k) % n"
+      ],
+      [
+       "FIND",
+       "pehla bada"
+      ]
+     ]
+    }
    }
   },
   {
@@ -126,6 +154,42 @@
     "why": {
      "en": "Stack.",
      "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack over 2n",
+     "steps": [
+      [
+       "LOOP",
+       "i = 2n − 1 .. 0, x = nums[i % n]"
+      ],
+      [
+       "POP",
+       "≤ x"
+      ],
+      [
+       "ANSWER",
+       "only for i < n, then push"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "2n pe stack",
+     "steps": [
+      [
+       "LOOP",
+       "i = 2n − 1 .. 0, x = nums[i % n]"
+      ],
+      [
+       "POP",
+       "≤ x"
+      ],
+      [
+       "ANSWER",
+       "sirf i < n ke liye, phir push"
+      ]
+     ]
     }
    }
   }

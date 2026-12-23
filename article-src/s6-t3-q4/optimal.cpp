@@ -12,8 +12,10 @@ public:
         while (fast != nullptr && fast->next != nullptr) {
             slow = slow->next;   // slow 1, fast 2 step
             fast = fast->next->next;
+
             if (slow == fast) return true;   // Step 2: mile → loop
         }
+
         return false;   // fast end pe → loop nahi
     }
 };

@@ -2,18 +2,26 @@ class Solution {
     public int[] getFloorAndCeil(int[] arr, int x) {
         int n = arr.length, floor = -1, ceil = -1;
         int low = 0, high = n - 1;
+
         // Step 1: floor: sabse badi value ≤ x
         while (low <= high) {
             int mid = low + (high - low) / 2;
-            if (arr[mid] <= x) { floor = arr[mid]; low = mid + 1; }   // chalti hai → save, aur badi right me dhoondo
-            else high = mid - 1;
+            if (arr[mid] <= x) {   // chalti hai → save, aur badi right me dhoondo
+                floor = arr[mid];
+                low = mid + 1;
+            } else high = mid - 1;
         }
-        low = 0; high = n - 1;   // Step 2: ceil ke liye range reset
+
+        low = 0;   // Step 2: ceil ke liye range reset
+        high = n - 1;
         while (low <= high) {
             int mid = low + (high - low) / 2;
-            if (arr[mid] >= x) { ceil = arr[mid]; high = mid - 1; }   // chalti hai → save, aur chhoti left me dhoondo
-            else low = mid + 1;
+            if (arr[mid] >= x) {   // chalti hai → save, aur chhoti left me dhoondo
+                ceil = arr[mid];
+                high = mid - 1;
+            } else low = mid + 1;
         }
-        return new int[]{floor, ceil};
+
+        return new int[] {floor, ceil};
     }
 }

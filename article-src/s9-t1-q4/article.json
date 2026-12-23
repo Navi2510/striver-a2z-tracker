@@ -80,6 +80,42 @@
      "en": "Two stacks.",
      "hi": "Do stacks."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "keep order on every push",
+     "steps": [
+      [
+       "OUT",
+       "s1 → s2"
+      ],
+      [
+       "PUSH",
+       "x into s1"
+      ],
+      [
+       "BACK",
+       "s2 → s1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har push pe order",
+     "steps": [
+      [
+       "OUT",
+       "s1 → s2"
+      ],
+      [
+       "PUSH",
+       "x s1 me"
+      ],
+      [
+       "BACK",
+       "s2 → s1"
+      ]
+     ]
+    }
    }
   },
   {
@@ -133,6 +169,42 @@
    "formula": {
     "en": "**Why amortized O(1):** a single pop can cost O(n) (a big pour), but every element is poured only once. Over m operations there are ≤ m pushes, ≤ m pours of single elements and ≤ m pops → O(m) total → O(1) average per operation.",
     "hi": "**Amortized O(1) kyun:** ek pop O(n) ho sakta (bada pour), par har element sirf ek baar pour hota. m operations me ≤ m pushes, ≤ m single-element pours aur ≤ m pops → total O(m) → har operation average O(1)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "in and out stacks",
+     "steps": [
+      [
+       "PUSH",
+       "into in"
+      ],
+      [
+       "SHIFT",
+       "out empty → pour in → out"
+      ],
+      [
+       "POP",
+       "from out"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "in aur out stacks",
+     "steps": [
+      [
+       "PUSH",
+       "in me"
+      ],
+      [
+       "SHIFT",
+       "out khaali → in ko out me"
+      ],
+      [
+       "POP",
+       "out se"
+      ]
+     ]
+    }
    }
   }
  ],

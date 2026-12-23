@@ -78,6 +78,34 @@
      "en": "One extra variable.",
      "hi": "Ek extra variable."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "temp",
+     "steps": [
+      [
+       "SAVE",
+       "t = a"
+      ],
+      [
+       "MOVE",
+       "a = b, b = t"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "temp",
+     "steps": [
+      [
+       "SAVE",
+       "t = a"
+      ],
+      [
+       "MOVE",
+       "a = b, b = t"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +157,42 @@
    "formula": {
     "en": "**Proof with A, B as the original values:** after line 1, a = A⊕B. Line 2: b = (A⊕B)⊕B = A⊕(B⊕B) = A⊕0 = A. Line 3: a = (A⊕B)⊕A = B. Example 5, 3: a = 101⊕011 = 110 (6); b = 110⊕011 = 101 (5); a = 110⊕101 = 011 (3) ✅.",
     "hi": "**A, B original values maan ke proof:** line 1 ke baad a = A⊕B. Line 2: b = (A⊕B)⊕B = A⊕(B⊕B) = A⊕0 = A. Line 3: a = (A⊕B)⊕A = B. Example 5, 3: a = 101⊕011 = 110 (6); b = 110⊕011 = 101 (5); a = 110⊕101 = 011 (3) ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "three XORs",
+     "steps": [
+      [
+       "MIX",
+       "a = a ^ b"
+      ],
+      [
+       "B",
+       "b = a ^ b (old a)"
+      ],
+      [
+       "A",
+       "a = a ^ b (old b)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teen XOR",
+     "steps": [
+      [
+       "MIX",
+       "a = a ^ b"
+      ],
+      [
+       "B",
+       "b = a ^ b (purana a)"
+      ],
+      [
+       "A",
+       "a = a ^ b (purana b)"
+      ]
+     ]
+    }
    }
   }
  ],

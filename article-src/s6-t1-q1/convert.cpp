@@ -9,11 +9,12 @@ struct Node {
 
 Node* arrayToList(vector<int>& arr) {
     Node* head = new Node(arr[0]);
-    Node* mover = head;                        // last node built so far
+    Node* mover = head;   // last node built so far
     for (size_t i = 1; i < arr.size(); i++) {
-        mover->next = new Node(arr[i]);        // link a new node
-        mover = mover->next;                   // move to it
+        mover->next = new Node(arr[i]);   // link a new node
+        mover = mover->next;              // move to it
     }
+
     return head;
 }
 

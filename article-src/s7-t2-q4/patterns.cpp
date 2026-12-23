@@ -16,18 +16,24 @@ void printAll(int i, vector<int>& cur, int sum) {
         if (sum == k) print(cur);
         return;
     }
+
     cur.push_back(arr[i]);
-    printAll(i + 1, cur, sum + arr[i]);       // pick
+    printAll(i + 1, cur, sum + arr[i]);   // pick
     cur.pop_back();
-    printAll(i + 1, cur, sum);                // not pick
+    printAll(i + 1, cur, sum);   // not pick
 }
 
 // Pattern 2: print only ONE -> return true to stop the other calls
 bool printOne(int i, vector<int>& cur, int sum) {
     if (i == (int)arr.size()) {
-        if (sum == k) { print(cur); return true; }
+        if (sum == k) {
+            print(cur);
+            return true;
+        }
+
         return false;
     }
+
     cur.push_back(arr[i]);
     if (printOne(i + 1, cur, sum + arr[i])) return true;   // found -> don't explore more
     cur.pop_back();

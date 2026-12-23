@@ -82,6 +82,42 @@
      "en": "Stack + strings.",
      "hi": "Stack + strings."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse, postfix, reverse",
+     "steps": [
+      [
+       "REVERSE",
+       "string + swap brackets"
+      ],
+      [
+       "POSTFIX",
+       "with the flipped tie rule"
+      ],
+      [
+       "REVERSE",
+       "the result"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "reverse, postfix, reverse",
+     "steps": [
+      [
+       "REVERSE",
+       "string + brackets swap"
+      ],
+      [
+       "POSTFIX",
+       "ulte tie rule ke saath"
+      ],
+      [
+       "REVERSE",
+       "result"
+      ]
+     ]
+    }
    }
   }
  ],

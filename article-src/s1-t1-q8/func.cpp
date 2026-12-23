@@ -2,7 +2,7 @@
 using namespace std;
 
 void byValue(int num) {
-    num += 5;                     // changes only the copy
+    num += 5;   // changes only the copy
 }
 
 void changeArray(vector<int>& arr) {   // & = pass by reference

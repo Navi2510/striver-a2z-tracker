@@ -1,7 +1,10 @@
 class Node {
     int data;
     Node next;
-    Node(int data) { this.data = data; this.next = null; }   // a fresh node points nowhere
+    Node(int data) {   // a fresh node points nowhere
+        this.data = data;
+        this.next = null;
+    }
 }
 
 public class Main {

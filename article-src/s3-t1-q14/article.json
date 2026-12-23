@@ -82,6 +82,42 @@
      "en": "Two variables.",
      "hi": "Do variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "sum += a[j]"
+      ],
+      [
+       "CHECK",
+       "sum == k → length"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "sum += a[j]"
+      ],
+      [
+       "CHECK",
+       "sum == k → length"
+      ]
+     ]
+    }
    }
   },
   {
@@ -136,6 +172,42 @@
     "why": {
      "en": "Up to N prefix sums in the map.",
      "hi": "Map me N tak prefix sums."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "prefix sum + first index",
+     "steps": [
+      [
+       "PREFIX",
+       "sum += a[i]"
+      ],
+      [
+       "LOOK",
+       "sum − k seen → length i − index"
+      ],
+      [
+       "STORE",
+       "first time only"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "prefix sum + pehla index",
+     "steps": [
+      [
+       "PREFIX",
+       "sum += a[i]"
+      ],
+      [
+       "LOOK",
+       "sum − k dekha → length i − index"
+      ],
+      [
+       "STORE",
+       "sirf pehli baar"
+      ]
+     ]
     }
    }
   }

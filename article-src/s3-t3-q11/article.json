@@ -84,6 +84,34 @@
    "formula": {
     "en": "Same setup as Count Inversions, but the condition is `a[i] > 2·a[j]`, which **can't** be counted inside the merge comparison (the merge compares `a[i]` with `a[j]`, not with `2·a[j]`). So, before merging, run a separate two-pointer count over the two sorted halves.\n\nFor each `i` in the left half, move `right` forward while `a[i] > 2·a[right]`. Because the left half is sorted, a bigger `a[i]` can only push `right` further — `right` never moves back. Every index in `mid+1 .. right−1` forms a pair with `a[i]`, so we add **`right − (mid + 1)`**.\n\nExample: left `[6, 13]`, right `[2, 3, 5]` (mid+1 = 2 in a 5-length view). i = 6: 6 > 4 ✓, 6 > 6 ✗ → right stops after 2 → adds 1. i = 13: 13 > 6 ✓, 13 > 10 ✓ → right reaches the end → adds 3. Total 4.\n\nUse `long` for `2·a[j]`: `2 × 2147483647` overflows int.",
     "hi": "Count Inversions jaisa setup, par condition `a[i] > 2·a[j]` hai, jo merge comparison ke andar **nahi** gini ja sakti (merge `a[i]` ko `a[j]` se compare karta hai, `2·a[j]` se nahi). Isliye merge se pehle dono sorted halves pe alag two-pointer count chalao.\n\nLeft half ke har `i` ke liye `right` ko tab tak aage badhao jab tak `a[i] > 2·a[right]`. Left half sorted hai, to bada `a[i]` `right` ko sirf aage dhakel sakta hai — `right` kabhi peeche nahi jaata. `mid+1 .. right−1` ka har index `a[i]` ke saath pair banata hai, to **`right − (mid + 1)`** jodo.\n\nExample: left `[6, 13]`, right `[2, 3, 5]`. i = 6: 6 > 4 ✓, 6 > 6 ✗ → 1 jodo. i = 13: 13 > 6 ✓, 13 > 10 ✓ → right end tak → 3 jodo. Total 4.\n\n`2·a[j]` ke liye `long`: `2 × 2147483647` int overflow."
+   },
+   "approachBox": {
+    "en": {
+     "title": "every pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "COUNT",
+       "nums[i] > 2·nums[j] (long)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pair",
+     "steps": [
+      [
+       "PAIR",
+       "i < j"
+      ],
+      [
+       "COUNT",
+       "nums[i] > 2·nums[j] (long)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -149,6 +177,42 @@
    "formula": {
     "en": "Same setup as Count Inversions, but the condition is `a[i] > 2·a[j]`, which **can't** be counted inside the merge comparison (the merge compares `a[i]` with `a[j]`, not with `2·a[j]`). So, before merging, run a separate two-pointer count over the two sorted halves.\n\nFor each `i` in the left half, move `right` forward while `a[i] > 2·a[right]`. Because the left half is sorted, a bigger `a[i]` can only push `right` further — `right` never moves back. Every index in `mid+1 .. right−1` forms a pair with `a[i]`, so we add **`right − (mid + 1)`**.\n\nExample: left `[6, 13]`, right `[2, 3, 5]` (mid+1 = 2 in a 5-length view). i = 6: 6 > 4 ✓, 6 > 6 ✗ → right stops after 2 → adds 1. i = 13: 13 > 6 ✓, 13 > 10 ✓ → right reaches the end → adds 3. Total 4.\n\nUse `long` for `2·a[j]`: `2 × 2147483647` overflows int.",
     "hi": "Count Inversions jaisa setup, par condition `a[i] > 2·a[j]` hai, jo merge comparison ke andar **nahi** gini ja sakti (merge `a[i]` ko `a[j]` se compare karta hai, `2·a[j]` se nahi). Isliye merge se pehle dono sorted halves pe alag two-pointer count chalao.\n\nLeft half ke har `i` ke liye `right` ko tab tak aage badhao jab tak `a[i] > 2·a[right]`. Left half sorted hai, to bada `a[i]` `right` ko sirf aage dhakel sakta hai — `right` kabhi peeche nahi jaata. `mid+1 .. right−1` ka har index `a[i]` ke saath pair banata hai, to **`right − (mid + 1)`** jodo.\n\nExample: left `[6, 13]`, right `[2, 3, 5]`. i = 6: 6 > 4 ✓, 6 > 6 ✗ → 1 jodo. i = 13: 13 > 6 ✓, 13 > 10 ✓ → right end tak → 3 jodo. Total 4.\n\n`2·a[j]` ke liye `long`: `2 × 2147483647` int overflow."
+   },
+   "approachBox": {
+    "en": {
+     "title": "count before merging",
+     "steps": [
+      [
+       "SPLIT",
+       "merge sort halves"
+      ],
+      [
+       "COUNT",
+       "right pointer moves forward only"
+      ],
+      [
+       "MERGE",
+       "then merge"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge se pehle gino",
+     "steps": [
+      [
+       "SPLIT",
+       "merge sort halves"
+      ],
+      [
+       "COUNT",
+       "right pointer sirf aage"
+      ],
+      [
+       "MERGE",
+       "phir merge"
+      ]
+     ]
+    }
    }
   }
  ],

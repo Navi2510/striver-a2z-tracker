@@ -92,6 +92,42 @@
    "formula": {
     "en": "**Digit and carry formulas:** for one column `sum = digit + carry` is at most 9 + 1 = 10. `sum % 10` is the digit that stays (10 % 10 = 0), `sum / 10` (integer division) is the carry that moves left (10 / 10 = 1; 7 / 10 = 0).",
     "hi": "**Digit aur carry formulas:** ek column me `sum = digit + carry` max 9 + 1 = 10. `sum % 10` wo digit jo rukta (10 % 10 = 0), `sum / 10` (integer division) wo carry jo left jaata (10 / 10 = 1; 7 / 10 = 0)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse, add, reverse",
+     "steps": [
+      [
+       "REVERSE",
+       "units first"
+      ],
+      [
+       "ADD",
+       "carry 1 through digits"
+      ],
+      [
+       "BACK",
+       "reverse + new head if carry"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ulta, jodo, ulta",
+     "steps": [
+      [
+       "REVERSE",
+       "units pehle"
+      ],
+      [
+       "ADD",
+       "digits me carry 1"
+      ],
+      [
+       "BACK",
+       "reverse + carry ho to naya head"
+      ]
+     ]
+    }
    }
   },
   {
@@ -142,6 +178,42 @@
     "why": {
      "en": "Recursion stack.",
      "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "carry comes back up",
+     "steps": [
+      [
+       "BASE",
+       "null → return 1"
+      ],
+      [
+       "ADD",
+       "val + carry → digit, return carry"
+      ],
+      [
+       "HEAD",
+       "carry left → new node 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "carry wapas upar aata",
+     "steps": [
+      [
+       "BASE",
+       "null → 1 return"
+      ],
+      [
+       "ADD",
+       "val + carry → digit, carry return"
+      ],
+      [
+       "HEAD",
+       "carry bacha → naya node 1"
+      ]
+     ]
     }
    }
   }

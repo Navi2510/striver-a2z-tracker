@@ -92,6 +92,34 @@
    "formula": {
     "en": "**Ceil without floating point:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** write `a = q·b + r` with `0 ≤ r < b`.\n- If `r = 0`: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (because `b − 1 < b`).\n- If `r ≥ 1`: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, and `b ≤ r + b − 1 < 2b` → adds exactly 1 → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\nWhy not `Math.ceil((double) a / b)`? It works for small numbers, but doubles can lose precision for huge values, and the integer form is faster. Use `long` for the sum — many large terms can overflow int.\n\n**Range `[1..max]`:** with `k = max(piles)` each pile takes `ceil(p / max) = 1` hour → total = n hours, the least possible (one pile per hour). Any `k > max` still needs n hours, so it is never *needed*; the minimum answer is ≤ max.\n\n**Example `[3, 6, 7, 11]`, h = 8, k = 4:** ceil(3/4) + ceil(6/4) + ceil(7/4) + ceil(11/4) = 1 + 2 + 2 + 3 = **8** ≤ 8 ✅. k = 3: 1 + 2 + 3 + 4 = 10 > 8 ❌. So the answer is 4.",
     "hi": "**Floating point ke bina ceil:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** `a = q·b + r` likho, jahan `0 ≤ r < b` (q = quotient, r = remainder).\n- Agar `r = 0`: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (kyunki `b − 1 < b`, to wo part 0 ho jaata hai).\n- Agar `r ≥ 1`: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, aur `b ≤ r + b − 1 < 2b` → exactly 1 add hota hai → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact divide). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\n`Math.ceil((double) a / b)` kyun nahi? Chhote numbers pe chal jaata hai, par bade values pe double ki precision kharab ho sakti hai, aur integer wala formula fast bhi hai. Sum ke liye `long` lo — bahut saare bade terms int ko overflow kar sakte hain.\n\n**Range `[1..max]` kyun:** `k = max(piles)` pe har pile `ceil(p / max) = 1` hour leti hai → total = n hours, jo possible minimum hai (ek hour me ek hi pile). `k > max` pe bhi n hours hi lagenge, to usse badi k ki kabhi zaroorat nahi; minimum answer ≤ max hoga.\n\n**Example `[3, 6, 7, 11]`, h = 8, k = 4:** ceil(3/4) + ceil(6/4) + ceil(7/4) + ceil(11/4) = 1 + 2 + 2 + 3 = **8** ≤ 8 ✅. k = 3: 1 + 2 + 3 + 4 = 10 > 8 ❌. Isliye answer 4."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every speed",
+     "steps": [
+      [
+       "TRY",
+       "k = 1 .. max pile"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(p/k) <= h → k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har speed try",
+     "steps": [
+      [
+       "TRY",
+       "k = 1 .. max pile"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(p/k) <= h → k"
+      ]
+     ]
+    }
    }
   },
   {
@@ -153,6 +181,42 @@
    "formula": {
     "en": "**Ceil without floating point:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** write `a = q·b + r` with `0 ≤ r < b`.\n- If `r = 0`: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (because `b − 1 < b`).\n- If `r ≥ 1`: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, and `b ≤ r + b − 1 < 2b` → adds exactly 1 → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\nWhy not `Math.ceil((double) a / b)`? It works for small numbers, but doubles can lose precision for huge values, and the integer form is faster. Use `long` for the sum — many large terms can overflow int.\n\n**Range `[1..max]`:** with `k = max(piles)` each pile takes `ceil(p / max) = 1` hour → total = n hours, the least possible (one pile per hour). Any `k > max` still needs n hours, so it is never *needed*; the minimum answer is ≤ max.\n\n**Example `[3, 6, 7, 11]`, h = 8, k = 4:** ceil(3/4) + ceil(6/4) + ceil(7/4) + ceil(11/4) = 1 + 2 + 2 + 3 = **8** ≤ 8 ✅. k = 3: 1 + 2 + 3 + 4 = 10 > 8 ❌. So the answer is 4.",
     "hi": "**Floating point ke bina ceil:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** `a = q·b + r` likho, jahan `0 ≤ r < b` (q = quotient, r = remainder).\n- Agar `r = 0`: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (kyunki `b − 1 < b`, to wo part 0 ho jaata hai).\n- Agar `r ≥ 1`: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, aur `b ≤ r + b − 1 < 2b` → exactly 1 add hota hai → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact divide). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\n`Math.ceil((double) a / b)` kyun nahi? Chhote numbers pe chal jaata hai, par bade values pe double ki precision kharab ho sakti hai, aur integer wala formula fast bhi hai. Sum ke liye `long` lo — bahut saare bade terms int ko overflow kar sakte hain.\n\n**Range `[1..max]` kyun:** `k = max(piles)` pe har pile `ceil(p / max) = 1` hour leti hai → total = n hours, jo possible minimum hai (ek hour me ek hi pile). `k > max` pe bhi n hours hi lagenge, to usse badi k ki kabhi zaroorat nahi; minimum answer ≤ max hoga.\n\n**Example `[3, 6, 7, 11]`, h = 8, k = 4:** ceil(3/4) + ceil(6/4) + ceil(7/4) + ceil(11/4) = 1 + 2 + 2 + 3 = **8** ≤ 8 ✅. k = 3: 1 + 2 + 3 + 4 = 10 > 8 ❌. Isliye answer 4."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the answer",
+     "steps": [
+      [
+       "RANGE",
+       "1..max pile"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(p/mid) <= h ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, try smaller; ✗ → bigger"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "answer pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "1..max pile"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(p/mid) <= h ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, chhota try; ✗ → bada"
+      ]
+     ]
+    }
    }
   }
  ],

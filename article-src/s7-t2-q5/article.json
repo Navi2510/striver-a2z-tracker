@@ -82,6 +82,34 @@
      "en": "Counters.",
      "hi": "Counters."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every mask",
+     "steps": [
+      [
+       "SUM",
+       "subset sum"
+      ],
+      [
+       "COUNT",
+       "== k → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har mask",
+     "steps": [
+      [
+       "SUM",
+       "subset sum"
+      ],
+      [
+       "COUNT",
+       "== k → cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -128,6 +156,42 @@
     "why": {
      "en": "Depth n.",
      "hi": "Depth n."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count = with + without",
+     "steps": [
+      [
+       "PRUNE",
+       "sum > k → 0"
+      ],
+      [
+       "BASE",
+       "end → sum == k ? 1 : 0"
+      ],
+      [
+       "ADD",
+       "pick + notPick"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "count = saath + bina",
+     "steps": [
+      [
+       "PRUNE",
+       "sum > k → 0"
+      ],
+      [
+       "BASE",
+       "end → sum == k ? 1 : 0"
+      ],
+      [
+       "ADD",
+       "pick + notPick"
+      ]
+     ]
     }
    }
   }

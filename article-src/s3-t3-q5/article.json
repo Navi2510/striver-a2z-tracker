@@ -86,6 +86,34 @@
    "formula": {
     "en": "Prefix sum `P(i) = a[0] + … + a[i]`. Sum of `a[x+1..i]` = `P(i) − P(x)`. That equals **0** exactly when `P(i) == P(x)`. So a zero-sum subarray ends at i whenever the **same prefix sum** appeared before; its length is `i − x`, longest when x is the **first** occurrence.\n\nExample `[15, -2, 2, -8, 1, 7, 10, 23]`: P = 15, 13, 15, 7, 8, 15, 25, 48. P(5) = 15 = P(0) → `a[1..5]` sums to 0, length 5 − 0 = **5**. Also if `P(i) == 0` the whole prefix works (length i + 1).",
     "hi": "Prefix sum `P(i) = a[0] + … + a[i]`. `a[x+1..i]` ka sum = `P(i) − P(x)`. Ye **0** tabhi jab `P(i) == P(x)`. To i pe khatam hone wala zero-sum subarray tab hai jab **same prefix sum** pehle aaya ho; length `i − x`, sabse lambi jab x **pehli** occurrence ho.\n\nExample `[15, -2, 2, -8, 1, 7, 10, 23]`: P = 15, 13, 15, 7, 8, 15, 25, 48. P(5) = 15 = P(0) → `a[1..5]` ka sum 0, length 5 − 0 = **5**. Aur `P(i) == 0` ho to poora prefix (length i + 1)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "CHECK",
+       "running sum 0 → length"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "CHECK",
+       "running sum 0 → length"
+      ]
+     ]
+    }
    }
   },
   {
@@ -145,6 +173,42 @@
    "formula": {
     "en": "Prefix sum `P(i) = a[0] + … + a[i]`. Sum of `a[x+1..i]` = `P(i) − P(x)`. That equals **0** exactly when `P(i) == P(x)`. So a zero-sum subarray ends at i whenever the **same prefix sum** appeared before; its length is `i − x`, longest when x is the **first** occurrence.\n\nExample `[15, -2, 2, -8, 1, 7, 10, 23]`: P = 15, 13, 15, 7, 8, 15, 25, 48. P(5) = 15 = P(0) → `a[1..5]` sums to 0, length 5 − 0 = **5**. Also if `P(i) == 0` the whole prefix works (length i + 1).",
     "hi": "Prefix sum `P(i) = a[0] + … + a[i]`. `a[x+1..i]` ka sum = `P(i) − P(x)`. Ye **0** tabhi jab `P(i) == P(x)`. To i pe khatam hone wala zero-sum subarray tab hai jab **same prefix sum** pehle aaya ho; length `i − x`, sabse lambi jab x **pehli** occurrence ho.\n\nExample `[15, -2, 2, -8, 1, 7, 10, 23]`: P = 15, 13, 15, 7, 8, 15, 25, 48. P(5) = 15 = P(0) → `a[1..5]` ka sum 0, length 5 − 0 = **5**. Aur `P(i) == 0` ho to poora prefix (length i + 1)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "same prefix twice = zero between",
+     "steps": [
+      [
+       "PREFIX",
+       "sum += arr[i]"
+      ],
+      [
+       "ZERO",
+       "sum 0 → length i + 1"
+      ],
+      [
+       "SEEN",
+       "seen → i − first[sum], else store"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "same prefix do baar = beech 0",
+     "steps": [
+      [
+       "PREFIX",
+       "sum += arr[i]"
+      ],
+      [
+       "ZERO",
+       "sum 0 → length i + 1"
+      ],
+      [
+       "SEEN",
+       "dekha → i − first[sum], warna store"
+      ]
+     ]
+    }
    }
   }
  ],

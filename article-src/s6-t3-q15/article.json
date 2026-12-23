@@ -94,6 +94,42 @@
    "formula": {
     "en": "**Why the carry is only 0 or 1:** a column sum is at most 9 + 9 + 1 = 19, so `sum / 10` ≤ 1 and `sum % 10` is a single digit. Example column 4 + 6 + 0 = 10 → digit 0, carry 1.",
     "hi": "**Carry sirf 0 ya 1 kyun:** column sum max 9 + 9 + 1 = 19, to `sum / 10` ≤ 1 aur `sum % 10` single digit. Example column 4 + 6 + 0 = 10 → digit 0, carry 1."
+   },
+   "approachBox": {
+    "en": {
+     "title": "school addition",
+     "steps": [
+      [
+       "SUM",
+       "d1 + d2 + carry"
+      ],
+      [
+       "DIGIT",
+       "new node sum % 10"
+      ],
+      [
+       "CARRY",
+       "sum / 10, loop while anything left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "school wala jod",
+     "steps": [
+      [
+       "SUM",
+       "d1 + d2 + carry"
+      ],
+      [
+       "DIGIT",
+       "naya node sum % 10"
+      ],
+      [
+       "CARRY",
+       "sum / 10, kuch bacha ho tab tak"
+      ]
+     ]
+    }
    }
   }
  ],

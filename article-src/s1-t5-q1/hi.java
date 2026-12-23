@@ -1,8 +1,8 @@
 public class Main {
     static void f(int i, int n) {
-        if (i > n) return;            // base case
+        if (i > n) return;   // base case
         System.out.println("Hi");
-        f(i + 1, n);                  // smaller problem: one print fewer
+        f(i + 1, n);   // smaller problem: one print fewer
     }
 
     public static void main(String[] args) {

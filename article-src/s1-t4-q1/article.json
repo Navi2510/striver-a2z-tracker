@@ -90,6 +90,42 @@
      "en": "One counter.",
      "hi": "Ek counter."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "cut digits one by one",
+     "steps": [
+      [
+       "CUT",
+       "n = n / 10, one digit gone"
+      ],
+      [
+       "COUNT",
+       "cnt++ for each cut"
+      ],
+      [
+       "STOP",
+       "n becomes 0 → cnt is the answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek-ek digit kaato",
+     "steps": [
+      [
+       "CUT",
+       "n = n / 10, ek digit gaya"
+      ],
+      [
+       "COUNT",
+       "har cut pe cnt++"
+      ],
+      [
+       "STOP",
+       "n 0 hua → cnt hi answer"
+      ]
+     ]
+    }
    }
   },
   {
@@ -136,6 +172,34 @@
     "why": {
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one formula",
+     "steps": [
+      [
+       "LOG",
+       "log10(n) → 3.89 for 7789"
+      ],
+      [
+       "FLOOR+1",
+       "floor + 1 → 4 digits"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek formula",
+     "steps": [
+      [
+       "LOG",
+       "log10(n) → 7789 ke liye 3.89"
+      ],
+      [
+       "FLOOR+1",
+       "floor + 1 → 4 digits"
+      ]
+     ]
     }
    }
   }

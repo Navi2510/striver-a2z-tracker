@@ -100,6 +100,42 @@
      "en": "A few variables.",
      "hi": "Kuch variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "loop over digits",
+     "steps": [
+      [
+       "SPACES",
+       "skip leading spaces"
+      ],
+      [
+       "SIGN",
+       "+ / −"
+      ],
+      [
+       "DIGITS",
+       "num·10 + d, clamp"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "digits pe loop",
+     "steps": [
+      [
+       "SPACES",
+       "spaces skip"
+      ],
+      [
+       "SIGN",
+       "+ / −"
+      ],
+      [
+       "DIGITS",
+       "num·10 + d, clamp"
+      ]
+     ]
+    }
    }
   },
   {
@@ -159,6 +195,42 @@
    "formula": {
     "en": "**Why check right after `num * 10 + digit`:** INT_MAX = 2147483647 has 10 digits. If we kept reading a 20-digit number without checking, even a `long` (max ≈ 9.2·10¹⁸) would overflow. Checking every step stops as soon as the value passes 2³¹ − 1, so `num` never exceeds about 2.1·10¹⁰.\n\nExample `\"2147483648\"`: after the last digit `num = 2147483648 > 2147483647` → return 2147483647.",
     "hi": "**`num * 10 + digit` ke turant baad check kyun:** INT_MAX = 2147483647 me 10 digits hain. 20-digit number bina check padhte rahe to `long` (max ≈ 9.2·10¹⁸) bhi overflow ho jaayega. Har step check karne se value 2³¹ − 1 cross karte hi ruk jaate, to `num` kabhi lagbhag 2.1·10¹⁰ se upar nahi jaata.\n\nExample `\"2147483648\"`: last digit ke baad `num = 2147483648 > 2147483647` → 2147483647 return."
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion over digits",
+     "steps": [
+      [
+       "SPACES",
+       "skip leading spaces"
+      ],
+      [
+       "SIGN",
+       "+ / −"
+      ],
+      [
+       "DIGITS",
+       "helper(i, num): add one digit, call i + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "digits pe recursion",
+     "steps": [
+      [
+       "SPACES",
+       "spaces skip"
+      ],
+      [
+       "SIGN",
+       "+ / −"
+      ],
+      [
+       "DIGITS",
+       "helper(i, num): ek digit, i + 1 call"
+      ]
+     ]
+    }
    }
   }
  ],

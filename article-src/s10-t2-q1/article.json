@@ -78,6 +78,34 @@
      "en": "Counts.",
      "hi": "Counts."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "until distinct > k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "distinct > k tak"
+      ]
+     ]
+    }
    }
   },
   {
@@ -124,6 +152,42 @@
     "why": {
      "en": "Counts.",
      "hi": "Counts."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "shrink with while",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SHRINK",
+       "while distinct > k → move left"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "while se shrink",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SHRINK",
+       "jab tak distinct > k → left aage"
+      ],
+      [
+       "BEST",
+       "r − l + 1"
+      ]
+     ]
     }
    }
   },
@@ -174,6 +238,42 @@
    "formula": {
     "en": "**`while` vs `if` shrink:** for *longest* windows we never need a window shorter than the best one found so far. So instead of shrinking fully (`while`), we can slide the window by exactly one (`if`): its length stays at the best length until a longer valid window appears.",
     "hi": "**`while` vs `if` shrink:** *longest* window ke liye ab tak mile best se chhoti window kabhi nahi chahiye. To poora shrink (`while`) karne ki jagah window ko exactly ek se slide (`if`) kar sakte: uski length best length pe rehti jab tak lambi valid window na mile."
+   },
+   "approachBox": {
+    "en": {
+     "title": "slide with if",
+     "steps": [
+      [
+       "ADD",
+       "right element in"
+      ],
+      [
+       "SLIDE",
+       "distinct > k → move left once"
+      ],
+      [
+       "BEST",
+       "only when valid"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "if se slide",
+     "steps": [
+      [
+       "ADD",
+       "right element andar"
+      ],
+      [
+       "SLIDE",
+       "distinct > k → left ek baar"
+      ],
+      [
+       "BEST",
+       "sirf valid pe"
+      ]
+     ]
+    }
    }
   }
  ],

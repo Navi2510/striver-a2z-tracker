@@ -86,6 +86,34 @@
      "en": "The map.",
      "hi": "Map."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "timestamps",
+     "steps": [
+      [
+       "STAMP",
+       "node → step number"
+      ],
+      [
+       "REPEAT",
+       "seen again → difference"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "timestamps",
+     "steps": [
+      [
+       "STAMP",
+       "node → step number"
+      ],
+      [
+       "REPEAT",
+       "dobara → farak"
+      ]
+     ]
+    }
    }
   },
   {
@@ -134,6 +162,34 @@
     "why": {
      "en": "A few pointers.",
      "hi": "Kuch pointers."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "meet, then one lap",
+     "steps": [
+      [
+       "MEET",
+       "slow/fast meet"
+      ],
+      [
+       "LAP",
+       "walk around, count till back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "milo, phir ek chakkar",
+     "steps": [
+      [
+       "MEET",
+       "slow/fast milte"
+      ],
+      [
+       "LAP",
+       "chakkar lagao, wapas aane tak gino"
+      ]
+     ]
     }
    }
   }

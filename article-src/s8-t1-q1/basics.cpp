@@ -6,9 +6,10 @@ string toBinary(int n) {
     if (n == 0) return "0";
     string s;
     while (n > 0) {
-        s += char('0' + n % 2);        // remainder = next bit from the right
+        s += char('0' + n % 2);   // remainder = next bit from the right
         n /= 2;
     }
+
     reverse(s.begin(), s.end());
     return s;
 }
@@ -19,12 +20,13 @@ int toDecimal(const string& s) {
         if (s[i] == '1') num += p2;
         p2 *= 2;
     }
+
     return num;
 }
 int main() {
     cout << "13 -> " << toBinary(13) << "\n";
     cout << "1101 -> " << toDecimal("1101") << "\n";
-    int a = 13, b = 7;                 // 1101, 0111
+    int a = 13, b = 7;   // 1101, 0111
     cout << "a & b = " << (a & b) << "\n";
     cout << "a | b = " << (a | b) << "\n";
     cout << "a ^ b = " << (a ^ b) << "\n";

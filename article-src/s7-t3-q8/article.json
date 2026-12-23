@@ -92,6 +92,42 @@
    "formula": {
     "en": "**Why `value − last + last·cur` for `*`:** multiplication binds to the **last term only**. value already contains `+ last`; remove it and add `last · cur` instead. Using `last = −cur` for subtraction makes this work for `a − b * c` too: 10 − 2·3: value 8, last −2 → 8 − (−2) + (−2·3) = 4 ✅. Chained `*`: 2*3*4 → last becomes 6, then 6·4.\n\nUse `long`: products of up-to-10-digit numbers overflow int.",
     "hi": "**`*` ke liye `value − last + last·cur` kyun:** multiplication sirf **last term** se judta. value me pehle se `+ last` hai; use hatao aur `last · cur` add karo. Subtraction me `last = −cur` rakhne se `a − b * c` bhi sahi: 10 − 2·3: value 8, last −2 → 8 − (−2) + (−2·3) = 4 ✅. Chained `*`: 2*3*4 → last 6 banta, phir 6·4.\n\n`long` use karo: 10 digits tak ke numbers ke products int overflow karte."
+   },
+   "approachBox": {
+    "en": {
+     "title": "value + last operand",
+     "steps": [
+      [
+       "NUMBER",
+       "next number num[i..j] (no leading 0)"
+      ],
+      [
+       "PLUS",
+       "+ / − → value ± cur, last = ±cur"
+      ],
+      [
+       "TIMES",
+       "* → value − last + last·cur"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "value + last operand",
+     "steps": [
+      [
+       "NUMBER",
+       "agla number num[i..j] (leading 0 nahi)"
+      ],
+      [
+       "PLUS",
+       "+ / − → value ± cur, last = ±cur"
+      ],
+      [
+       "TIMES",
+       "* → value − last + last·cur"
+      ]
+     ]
+    }
    }
   }
  ],

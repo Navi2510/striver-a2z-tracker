@@ -8,11 +8,19 @@ class Solution {
 public:
     ListNode* oddEvenList(ListNode* head) {
         vector<int> vals;
-        for (ListNode* t = head; t; t = t->next ? t->next->next : nullptr) vals.push_back(t->val);   // Step 1: odd positions ki values
+
+        // Step 1: odd positions ki values
+        for (ListNode* t = head; t; t = t->next ? t->next->next : nullptr) vals.push_back(t->val);
         if (head)
-            for (ListNode* t = head->next; t; t = t->next ? t->next->next : nullptr) vals.push_back(t->val);   // even positions ki values
+            // even positions ki values
+            for (ListNode* t = head->next; t; t = t->next ? t->next->next : nullptr) vals.push_back(t->val);
         ListNode* t = head;
-        for (int v : vals) { t->val = v; t = t->next; }   // Step 2: usi order me overwrite
+
+        for (int v : vals) {   // Step 2: usi order me overwrite
+            t->val = v;
+            t = t->next;
+        }
+
         return head;
     }
 };

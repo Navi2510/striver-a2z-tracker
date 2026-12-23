@@ -82,6 +82,34 @@
      "en": "The set (plus the answer).",
      "hi": "Set (aur answer)."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "set does the work",
+     "steps": [
+      [
+       "INSERT",
+       "both arrays into a set"
+      ],
+      [
+       "LIST",
+       "set → list"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "set kaam karta",
+     "steps": [
+      [
+       "INSERT",
+       "dono arrays set me"
+      ],
+      [
+       "LIST",
+       "set → list"
+      ]
+     ]
+    }
    }
   },
   {
@@ -137,6 +165,42 @@
      "en": "Apart from the answer list (O(N+M) if you count it).",
      "hi": "Answer list ke alawa (use gino to O(N+M))."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "merge, skip repeats",
+     "steps": [
+      [
+       "PICK",
+       "take the smaller front"
+      ],
+      [
+       "SKIP",
+       "equal to last added → skip"
+      ],
+      [
+       "REST",
+       "copy leftovers (skip repeats)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge, repeat skip",
+     "steps": [
+      [
+       "PICK",
+       "chhota front lo"
+      ],
+      [
+       "SKIP",
+       "last added ke equal → skip"
+      ],
+      [
+       "REST",
+       "bache hue (repeat skip)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -190,6 +254,34 @@
      "en": "The visited array.",
      "hi": "Visited array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "search b for each a[i]",
+     "steps": [
+      [
+       "SEARCH",
+       "unused equal in b"
+      ],
+      [
+       "MARK",
+       "visited[j] = true, add"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har a[i] ke liye b me dhoondo",
+     "steps": [
+      [
+       "SEARCH",
+       "b me unused equal"
+      ],
+      [
+       "MARK",
+       "visited[j] = true, add"
+      ]
+     ]
+    }
    }
   },
   {
@@ -242,6 +334,34 @@
     "why": {
      "en": "Apart from the answer.",
      "hi": "Answer ke alawa."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two pointers",
+     "steps": [
+      [
+       "SMALLER",
+       "a[i] < b[j] → i++ (else j++)"
+      ],
+      [
+       "EQUAL",
+       "add, i++, j++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "two pointers",
+     "steps": [
+      [
+       "SMALLER",
+       "a[i] < b[j] → i++ (warna j++)"
+      ],
+      [
+       "EQUAL",
+       "add, i++, j++"
+      ]
+     ]
     }
    }
   }

@@ -74,6 +74,26 @@
      "en": "Depends on the sort used.",
      "hi": "Sort pe depend."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort",
+     "steps": [
+      [
+       "SORT",
+       "any sort"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort",
+     "steps": [
+      [
+       "SORT",
+       "koi bhi sort"
+      ]
+     ]
+    }
    }
   },
   {
@@ -122,6 +142,34 @@
     "why": {
      "en": "Three counters.",
      "hi": "Teen counters."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count and rewrite",
+     "steps": [
+      [
+       "COUNT",
+       "c0, c1, c2"
+      ],
+      [
+       "WRITE",
+       "0s, then 1s, then 2s"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino aur dobara likho",
+     "steps": [
+      [
+       "COUNT",
+       "c0, c1, c2"
+      ],
+      [
+       "WRITE",
+       "0s, phir 1s, phir 2s"
+      ]
+     ]
     }
    }
   },
@@ -173,6 +221,42 @@
     "why": {
      "en": "Three pointers.",
      "hi": "Teen pointers."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "three zones",
+     "steps": [
+      [
+       "ZERO",
+       "swap with low, low++, mid++"
+      ],
+      [
+       "ONE",
+       "mid++"
+      ],
+      [
+       "TWO",
+       "swap with high, high--"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teen zones",
+     "steps": [
+      [
+       "ZERO",
+       "low se swap, low++, mid++"
+      ],
+      [
+       "ONE",
+       "mid++"
+      ],
+      [
+       "TWO",
+       "high se swap, high--"
+      ]
+     ]
     }
    }
   }

@@ -8,6 +8,7 @@ public:
                 ans[j][n - 1 - i] = matrix[i][j];   // Step 1: (i,j) → (j, n-1-i): row 0 last column banta
             }
         }
+
         matrix = ans;   // Step 2: wapas copy
     }
 };

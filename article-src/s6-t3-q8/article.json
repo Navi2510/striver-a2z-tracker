@@ -86,6 +86,34 @@
      "en": "Array of values.",
      "hi": "Values ka array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "collect values, rewrite",
+     "steps": [
+      [
+       "COLLECT",
+       "odd positions, then even"
+      ],
+      [
+       "WRITE",
+       "back in order"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "values collect, rewrite",
+     "steps": [
+      [
+       "COLLECT",
+       "odd positions, phir even"
+      ],
+      [
+       "WRITE",
+       "order me wapas"
+      ]
+     ]
+    }
    }
   },
   {
@@ -140,6 +168,34 @@
     "why": {
      "en": "Only pointer changes.",
      "hi": "Sirf pointer changes."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two chains",
+     "steps": [
+      [
+       "LINK",
+       "odd.next = odd.next.next, same for even"
+      ],
+      [
+       "JOIN",
+       "last odd → evenHead"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do chains",
+     "steps": [
+      [
+       "LINK",
+       "odd.next = odd.next.next, even bhi"
+      ],
+      [
+       "JOIN",
+       "last odd → evenHead"
+      ]
+     ]
     }
    }
   }

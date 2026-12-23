@@ -80,6 +80,34 @@
      "en": "Besides output.",
      "hi": "Output ke alawa."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every divisor, test prime",
+     "steps": [
+      [
+       "TRY",
+       "i = 2..n"
+      ],
+      [
+       "KEEP",
+       "divides and prime"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har divisor, prime test",
+     "steps": [
+      [
+       "TRY",
+       "i = 2..n"
+      ],
+      [
+       "KEEP",
+       "divide kare aur prime"
+      ]
+     ]
+    }
    }
   },
   {
@@ -124,6 +152,34 @@
     "why": {
      "en": "—",
      "hi": "—"
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "divide out fully",
+     "steps": [
+      [
+       "FOUND",
+       "n % i == 0 → add i"
+      ],
+      [
+       "DIVIDE",
+       "while divisible: n /= i"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "poora divide",
+     "steps": [
+      [
+       "FOUND",
+       "n % i == 0 → i add"
+      ],
+      [
+       "DIVIDE",
+       "jab tak divide: n /= i"
+      ]
+     ]
     }
    }
   },
@@ -174,6 +230,42 @@
    "formula": {
     "en": "**Why the leftover is prime:** if the remaining m > 1 were composite, m = p · q with 2 ≤ p ≤ q, so p ≤ √m ≤ the current i bound — but every prime ≤ that bound was already divided out. Contradiction, so m is prime. 60: after 2 and 3, m = 5 and 4·4 > 5 → 5 is prime ✅.",
     "hi": "**Bacha hua prime kyun:** agar bacha m > 1 composite hota, m = p · q, 2 ≤ p ≤ q, to p ≤ √m ≤ current i bound — par us bound tak ka har prime pehle hi divide ho chuka. Contradiction, to m prime. 60: 2 aur 3 ke baad m = 5 aur 4·4 > 5 → 5 prime ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "till √n + leftover",
+     "steps": [
+      [
+       "LOOP",
+       "i·i <= n"
+      ],
+      [
+       "DIVIDE",
+       "add i, divide out fully"
+      ],
+      [
+       "LEFT",
+       "n > 1 → add n"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "√n tak + bacha",
+     "steps": [
+      [
+       "LOOP",
+       "i·i <= n"
+      ],
+      [
+       "DIVIDE",
+       "i add, poora divide"
+      ],
+      [
+       "LEFT",
+       "n > 1 → n add"
+      ]
+     ]
+    }
    }
   }
  ],

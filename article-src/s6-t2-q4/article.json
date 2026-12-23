@@ -80,6 +80,34 @@
      "en": "Stack of n values.",
      "hi": "n values ka stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack of values",
+     "steps": [
+      [
+       "PUSH",
+       "all values"
+      ],
+      [
+       "POP",
+       "write back while walking"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "values ka stack",
+     "steps": [
+      [
+       "PUSH",
+       "saari values"
+      ],
+      [
+       "POP",
+       "chalte hue wapas likho"
+      ]
+     ]
+    }
    }
   },
   {
@@ -139,6 +167,42 @@
    "formula": {
     "en": "**Why `last.prev` is the new head:** inside the loop `last` = the processed node's old `prev`. When the loop ends, `last` is the old `prev` of the old tail = the second-last node. After its swap, the second-last node's `prev` holds its old `next`, which is the old tail. So `last.prev` = old tail = new head.\n\nExample `1 ⇄ 2 ⇄ 3`: last loop at node 3 sets `last = 2`. Node 2 was swapped, so `2.prev = 3`. → head = 3 ✅",
     "hi": "**`last.prev` naya head kyun:** loop me `last` = processed node ka purana `prev`. Loop khatam hone pe `last` purane tail ka purana `prev` = second-last node hai. Swap ke baad second-last node ke `prev` me uska purana `next` hai, jo purana tail hai. To `last.prev` = purana tail = naya head.\n\nExample `1 ⇄ 2 ⇄ 3`: node 3 pe last loop `last = 2` set karta. Node 2 swap ho chuka, to `2.prev = 3`. → head = 3 ✅"
+   },
+   "approachBox": {
+    "en": {
+     "title": "swap links in every node",
+     "steps": [
+      [
+       "SWAP",
+       "prev ↔ next"
+      ],
+      [
+       "MOVE",
+       "cur = cur.prev (old next)"
+      ],
+      [
+       "HEAD",
+       "last.prev"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har node me links swap",
+     "steps": [
+      [
+       "SWAP",
+       "prev ↔ next"
+      ],
+      [
+       "MOVE",
+       "cur = cur.prev (purana next)"
+      ],
+      [
+       "HEAD",
+       "last.prev"
+      ]
+     ]
+    }
    }
   }
  ],

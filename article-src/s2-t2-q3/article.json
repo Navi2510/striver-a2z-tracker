@@ -82,6 +82,42 @@
      "en": "Recursion depth n.",
      "hi": "Recursion depth n."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "place one, recurse",
+     "steps": [
+      [
+       "BASE",
+       "i == n → done"
+      ],
+      [
+       "SLIDE",
+       "arr[i] left into place"
+      ],
+      [
+       "RECURSE",
+       "insert(i + 1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek lagao, recurse",
+     "steps": [
+      [
+       "BASE",
+       "i == n → done"
+      ],
+      [
+       "SLIDE",
+       "arr[i] ko left jagah pe"
+      ],
+      [
+       "RECURSE",
+       "insert(i + 1)"
+      ]
+     ]
+    }
    }
   }
  ],

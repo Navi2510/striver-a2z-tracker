@@ -80,6 +80,34 @@
      "en": "need array.",
      "hi": "need array."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "shortest from each start",
+     "steps": [
+      [
+       "START",
+       "each i, fresh need"
+      ],
+      [
+       "EXTEND",
+       "till missing == 0 → candidate"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start se sabse chhota",
+     "steps": [
+      [
+       "START",
+       "har i, fresh need"
+      ],
+      [
+       "EXTEND",
+       "missing == 0 tak → candidate"
+      ]
+     ]
+    }
    }
   },
   {
@@ -133,6 +161,42 @@
    "formula": {
     "en": "**Why one counter `missing` is enough:** missing = Σ max(need[c], 0). Decrementing need[c] from a positive value removes one missing character; from zero or below it's just an extra copy. Symmetrically, when shrinking, need[c] rising above 0 means a required copy just left.",
     "hi": "**Ek counter `missing` kaafi kyun:** missing = Σ max(need[c], 0). Positive value se need[c] ghatana ek missing character kam karta; zero ya neeche se ye bas extra copy hai. Shrink me ulta, need[c] 0 se upar jaana matlab zaroori copy abhi nikli."
+   },
+   "approachBox": {
+    "en": {
+     "title": "expand, then shrink",
+     "steps": [
+      [
+       "EXPAND",
+       "need[c]-- > 0 → missing--"
+      ],
+      [
+       "SHRINK",
+       "while missing == 0: save, drop left"
+      ],
+      [
+       "BREAK",
+       "++need > 0 → missing++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "expand, phir shrink",
+     "steps": [
+      [
+       "EXPAND",
+       "need[c]-- > 0 → missing--"
+      ],
+      [
+       "SHRINK",
+       "jab tak missing == 0: save, left hatao"
+      ],
+      [
+       "BREAK",
+       "++need > 0 → missing++"
+      ]
+     ]
+    }
    }
   }
  ],

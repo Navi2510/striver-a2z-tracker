@@ -96,6 +96,34 @@
    "formula": {
     "en": "**Fact 1 — every entry is a combination.** The element in row `r`, column `c` (both 1-based) is `(r−1) C (c−1)`. Row 5 is `1 4 6 4 1` = `4C0, 4C1, 4C2, 4C3, 4C4`.\n\n**Fact 2 — computing nCr without factorials.** By definition `nCr = n! / (r! · (n−r)!)`. Cancel `(n−r)!` from the top:\n\n`nCr = n · (n−1) · … · (n−r+1) / (1 · 2 · … · r)` — exactly **r terms on top and r terms on the bottom**.\n\nExample `7C2 = (7 · 6) / (1 · 2) = 21`. In code we multiply one top term and divide one bottom term per step: `res = res · (n − i) / (i + 1)` for i = 0..r−1. The division is always exact because after step i, `res` equals `nC(i+1)`, an integer. 7C2: i=0 → 1·7/1 = 7, i=1 → 7·6/2 = **21**.\n\n**Fact 3 — next element of a row from the previous one** (used by the optimal). In row `r`, going from column `c−1` to `c`:\n\n`(r−1)C(c−1) = (r−1)C(c−2) · (r − c + 1) / (c − 1)`.\n\nWith 0-based `col` this is the code line `ans = ans · (row − col) / col`. Row 6 (`row = 6`): start 1 → ·5/1 = 5 → ·4/2 = 10 → ·3/3 = 10 → ·2/4 = 5 → ·1/5 = 1 → `1 5 10 10 5 1` ✅.",
     "hi": "**Fact 1 — har entry ek combination hai.** Row `r`, column `c` (dono 1-based) ka element = `(r−1) C (c−1)`. Row 5 `1 4 6 4 1` = `4C0, 4C1, 4C2, 4C3, 4C4`.\n\n**Fact 2 — factorial ke bina nCr.** Definition: `nCr = n! / (r! · (n−r)!)`. Upar se `(n−r)!` cancel karo:\n\n`nCr = n · (n−1) · … · (n−r+1) / (1 · 2 · … · r)` — **upar r terms aur neeche r terms**.\n\nExample `7C2 = (7 · 6) / (1 · 2) = 21`. Code me har step pe ek upar wala term multiply aur ek neeche wala divide: `res = res · (n − i) / (i + 1)`, i = 0..r−1. Division hamesha exact, kyunki step i ke baad `res = nC(i+1)` jo integer hai. 7C2: i=0 → 1·7/1 = 7, i=1 → 7·6/2 = **21**.\n\n**Fact 3 — row ka agla element pichle se** (optimal yahi use karta hai). Row `r` me column `c−1` se `c` jaane pe:\n\n`(r−1)C(c−1) = (r−1)C(c−2) · (r − c + 1) / (c − 1)`.\n\n0-based `col` ke saath yahi code line hai `ans = ans · (row − col) / col`. Row 6 (`row = 6`): start 1 → ·5/1 = 5 → ·4/2 = 10 → ·3/3 = 10 → ·2/4 = 5 → ·1/5 = 1 → `1 5 10 10 5 1` ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "nCr for every cell",
+     "steps": [
+      [
+       "LOOP",
+       "row r, col c"
+      ],
+      [
+       "VALUE",
+       "(r−1)C(c−1)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har cell ka nCr",
+     "steps": [
+      [
+       "LOOP",
+       "row r, col c"
+      ],
+      [
+       "VALUE",
+       "(r−1)C(c−1)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -157,6 +185,34 @@
    "formula": {
     "en": "**Fact 1 — every entry is a combination.** The element in row `r`, column `c` (both 1-based) is `(r−1) C (c−1)`. Row 5 is `1 4 6 4 1` = `4C0, 4C1, 4C2, 4C3, 4C4`.\n\n**Fact 2 — computing nCr without factorials.** By definition `nCr = n! / (r! · (n−r)!)`. Cancel `(n−r)!` from the top:\n\n`nCr = n · (n−1) · … · (n−r+1) / (1 · 2 · … · r)` — exactly **r terms on top and r terms on the bottom**.\n\nExample `7C2 = (7 · 6) / (1 · 2) = 21`. In code we multiply one top term and divide one bottom term per step: `res = res · (n − i) / (i + 1)` for i = 0..r−1. The division is always exact because after step i, `res` equals `nC(i+1)`, an integer. 7C2: i=0 → 1·7/1 = 7, i=1 → 7·6/2 = **21**.\n\n**Fact 3 — next element of a row from the previous one** (used by the optimal). In row `r`, going from column `c−1` to `c`:\n\n`(r−1)C(c−1) = (r−1)C(c−2) · (r − c + 1) / (c − 1)`.\n\nWith 0-based `col` this is the code line `ans = ans · (row − col) / col`. Row 6 (`row = 6`): start 1 → ·5/1 = 5 → ·4/2 = 10 → ·3/3 = 10 → ·2/4 = 5 → ·1/5 = 1 → `1 5 10 10 5 1` ✅.",
     "hi": "**Fact 1 — har entry ek combination hai.** Row `r`, column `c` (dono 1-based) ka element = `(r−1) C (c−1)`. Row 5 `1 4 6 4 1` = `4C0, 4C1, 4C2, 4C3, 4C4`.\n\n**Fact 2 — factorial ke bina nCr.** Definition: `nCr = n! / (r! · (n−r)!)`. Upar se `(n−r)!` cancel karo:\n\n`nCr = n · (n−1) · … · (n−r+1) / (1 · 2 · … · r)` — **upar r terms aur neeche r terms**.\n\nExample `7C2 = (7 · 6) / (1 · 2) = 21`. Code me har step pe ek upar wala term multiply aur ek neeche wala divide: `res = res · (n − i) / (i + 1)`, i = 0..r−1. Division hamesha exact, kyunki step i ke baad `res = nC(i+1)` jo integer hai. 7C2: i=0 → 1·7/1 = 7, i=1 → 7·6/2 = **21**.\n\n**Fact 3 — row ka agla element pichle se** (optimal yahi use karta hai). Row `r` me column `c−1` se `c` jaane pe:\n\n`(r−1)C(c−1) = (r−1)C(c−2) · (r − c + 1) / (c − 1)`.\n\n0-based `col` ke saath yahi code line hai `ans = ans · (row − col) / col`. Row 6 (`row = 6`): start 1 → ·5/1 = 5 → ·4/2 = 10 → ·3/3 = 10 → ·2/4 = 5 → ·1/5 = 1 → `1 5 10 10 5 1` ✅."
+   },
+   "approachBox": {
+    "en": {
+     "title": "next from previous",
+     "steps": [
+      [
+       "START",
+       "1"
+      ],
+      [
+       "NEXT",
+       "prev × (row − col) / col"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pichhle se agla",
+     "steps": [
+      [
+       "START",
+       "1"
+      ],
+      [
+       "NEXT",
+       "prev × (row − col) / col"
+      ]
+     ]
+    }
    }
   }
  ],

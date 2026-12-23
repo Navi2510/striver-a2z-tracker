@@ -5,9 +5,14 @@ class Solution {
             if (cnt == 0) {   // votes 0 → naya candidate
                 el = x;
                 cnt = 1;
-            } else if (x == el) cnt++;   // Step 2: same value → vote for
-            else cnt--;   // alag value → ek vote cancel
+
+            } else if (x == el)
+
+                cnt++;   // Step 2: same value → vote for
+            else
+                cnt--;   // alag value → ek vote cancel
         }
+
         return el;   // Step 3: bacha hua candidate = majority
     }
 }

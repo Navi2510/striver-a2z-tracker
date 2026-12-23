@@ -82,6 +82,34 @@
      "en": "26 counters.",
      "hi": "26 counters."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recount every substring",
+     "steps": [
+      [
+       "PICK",
+       "every (i, j)"
+      ],
+      [
+       "COUNT",
+       "fresh counts → max − min"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har substring dobara gino",
+     "steps": [
+      [
+       "PICK",
+       "har (i, j)"
+      ],
+      [
+       "COUNT",
+       "fresh counts → max − min"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,42 @@
    "formula": {
     "en": "**Reuse the counts of the previous substring:** `s[i..j]` is `s[i..j−1]` plus one character `s[j]`. So keeping the frequency array for a fixed start i and adding `s[j]` gives the counts of the new substring in O(1) — no recounting.\n\n**Beauty from the 26 counts:** `max` over counts > 0 minus `min` over counts > 0 (letters that do not appear are ignored, otherwise min would always be 0). That scan is 26 steps → constant.\n\n```\n s = \"aabcb\", i = 0\n j=0 \"a\"     a:1                → 1 − 1 = 0\n j=1 \"aa\"    a:2                → 0\n j=2 \"aab\"   a:2 b:1            → 2 − 1 = 1\n j=3 \"aabc\"  a:2 b:1 c:1        → 1\n j=4 \"aabcb\" a:2 b:2 c:1        → 1\n sum for i = 0: 3   (all starts together: 5)\n```\n\n**Cost:** n² substrings × 26 = O(26·n²) instead of O(n³) for recounting each substring.",
     "hi": "**Pichle substring ke counts reuse:** `s[i..j]` = `s[i..j−1]` + ek character `s[j]`. To fixed start i ka frequency array rakh ke `s[j]` jodne se naye substring ke counts O(1) me — dobara ginti nahi.\n\n**26 counts se beauty:** counts > 0 ka `max` minus counts > 0 ka `min` (jo letters nahi aaye unhe ignore, warna min hamesha 0). Wo scan 26 steps → constant.\n\n```\n s = \"aabcb\", i = 0\n j=0 \"a\"     a:1                → 1 − 1 = 0\n j=1 \"aa\"    a:2                → 0\n j=2 \"aab\"   a:2 b:1            → 2 − 1 = 1\n j=3 \"aabc\"  a:2 b:1 c:1        → 1\n j=4 \"aabcb\" a:2 b:2 c:1        → 1\n i = 0 ka sum: 3   (saare starts mila ke: 5)\n```\n\n**Cost:** n² substrings × 26 = O(26·n²), har substring dobara ginne ke O(n³) ki jagah."
+   },
+   "approachBox": {
+    "en": {
+     "title": "extend and update",
+     "steps": [
+      [
+       "START",
+       "each i, fresh counts"
+      ],
+      [
+       "ADD",
+       "one char per j"
+      ],
+      [
+       "BEAUTY",
+       "max − min of non-zero counts"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "extend karke update",
+     "steps": [
+      [
+       "START",
+       "har i, fresh counts"
+      ],
+      [
+       "ADD",
+       "har j pe ek char"
+      ],
+      [
+       "BEAUTY",
+       "non-zero counts ka max − min"
+      ]
+     ]
+    }
    }
   }
  ],

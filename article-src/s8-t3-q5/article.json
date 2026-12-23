@@ -80,6 +80,26 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "multiply n times",
+     "steps": [
+      [
+       "MULTIPLY",
+       "ans = ans·x % MOD"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "n baar multiply",
+     "steps": [
+      [
+       "MULTIPLY",
+       "ans = ans·x % MOD"
+      ]
+     ]
+    }
    }
   },
   {
@@ -135,6 +155,42 @@
    "formula": {
     "en": "**Identity:** n = Σ bₖ 2ᵏ ⇒ xⁿ = Π x^(bₖ·2ᵏ) = product of x^(2ᵏ) over set bits. x^(2ᵏ⁺¹) = (x^(2ᵏ))², so one squaring per bit.\n\n**Overflow:** values stay below MOD ≈ 10⁹, so a product is below 10¹⁸ < 9.2·10¹⁸ (long max) ✅. Reduce x with `x %= MOD` first, because x itself may be 10¹⁸.",
     "hi": "**Identity:** n = Σ bₖ 2ᵏ ⇒ xⁿ = Π x^(bₖ·2ᵏ) = set bits pe x^(2ᵏ) ka product. x^(2ᵏ⁺¹) = (x^(2ᵏ))², to har bit ek squaring.\n\n**Overflow:** values MOD ≈ 10⁹ se neeche, to product 10¹⁸ < 9.2·10¹⁸ (long max) se neeche ✅. Pehle `x %= MOD` karo, kyunki x khud 10¹⁸ ho sakta."
+   },
+   "approachBox": {
+    "en": {
+     "title": "bits of n",
+     "steps": [
+      [
+       "BIT",
+       "n & 1 → ans·= x"
+      ],
+      [
+       "SQUARE",
+       "x = x²"
+      ],
+      [
+       "SHIFT",
+       "n >>= 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "n ke bits",
+     "steps": [
+      [
+       "BIT",
+       "n & 1 → ans·= x"
+      ],
+      [
+       "SQUARE",
+       "x = x²"
+      ],
+      [
+       "SHIFT",
+       "n >>= 1"
+      ]
+     ]
+    }
    }
   }
  ],

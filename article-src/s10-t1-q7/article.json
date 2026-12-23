@@ -78,6 +78,34 @@
      "en": "—",
      "hi": "—"
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every start",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "EXTEND",
+       "first complete j → cnt += n − j"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har start",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "EXTEND",
+       "pehla complete j → cnt += n − j"
+      ]
+     ]
+    }
    }
   },
   {
@@ -127,6 +155,34 @@
    "formula": {
     "en": "**Why min(last) + 1:** let m = min(lastA, lastB, lastC). Any start i ≤ m includes all three last occurrences (they're all ≥ m ≥ i). Any start i > m misses the letter whose last occurrence is m. Starts 0..m → m + 1 of them.",
     "hi": "**min(last) + 1 kyun:** m = min(lastA, lastB, lastC). Koi bhi start i ≤ m teeno last occurrences include karta (sab ≥ m ≥ i). Start i > m us letter ko miss karta jiska last occurrence m hai. Starts 0..m → m + 1."
+   },
+   "approachBox": {
+    "en": {
+     "title": "fix the end",
+     "steps": [
+      [
+       "SAVE",
+       "last[s[r]] = r"
+      ],
+      [
+       "COUNT",
+       "cnt += min(last) + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "end fix",
+     "steps": [
+      [
+       "SAVE",
+       "last[s[r]] = r"
+      ],
+      [
+       "COUNT",
+       "cnt += min(last) + 1"
+      ]
+     ]
+    }
    }
   }
  ],

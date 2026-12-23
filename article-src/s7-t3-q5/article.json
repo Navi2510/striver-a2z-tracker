@@ -84,6 +84,34 @@
      "en": "Depth.",
      "hi": "Depth."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every first word",
+     "steps": [
+      [
+       "BASE",
+       "start == n → true"
+      ],
+      [
+       "TRY",
+       "s[start..end) in dict && rest breaks"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har pehla word try",
+     "steps": [
+      [
+       "BASE",
+       "start == n → true"
+      ],
+      [
+       "TRY",
+       "s[start..end) dict me && baaki tootta"
+      ]
+     ]
+    }
    }
   },
   {
@@ -137,6 +165,42 @@
    "formula": {
     "en": "**Why memo works here:** canBreak(start) depends only on `start` (the suffix), not on how we got there. In s = \"aaab\" with dict [a, aa], start = 2 is reached via a|a and via aa — the brute solves it twice, memo once. This 'same subproblem, cache it' idea is the bridge to Dynamic Programming.",
     "hi": "**Memo yahan kyun chalta:** canBreak(start) sirf `start` (suffix) pe depend karta, wahan kaise pahunche us pe nahi. s = \"aaab\", dict [a, aa] me start = 2 a|a se bhi aata aur aa se bhi — brute do baar solve karta, memo ek baar. Ye 'same subproblem, cache karo' idea Dynamic Programming ka bridge hai."
+   },
+   "approachBox": {
+    "en": {
+     "title": "remember each suffix",
+     "steps": [
+      [
+       "MEMO",
+       "known → return it"
+      ],
+      [
+       "TRY",
+       "every first word"
+      ],
+      [
+       "STORE",
+       "save true / false"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har suffix yaad",
+     "steps": [
+      [
+       "MEMO",
+       "pata hai → return"
+      ],
+      [
+       "TRY",
+       "har pehla word"
+      ],
+      [
+       "STORE",
+       "true / false save"
+      ]
+     ]
+    }
    }
   }
  ],

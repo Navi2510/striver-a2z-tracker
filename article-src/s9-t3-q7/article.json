@@ -88,6 +88,42 @@
      "en": "Stack.",
      "hi": "Stack."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack of survivors",
+     "steps": [
+      [
+       "FIGHT",
+       "left-mover vs positive top"
+      ],
+      [
+       "RESULT",
+       "smaller dies, equal both die"
+      ],
+      [
+       "PUSH",
+       "if alive"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "survivors ka stack",
+     "steps": [
+      [
+       "FIGHT",
+       "left-mover vs positive top"
+      ],
+      [
+       "RESULT",
+       "chhota phatta, equal dono"
+      ],
+      [
+       "PUSH",
+       "zinda ho to"
+      ]
+     ]
+    }
    }
   }
  ],

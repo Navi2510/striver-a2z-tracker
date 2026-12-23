@@ -92,6 +92,34 @@
    "formula": {
     "en": "**Every palindrome has a centre:** odd length → a single character (\"aba\" around 'b'); even length → the gap between two equal characters (\"abba\" between the two 'b's). There are `n` character centres + `n − 1` gap centres = `2n − 1` centres.\n\n**Expanding:** from a centre `(l, r)` move outward while `s[l] == s[r]`. When the loop stops, `s[l]` and `s[r]` no longer match (or are out of range), so the palindrome is `s[l+1 .. r−1]`, of length `(r − 1) − (l + 1) + 1 = r − l − 1`.\n\nExample `s = \"babad\"`, centre at index 1 ('a'): l = r = 1 → expand: s[0]='b' == s[2]='b' → l = 0, r = 2 → expand: s[−1] out of range → stop at l = −1, r = 3 → length 3 − (−1) − 1 = 3, start l + 1 = 0 → \"bab\".\n\n**Cost:** each expansion is O(n), there are 2n − 1 centres → O(n²) time, O(1) space — vs O(n³) for checking all substrings. (Manacher's algorithm does it in O(n), but it is rarely expected.)",
     "hi": "**Har palindrome ka ek centre:** odd length → ek character (\"aba\" 'b' ke around); even length → do barabar characters ke beech ka gap (\"abba\" do 'b' ke beech). `n` character centres + `n − 1` gap centres = `2n − 1` centres.\n\n**Expand karna:** centre `(l, r)` se bahar jao jab tak `s[l] == s[r]`. Loop rukne pe `s[l]` aur `s[r]` match nahi (ya range ke bahar), to palindrome `s[l+1 .. r−1]`, length `(r − 1) − (l + 1) + 1 = r − l − 1`.\n\nExample `s = \"babad\"`, centre index 1 ('a'): l = r = 1 → expand: s[0]='b' == s[2]='b' → l = 0, r = 2 → expand: s[−1] range ke bahar → l = −1, r = 3 pe ruko → length 3 − (−1) − 1 = 3, start l + 1 = 0 → \"bab\".\n\n**Cost:** har expansion O(n), 2n − 1 centres → O(n²) time, O(1) space — saare substrings check karne ke O(n³) ke muqable. (Manacher O(n) me karta, par kam hi poocha jaata.)"
+   },
+   "approachBox": {
+    "en": {
+     "title": "every substring",
+     "steps": [
+      [
+       "PICK",
+       "longer than best only"
+      ],
+      [
+       "CHECK",
+       "palindrome → best"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har substring",
+     "steps": [
+      [
+       "PICK",
+       "sirf best se lambe"
+      ],
+      [
+       "CHECK",
+       "palindrome → best"
+      ]
+     ]
+    }
    }
   },
   {
@@ -147,6 +175,42 @@
    "formula": {
     "en": "**Every palindrome has a centre:** odd length → a single character (\"aba\" around 'b'); even length → the gap between two equal characters (\"abba\" between the two 'b's). There are `n` character centres + `n − 1` gap centres = `2n − 1` centres.\n\n**Expanding:** from a centre `(l, r)` move outward while `s[l] == s[r]`. When the loop stops, `s[l]` and `s[r]` no longer match (or are out of range), so the palindrome is `s[l+1 .. r−1]`, of length `(r − 1) − (l + 1) + 1 = r − l − 1`.\n\nExample `s = \"babad\"`, centre at index 1 ('a'): l = r = 1 → expand: s[0]='b' == s[2]='b' → l = 0, r = 2 → expand: s[−1] out of range → stop at l = −1, r = 3 → length 3 − (−1) − 1 = 3, start l + 1 = 0 → \"bab\".\n\n**Cost:** each expansion is O(n), there are 2n − 1 centres → O(n²) time, O(1) space — vs O(n³) for checking all substrings. (Manacher's algorithm does it in O(n), but it is rarely expected.)",
     "hi": "**Har palindrome ka ek centre:** odd length → ek character (\"aba\" 'b' ke around); even length → do barabar characters ke beech ka gap (\"abba\" do 'b' ke beech). `n` character centres + `n − 1` gap centres = `2n − 1` centres.\n\n**Expand karna:** centre `(l, r)` se bahar jao jab tak `s[l] == s[r]`. Loop rukne pe `s[l]` aur `s[r]` match nahi (ya range ke bahar), to palindrome `s[l+1 .. r−1]`, length `(r − 1) − (l + 1) + 1 = r − l − 1`.\n\nExample `s = \"babad\"`, centre index 1 ('a'): l = r = 1 → expand: s[0]='b' == s[2]='b' → l = 0, r = 2 → expand: s[−1] range ke bahar → l = −1, r = 3 pe ruko → length 3 − (−1) − 1 = 3, start l + 1 = 0 → \"bab\".\n\n**Cost:** har expansion O(n), 2n − 1 centres → O(n²) time, O(1) space — saare substrings check karne ke O(n³) ke muqable. (Manacher O(n) me karta, par kam hi poocha jaata.)"
+   },
+   "approachBox": {
+    "en": {
+     "title": "expand around centres",
+     "steps": [
+      [
+       "ODD",
+       "centre c, c"
+      ],
+      [
+       "EVEN",
+       "centre c, c + 1"
+      ],
+      [
+       "GROW",
+       "while ends match"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "centres se expand",
+     "steps": [
+      [
+       "ODD",
+       "centre c, c"
+      ],
+      [
+       "EVEN",
+       "centre c, c + 1"
+      ],
+      [
+       "GROW",
+       "jab tak ends match"
+      ]
+     ]
+    }
    }
   }
  ],

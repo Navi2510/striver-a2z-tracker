@@ -14,8 +14,11 @@ public:
             c->next = t->next;
             t->next = c;
         }
+
         for (Node* t = head; t; t = t->next->next)
+
             t->next->random = t->random ? t->random->next : nullptr;   // Step 2: copy.random = original.random ki copy (uske baad wala node)
+
         Node dummy(-1);   // Step 3: dono lists alag karo
         Node* res = &dummy;
         for (Node* t = head; t; t = t->next) {
@@ -23,6 +26,7 @@ public:
             res = res->next;
             t->next = t->next->next;   // original list wapas
         }
+
         return dummy.next;
     }
 };

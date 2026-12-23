@@ -80,6 +80,34 @@
      "en": "The map.",
      "hi": "Map."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "map counts",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "FIND",
+       "odd count"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map counts",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "FIND",
+       "odd count"
+      ]
+     ]
+    }
    }
   },
   {
@@ -129,6 +157,34 @@
    "formula": {
     "en": "**Why an odd count leaves the value:** v ^ v = 0, so 2k copies give 0 and 2k + 1 copies give 0 ^ v = v. XOR is order-independent, so the copies don't need to be next to each other.",
     "hi": "**Odd count value kyun chhodta:** v ^ v = 0, to 2k copies → 0 aur 2k + 1 copies → 0 ^ v = v. XOR order-independent hai, to copies ka saath hona zaroori nahi."
+   },
+   "approachBox": {
+    "en": {
+     "title": "XOR all",
+     "steps": [
+      [
+       "XOR",
+       "pairs cancel"
+      ],
+      [
+       "LEFT",
+       "odd one remains"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sab XOR",
+     "steps": [
+      [
+       "XOR",
+       "pairs cancel"
+      ],
+      [
+       "LEFT",
+       "odd wala bachta"
+      ]
+     ]
+    }
    }
   }
  ],

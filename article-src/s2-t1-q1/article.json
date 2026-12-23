@@ -80,6 +80,42 @@
      "en": "In place.",
      "hi": "In place."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pick the smallest, put it in front",
+     "steps": [
+      [
+       "FIND",
+       "min in arr[i..n−1]"
+      ],
+      [
+       "SWAP",
+       "min ↔ arr[i]"
+      ],
+      [
+       "NEXT",
+       "i++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sabse chhota pakdo, aage rakho",
+     "steps": [
+      [
+       "FIND",
+       "arr[i..n−1] me min"
+      ],
+      [
+       "SWAP",
+       "min ↔ arr[i]"
+      ],
+      [
+       "NEXT",
+       "i++"
+      ]
+     ]
+    }
    }
   }
  ],

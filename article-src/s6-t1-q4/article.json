@@ -78,6 +78,34 @@
      "en": "Two variables.",
      "hi": "Do variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk and count",
+     "steps": [
+      [
+       "WALK",
+       "temp = temp.next till null"
+      ],
+      [
+       "COUNT",
+       "cnt++ per node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chalo aur gino",
+     "steps": [
+      [
+       "WALK",
+       "null tak temp = temp.next"
+      ],
+      [
+       "COUNT",
+       "har node pe cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -122,6 +150,34 @@
     "why": {
      "en": "Recursion stack.",
      "hi": "Recursion stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "1 + rest",
+     "steps": [
+      [
+       "BASE",
+       "null → 0"
+      ],
+      [
+       "RETURN",
+       "1 + length(next)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "1 + baaki",
+     "steps": [
+      [
+       "BASE",
+       "null → 0"
+      ],
+      [
+       "RETURN",
+       "1 + length(next)"
+      ]
+     ]
     }
    }
   }

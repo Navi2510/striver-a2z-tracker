@@ -88,6 +88,42 @@
    "formula": {
     "en": "**Why `% cap`:** indices 0..cap−1 are used like a clock. (cap − 1 + 1) % cap = 0, so after the last slot we continue at the first. Without wrapping, a queue that pushes and pops forever would 'walk off' the end even though most slots are free.",
     "hi": "**`% cap` kyun:** indices 0..cap−1 ghadi ki tarah use hote. (cap − 1 + 1) % cap = 0, to last slot ke baad pehle pe continue. Wrap ke bina, lagaatar push-pop karti queue end se 'chal ke bahar' nikal jaati jabki zyada slots khaali hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "wrap around",
+     "steps": [
+      [
+       "PUSH",
+       "arr[end] = x, end = (end+1) % cap"
+      ],
+      [
+       "POP",
+       "arr[start], start = (start+1) % cap"
+      ],
+      [
+       "COUNT",
+       "count for full/empty"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "wrap around",
+     "steps": [
+      [
+       "PUSH",
+       "arr[end] = x, end = (end+1) % cap"
+      ],
+      [
+       "POP",
+       "arr[start], start = (start+1) % cap"
+      ],
+      [
+       "COUNT",
+       "full/empty ke liye count"
+      ]
+     ]
+    }
    }
   }
  ],

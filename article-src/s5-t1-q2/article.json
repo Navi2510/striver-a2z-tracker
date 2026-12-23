@@ -92,6 +92,34 @@
      "en": "The word list.",
      "hi": "Word list."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "collect, then reverse",
+     "steps": [
+      [
+       "SPLIT",
+       "words, skip empty"
+      ],
+      [
+       "JOIN",
+       "last to first with one space"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "collect, phir ulta",
+     "steps": [
+      [
+       "SPLIT",
+       "words, khaali skip"
+      ],
+      [
+       "JOIN",
+       "last se pehle, ek space"
+      ]
+     ]
+    }
    }
   },
   {
@@ -151,6 +179,42 @@
    "formula": {
     "en": "**Reading words from the end without split:** keep an index `i` starting at the last char.\n1. Skip spaces: `while s[i] == ' '` → `i--`. Now `s[i]` is the **last letter** of a word → `end = i`.\n2. Skip letters: `while s[i] != ' '` → `i--`. Now `i` is just **before** the word, so the word is `s[i+1 .. end]`.\n3. Append it (with one space before it unless it is the first word). Repeat.\n\n```\n s : \" the sky \"       (index 0..9)\n first round : end = 7 ('y'), i stops at 4 → word s[5..7] = \"sky\"\n second round: end = 3 ('e'), i stops at 0 → word s[1..3] = \"the\"\n```\n\nThis handles leading, trailing and multiple spaces automatically: spaces are only ever skipped, never copied, and we add exactly one space **between** words.\n\n**Substring lengths:** Java `append(s, i+1, end+1)` (end exclusive); C++ `substr(i+1, end − i)` (length = end − (i+1) + 1).",
     "hi": "**Bina split ke end se words padhna:** index `i` aakhri char se shuru.\n1. Spaces skip: `while s[i] == ' '` → `i--`. Ab `s[i]` kisi word ka **aakhri letter** → `end = i`.\n2. Letters skip: `while s[i] != ' '` → `i--`. Ab `i` word ke **just pehle**, to word `s[i+1 .. end]`.\n3. Append (pehla word na ho to pehle ek space). Repeat.\n\n```\n s : \" the sky \"       (index 0..9)\n pehla round : end = 7 ('y'), i 4 pe ruka → word s[5..7] = \"sky\"\n doosra round: end = 3 ('e'), i 0 pe ruka → word s[1..3] = \"the\"\n```\n\nLeading, trailing aur multiple spaces apne aap handle: spaces sirf skip hote, copy kabhi nahi, aur words ke **beech** exactly ek space jodte.\n\n**Substring lengths:** Java `append(s, i+1, end+1)` (end exclusive); C++ `substr(i+1, end − i)` (length = end − (i+1) + 1)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "3 moves per round",
+     "steps": [
+      [
+       "SKIP",
+       "skip spaces"
+      ],
+      [
+       "CATCH",
+       "note end, walk left to the word start"
+      ],
+      [
+       "ADD",
+       "add the word to ans"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har round me 3 kaam",
+     "steps": [
+      [
+       "SKIP",
+       "spaces chhodo"
+      ],
+      [
+       "PAKDO",
+       "end yaad rakho, word ke start tak left jao"
+      ],
+      [
+       "JODO",
+       "word ko ans me add karo"
+      ]
+     ]
+    }
    }
   }
  ],

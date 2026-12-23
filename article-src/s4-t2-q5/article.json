@@ -80,6 +80,34 @@
    "formula": {
     "en": "**Ceil without floating point:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** write `a = q·b + r` with `0 ≤ r < b`.\n- If `r = 0`: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (because `b − 1 < b`).\n- If `r ≥ 1`: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, and `b ≤ r + b − 1 < 2b` → adds exactly 1 → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\nWhy not `Math.ceil((double) a / b)`? It works for small numbers, but doubles can lose precision for huge values, and the integer form is faster. Use `long` for the sum — many large terms can overflow int.",
     "hi": "**Floating point ke bina ceil:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** `a = q·b + r` likho jahan `0 ≤ r < b`.\n- `r = 0` ho: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (kyunki `b − 1 < b`).\n- `r ≥ 1` ho: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, aur `b ≤ r + b − 1 < 2b` → exactly 1 judta hai → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\n`Math.ceil((double) a / b)` kyun nahi? Chhote numbers pe chalta hai, par bade values pe double precision kho sakta hai, aur integer form fast hai. Sum ke liye `long` lo — bahut bade terms int overflow kar sakte."
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every d",
+     "steps": [
+      [
+       "TRY",
+       "d = 1 .. max"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(v/d) <= threshold → d"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har d try",
+     "steps": [
+      [
+       "TRY",
+       "d = 1 .. max"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(v/d) <= threshold → d"
+      ]
+     ]
+    }
    }
   },
   {
@@ -141,6 +169,42 @@
    "formula": {
     "en": "**Ceil without floating point:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** write `a = q·b + r` with `0 ≤ r < b`.\n- If `r = 0`: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (because `b − 1 < b`).\n- If `r ≥ 1`: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, and `b ≤ r + b − 1 < 2b` → adds exactly 1 → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\nWhy not `Math.ceil((double) a / b)`? It works for small numbers, but doubles can lose precision for huge values, and the integer form is faster. Use `long` for the sum — many large terms can overflow int.",
     "hi": "**Floating point ke bina ceil:** `ceil(a / b) = (a + b − 1) / b` (integer division, a ≥ 0, b > 0).\n\n**Derivation:** `a = q·b + r` likho jahan `0 ≤ r < b`.\n- `r = 0` ho: `(a + b − 1) / b = (q·b + b − 1) / b = q + (b − 1)/b = q` ✅ (kyunki `b − 1 < b`).\n- `r ≥ 1` ho: `(q·b + r + b − 1) / b = q + (r + b − 1)/b`, aur `b ≤ r + b − 1 < 2b` → exactly 1 judta hai → `q + 1` ✅.\n\n**Examples:** `ceil(7/3)`: (7 + 2)/3 = 9/3 = **3** ✅ (7/3 = 2.33). `ceil(6/3)`: (6 + 2)/3 = 8/3 = **2** ✅ (exact). `ceil(11/4)`: (11 + 3)/4 = 14/4 = **3** ✅.\n\n`Math.ceil((double) a / b)` kyun nahi? Chhote numbers pe chalta hai, par bade values pe double precision kho sakta hai, aur integer form fast hai. Sum ke liye `long` lo — bahut bade terms int overflow kar sakte."
+   },
+   "approachBox": {
+    "en": {
+     "title": "binary search on the answer",
+     "steps": [
+      [
+       "RANGE",
+       "1..max"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(v/mid) <= threshold ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, try smaller; ✗ → bigger"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "answer pe binary search",
+     "steps": [
+      [
+       "RANGE",
+       "1..max"
+      ],
+      [
+       "CHECK",
+       "Σ ceil(v/mid) <= threshold ?"
+      ],
+      [
+       "MOVE",
+       "✓ → save, chhota try; ✗ → bada"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -88,6 +88,26 @@
      "en": "No extra space.",
      "hi": "Koi extra space nahi."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "check every index",
+     "steps": [
+      [
+       "CHECK",
+       "bigger than both neighbours (outside = −∞)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har index check",
+     "steps": [
+      [
+       "CHECK",
+       "dono neighbours se bada (bahar = −∞)"
+      ]
+     ]
+    }
    }
   },
   {
@@ -151,6 +171,42 @@
    "formula": {
     "en": "**Why an uphill guarantees a peak on that side:** suppose `nums[mid] < nums[mid + 1]`. Walk right from mid+1. Either some value is followed by a smaller one — that value is bigger than its left neighbour (we were climbing) and its right neighbour → a peak. Or we climb all the way to the last index — then `nums[n−1]` is bigger than its left neighbour and its right is −∞ → a peak. Either way a peak exists in `[mid+1..n−1]`.\n\n```\n value : 1  2  1  3  5  6  4\n index : 0  1  2  3  4  5  6\n mid = 3 (value 3): 3 < 5 → uphill to the right → peak 6 at index 5 ✅\n```\n\n**The other side:** if `nums[mid] < nums[mid − 1]` we are on a downhill (seen from the left), and the mirror argument puts a peak in `[0..mid−1]`. If mid is a valley (smaller than both), either side works.\n\n**Why `−∞` outside matters:** it makes index 0 a peak when `nums[0] > nums[1]`, and n−1 a peak when `nums[n−1] > nums[n−2]` — we check these first.",
     "hi": "**Chadhai ka matlab us side peak pakka kyun:** maano `nums[mid] < nums[mid + 1]`. mid+1 se right chalo. Ya to koi value ke baad chhota value aata hai — wo value left padosi se bada (hum chadh rahe the) aur right padosi se bada → peak. Ya hum aakhri index tak chadhte hi rehte hain — tab `nums[n−1]` left padosi se bada aur right me −∞ → peak. Dono case me `[mid+1..n−1]` me peak hai.\n\n```\n value : 1  2  1  3  5  6  4\n index : 0  1  2  3  4  5  6\n mid = 3 (value 3): 3 < 5 → right ki taraf chadhai → peak 6 index 5 pe ✅\n```\n\n**Doosri side:** `nums[mid] < nums[mid − 1]` ho to hum (left se dekhne pe) utraai pe hain, mirror argument se `[0..mid−1]` me peak. mid valley ho (dono se chhota) to koi bhi side chalegi.\n\n**Bahar `−∞` kyun zaroori:** isse index 0 peak hota hai jab `nums[0] > nums[1]`, aur n−1 jab `nums[n−1] > nums[n−2]` — ye pehle check karte hain."
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk uphill",
+     "steps": [
+      [
+       "EDGES",
+       "check 0 and n − 1 first"
+      ],
+      [
+       "PEAK",
+       "bigger than both → mid"
+      ],
+      [
+       "CLIMB",
+       "rising → right, else left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "chadhai ki taraf",
+     "steps": [
+      [
+       "EDGES",
+       "pehle 0 aur n − 1"
+      ],
+      [
+       "PEAK",
+       "dono se bada → mid"
+      ],
+      [
+       "CLIMB",
+       "chadhai → right, warna left"
+      ]
+     ]
+    }
    }
   }
  ],

@@ -82,6 +82,34 @@
      "en": "Variables.",
      "hi": "Variables."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "COUNT",
+       "running sum == k → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "COUNT",
+       "running sum == k → cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -136,6 +164,42 @@
     "why": {
      "en": "The map.",
      "hi": "Map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "prefix counts",
+     "steps": [
+      [
+       "INIT",
+       "freq[0] = 1"
+      ],
+      [
+       "LOOK",
+       "cnt += freq[pre − k]"
+      ],
+      [
+       "STORE",
+       "freq[pre]++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "prefix counts",
+     "steps": [
+      [
+       "INIT",
+       "freq[0] = 1"
+      ],
+      [
+       "LOOK",
+       "cnt += freq[pre − k]"
+      ],
+      [
+       "STORE",
+       "freq[pre]++"
+      ]
+     ]
     }
    }
   }

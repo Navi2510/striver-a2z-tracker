@@ -8,6 +8,7 @@ void pattern13(int n) {
             cout << num << " ";
             num++;   // agla number
         }
+
         cout << "\n";
     }
 }

@@ -80,6 +80,34 @@
      "en": "One counter.",
      "hi": "Ek counter."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count each",
+     "steps": [
+      [
+       "COUNT",
+       "scan for nums[i]"
+      ],
+      [
+       "CHECK",
+       "> n/2 → answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har ek gino",
+     "steps": [
+      [
+       "COUNT",
+       "nums[i] ke liye scan"
+      ],
+      [
+       "CHECK",
+       "> n/2 → answer"
+      ]
+     ]
+    }
    }
   },
   {
@@ -130,6 +158,34 @@
     "why": {
      "en": "The map.",
      "hi": "Map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "map counts",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "CHECK",
+       "> n/2 → answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map counts",
+     "steps": [
+      [
+       "COUNT",
+       "map[x]++"
+      ],
+      [
+       "CHECK",
+       "> n/2 → answer"
+      ]
+     ]
     }
    }
   },
@@ -185,6 +241,42 @@
     "why": {
      "en": "Two variables.",
      "hi": "Do variables."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "votes cancel",
+     "steps": [
+      [
+       "PICK",
+       "cnt 0 → el = x"
+      ],
+      [
+       "VOTE",
+       "same +1, different −1"
+      ],
+      [
+       "ANSWER",
+       "el"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "votes cancel",
+     "steps": [
+      [
+       "PICK",
+       "cnt 0 → el = x"
+      ],
+      [
+       "VOTE",
+       "same +1, alag −1"
+      ],
+      [
+       "ANSWER",
+       "el"
+      ]
+     ]
     }
    }
   }

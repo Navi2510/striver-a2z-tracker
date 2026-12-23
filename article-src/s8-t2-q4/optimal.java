@@ -7,6 +7,7 @@ class Solution {
         if (n % 4 == 2) return n + 1;
         return 0;
     }
+
     public int findXOR(int l, int r) {
         return xorTill(r) ^ xorTill(l - 1);   // xor(1..R) ^ xor(1..L-1): 1..L-1 cancel
     }

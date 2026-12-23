@@ -86,6 +86,34 @@
    "formula": {
     "en": "Let `XR(i)` = xor of `a[0..i]` (prefix xor). For a subarray `a[x+1..i]`: `xor = XR(i) ^ XR(x)` (the common prefix `a[0..x]` cancels because `v ^ v = 0`).\n\nWe want that to be `k`: `XR(i) ^ XR(x) = k`. XOR both sides with `k` and with `XR(x)` → **`XR(x) = XR(i) ^ k`**.\n\nSo at each index we count how many earlier prefixes equal `xr ^ k`. Example `[4, 2, 2, 6, 4]`, k = 6: prefixes 4, 6, 4, 2, 6. At i = 1, xr = 6 → need 6 ^ 6 = 0 → the empty prefix → 1 subarray `[4, 2]`. Start the map with `{0: 1}` for the empty prefix.",
     "hi": "`XR(i)` = `a[0..i]` ka xor (prefix xor). Subarray `a[x+1..i]` ke liye: `xor = XR(i) ^ XR(x)` (common prefix `a[0..x]` cancel, kyunki `v ^ v = 0`).\n\nChahiye `k`: `XR(i) ^ XR(x) = k`. Dono taraf `k` aur `XR(x)` se xor → **`XR(x) = XR(i) ^ k`**.\n\nTo har index pe gino kitne pehle ke prefixes `xr ^ k` ke barabar the. Example `[4, 2, 2, 6, 4]`, k = 6: prefixes 4, 6, 4, 2, 6. i = 1 pe xr = 6 → chahiye 6 ^ 6 = 0 → khali prefix → 1 subarray `[4, 2]`. Map `{0: 1}` se shuru (khali prefix)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "every subarray",
+     "steps": [
+      [
+       "START",
+       "each i"
+      ],
+      [
+       "CHECK",
+       "running XOR == k → cnt++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subarray",
+     "steps": [
+      [
+       "START",
+       "har i"
+      ],
+      [
+       "CHECK",
+       "running XOR == k → cnt++"
+      ]
+     ]
+    }
    }
   },
   {
@@ -145,6 +173,42 @@
    "formula": {
     "en": "Let `XR(i)` = xor of `a[0..i]` (prefix xor). For a subarray `a[x+1..i]`: `xor = XR(i) ^ XR(x)` (the common prefix `a[0..x]` cancels because `v ^ v = 0`).\n\nWe want that to be `k`: `XR(i) ^ XR(x) = k`. XOR both sides with `k` and with `XR(x)` → **`XR(x) = XR(i) ^ k`**.\n\nSo at each index we count how many earlier prefixes equal `xr ^ k`. Example `[4, 2, 2, 6, 4]`, k = 6: prefixes 4, 6, 4, 2, 6. At i = 1, xr = 6 → need 6 ^ 6 = 0 → the empty prefix → 1 subarray `[4, 2]`. Start the map with `{0: 1}` for the empty prefix.",
     "hi": "`XR(i)` = `a[0..i]` ka xor (prefix xor). Subarray `a[x+1..i]` ke liye: `xor = XR(i) ^ XR(x)` (common prefix `a[0..x]` cancel, kyunki `v ^ v = 0`).\n\nChahiye `k`: `XR(i) ^ XR(x) = k`. Dono taraf `k` aur `XR(x)` se xor → **`XR(x) = XR(i) ^ k`**.\n\nTo har index pe gino kitne pehle ke prefixes `xr ^ k` ke barabar the. Example `[4, 2, 2, 6, 4]`, k = 6: prefixes 4, 6, 4, 2, 6. i = 1 pe xr = 6 → chahiye 6 ^ 6 = 0 → khali prefix → 1 subarray `[4, 2]`. Map `{0: 1}` se shuru (khali prefix)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "prefix XOR counts",
+     "steps": [
+      [
+       "INIT",
+       "freq[0] = 1"
+      ],
+      [
+       "LOOK",
+       "cnt += freq[xr ^ k]"
+      ],
+      [
+       "STORE",
+       "freq[xr]++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "prefix XOR counts",
+     "steps": [
+      [
+       "INIT",
+       "freq[0] = 1"
+      ],
+      [
+       "LOOK",
+       "cnt += freq[xr ^ k]"
+      ],
+      [
+       "STORE",
+       "freq[xr]++"
+      ]
+     ]
+    }
    }
   }
  ],

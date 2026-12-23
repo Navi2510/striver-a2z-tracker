@@ -78,6 +78,34 @@
      "en": "The extra matrix.",
      "hi": "Extra matrix."
     }
+   },
+   "approachBox": {
+    "en": {
+     "title": "new matrix",
+     "steps": [
+      [
+       "MOVE",
+       "(i, j) → (j, n−1−i)"
+      ],
+      [
+       "COPY",
+       "copy back"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "naya matrix",
+     "steps": [
+      [
+       "MOVE",
+       "(i, j) → (j, n−1−i)"
+      ],
+      [
+       "COPY",
+       "wapas copy"
+      ]
+     ]
+    }
    }
   },
   {
@@ -124,6 +152,34 @@
     "why": {
      "en": "In place.",
      "hi": "In place."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "transpose, then reverse rows",
+     "steps": [
+      [
+       "TRANSPOSE",
+       "(i, j) ↔ (j, i)"
+      ],
+      [
+       "REVERSE",
+       "each row"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "transpose, phir rows reverse",
+     "steps": [
+      [
+       "TRANSPOSE",
+       "(i, j) ↔ (j, i)"
+      ],
+      [
+       "REVERSE",
+       "har row"
+      ]
+     ]
     }
    }
   }
