@@ -1,0 +1,159 @@
+{
+ "title": "Post-order Traversal of Binary Tree using 2 stacks",
+ "links": [
+  {
+   "name": "LeetCode 145",
+   "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/"
+  }
+ ],
+ "problem": {
+  "en": "Return the postorder traversal (Left → Right → Root) using **two stacks**.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```",
+  "hi": "Postorder traversal (Left → Right → Root) **do stacks** se.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, 6]",
+   "output": "[4, 5, 2, 6, 3, 1]",
+   "explain": {
+    "en": "Postorder.",
+    "hi": "Postorder."
+   }
+  },
+  {
+   "input": "root = [1]",
+   "output": "[1]",
+   "explain": {
+    "en": "One node.",
+    "hi": "Ek node."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n postorder           : L R Root   = 4 5 2 6 3 1\n reverse of it       : Root R L   = 1 3 6 2 5 4\n Root R L is a 'mirror preorder' — easy with one stack\n stack 2 reverses it back\n```",
+  "hi": "```\n postorder           : L R Root   = 4 5 2 6 3 1\n iska reverse        : Root R L   = 1 3 6 2 5 4\n Root R L ek 'ulta preorder' — ek stack se aasaan\n stack 2 use wapas ulta kar deta\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Two stacks (reverse of Root-Right-Left)",
+    "hi": "Do stacks (Root-Right-Left ka reverse)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Do a preorder-like walk that visits Root, Right, Left (push left before right on stack 1) and put each popped node on stack 2. Stack 2 then pops in the reverse order: Left, Right, Root.",
+    "hi": "Preorder jaisa walk jo Root, Right, Left visit kare (stack 1 pe right se pehle left push) aur har popped node stack 2 pe daalo. Stack 2 ulta order deta: Left, Right, Root."
+   },
+   "algo": {
+    "en": [
+     "st1 = [root].",
+     "While st1: node = pop; push node on st2; push left, then right on st1.",
+     "Pop all of st2 into res."
+    ],
+    "hi": [
+     "st1 = [root].",
+     "st1 ho tab tak: node = pop; node st2 pe; st1 pe left, phir right push.",
+     "st2 ke saare res me pop."
+    ]
+   },
+   "oneLiner": {
+    "en": "Root-Right-Left into stack 2, then reverse.",
+    "hi": "Root-Right-Left stack 2 me, phir reverse."
+   },
+   "pseudo": "st1 = [root]\nwhile st1:\n    node = st1.pop(); st2.push(node)\n    if node.left: st1.push(node.left)\n    if node.right: st1.push(node.right)\nwhile st2: res.add(st2.pop().val)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node goes through both stacks once.",
+     "hi": "Har node dono stacks se ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Stack 2 holds all nodes.",
+     "hi": "Stack 2 me saare nodes."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse Root-Right-Left",
+     "steps": [
+      [
+       "MOVE",
+       "pop st1, push on st2"
+      ],
+      [
+       "KIDS",
+       "push left then right on st1"
+      ],
+      [
+       "EMPTY",
+       "pop st2 into res"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Root-Right-Left ulta",
+     "steps": [
+      [
+       "MOVE",
+       "st1 pop, st2 push"
+      ],
+      [
+       "KIDS",
+       "st1 pe left phir right"
+      ],
+      [
+       "KHAALI",
+       "st2 pop karke res"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Pushing right before left on stack 1",
+    "hi": "Stack 1 pe left se pehle right"
+   },
+   "f": {
+    "en": "That builds Root-Left-Right; its reverse is not postorder.",
+    "hi": "Wo Root-Left-Right banata; uska reverse postorder nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting stack 2 is LIFO",
+    "hi": "Stack 2 LIFO bhoolna"
+   },
+   "f": {
+    "en": "Read it by popping, not front to back.",
+    "hi": "Pop karke padho, aage se peeche nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Postorder = reverse of Root-Right-Left.",
+   "Stack 1 builds Root-Right-Left, stack 2 reverses it.",
+   "O(n) time and space."
+  ],
+  "hi": [
+   "Postorder = Root-Right-Left ka reverse.",
+   "Stack 1 Root-Right-Left banata, stack 2 ulta karta.",
+   "O(n) time aur space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the tree **1 → (2 → 4, 5), (3 → right 6)**, postorder 4 5 2 6 3 1.\n1. **What do we want?** Left, Right, Root — but the root is reached first and written last. Hard with one simple stack.\n2. **Look at the reverse:** 1 3 6 2 5 4 = Root, Right, Left. That's just preorder with left and right swapped — easy.\n3. **Build Root-Right-Left with stack 1:** pop a node, push its left, then its right (so right pops first). Pops: 1, 3, 6, 2, 5, 4.\n4. **Reverse with stack 2:** put each popped node on stack 2: [1, 3, 6, 2, 5, 4]. Popping it gives 4 5 2 6 3 1.\n5. **Cost:** O(n) time, O(n) extra space for stack 2.",
+  "hi": "Tree **1 → (2 → 4, 5), (3 → right 6)**, postorder 4 5 2 6 3 1.\n1. **Chahiye kya?** Left, Right, Root — par root pehle milta aur last likhna. Ek simple stack se mushkil.\n2. **Reverse dekho:** 1 3 6 2 5 4 = Root, Right, Left. Ye bas left/right swap wala preorder — aasaan.\n3. **Stack 1 se Root-Right-Left:** node pop, uska left push, phir right (right pehle nikle). Pops: 1, 3, 6, 2, 5, 4.\n4. **Stack 2 se reverse:** har popped node stack 2 pe: [1, 3, 6, 2, 5, 4]. Pop karo → 4 5 2 6 3 1.\n5. **Cost:** O(n) time, stack 2 ke liye O(n) space."
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "type": "topic",
+ "title": "Binary Tree Representation in C++",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Binary+Tree+Representation+in+C++"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "A node = value + two links",
+    "hi": "Node = value + do links"
+   },
+   "body": {
+    "en": "Each node stores its **data** and a pointer (`Node*`, `nullptr` when missing) to its **left** and **right** child. A tree is just the root node; everything else is reached by following links.\n\n```\n  +------+------+-------+\n  | left | data | right |\n  +------+------+-------+\n     |               |\n   child           child\n```",
+    "hi": "Har node apna **data** aur **left** aur **right** child ka pointer (`Node*`, na ho to `nullptr`) rakhta. Tree bas root node hai; baaki sab links follow karke milte.\n\n```\n  +------+------+-------+\n  | left | data | right |\n  +------+------+-------+\n     |               |\n   child           child\n```"
+   }
+  },
+  {
+   "h": {
+    "en": "Building a tree step by step",
+    "hi": "Tree step by step banana"
+   },
+   "body": {
+    "en": "`new Node(1)` returns a pointer to a node on the heap; children are linked with `root->left = new Node(2)`.\n\n```tree\n[{\"vals\": [1], \"name\": \"Step 1: root\"}, {\"vals\": [1, 2, 3], \"name\": \"Step 2: children\"}, {\"vals\": [1, 2, 3, null, 5], \"name\": \"Step 3: 2's right = 5\", \"hl\": [4]}]\n```",
+    "hi": "`new Node(1)` heap pe node ka pointer deta; children `root->left = new Node(2)` se judte.\n\n```tree\n[{\"vals\": [1], \"name\": \"Step 1: root\"}, {\"vals\": [1, 2, 3], \"name\": \"Step 2: children\"}, {\"vals\": [1, 2, 3, null, 5], \"name\": \"Step 3: 2 ka right = 5\", \"hl\": [4]}]\n```"
+   },
+   "codeKey": "rep",
+   "output": "root: 1\nroot.left: 2, root.right: 3\nroot.left.left: null\nroot.left.right: 5"
+  },
+  {
+   "h": {
+    "en": "Missing children",
+    "hi": "Missing children"
+   },
+   "body": {
+    "en": "A missing child is just an empty link (null). 2 has no left child, so `root.left.left` is null. Every recursive tree function starts by checking for null — that's the base case.",
+    "hi": "Missing child bas khaali link (null). 2 ka left child nahi, to `root.left.left` null. Har recursive tree function null check se shuru hota — wahi base case."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Node = data + left + right links.",
+   "The root is the tree's entry point.",
+   "null / nullptr marks a missing child — the base case of recursion."
+  ],
+  "hi": [
+   "Node = data + left + right links.",
+   "Root tree ka entry point.",
+   "null / nullptr = missing child — recursion ka base case."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Accessing a null child",
+    "hi": "Null child access"
+   },
+   "f": {
+    "en": "Check `node != null` before `node.left.data`, or you get a crash.",
+    "hi": "`node.left.data` se pehle `node != null` check, warna crash."
+   }
+  }
+ ]
+}

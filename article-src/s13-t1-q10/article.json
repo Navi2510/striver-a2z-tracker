@@ -1,0 +1,159 @@
+{
+ "title": "Iterative Inorder Traversal of Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 94",
+   "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+  }
+ ],
+ "problem": {
+  "en": "Return the inorder traversal (Left → Root → Right) without recursion.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```",
+  "hi": "Inorder traversal (Left → Root → Right) bina recursion.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, 6]",
+   "output": "[4, 2, 5, 1, 3, 6]",
+   "explain": {
+    "en": "Same as recursive inorder.",
+    "hi": "Recursive inorder jaisa."
+   }
+  },
+  {
+   "input": "root = [1, null, 2, 3]",
+   "output": "[1, 3, 2]",
+   "explain": {
+    "en": "1, then 2's left 3, then 2.",
+    "hi": "1, phir 2 ka left 3, phir 2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n a node can be written only after its whole left side\n so: walk left as far as possible, remembering the path on a stack\n when you hit null → pop (that node's left is done) → write → go to its right\n```",
+  "hi": "```\n node tabhi likh sakte jab uska poora left ho jaaye\n to: jitna left ja sako jao, raasta stack me yaad rakho\n null aaye → pop (uska left ho gaya) → likho → uske right me jao\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Stack: go left, pop, go right",
+    "hi": "Stack: left jao, pop, right jao"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Keep a pointer `node`. While it isn't null, push it and move left. When it becomes null, the top of the stack is the next node whose left side is finished — pop it, write it, and continue from its right child.",
+    "hi": "`node` pointer rakho. Null na ho tab tak push karo aur left jao. Null ho jaaye to stack ka top agla node jiska left khatam — pop, likho, aur uske right child se aage."
+   },
+   "algo": {
+    "en": [
+     "node = root.",
+     "Loop: node ≠ null → push, node = node.left.",
+     "    Else: stack empty → stop; node = pop; add; node = node.right."
+    ],
+    "hi": [
+     "node = root.",
+     "Loop: node ≠ null → push, node = node.left.",
+     "    Warna: stack khaali → stop; node = pop; add; node = node.right."
+    ]
+   },
+   "oneLiner": {
+    "en": "Left all the way, pop, then right.",
+    "hi": "Poora left, pop, phir right."
+   },
+   "pseudo": "node = root\nloop:\n    if node: st.push(node); node = node.left\n    else:\n        if st empty: break\n        node = st.pop(); res.add(node.val); node = node.right",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node pushed and popped once.",
+     "hi": "Har node ek baar push/pop."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Stack = one root-to-node path.",
+     "hi": "Stack = ek root-to-node path."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "left, pop, right",
+     "steps": [
+      [
+       "LEFT",
+       "push and go left until null"
+      ],
+      [
+       "POP",
+       "pop top, write it"
+      ],
+      [
+       "RIGHT",
+       "move to its right"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "left, pop, right",
+     "steps": [
+      [
+       "LEFT",
+       "null tak push karte left jao"
+      ],
+      [
+       "POP",
+       "top pop, likho"
+      ],
+      [
+       "RIGHT",
+       "uske right pe jao"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Writing on push",
+    "hi": "Push pe likhna"
+   },
+   "f": {
+    "en": "That gives preorder; inorder writes on pop.",
+    "hi": "Wo preorder deta; inorder pop pe likhta."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to move right after pop",
+    "hi": "Pop ke baad right na jaana"
+   },
+   "f": {
+    "en": "Without node = node.right the right subtrees are skipped.",
+    "hi": "node = node.right ke bina right subtrees chhoot jaate."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Push while going left.",
+   "Pop = left side done → write → go right.",
+   "O(n), O(h)."
+  ],
+  "hi": [
+   "Left jaate push.",
+   "Pop = left khatam → likho → right jao.",
+   "O(n), O(h)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the tree **1 → (2 → 4, 5), (3 → right 6)**, answer 4 2 5 1 3 6.\n1. **What do we want?** Inorder with our own stack.\n2. **Who is written first?** The leftmost node 4 — reached by going 1 → 2 → 4. We must remember 1 and 2 to come back to them → push them on the way down: stack [1, 2, 4].\n3. **4 has no left:** pop 4, write **4**, go to its right (null) → pop 2, write **2**, go right → 5.\n4. **5:** push 5, left null → pop 5, write **5**; right null → pop 1, write **1**, go right → 3.\n5. **3:** push, left null → pop, write **3**, go right → 6 → push, pop, write **6**. Result 4 2 5 1 3 6 ✓.",
+  "hi": "Tree **1 → (2 → 4, 5), (3 → right 6)**, answer 4 2 5 1 3 6.\n1. **Chahiye kya?** Apne stack se inorder.\n2. **Pehle kaun likha jaata?** Sabse left node 4 — 1 → 2 → 4 jaake. 1 aur 2 pe wapas aana hai to neeche jaate push: stack [1, 2, 4].\n3. **4 ka left nahi:** 4 pop, **4** likho, right (null) → 2 pop, **2** likho, right → 5.\n4. **5:** push, left null → 5 pop, **5**; right null → 1 pop, **1**, right → 3.\n5. **3:** push, left null → pop, **3**, right → 6 → push, pop, **6**. Result 4 2 5 1 3 6 ✓."
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "title": "Iterative Preorder Traversal of Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 144",
+   "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/"
+  }
+ ],
+ "problem": {
+  "en": "Return the preorder traversal (Root → Left → Right) **without recursion**, using your own stack.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```",
+  "hi": "Preorder traversal (Root → Left → Right) **bina recursion**, apne stack se.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, 6]",
+   "output": "[1, 2, 4, 5, 3, 6]",
+   "explain": {
+    "en": "Same as recursive preorder.",
+    "hi": "Recursive preorder jaisa."
+   }
+  },
+  {
+   "input": "root = []",
+   "output": "[]",
+   "explain": {
+    "en": "Empty.",
+    "hi": "Khaali."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n stack is LIFO: the last pushed comes out first\n we want LEFT before RIGHT → push RIGHT first, then LEFT\n pop 1 → push 3, 2 → pop 2 (top) → push 5, 4 → pop 4 → pop 5 → pop 3 → push 6 → pop 6\n```",
+  "hi": "```\n stack LIFO: last push pehle nikalta\n LEFT pehle chahiye RIGHT se → pehle RIGHT push, phir LEFT\n 1 pop → 3, 2 push → 2 pop (top) → 5, 4 push → 4 pop → 5 pop → 3 pop → 6 push → 6 pop\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Stack (right pushed before left)",
+    "hi": "Stack (left se pehle right push)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Recursion uses a hidden call stack; we use a real one. Pop a node, write it, then push its children so the left child is on top — push right first, then left.",
+    "hi": "Recursion chhupa call stack use karta; hum asli stack. Node pop, likho, phir children push aise ki left top pe — pehle right, phir left."
+   },
+   "algo": {
+    "en": [
+     "Push root.",
+     "While stack: node = pop; add node.val.",
+     "    Push right (if any), then left (if any)."
+    ],
+    "hi": [
+     "root push.",
+     "Stack ho tab tak: node = pop; node.val add.",
+     "    Right (ho to), phir left (ho to) push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pop, write, push right then left.",
+    "hi": "Pop, likho, right phir left push."
+   },
+   "pseudo": "st = [root]\nwhile st:\n    node = st.pop(); res.add(node.val)\n    if node.right: st.push(node.right)\n    if node.left: st.push(node.left)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node pushed and popped once.",
+     "hi": "Har node ek baar push/pop."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Stack holds at most about one path plus siblings.",
+     "hi": "Stack me lagbhag ek path + siblings."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack preorder",
+     "steps": [
+      [
+       "POP",
+       "pop top, write it"
+      ],
+      [
+       "RIGHT",
+       "push right first"
+      ],
+      [
+       "LEFT",
+       "push left (comes out next)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "stack preorder",
+     "steps": [
+      [
+       "POP",
+       "top pop, likho"
+      ],
+      [
+       "RIGHT",
+       "pehle right push"
+      ],
+      [
+       "LEFT",
+       "left push (agla wahi)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Pushing left first",
+    "hi": "Pehle left push"
+   },
+   "f": {
+    "en": "Then right pops first → wrong order.",
+    "hi": "Phir right pehle nikalta → galat order."
+   }
+  },
+  {
+   "m": {
+    "en": "Empty tree",
+    "hi": "Khaali tree"
+   },
+   "f": {
+    "en": "Return [] before pushing null.",
+    "hi": "null push se pehle [] return."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Stack replaces recursion.",
+   "Push right, then left.",
+   "O(n)."
+  ],
+  "hi": [
+   "Stack recursion ki jagah.",
+   "Right phir left push.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the tree **1 → (2 → 4, 5), (3 → right 6)**, answer 1 2 4 5 3 6.\n1. **What do we want?** Preorder, but with our own stack instead of recursion.\n2. **Order rule:** after writing a node we must do its **left** subtree before its **right**.\n3. **Stack is last-in-first-out:** to get left out first, push it **last**. So push right, then left.\n4. **Run it:** stack [1] → pop 1, push 3, 2 → [3, 2] → pop 2, push 5, 4 → [3, 5, 4] → pop 4 → pop 5 → pop 3, push 6 → pop 6.\n5. **Written:** 1 2 4 5 3 6 ✓. O(n) time, O(h) stack.",
+  "hi": "Tree **1 → (2 → 4, 5), (3 → right 6)**, answer 1 2 4 5 3 6.\n1. **Chahiye kya?** Preorder, par recursion ki jagah apna stack.\n2. **Order rule:** node likhne ke baad pehle uska **left** subtree, phir **right**.\n3. **Stack last-in-first-out:** left pehle nikalna hai to use **last** push karo. To pehle right, phir left.\n4. **Chalao:** stack [1] → 1 pop, 3, 2 push → [3, 2] → 2 pop, 5, 4 push → [3, 5, 4] → 4 pop → 5 pop → 3 pop, 6 push → 6 pop.\n5. **Likha:** 1 2 4 5 3 6 ✓. O(n) time, O(h) stack."
+ }
+}

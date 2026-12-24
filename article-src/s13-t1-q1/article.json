@@ -1,0 +1,90 @@
+{
+ "type": "topic",
+ "title": "Introduction to Trees",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Introduction+to+Trees"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "What is a tree?",
+    "hi": "Tree kya hai?"
+   },
+   "body": {
+    "en": "A tree stores data in a **hierarchy**: one top node (the **root**), and every node can point to children below it. There are no cycles — from the root there is exactly one path to every node. Think of a company chart: CEO on top, managers under the CEO, engineers under managers.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"binary tree\", \"hl\": [0], \"lab\": {\"0\": \"root\"}}]\n```\n\nA **binary tree** is a tree where every node has **at most 2 children**, called left and right.",
+    "hi": "Tree data ko **hierarchy** me rakhta: ek top node (**root**), aur har node ke neeche children ho sakte. Cycle nahi hoti — root se har node tak exactly ek raasta. Company chart socho: CEO upar, uske neeche managers, unke neeche engineers.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"binary tree\", \"hl\": [0], \"lab\": {\"0\": \"root\"}}]\n```\n\n**Binary tree** me har node ke **max 2 children** hote, left aur right."
+   }
+  },
+  {
+   "h": {
+    "en": "Words you must know",
+    "hi": "Zaroori words"
+   },
+   "body": {
+    "en": "Using the tree above:\n\n- **Root:** 1 (no parent)\n- **Parent / child:** 2 is the parent of 4 and 5; 4 and 5 are children of 2\n- **Siblings:** 4 and 5 (same parent)\n- **Leaf:** a node with no children → 4, 5, 6\n- **Ancestors of 5:** 2 and 1 (all nodes on the way up)\n- **Subtree of 2:** 2 with everything below it → {2, 4, 5}\n- **Level / depth:** root is level 0 (some books start at 1); 2 and 3 are level 1; 4, 5, 6 are level 2\n- **Height:** levels on the longest root-to-leaf path → 3 here\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"leaves = green, ancestors of 5 = blue\", \"hl\": [0, 1], \"ok\": [3, 4, 6], \"pe\": [1, 4]}]\n```",
+    "hi": "Upar wale tree se:\n\n- **Root:** 1 (koi parent nahi)\n- **Parent / child:** 2, 4 aur 5 ka parent; 4 aur 5, 2 ke children\n- **Siblings:** 4 aur 5 (same parent)\n- **Leaf:** jiska koi child nahi → 4, 5, 6\n- **5 ke ancestors:** 2 aur 1 (upar jaate raaste ke saare nodes)\n- **2 ka subtree:** 2 aur uske neeche sab → {2, 4, 5}\n- **Level / depth:** root level 0 (kuch books 1 se); 2 aur 3 level 1; 4, 5, 6 level 2\n- **Height:** sabse lambe root-to-leaf raaste ke levels → yahan 3\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"leaves = green, 5 ke ancestors = blue\", \"hl\": [0, 1], \"ok\": [3, 4, 6], \"pe\": [1, 4]}]\n```"
+   }
+  },
+  {
+   "h": {
+    "en": "Types of binary trees",
+    "hi": "Binary trees ke types"
+   },
+   "body": {
+    "en": "- **Full:** every node has 0 or 2 children\n- **Complete:** every level is full except maybe the last, which is filled from the left\n- **Perfect:** all internal nodes have 2 children and all leaves are on the same level (2^h − 1 nodes)\n- **Balanced:** for every node, left and right heights differ by at most 1 → height stays about log n\n- **Degenerate (skewed):** every node has one child → it's really a linked list, height n\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5], \"name\": \"full + complete\"}, {\"vals\": [1, 2, 3, 4, 5, 6, 7], \"name\": \"perfect\"}, {\"vals\": [1, 2, null, 3, null, 4], \"name\": \"degenerate\"}]\n```",
+    "hi": "- **Full:** har node ke 0 ya 2 children\n- **Complete:** last level chhod ke har level full, aur last level left se bharta\n- **Perfect:** saare internal nodes ke 2 children aur saari leaves ek level pe (2^h − 1 nodes)\n- **Balanced:** har node pe left aur right height me max 1 ka farak → height lagbhag log n\n- **Degenerate (skewed):** har node ka ek hi child → asal me linked list, height n\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5], \"name\": \"full + complete\"}, {\"vals\": [1, 2, 3, 4, 5, 6, 7], \"name\": \"perfect\"}, {\"vals\": [1, 2, null, 3, null, 4], \"name\": \"degenerate\"}]\n```"
+   },
+   "codeKey": "intro",
+   "output": "nodes: 5\nleaves: 3\nheight: 3"
+  },
+  {
+   "h": {
+    "en": "Counting with recursion",
+    "hi": "Recursion se ginti"
+   },
+   "body": {
+    "en": "Almost every tree problem is solved by asking **the same question to the left and right subtrees** and combining:\n\n```\n count(node) = 1 + count(left) + count(right)       count(null) = 0\n height(node) = 1 + max(height(left), height(right)) height(null) = 0\n```\n\nThe program above builds the tree 1 → (2 → 4, 5), 3 and prints 5 nodes, 3 leaves (4, 5, 3) and height 3.",
+    "hi": "Lagbhag har tree problem **left aur right subtree se wahi sawaal poochh ke** aur jod ke solve hota:\n\n```\n count(node) = 1 + count(left) + count(right)       count(null) = 0\n height(node) = 1 + max(height(left), height(right)) height(null) = 0\n```\n\nUpar ka program tree 1 → (2 → 4, 5), 3 banata aur 5 nodes, 3 leaves (4, 5, 3) aur height 3 print karta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Root on top, children below, no cycles.",
+   "Binary tree: at most 2 children (left, right).",
+   "Leaf = no children; height = levels on the longest root-to-leaf path.",
+   "Most tree answers = combine answers of left and right subtrees."
+  ],
+  "hi": [
+   "Root upar, children neeche, cycle nahi.",
+   "Binary tree: max 2 children (left, right).",
+   "Leaf = koi child nahi; height = sabse lambe root-to-leaf raaste ke levels.",
+   "Zyada tar tree answers = left aur right subtree ke answers jodo."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Height vs depth counting",
+    "hi": "Height vs depth counting"
+   },
+   "f": {
+    "en": "Some problems count edges, some count nodes — check: one node has height 1 (nodes) or 0 (edges).",
+    "hi": "Kuch problems edges ginte, kuch nodes — check karo: ek node ki height 1 (nodes) ya 0 (edges)."
+   }
+  },
+  {
+   "m": {
+    "en": "Complete vs full",
+    "hi": "Complete vs full"
+   },
+   "f": {
+    "en": "Complete is about filling left to right; full is about 0 or 2 children.",
+    "hi": "Complete = left se bharna; full = 0 ya 2 children."
+   }
+  }
+ ]
+}

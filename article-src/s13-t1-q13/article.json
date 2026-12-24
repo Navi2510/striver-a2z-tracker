@@ -1,0 +1,163 @@
+{
+ "title": "Preorder, Inorder, and Postorder Traversal in one Traversal",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Preorder+Inorder+and+Postorder+Traversal+in+one+Traversal"
+  }
+ ],
+ "problem": {
+  "en": "Return all three traversals — **[preorder, inorder, postorder]** — in a single pass with one stack.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```",
+  "hi": "Teeno traversals — **[preorder, inorder, postorder]** — ek hi pass me, ek stack se.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, 6]",
+   "output": "[[1, 2, 4, 5, 3, 6], [4, 2, 5, 1, 3, 6], [4, 5, 2, 6, 3, 1]]",
+   "explain": {
+    "en": "All three at once.",
+    "hi": "Teeno ek saath."
+   }
+  },
+  {
+   "input": "root = [1]",
+   "output": "[[1], [1], [1]]",
+   "explain": {
+    "en": "One node.",
+    "hi": "Ek node."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n every node is met 3 times during DFS:\n   state 1: arriving         → preorder, then go left\n   state 2: back from left   → inorder,  then go right\n   state 3: back from right  → postorder, done\n```",
+  "hi": "```\n DFS me har node se 3 baar milte:\n   state 1: aate waqt         → preorder, phir left\n   state 2: left se wapas     → inorder,  phir right\n   state 3: right se wapas    → postorder, khatam\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Stack of (node, state)",
+    "hi": "(node, state) ka stack"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Store each node with a counter of how many times we've met it. On state 1 write preorder, push it back as state 2 and push the left child. On state 2 write inorder, push it back as state 3 and push the right child. On state 3 write postorder.",
+    "hi": "Har node ke saath counter rakho kitni baar mile. State 1 pe preorder likho, state 2 bana ke wapas push, left child push. State 2 pe inorder likho, state 3 bana ke wapas push, right child push. State 3 pe postorder likho."
+   },
+   "algo": {
+    "en": [
+     "Push (root, 1).",
+     "Pop (node, s):",
+     "    s = 1 → pre.add; push (node, 2); push (left, 1).",
+     "    s = 2 → in.add; push (node, 3); push (right, 1).",
+     "    s = 3 → post.add."
+    ],
+    "hi": [
+     "(root, 1) push.",
+     "(node, s) pop:",
+     "    s = 1 → pre.add; (node, 2) push; (left, 1) push.",
+     "    s = 2 → in.add; (node, 3) push; (right, 1) push.",
+     "    s = 3 → post.add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Three visits, three lists.",
+    "hi": "Teen mulakaatein, teen lists."
+   },
+   "pseudo": "st = [(root, 1)]\nwhile st:\n    node, s = st.pop()\n    if s == 1: pre.add(node); st.push((node, 2)); if node.left: st.push((node.left, 1))\n    elif s == 2: in.add(node); st.push((node, 3)); if node.right: st.push((node.right, 1))\n    else: post.add(node)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node is pushed 3 times.",
+     "hi": "Har node 3 baar push."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Stack = one path (plus states).",
+     "hi": "Stack = ek path (states ke saath)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "three visits",
+     "steps": [
+      [
+       "S1",
+       "pre.add, push (node,2), (left,1)"
+      ],
+      [
+       "S2",
+       "in.add, push (node,3), (right,1)"
+      ],
+      [
+       "S3",
+       "post.add"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teen mulakaatein",
+     "steps": [
+      [
+       "S1",
+       "pre.add, (node,2), (left,1) push"
+      ],
+      [
+       "S2",
+       "in.add, (node,3), (right,1) push"
+      ],
+      [
+       "S3",
+       "post.add"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Pushing the child before the node itself",
+    "hi": "Node se pehle child push"
+   },
+   "f": {
+    "en": "Push (node, next state) first, then the child, so the child is processed first.",
+    "hi": "Pehle (node, agla state) push, phir child, taaki child pehle process ho."
+   }
+  },
+  {
+   "m": {
+    "en": "Skipping state 2 when there is no left child",
+    "hi": "Left child na ho to state 2 skip"
+   },
+   "f": {
+    "en": "Still push (node, 2); it simply comes back immediately.",
+    "hi": "Phir bhi (node, 2) push; wo turant wapas aa jaata."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Each node is met 3 times in DFS.",
+   "State 1 → pre, 2 → in, 3 → post.",
+   "One stack, one pass, O(n)."
+  ],
+  "hi": [
+   "DFS me har node se 3 baar milte.",
+   "State 1 → pre, 2 → in, 3 → post.",
+   "Ek stack, ek pass, O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the tree **1 → (2 → 4, 5), (3 → right 6)**.\n1. **What do we want?** Pre 1 2 4 5 3 6, in 4 2 5 1 3 6, post 4 5 2 6 3 1 — in one walk.\n2. **Watch node 2 during a DFS:** we arrive at 2 (that's when preorder writes it), go to 4 and come back (inorder writes 2 now), go to 5 and come back (postorder writes 2 now).\n3. **So every node has 3 moments.** Store (node, state) on the stack: state 1 → pre, 2 → in, 3 → post.\n4. **Run on 2:** pop (2,1) → pre += 2, push (2,2), (4,1) → … 4 finishes … pop (2,2) → in += 2, push (2,3), (5,1) → … pop (2,3) → post += 2.\n5. **Cost:** each node pushed 3 times → O(n), one stack.",
+  "hi": "Tree **1 → (2 → 4, 5), (3 → right 6)** lete hain.\n1. **Chahiye kya?** Pre 1 2 4 5 3 6, in 4 2 5 1 3 6, post 4 5 2 6 3 1 — ek hi walk me.\n2. **DFS me node 2 ko dekho:** 2 pe aaye (preorder ab likhta), 4 me gaye aur wapas (inorder ab 2 likhta), 5 me gaye aur wapas (postorder ab 2 likhta).\n3. **To har node ke 3 pal.** Stack pe (node, state): state 1 → pre, 2 → in, 3 → post.\n4. **2 pe chalao:** (2,1) pop → pre += 2, (2,2), (4,1) push → … 4 khatam … (2,2) pop → in += 2, (2,3), (5,1) push → … (2,3) pop → post += 2.\n5. **Cost:** har node 3 baar push → O(n), ek stack."
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "type": "topic",
+ "title": "Binary Tree Traversals in Binary Tree",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Binary+Tree+Traversals+in+Binary+Tree"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "Two families: DFS and BFS",
+    "hi": "Do families: DFS aur BFS"
+   },
+   "body": {
+    "en": "**DFS (depth first):** go deep down one branch before the next — preorder, inorder, postorder.\n**BFS (breadth first):** go level by level — level order.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```",
+    "hi": "**DFS (depth first):** ek branch me neeche tak, phir agli — preorder, inorder, postorder.\n**BFS (breadth first):** level by level — level order.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```"
+   }
+  },
+  {
+   "h": {
+    "en": "The three DFS orders",
+    "hi": "Teen DFS orders"
+   },
+   "body": {
+    "en": "They differ only in **when the root is written** compared with its subtrees:\n\n```\n preorder  : Root  Left  Right   → 1 2 4 5 3 6\n inorder   : Left  Root  Right   → 4 2 5 1 3 6\n postorder : Left  Right Root    → 4 5 2 6 3 1\n```\n\nTrick: walk around the tree from the left side. Preorder writes a node when you pass it on the **left**, inorder when you pass **under** it, postorder when you pass it on the **right**.",
+    "hi": "Farak sirf **root kab likha jaata** subtrees ke mukable:\n\n```\n preorder  : Root  Left  Right   → 1 2 4 5 3 6\n inorder   : Left  Root  Right   → 4 2 5 1 3 6\n postorder : Left  Right Root    → 4 5 2 6 3 1\n```\n\nTrick: tree ke chaaron taraf left side se chalo. Preorder node ko **left** se guzarte likhta, inorder **neeche** se guzarte, postorder **right** se guzarte."
+   }
+  },
+  {
+   "h": {
+    "en": "Level order",
+    "hi": "Level order"
+   },
+   "body": {
+    "en": "Use a queue: take the front, write it, push its children. Level 0 → 1; level 1 → 2 3; level 2 → 4 5 6.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"level 0 → 1 → 2\", \"lab\": {\"0\": \"L0\", \"1\": \"L1\", \"2\": \"L1\", \"3\": \"L2\", \"4\": \"L2\", \"6\": \"L2\"}}]\n```",
+    "hi": "Queue use karo: front lo, likho, uske children push. Level 0 → 1; level 1 → 2 3; level 2 → 4 5 6.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"level 0 → 1 → 2\", \"lab\": {\"0\": \"L0\", \"1\": \"L1\", \"2\": \"L1\", \"3\": \"L2\", \"4\": \"L2\", \"6\": \"L2\"}}]\n```"
+   },
+   "codeKey": "trav",
+   "output": "preorder: [1, 2, 4, 5, 3, 6]\ninorder: [4, 2, 5, 1, 3, 6]\npostorder: [4, 5, 2, 6, 3, 1]\nlevel order: [1, 2, 3, 4, 5, 6]"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Pre = Root L R, In = L Root R, Post = L R Root.",
+   "Level order uses a queue.",
+   "Each traversal visits every node once → O(n)."
+  ],
+  "hi": [
+   "Pre = Root L R, In = L Root R, Post = L R Root.",
+   "Level order me queue.",
+   "Har traversal har node ek baar → O(n)."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Mixing up the orders",
+    "hi": "Orders mix karna"
+   },
+   "f": {
+    "en": "Remember: the name tells where the ROOT goes (pre = first, in = middle, post = last).",
+    "hi": "Yaad rakho: naam batata ROOT kahan (pre = pehle, in = beech, post = last)."
+   }
+  },
+  {
+   "m": {
+    "en": "Level order with a stack",
+    "hi": "Stack se level order"
+   },
+   "f": {
+    "en": "A stack gives DFS; level order needs a queue.",
+    "hi": "Stack DFS deta; level order ko queue."
+   }
+  }
+ ]
+}

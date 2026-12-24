@@ -53,3 +53,26 @@ def ll(vals, name="list", ptr=None, hl=None, ok=None, dim=None, link="s", cycle=
     if cycle is not None and cycle >= 0: a["cycle"] = cycle
     if end: a["end"] = end
     return a
+
+
+def tree(vals, name=None, hl=None, ok=None, dim=None, lab=None, ptr=None, pe=None, by="val", empty=None):
+    """Binary tree from a level-order list (None = missing). hl/ok/dim/pe and keys of lab / values of ptr
+    refer to node VALUES by default (by='val'); use by='idx' to give level-order indices instead."""
+    vals = list(vals)
+    def ix(x):
+        if by == "idx": return x
+        return vals.index(x)
+    t = {"vals": vals}
+    if name: t["name"] = name
+    for k, v in (("hl", hl), ("ok", ok), ("dim", dim), ("pe", pe)):
+        if v: t[k] = [ix(x) for x in v]
+    if lab: t["lab"] = {str(ix(k)): v for k, v in lab.items()}
+    if ptr: t["ptr"] = {k: ix(v) for k, v in ptr.items() if v is not None}
+    if empty: t["empty"] = empty
+    return t
+
+def tstep(trees, **kw):
+    """A card whose main picture is one or more trees (plus optional arrays / vars via step kwargs)."""
+    s = step(**kw)
+    s["trees"] = trees if isinstance(trees, list) else [trees]
+    return s

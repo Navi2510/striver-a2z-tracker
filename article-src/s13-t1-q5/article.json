@@ -1,0 +1,169 @@
+{
+ "title": "Preorder Traversal of Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 144",
+   "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/"
+  }
+ ],
+ "problem": {
+  "en": "Given the root of a binary tree, return its **preorder** traversal (Root → Left → Right).\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```",
+  "hi": "Binary tree ka root diya hai; uska **preorder** traversal (Root → Left → Right) return karo.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6], \"name\": \"example tree\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, 6]",
+   "output": "[1, 2, 4, 5, 3, 6]",
+   "explain": {
+    "en": "Root → Left → Right on the tree above.",
+    "hi": "Upar wale tree pe Root → Left → Right."
+   }
+  },
+  {
+   "input": "root = []",
+   "output": "[]",
+   "explain": {
+    "en": "Empty tree.",
+    "hi": "Khaali tree."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n Root → Left → Right\n f(node) = handle left subtree, right subtree and node in this order\n the same rule repeats inside every subtree\n```",
+  "hi": "```\n Root → Left → Right\n f(node) = left subtree, right subtree aur node ko is order me\n yahi rule har subtree ke andar repeat\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Recursive DFS",
+    "hi": "Recursive DFS"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Write the node as soon as you reach it, then go left, then right. The recursion itself remembers where to come back to.",
+    "hi": "Node pe pahunchte hi likho, phir left, phir right. Recursion khud yaad rakhta kahan wapas aana hai."
+   },
+   "algo": {
+    "en": [
+     "null → return.",
+     "Add node.val.",
+     "dfs(left).",
+     "dfs(right)."
+    ],
+    "hi": [
+     "null → return.",
+     "node.val add.",
+     "dfs(left).",
+     "dfs(right)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Root → Left → Right",
+    "hi": "Root → Left → Right"
+   },
+   "pseudo": "dfs(node):\n    if node == null: return\n    res.add(node.val)\n    dfs(node.left)\n    dfs(node.right)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node is visited once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion stack = height (n for a skewed tree).",
+     "hi": "Recursion stack = height (skewed tree me n)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursive preorder",
+     "steps": [
+      [
+       "STOP",
+       "node is null → return"
+      ],
+      [
+       "WRITE",
+       "add node.val"
+      ],
+      [
+       "LEFT",
+       "dfs(left)"
+      ],
+      [
+       "RIGHT",
+       "dfs(right)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursive preorder",
+     "steps": [
+      [
+       "RUKO",
+       "node null → return"
+      ],
+      [
+       "LIKHO",
+       "node.val add"
+      ],
+      [
+       "LEFT",
+       "dfs(left)"
+      ],
+      [
+       "RIGHT",
+       "dfs(right)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Missing the null check",
+    "hi": "Null check bhoolna"
+   },
+   "f": {
+    "en": "Without `if (node == null) return` the recursion crashes on a leaf's child.",
+    "hi": "`if (node == null) return` ke bina leaf ke child pe crash."
+   }
+  },
+  {
+   "m": {
+    "en": "Creating a new list in every call",
+    "hi": "Har call me nayi list"
+   },
+   "f": {
+    "en": "Pass one list down (or a member variable); a new list per call loses results.",
+    "hi": "Ek list neeche pass karo (ya member variable); har call me nayi list results kho deti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Preorder = Root → Left → Right.",
+   "Base case: null → return.",
+   "O(n) time, O(h) stack."
+  ],
+  "hi": [
+   "Preorder = Root → Left → Right.",
+   "Base case: null → return.",
+   "O(n) time, O(h) stack."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the tree **1 → (2 → 4, 5), (3 → right 6)**.\n1. **What do we want?** Visit every node once in the order Root → Left → Right.\n2. **Start at the root:** preorder writes the root first → **1**.\n3. **Same rule on the left subtree (root 2):** write 2, then its left 4 (a leaf → write 4), then its right 5 → 1 2 4 5.\n4. **Back up to 1, go right (root 3):** write 3, no left child, right 6 → write 6.\n5. **Result:** 1 2 4 5 3 6. Each node is reached once → O(n).",
+  "hi": "Tree **1 → (2 → 4, 5), (3 → right 6)** lete hain.\n1. **Chahiye kya?** Har node ek baar, order Root → Left → Right.\n2. **Root se shuru:** preorder root pehle likhta → **1**.\n3. **Left subtree (root 2) pe same rule:** 2 likho, phir uska left 4 (leaf → 4 likho), phir right 5 → 1 2 4 5.\n4. **Wapas 1 pe, right jao (root 3):** 3 likho, left nahi, right 6 → 6 likho.\n5. **Result:** 1 2 4 5 3 6. Har node ek baar → O(n)."
+ }
+}

@@ -273,7 +273,20 @@
   "s12-t2-q8",
   "s12-t2-q9",
   "s12-t2-q10",
-  "s12-t2-q11"
+  "s12-t2-q11",
+  "s13-t1-q1",
+  "s13-t1-q2",
+  "s13-t1-q3",
+  "s13-t1-q4",
+  "s13-t1-q5",
+  "s13-t1-q6",
+  "s13-t1-q7",
+  "s13-t1-q8",
+  "s13-t1-q9",
+  "s13-t1-q10",
+  "s13-t1-q11",
+  "s13-t1-q12",
+  "s13-t1-q13"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -549,6 +562,19 @@
   "s12-t2-q8": "LRU Page Replacement Algorithm",
   "s12-t2-q9": "Insert Interval",
   "s12-t2-q10": "Merge Intervals",
-  "s12-t2-q11": "Non-overlapping Intervals"
+  "s12-t2-q11": "Non-overlapping Intervals",
+  "s13-t1-q1": "Introduction to Trees",
+  "s13-t1-q2": "Binary Tree Representation in C++",
+  "s13-t1-q3": "Binary Tree Representation in Java",
+  "s13-t1-q4": "Binary Tree Traversals in Binary Tree",
+  "s13-t1-q5": "Preorder Traversal of Binary Tree",
+  "s13-t1-q6": "Inorder Traversal of Binary Tree",
+  "s13-t1-q7": "Post-order Traversal of Binary Tree",
+  "s13-t1-q8": "Level order Traversal / Level order in spiral form",
+  "s13-t1-q9": "Iterative Preorder Traversal of Binary Tree",
+  "s13-t1-q10": "Iterative Inorder Traversal of Binary Tree",
+  "s13-t1-q11": "Post-order Traversal of Binary Tree using 2 stacks",
+  "s13-t1-q12": "Post-order Traversal of Binary Tree using 1 stack",
+  "s13-t1-q13": "Preorder, Inorder, and Postorder Traversal in one Traversal"
  }
 }
