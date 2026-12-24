@@ -1,0 +1,244 @@
+{
+ "title": "Root to Node Path in Binary Tree",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Root+to+Node+Path+in+Binary+Tree"
+  }
+ ],
+ "problem": {
+  "en": "Given a tree with unique values and a value `x` present in it, return the values on the path **from the root to x**.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9], \"name\": \"path to 9: 1 → 2 → 5 → 9\", \"hl\": [0, 1, 4, 10], \"pe\": [1, 4, 10]}]\n```",
+  "hi": "Unique values wala tree aur usme maujood value `x` diya hai; **root se x tak** ke raaste ki values return karo.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9], \"name\": \"9 tak raasta: 1 → 2 → 5 → 9\", \"hl\": [0, 1, 4, 10], \"pe\": [1, 4, 10]}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9], x = 9",
+   "output": "[1, 2, 5, 9]",
+   "explain": {
+    "en": "9 is 5's right child, 5 is 2's right child.",
+    "hi": "9, 5 ka right child; 5, 2 ka right child."
+   }
+  },
+  {
+   "input": "same tree, x = 1",
+   "output": "[1]",
+   "explain": {
+    "en": "The root itself.",
+    "hi": "Root khud."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n go down carrying the current path\n found x → stop, the path is the answer\n a subtree without x → remove its node from the path while coming back (backtrack)\n```",
+  "hi": "```\n current path saath lekar neeche jao\n x mila → ruko, path hi answer\n jis subtree me x nahi → wapas aate us node ko path se hatao (backtrack)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Parent map + walk up",
+    "hi": "Parent map + upar chalo"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n), space O(n)"
+   },
+   "intuition": {
+    "en": "Record every node's parent with a BFS and find x. Then walk from x to the root through parents and reverse.",
+    "hi": "BFS se har node ka parent record karo aur x dhoondo. Phir x se parents ke through root tak chalo aur ulta karo."
+   },
+   "algo": {
+    "en": [
+     "BFS: parent[child] = node; remember the node with value x.",
+     "From x, follow parent to the root, collecting values.",
+     "Reverse."
+    ],
+    "hi": [
+     "BFS: parent[child] = node; value x wala node yaad.",
+     "x se parent follow karke root tak, values collect.",
+     "Ulta karo."
+    ]
+   },
+   "oneLiner": {
+    "en": "Parents, then climb.",
+    "hi": "Parents, phir upar chadho."
+   },
+   "pseudo": "bfs: parent[child] = node; target = node with val x\nfor cur = target; cur; cur = parent[cur]: path.add(cur.val)\nreverse(path)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "BFS + one climb.",
+     "hi": "BFS + ek chadhai."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Parent map.",
+     "hi": "Parent map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "parents, then climb",
+     "steps": [
+      [
+       "BFS",
+       "parent[child] = node, find x"
+      ],
+      [
+       "CLIMB",
+       "from x follow parents to root"
+      ],
+      [
+       "FLIP",
+       "reverse the list"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "parents, phir chadho",
+     "steps": [
+      [
+       "BFS",
+       "parent[child] = node, x dhoondo"
+      ],
+      [
+       "CHADHO",
+       "x se parents follow karke root"
+      ],
+      [
+       "ULTA",
+       "list ulti"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DFS with backtracking",
+    "hi": "Backtracking ke saath DFS"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(h) space"
+   },
+   "intuition": {
+    "en": "Walk down with the path in a list. Add a node when you enter it. If x is here or below, keep it and return true all the way up. If neither child leads to x, remove the node (backtrack) and return false.",
+    "hi": "Path list ke saath neeche chalo. Node me aate hi add. x yahin ya neeche ho to rakho aur upar tak true. Koi child x tak na le jaaye to node hatao (backtrack) aur false."
+   },
+   "algo": {
+    "en": [
+     "null → false.",
+     "path.add(node.val).",
+     "node.val == x or dfs(left) or dfs(right) → true.",
+     "Else path.remove(last); false."
+    ],
+    "hi": [
+     "null → false.",
+     "path.add(node.val).",
+     "node.val == x ya dfs(left) ya dfs(right) → true.",
+     "Warna path.remove(last); false."
+    ]
+   },
+   "oneLiner": {
+    "en": "Add on enter, remove on a dead end.",
+    "hi": "Aate add, dead end pe hatao."
+   },
+   "pseudo": "dfs(node):\n    if node == null: return false\n    path.add(node.val)\n    if node.val == x or dfs(left) or dfs(right): return true\n    path.removeLast(); return false",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node at most once.",
+     "hi": "Har node max ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Path + recursion.",
+     "hi": "Path + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "backtracking DFS",
+     "steps": [
+      [
+       "ADD",
+       "add node to path"
+      ],
+      [
+       "FOUND",
+       "x here or below → true"
+      ],
+      [
+       "UNDO",
+       "else remove node, false"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "backtracking DFS",
+     "steps": [
+      [
+       "ADD",
+       "node path me"
+      ],
+      [
+       "MILA",
+       "x yahan ya neeche → true"
+      ],
+      [
+       "HATAO",
+       "warna node hatao, false"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting to backtrack",
+    "hi": "Backtrack bhoolna"
+   },
+   "f": {
+    "en": "Without removing dead-end nodes the path contains 4 and other wrong turns.",
+    "hi": "Dead-end nodes na hatao to path me 4 jaise galat mod."
+   }
+  },
+  {
+   "m": {
+    "en": "Continuing after finding x",
+    "hi": "x milne ke baad bhi chalna"
+   },
+   "f": {
+    "en": "Return true immediately so the path stays intact.",
+    "hi": "Turant true return taaki path sahi rahe."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Add on enter, remove when the subtree doesn't contain x.",
+   "Return true up the chain once found.",
+   "O(n) time, O(h) space."
+  ],
+  "hi": [
+   "Aate add, subtree me x na ho to hatao.",
+   "Milte hi upar tak true.",
+   "O(n) time, O(h) space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9], x = 9**.\n1. **What do we want?** The nodes from 1 down to 9: [1, 2, 5, 9].\n2. **Walk down, writing the path:** 1 → [1]; 2 → [1, 2]; 4 → [1, 2, 4].\n3. **Dead end:** 4 has no children and isn't 9 → remove it → [1, 2].\n4. **Try the other side:** 5 → [1, 2, 5]; 8 → [1, 2, 5, 8] → dead end → remove; 9 → [1, 2, 5, 9] = x → stop and return true up the chain.\n5. **Why it works:** a node stays in the list only while x might be below it. O(n) time, O(h) space. (Alternative: store parents, then climb up from 9.)",
+  "hi": "**root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9], x = 9** lete hain.\n1. **Chahiye kya?** 1 se 9 tak ke nodes: [1, 2, 5, 9].\n2. **Neeche chalo, path likhte:** 1 → [1]; 2 → [1, 2]; 4 → [1, 2, 4].\n3. **Dead end:** 4 ke children nahi aur 9 nahi → hatao → [1, 2].\n4. **Dusri side:** 5 → [1, 2, 5]; 8 → [1, 2, 5, 8] → dead end → hatao; 9 → [1, 2, 5, 9] = x → ruko aur upar tak true.\n5. **Kyun chalta:** node list me tabhi tak jab tak x uske neeche ho sakta. O(n) time, O(h) space. (Dusra tarika: parents store karo, phir 9 se upar chadho.)"
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "title": "Print all the Nodes at a distance of K in a Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 863",
+   "url": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Return all node values exactly `k` edges away from the `target` node — going down **or up**.\n\n**Parent map:** a tree node only knows its children. Many 'distance' problems need to move **up** too, so first record parent[child] = node for every node with one traversal. After that the tree behaves like an undirected graph.\n\n```tree\n[{\"vals\": [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], \"name\": \"target 5, k = 2 → 7, 4, 1\", \"hl\": [1], \"ok\": [9, 10, 2], \"lab\": {\"1\": \"0\", \"3\": \"1\", \"4\": \"1\", \"0\": \"1\", \"9\": \"2\", \"10\": \"2\", \"2\": \"2\"}}]\n```",
+  "hi": "`target` node se exactly `k` edges door saare nodes return karo — neeche **ya upar**.\n\n**Parent map:** tree node sirf apne children jaanta. Kai 'distance' problems me **upar** bhi jaana padta, to pehle ek traversal se har node ke liye parent[child] = node record karo. Uske baad tree undirected graph jaisa.\n\n```tree\n[{\"vals\": [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], \"name\": \"target 5, k = 2 → 7, 4, 1\", \"hl\": [1], \"ok\": [9, 10, 2], \"lab\": {\"1\": \"0\", \"3\": \"1\", \"4\": \"1\", \"0\": \"1\", \"9\": \"2\", \"10\": \"2\", \"2\": \"2\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2",
+   "output": "[7, 4, 1]",
+   "explain": {
+    "en": "7 and 4 are two steps down; 1 is up to 3, then down.",
+    "hi": "7 aur 4 do step neeche; 1 = upar 3, phir neeche."
+   }
+  },
+  {
+   "input": "root = [1], target = 1, k = 3",
+   "output": "[]",
+   "explain": {
+    "en": "Nothing that far.",
+    "hi": "Itna door kuch nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n with parent links every node has up to 3 neighbours: left, right, parent\n BFS from target, one ring per step, never revisit\n after k rings the queue holds exactly the answer\n```",
+  "hi": "```\n parent links ke saath har node ke max 3 neighbours: left, right, parent\n target se BFS, har step ek ring, dobara visit nahi\n k rings ke baad queue me exactly answer\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Parent map + BFS from target",
+    "hi": "Parent map + target se BFS"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "First mark parents. Then spread from the target like a ripple: each round, move every node in the queue to its unvisited neighbours (left, right, parent). After k rounds, the queue is the ring at distance k.",
+    "hi": "Pehle parents mark. Phir target se lehar ki tarah failao: har round queue ke har node ko uske unvisited neighbours (left, right, parent) pe le jao. k rounds ke baad queue = k doori wali ring."
+   },
+   "algo": {
+    "en": [
+     "DFS: parent[child] = node.",
+     "Queue = [target], seen = {target}, dist = 0.",
+     "While dist < k: expand one ring to unseen neighbours; dist++.",
+     "Return values in the queue."
+    ],
+    "hi": [
+     "DFS: parent[child] = node.",
+     "Queue = [target], seen = {target}, dist = 0.",
+     "dist < k tak: ek ring unseen neighbours tak failao; dist++.",
+     "Queue ki values return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Ripple k rings out.",
+    "hi": "k rings tak lehar."
+   },
+   "pseudo": "markParents(root)\nq = [target]; seen = {target}; d = 0\nwhile q and d < k:\n    repeat len(q): n = pop; for nb in (n.left, n.right, parent[n]): if nb and nb not in seen: seen.add(nb); q.push(nb)\n    d++\nreturn values in q",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Parent pass + BFS.",
+     "hi": "Parent pass + BFS."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map, set, queue.",
+     "hi": "Map, set, queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "ripple from target",
+     "steps": [
+      [
+       "PARENTS",
+       "parent map"
+      ],
+      [
+       "RING",
+       "expand left/right/parent, skip seen"
+      ],
+      [
+       "STOP",
+       "after k rings, queue = answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "target se lehar",
+     "steps": [
+      [
+       "PARENTS",
+       "parent map"
+      ],
+      [
+       "RING",
+       "left/right/parent tak, seen skip"
+      ],
+      [
+       "RUKO",
+       "k rings ke baad queue = answer"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "No visited set",
+    "hi": "Visited set nahi"
+   },
+   "f": {
+    "en": "Going up then down again returns to the target and counts wrong nodes.",
+    "hi": "Upar jaake wapas neeche target pe aa jaate aur galat nodes ginte."
+   }
+  },
+  {
+   "m": {
+    "en": "Only searching downward",
+    "hi": "Sirf neeche dhoondna"
+   },
+   "f": {
+    "en": "1 in the example is reached by going up first.",
+    "hi": "Example me 1 tak pehle upar jaake."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Parent map turns the tree into a graph.",
+   "BFS rings from the target.",
+   "Visited set; O(n)."
+  ],
+  "hi": [
+   "Parent map se tree graph.",
+   "Target se BFS rings.",
+   "Visited set; O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target 5, k = 2**.\n1. **What do we want?** Every node exactly 2 edges from 5 — in any direction.\n2. **Down is easy:** 5's children 6, 2 (distance 1); 2's children 7, 4 (distance 2).\n3. **Up is the problem:** 3 is distance 1 and 1 is distance 2 (5 → 3 → 1), but a node doesn't know its parent. So first store parent[] for every node.\n4. **Now ripple from 5:** ring 1 = {6, 2, 3}; ring 2 = from 6: nothing new; from 2: 7, 4; from 3: 1 (5 is already seen) → {7, 4, 1}.\n5. **Stop after k = 2 rings.** Visited set stops going back. O(n).",
+  "hi": "**root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target 5, k = 2** lete hain.\n1. **Chahiye kya?** 5 se exactly 2 edges door har node — kisi bhi direction me.\n2. **Neeche aasaan:** 5 ke children 6, 2 (doori 1); 2 ke children 7, 4 (doori 2).\n3. **Upar problem:** 3 doori 1 aur 1 doori 2 (5 → 3 → 1), par node apna parent nahi jaanta. To pehle har node ka parent[] store.\n4. **Ab 5 se lehar:** ring 1 = {6, 2, 3}; ring 2 = 6 se: kuch naya nahi; 2 se: 7, 4; 3 se: 1 (5 dekha hua) → {7, 4, 1}.\n5. **k = 2 rings ke baad ruko.** Visited set wapas jaane se rokta. O(n)."
+ }
+}

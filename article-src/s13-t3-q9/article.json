@@ -1,0 +1,246 @@
+{
+ "title": "Construct Binary Tree from inorder and preorder",
+ "links": [
+  {
+   "name": "LeetCode 105",
+   "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+  }
+ ],
+ "problem": {
+  "en": "Given the **preorder** and **inorder** traversals of a tree with unique values, build the tree and return its root.\n\n```tree\n[{\"vals\": [3, 9, 20, null, null, 15, 7], \"name\": \"the tree to rebuild\"}]\n```",
+  "hi": "Unique values wale tree ke **preorder** aur **inorder** traversals diye hain; tree banao aur root return karo.\n\n```tree\n[{\"vals\": [3, 9, 20, null, null, 15, 7], \"name\": \"banana hai ye tree\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]",
+   "output": "[3, 9, 20, null, null, 15, 7]",
+   "explain": {
+    "en": "Root 3 is the first value of preorder; inorder splits {9} | {15, 20, 7}.",
+    "hi": "Root 3 preorder ki pehli value; inorder baanta {9} | {15, 20, 7}."
+   }
+  },
+  {
+   "input": "preorder = [1], inorder = [1]",
+   "output": "[1]",
+   "explain": {
+    "en": "One node.",
+    "hi": "Ek node."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n root = first value of preorder\n find root in inorder at index k → leftSize = k − start\n left subtree: next leftSize values of preorder + inorder left of k\n right subtree: the rest\n```",
+  "hi": "```\n root = preorder ki pehli value\n inorder me root index k pe → leftSize = k − start\n left subtree: preorder ke agle leftSize values + inorder me k ke left\n right subtree: baaki\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — search the root in inorder each time",
+    "hi": "Brute — har baar inorder me root dhoondo"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Take the root from preorder, scan inorder to find it, split both arrays by leftSize and recurse.",
+    "hi": "preorder se root lo, inorder scan karke dhoondo, leftSize se dono arrays todo aur recurse."
+   },
+   "algo": {
+    "en": [
+     "Empty range → null.",
+     "root = preorder[ps].",
+     "k = linear search in inorder; leftSize = k − is.",
+     "Build left and right on the split ranges."
+    ],
+    "hi": [
+     "Khaali range → null.",
+     "root = preorder[ps].",
+     "k = inorder me linear search; leftSize = k − is.",
+     "Tooti ranges pe left aur right banao."
+    ]
+   },
+   "oneLiner": {
+    "en": "Root, find in inorder, split.",
+    "hi": "Root, inorder me dhoondo, todo."
+   },
+   "pseudo": "build(ps, pe, is, ie):\n    if ps > pe: return null\n    root = pre[ps]; k = index of root in in[is..ie]; L = k - is\n    root.left = build(ps+1, ps+L, is, k-1)\n    root.right = build(ps+L+1, pe, k+1, ie)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Linear search per node (skewed tree).",
+     "hi": "Har node pe linear search (skewed tree)."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan inorder",
+     "steps": [
+      [
+       "ROOT",
+       "first of preorder"
+      ],
+      [
+       "FIND",
+       "linear search in inorder → k"
+      ],
+      [
+       "SPLIT",
+       "leftSize = k − is, recurse"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "inorder scan",
+     "steps": [
+      [
+       "ROOT",
+       "preorder ka pehla"
+      ],
+      [
+       "DHOONDO",
+       "inorder me linear search → k"
+      ],
+      [
+       "TODO",
+       "leftSize = k − is, recurse"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — hash map of inorder positions",
+    "hi": "Optimal — inorder positions ka hash map"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "The only slow part was finding the root in inorder. Store value → index once, then every lookup is O(1).",
+    "hi": "Sirf inorder me root dhoondna slow tha. Ek baar value → index store karo, phir har lookup O(1)."
+   },
+   "algo": {
+    "en": [
+     "pos[inorder[i]] = i.",
+     "Same recursion, k = pos[root]."
+    ],
+    "hi": [
+     "pos[inorder[i]] = i.",
+     "Same recursion, k = pos[root]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Map makes the split O(1).",
+    "hi": "Map se split O(1)."
+   },
+   "pseudo": "pos = {value: index in inorder}\nsame build(...), but k = pos[root]",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node built once with O(1) lookup.",
+     "hi": "Har node ek baar, O(1) lookup."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map + recursion.",
+     "hi": "Map + recursion."
+    }
+   },
+   "formula": {
+    "en": "**The index arithmetic:** with leftSize L = k − is, the preorder range ps..pe splits as left = ps + 1 … ps + L, right = ps + L + 1 … pe (root is at ps). Example: inorder [9, 3, 15, 20, 7], root 3 at k = 1 → L = 1 → left gets 1 value (9), right gets 3 values.",
+    "hi": "**Index ka hisaab:** leftSize L = k − is ke saath preorder range ps..pe aise tootti: left = ps + 1 … ps + L, right = ps + L + 1 … pe (root ps pe). Example: inorder [9, 3, 15, 20, 7], root 3, k = 1 → L = 1 → left ko 1 value (9), right ko 3 values."
+   },
+   "approachBox": {
+    "en": {
+     "title": "map lookup",
+     "steps": [
+      [
+       "MAP",
+       "value → inorder index"
+      ],
+      [
+       "ROOT",
+       "first of preorder, k = map[root]"
+      ],
+      [
+       "SPLIT",
+       "build left and right ranges"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "map lookup",
+     "steps": [
+      [
+       "MAP",
+       "value → inorder index"
+      ],
+      [
+       "ROOT",
+       "preorder ka pehla, k = map[root]"
+      ],
+      [
+       "TODO",
+       "left aur right ranges banao"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Off-by-one in ranges",
+    "hi": "Ranges me off-by-one"
+   },
+   "f": {
+    "en": "Write the ranges with L = k − is and check them on a 3-node example.",
+    "hi": "L = k − is se ranges likho aur 3-node example pe check."
+   }
+  },
+  {
+   "m": {
+    "en": "Using the wrong end",
+    "hi": "Galat end"
+   },
+   "f": {
+    "en": "Preorder's root is the FIRST value.",
+    "hi": "Preorder ka root PEHLI value."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Root from preorder, split by inorder.",
+   "Map value → inorder index for O(n).",
+   "leftSize = k − is drives every range."
+  ],
+  "hi": [
+   "preorder se root, inorder se split.",
+   "O(n) ke liye map value → inorder index.",
+   "leftSize = k − is har range chalata."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **preorder = [3, 9, 20, 15, 7]**, **inorder = [9, 3, 15, 20, 7]**.\n1. **What do we want?** The unique tree with these traversals.\n2. **Root:** preorder starts with the root → **3**.\n3. **Split with inorder:** 3 sits at index 1 → left side [9] (1 node), right side [15, 20, 7] (3 nodes).\n4. **Same rule inside:** left preorder part = [9] → leaf 9. Right preorder part = [20, 15, 7] → root **20**; inorder [15 | 20 | 7] → left 15, right 7.\n5. **Result:** 3 → (9, 20 → (15, 7)). Finding 3 or 20 in inorder by scanning costs O(n) each → use a value → index map for O(n) total.",
+  "hi": "**preorder = [3, 9, 20, 15, 7]**, **inorder = [9, 3, 15, 20, 7]** lete hain.\n1. **Chahiye kya?** In traversals wala unique tree.\n2. **Root:** preorder root se shuru → **3**.\n3. **Inorder se todo:** 3 index 1 pe → left [9] (1 node), right [15, 20, 7] (3 nodes).\n4. **Andar same rule:** left preorder hissa = [9] → leaf 9. Right preorder hissa = [20, 15, 7] → root **20**; inorder [15 | 20 | 7] → left 15, right 7.\n5. **Result:** 3 → (9, 20 → (15, 7)). Inorder me 3 ya 20 scan se dhoondna har baar O(n) → value → index map se total O(n)."
+ }
+}

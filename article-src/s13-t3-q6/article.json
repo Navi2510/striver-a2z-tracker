@@ -1,0 +1,161 @@
+{
+ "title": "Minimum time taken to BURN the Binary Tree from a Node",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Minimum+time+taken+to+BURN+the+Binary+Tree+from+a+Node"
+  }
+ ],
+ "problem": {
+  "en": "A fire starts at the node with value `target`. Every second it spreads from each burning node to its left child, right child and parent. Return the seconds until the whole tree is burnt.\n\n**Parent map:** a tree node only knows its children. Many 'distance' problems need to move **up** too, so first record parent[child] = node for every node with one traversal. After that the tree behaves like an undirected graph.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6, null, null, 7, 8], \"name\": \"start 8 → label = second it catches fire\", \"hl\": [10], \"lab\": {\"10\": \"0\", \"4\": \"1\", \"9\": \"2\", \"1\": \"2\", \"3\": \"3\", \"0\": \"3\", \"2\": \"4\", \"6\": \"5\"}}]\n```",
+  "hi": "Aag value `target` wale node se shuru. Har second har jalta node apne left child, right child aur parent ko jalata. Poora tree jalne me kitne second.\n\n**Parent map:** tree node sirf apne children jaanta. Kai 'distance' problems me **upar** bhi jaana padta, to pehle ek traversal se har node ke liye parent[child] = node record karo. Uske baad tree undirected graph jaisa.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6, null, null, 7, 8], \"name\": \"start 8 → label = kis second aag lagi\", \"hl\": [10], \"lab\": {\"10\": \"0\", \"4\": \"1\", \"9\": \"2\", \"1\": \"2\", \"3\": \"3\", \"0\": \"3\", \"2\": \"4\", \"6\": \"5\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, 6, null, null, 7, 8], target = 8",
+   "output": "5",
+   "explain": {
+    "en": "6 is the farthest node from 8: 8 → 5 → 2 → 1 → 3 → 6.",
+    "hi": "8 se sabse door 6: 8 → 5 → 2 → 1 → 3 → 6."
+   }
+  },
+  {
+   "input": "root = [1, 2, 3], target = 1",
+   "output": "1",
+   "explain": {
+    "en": "Both children burn after 1 second.",
+    "hi": "1 second me dono children."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n same ripple as 'distance K', but run it until nothing is left\n answer = number of rounds that burnt something new\n       = distance from target to the farthest node\n```",
+  "hi": "```\n 'distance K' wali lehar, par tab tak jab tak kuch na bache\n answer = kitne rounds me kuch naya jala\n       = target se sabse door node ki doori\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Parent map + BFS until everything burns",
+    "hi": "Parent map + sab jalne tak BFS"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Record parents and find the target. BFS from it; each round burns all unburnt neighbours (left, right, parent) of the current fire. Count only rounds where something new caught fire.",
+    "hi": "Parents record aur target dhoondo. Usse BFS; har round current aag ke saare unburnt neighbours (left, right, parent) jalata. Sirf wo rounds gino jisme naya kuch jala."
+   },
+   "algo": {
+    "en": [
+     "BFS: parent map, find target.",
+     "Queue = [target], burnt = {target}, time = 0.",
+     "Each round: burn unburnt neighbours; spread → time++.",
+     "Return time."
+    ],
+    "hi": [
+     "BFS: parent map, target dhoondo.",
+     "Queue = [target], burnt = {target}, time = 0.",
+     "Har round: unburnt neighbours jalao; faila → time++.",
+     "time return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Ripple until nothing is left.",
+    "hi": "Kuch na bache tab tak lehar."
+   },
+   "pseudo": "parents + find start\nq = [start]; burnt = {start}; time = 0\nwhile q:\n    spread = false\n    repeat len(q): n = pop; for nb in (left, right, parent): if nb unburnt: burn, push; spread = true\n    if spread: time++\nreturn time",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two passes.",
+     "hi": "Do passes."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map, set, queue.",
+     "hi": "Map, set, queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "spread fire",
+     "steps": [
+      [
+       "PARENTS",
+       "parent map + find target"
+      ],
+      [
+       "BURN",
+       "each round burn unburnt neighbours"
+      ],
+      [
+       "COUNT",
+       "time++ if something new burnt"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "aag failao",
+     "steps": [
+      [
+       "PARENTS",
+       "parent map + target"
+      ],
+      [
+       "JALAO",
+       "har round unburnt neighbours jalao"
+      ],
+      [
+       "GINO",
+       "naya jala to time++"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting the last empty round",
+    "hi": "Aakhri khaali round ginna"
+   },
+   "f": {
+    "en": "Increase time only when something new burnt.",
+    "hi": "time tabhi badhao jab naya kuch jala."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting the parent direction",
+    "hi": "Parent direction bhoolna"
+   },
+   "f": {
+    "en": "Fire from 8 must climb to 5, 2, 1 to reach 3 and 6.",
+    "hi": "8 ki aag ko 3 aur 6 tak 5, 2, 1 chadhna padta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Answer = farthest distance from the target.",
+   "Parent map + BFS rings.",
+   "Count rounds with new fire; O(n)."
+  ],
+  "hi": [
+   "Answer = target se sabse door ki doori.",
+   "Parent map + BFS rings.",
+   "Naye aag wale rounds gino; O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 3, 4, 5, null, 6, null, null, 7, 8]** with the fire at **8**.\n1. **What do we want?** Seconds until every node burns.\n2. **Second 1:** 8 can reach only its parent 5. **Second 2:** from 5 → 7 (child) and 2 (parent).\n3. **Second 3:** from 2 → 4 and 1. **Second 4:** from 1 → 3. **Second 5:** from 3 → 6. Done.\n4. **Pattern:** it's the same ring-by-ring spread as distance K, using left, right **and parent** — so store parents first.\n5. **Answer = number of rings = farthest distance from 8 = 5.** O(n).",
+  "hi": "**root = [1, 2, 3, 4, 5, null, 6, null, null, 7, 8]** lete hain, aag **8** pe.\n1. **Chahiye kya?** Har node jalne tak kitne second.\n2. **Second 1:** 8 sirf parent 5 tak. **Second 2:** 5 se → 7 (child) aur 2 (parent).\n3. **Second 3:** 2 se → 4 aur 1. **Second 4:** 1 se → 3. **Second 5:** 3 se → 6. Khatam.\n4. **Pattern:** distance K jaisa ring-by-ring failaav, left, right **aur parent** se — to pehle parents store.\n5. **Answer = rings ki ginti = 8 se sabse door ki doori = 5.** O(n)."
+ }
+}

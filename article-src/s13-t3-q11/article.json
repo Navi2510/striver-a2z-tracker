@@ -1,0 +1,232 @@
+{
+ "title": "Serialize and deserialize Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 297",
+   "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Design `serialize(root)` that turns a tree into a string and `deserialize(data)` that turns the string back into **the same tree**.\n\n```tree\n[{\"vals\": [1, 2, 3, null, null, 4, 5], \"name\": \"tree ↔ \\\"1,2,3,#,#,4,5,#,#,#,#,\\\"\"}]\n```",
+  "hi": "`serialize(root)` banao jo tree ko string banaye aur `deserialize(data)` jo string se **wahi tree** wapas banaye.\n\n```tree\n[{\"vals\": [1, 2, 3, null, null, 4, 5], \"name\": \"tree ↔ \\\"1,2,3,#,#,4,5,#,#,#,#,\\\"\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, null, null, 4, 5]",
+   "output": "[1, 2, 3, null, null, 4, 5]",
+   "explain": {
+    "en": "deserialize(serialize(root)) gives the same tree.",
+    "hi": "deserialize(serialize(root)) se wahi tree."
+   }
+  },
+  {
+   "input": "root = []",
+   "output": "[]",
+   "explain": {
+    "en": "Empty string ↔ empty tree.",
+    "hi": "Khaali string ↔ khaali tree."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n one traversal is enough IF nulls are written too (#)\n the nulls tell exactly where each subtree ends\n read the string in the SAME order you wrote it\n```",
+  "hi": "```\n ek traversal kaafi AGAR nulls bhi likho (#)\n nulls batate har subtree kahan khatam\n string ko USI order me padho jisme likha\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Preorder with null markers",
+    "hi": "Null markers ke saath preorder"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Write preorder, putting # for every null. Reading back in preorder: take a token; # → null, otherwise make a node and build its left, then its right, from the following tokens.",
+    "hi": "Preorder likho, har null ke liye #. Wapas preorder me padho: token lo; # → null, warna node banao aur agle tokens se pehle left, phir right banao."
+   },
+   "algo": {
+    "en": [
+     "ser: null → '#,'; else val + ',' + ser(left) + ser(right).",
+     "des: token '#' → null; else node, left = des(), right = des()."
+    ],
+    "hi": [
+     "ser: null → '#,'; warna val + ',' + ser(left) + ser(right).",
+     "des: token '#' → null; warna node, left = des(), right = des()."
+    ]
+   },
+   "oneLiner": {
+    "en": "Preorder + # both ways.",
+    "hi": "Dono taraf preorder + #."
+   },
+   "pseudo": "ser(n): return n ? val + ',' + ser(l) + ser(r) : '#,'\ndes(): t = next token; if t == '#': return null; n = Node(t); n.left = des(); n.right = des(); return n",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node and null once.",
+     "hi": "Har node aur null ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "String + recursion.",
+     "hi": "String + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "preorder + #",
+     "steps": [
+      [
+       "WRITE",
+       "val, then left, then right; null → #"
+      ],
+      [
+       "READ",
+       "token → node or null, same order"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "preorder + #",
+     "steps": [
+      [
+       "LIKHO",
+       "val, phir left, phir right; null → #"
+      ],
+      [
+       "PADHO",
+       "token → node ya null, same order"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Level order with null markers (Striver)",
+    "hi": "Null markers ke saath level order (Striver)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "BFS writes nodes level by level and writes # for missing children. To rebuild, read tokens with a queue: the root first, then for each node popped, the next two tokens are its left and right child.",
+    "hi": "BFS nodes ko level by level likhta aur missing children ke liye #. Wapas banane ke liye queue se tokens padho: pehle root, phir har popped node ke liye agle do tokens uske left aur right child."
+   },
+   "algo": {
+    "en": [
+     "ser: BFS; null → '#', else value and push both children (even null).",
+     "des: root = token 0; queue = [root].",
+     "Pop a node; next token → left, next → right (skip #)."
+    ],
+    "hi": [
+     "ser: BFS; null → '#', warna value aur dono children push (null bhi).",
+     "des: root = token 0; queue = [root].",
+     "Node pop; agla token → left, agla → right (# skip)."
+    ]
+   },
+   "oneLiner": {
+    "en": "BFS write, BFS read.",
+    "hi": "BFS se likho, BFS se padho."
+   },
+   "pseudo": "ser: q = [root]; while q: n = pop; if n == null: '#,' else val + ','; push n.left, n.right\ndes: root = t[0]; q = [root]; i = 1\n    while q: n = pop; n.left = t[i] (unless #); n.right = t[i+1] (unless #); push the real ones; i += 2",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node and null once.",
+     "hi": "Har node aur null ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Queue + string.",
+     "hi": "Queue + string."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS + #",
+     "steps": [
+      [
+       "WRITE",
+       "level order, # for missing"
+      ],
+      [
+       "ROOT",
+       "token 0 → root, queue it"
+      ],
+      [
+       "KIDS",
+       "next two tokens = children of popped node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "BFS + #",
+     "steps": [
+      [
+       "LIKHO",
+       "level order, missing ke liye #"
+      ],
+      [
+       "ROOT",
+       "token 0 → root, queue"
+      ],
+      [
+       "KIDS",
+       "agle do tokens = popped node ke children"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Leaving out nulls",
+    "hi": "Nulls chhodna"
+   },
+   "f": {
+    "en": "Without # markers [1, 2] and [1, null, 2] serialize the same.",
+    "hi": "# ke bina [1, 2] aur [1, null, 2] same serialize."
+   }
+  },
+  {
+   "m": {
+    "en": "Splitting negative numbers",
+    "hi": "Negative numbers todna"
+   },
+   "f": {
+    "en": "Use a separator (comma) so '-12' stays one token.",
+    "hi": "Separator (comma) use karo taaki '-12' ek token rahe."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Write nulls as #.",
+   "Read in the same order you wrote.",
+   "Preorder or BFS, both O(n)."
+  ],
+  "hi": [
+   "Nulls # likho.",
+   "Jis order me likha usi me padho.",
+   "Preorder ya BFS, dono O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 3, null, null, 4, 5]**.\n1. **What do we want?** A string that holds the full shape, and a way back.\n2. **Values alone fail:** \"1,2,3,4,5\" could be many trees. We must write where children are **missing**: #.\n3. **BFS write:** 1 → push 2, 3; 2 → push #, #; 3 → push 4, 5; … → \"1,2,3,#,#,4,5,#,#,#,#\".\n4. **BFS read:** root 1; queue [1] → next two tokens 2, 3 are its children; pop 2 → #, # → no children; pop 3 → 4, 5.\n5. **Same order out and in** → exact same tree. O(n) both ways (preorder with # works the same way).",
+  "hi": "**root = [1, 2, 3, null, null, 4, 5]** lete hain.\n1. **Chahiye kya?** Aisi string jo poora shape rakhe, aur wapas aane ka tarika.\n2. **Sirf values fail:** \"1,2,3,4,5\" kai trees ho sakte. Children kahan **missing** wo likhna zaroori: #.\n3. **BFS likho:** 1 → 2, 3 push; 2 → #, # push; 3 → 4, 5 push; … → \"1,2,3,#,#,4,5,#,#,#,#\".\n4. **BFS padho:** root 1; queue [1] → agle do tokens 2, 3 uske children; 2 pop → #, # → children nahi; 3 pop → 4, 5.\n5. **Bahar aur andar same order** → exactly wahi tree. Dono taraf O(n) (# ke saath preorder bhi aise hi)."
+ }
+}

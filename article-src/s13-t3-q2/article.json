@@ -1,0 +1,240 @@
+{
+ "title": "LCA in Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 236",
+   "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+  }
+ ],
+ "problem": {
+  "en": "The **lowest common ancestor** of nodes p and q is the deepest node that has both p and q in its subtree (a node counts as its own ancestor).\n\n```tree\n[{\"vals\": [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], \"name\": \"LCA(6, 4) = 5\", \"hl\": [1], \"ok\": [3, 10]}]\n```",
+  "hi": "Nodes p aur q ka **lowest common ancestor** wo sabse gehra node jiske subtree me p aur q dono hon (node khud ka bhi ancestor maana jaata).\n\n```tree\n[{\"vals\": [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], \"name\": \"LCA(6, 4) = 5\", \"hl\": [1], \"ok\": [3, 10]}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 6, q = 4",
+   "output": "5",
+   "explain": {
+    "en": "6 is in 5's left subtree, 4 in its right subtree.",
+    "hi": "6, 5 ke left subtree me; 4 right me."
+   }
+  },
+  {
+   "input": "same tree, p = 5, q = 4",
+   "output": "5",
+   "explain": {
+    "en": "5 is an ancestor of 4 and of itself.",
+    "hi": "5, 4 ka ancestor aur khud ka bhi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n each call answers: \"is p or q somewhere in my subtree?\"\n left found something AND right found something → I'm the split point = LCA\n only one side found something → pass it up\n```",
+  "hi": "```\n har call batata: \"mere subtree me p ya q hai?\"\n left ko kuch mila AUR right ko kuch mila → main split point = LCA\n sirf ek side ko mila → wahi upar bhejo\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Compare root-to-node paths",
+    "hi": "Root-to-node paths compare"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n), space O(n)"
+   },
+   "intuition": {
+    "en": "Find the path from the root to p and to q. They share a prefix; the last shared node is the LCA.",
+    "hi": "Root se p aur q tak ke paths nikalo. Shuru ka hissa same; aakhri common node LCA."
+   },
+   "algo": {
+    "en": [
+     "pathP, pathQ with DFS.",
+     "Walk both while equal; remember the last equal node."
+    ],
+    "hi": [
+     "DFS se pathP, pathQ.",
+     "Barabar hon tab tak chalo; aakhri barabar node yaad."
+    ]
+   },
+   "oneLiner": {
+    "en": "Last common node of two paths.",
+    "hi": "Do paths ka aakhri common node."
+   },
+   "pseudo": "a = path(root, p); b = path(root, q)\nlca = null\nfor i while a[i] == b[i]: lca = a[i]\nreturn lca",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Two DFS + compare.",
+     "hi": "Do DFS + compare."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Paths.",
+     "hi": "Paths."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "compare two paths",
+     "steps": [
+      [
+       "PATHS",
+       "root→p and root→q"
+      ],
+      [
+       "WALK",
+       "advance while equal"
+      ],
+      [
+       "LAST",
+       "last equal node = LCA"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do paths compare",
+     "steps": [
+      [
+       "PATHS",
+       "root→p aur root→q"
+      ],
+      [
+       "CHALO",
+       "barabar hon tab tak aage"
+      ],
+      [
+       "AAKHRI",
+       "aakhri barabar node = LCA"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "One recursive pass",
+    "hi": "Ek recursive pass"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(h) space"
+   },
+   "intuition": {
+    "en": "Return p or q when you reach it, null for empty. A node whose left and right calls both return non-null sits between p and q → it's the LCA. Otherwise forward whichever side is non-null.",
+    "hi": "p ya q pe pahunch ke wahi return, khaali pe null. Jis node ke left aur right dono non-null dein wo p aur q ke beech → LCA. Warna jo non-null ho wo aage bhejo."
+   },
+   "algo": {
+    "en": [
+     "null, p or q → return root.",
+     "left = lca(left), right = lca(right).",
+     "Both non-null → root; else the non-null one."
+    ],
+    "hi": [
+     "null, p ya q → root return.",
+     "left = lca(left), right = lca(right).",
+     "Dono non-null → root; warna jo non-null."
+    ]
+   },
+   "oneLiner": {
+    "en": "Split point of p and q.",
+    "hi": "p aur q ka split point."
+   },
+   "pseudo": "lca(root):\n    if root == null or root == p or root == q: return root\n    l = lca(root.left); r = lca(root.right)\n    if l and r: return root\n    return l ? l : r",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "split point",
+     "steps": [
+      [
+       "HIT",
+       "null / p / q → return root"
+      ],
+      [
+       "ASK",
+       "left = lca(left), right = lca(right)"
+      ],
+      [
+       "DECIDE",
+       "both → root, else the non-null one"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "split point",
+     "steps": [
+      [
+       "HIT",
+       "null / p / q → root return"
+      ],
+      [
+       "POOCHHO",
+       "left = lca(left), right = lca(right)"
+      ],
+      [
+       "FAISLA",
+       "dono → root, warna jo non-null"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Searching below p for q",
+    "hi": "p ke neeche q dhoondna"
+   },
+   "f": {
+    "en": "When p is an ancestor of q, returning p right away is already correct.",
+    "hi": "p, q ka ancestor ho to turant p return hi sahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Comparing values instead of nodes",
+    "hi": "Nodes ki jagah values"
+   },
+   "f": {
+    "en": "Fine when values are unique; otherwise compare references.",
+    "hi": "Unique values me theek; warna references compare."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Both sides non-null → current node is the LCA.",
+   "Return p/q when found, null for empty.",
+   "O(n), O(h)."
+  ],
+  "hi": [
+   "Dono sides non-null → current node LCA.",
+   "Mile to p/q, khaali pe null.",
+   "O(n), O(h)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 6, q = 4**.\n1. **What do we want?** The deepest node with both 6 and 4 below it (or equal to it).\n2. **Paths:** 3 → 5 → 6 and 3 → 5 → 2 → 4. Shared start 3, 5 → last shared = **5**. Works, but needs two paths.\n3. **One pass, bottom-up:** each node reports \"I found p or q\" (returns it) or \"nothing\" (null).\n4. **Run it:** 6 → returns 6. 7 → null, 4 → returns 4 → 2 gets (null, 4) → passes 4. Now 5 gets left 6 and right 4 → **both sides found something → 5 is the split point**.\n5. **Above 5:** 1's subtree returns null; 3 gets (5, null) → passes 5. Answer 5, O(n).",
+  "hi": "**root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 6, q = 4** lete hain.\n1. **Chahiye kya?** Sabse gehra node jiske neeche (ya khud) 6 aur 4 dono.\n2. **Paths:** 3 → 5 → 6 aur 3 → 5 → 2 → 4. Common shuru 3, 5 → aakhri common = **5**. Chalta, par do paths chahiye.\n3. **Ek pass, neeche se upar:** har node batata \"mujhe p ya q mila\" (wahi return) ya \"kuch nahi\" (null).\n4. **Chalao:** 6 → 6 return. 7 → null, 4 → 4 → 2 ko (null, 4) → 4 aage. Ab 5 ko left 6 aur right 4 → **dono sides ko kuch mila → 5 split point**.\n5. **5 ke upar:** 1 ka subtree null; 3 ko (5, null) → 5 aage. Answer 5, O(n)."
+ }
+}

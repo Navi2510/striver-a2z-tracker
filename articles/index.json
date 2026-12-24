@@ -298,7 +298,21 @@
   "s13-t2-q9",
   "s13-t2-q10",
   "s13-t2-q11",
-  "s13-t2-q12"
+  "s13-t2-q12",
+  "s13-t3-q1",
+  "s13-t3-q2",
+  "s13-t3-q3",
+  "s13-t3-q4",
+  "s13-t3-q5",
+  "s13-t3-q6",
+  "s13-t3-q7",
+  "s13-t3-q8",
+  "s13-t3-q9",
+  "s13-t3-q10",
+  "s13-t3-q11",
+  "s13-t3-q12",
+  "s13-t3-q13",
+  "s13-t3-q14"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -599,6 +613,20 @@
   "s13-t2-q9": "Top View of Binary Tree",
   "s13-t2-q10": "Bottom View of Binary Tree",
   "s13-t2-q11": "Right/Left View of Binary Tree",
-  "s13-t2-q12": "Symmetric Binary Tree"
+  "s13-t2-q12": "Symmetric Binary Tree",
+  "s13-t3-q1": "Root to Node Path in Binary Tree",
+  "s13-t3-q2": "LCA in Binary Tree",
+  "s13-t3-q3": "Maximum width of a Binary Tree",
+  "s13-t3-q4": "Check for Children Sum Property",
+  "s13-t3-q5": "Print all the Nodes at a distance of K in a Binary Tree",
+  "s13-t3-q6": "Minimum time taken to BURN the Binary Tree from a Node",
+  "s13-t3-q7": "Count total Nodes in a COMPLETE Binary Tree",
+  "s13-t3-q8": "Requirements needed to construct a Unique Binary Tree | Theory",
+  "s13-t3-q9": "Construct Binary Tree from inorder and preorder",
+  "s13-t3-q10": "Construct the Binary Tree from Postorder and Inorder Traversal",
+  "s13-t3-q11": "Serialize and deserialize Binary Tree",
+  "s13-t3-q12": "Morris Preorder Traversal of a Binary Tree",
+  "s13-t3-q13": "Morris Inorder Traversal of a Binary Tree",
+  "s13-t3-q14": "Flatten Binary Tree to LinkedList"
  }
 }

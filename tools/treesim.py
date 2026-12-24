@@ -58,3 +58,13 @@ def rec_trav(V, order, final_name="answer"):
     steps.append(card(V, ok=list(out), arrays=[lst(out, "output", ok=list(range(len(out))))], vars={final_name: str(out)}, final=True,
                       en="Every node visited exactly once.", hi="Har node exactly ek baar."))
     return steps
+
+def ser(r):
+    """level-order list of the CURRENT structure (for trees that change shape)"""
+    out = []; q = deque([r])
+    while q:
+        n = q.popleft()
+        if n is None: out.append(None); continue
+        out.append(n.val); q.append(n.left); q.append(n.right)
+    while out and out[-1] is None: out.pop()
+    return out

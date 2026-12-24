@@ -1,0 +1,236 @@
+{
+ "title": "Morris Preorder Traversal of a Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 144",
+   "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/"
+  }
+ ],
+ "problem": {
+  "en": "Return the preorder traversal using **O(1) extra space** — no recursion and no stack.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6]}]\n```",
+  "hi": "Preorder traversal **O(1) extra space** me — na recursion, na stack.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, 6]}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, 6]",
+   "output": "[1, 2, 4, 5, 3, 6]",
+   "explain": {
+    "en": "Normal preorder order.",
+    "hi": "Normal preorder order."
+   }
+  },
+  {
+   "input": "root = [1, null, 2, 3]",
+   "output": "[1, 2, 3]",
+   "explain": {
+    "en": "Same answers as with a stack.",
+    "hi": "Stack wale jaise answers."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n a stack is only needed to come BACK to a node after its left subtree\n Morris instead makes a temporary link (thread):\n   rightmost node of cur's left subtree → cur\n walking off the end of the left subtree then lands back on cur\n the thread is removed on the second visit → tree unchanged\n```",
+  "hi": "```\n stack sirf left subtree ke baad node pe WAPAS aane ke liye\n Morris uski jagah temporary link (thread) banata:\n   cur ke left subtree ka rightmost node → cur\n left subtree ke end se nikalte hi wapas cur pe\n dusri mulakaat pe thread hata dete → tree jaisa tha\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Iterative with a stack",
+    "hi": "Stack ke saath iterative"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n), space O(h)"
+   },
+   "intuition": {
+    "en": "The usual iterative preorder — correct but keeps up to h nodes on a stack.",
+    "hi": "Normal iterative preorder — sahi, par stack pe h tak nodes."
+   },
+   "algo": {
+    "en": [
+     "See the iterative preorder article."
+    ],
+    "hi": [
+     "Iterative preorder article dekho."
+    ]
+   },
+   "oneLiner": {
+    "en": "Stack remembers the way back.",
+    "hi": "Stack wapas ka raasta yaad rakhta."
+   },
+   "pseudo": "standard stack-based preorder",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "The stack.",
+     "hi": "Stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "stack preorder",
+     "steps": [
+      [
+       "POP",
+       "pop and write"
+      ],
+      [
+       "PUSH",
+       "right, then left"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "stack preorder",
+     "steps": [
+      [
+       "POP",
+       "pop aur likho"
+      ],
+      [
+       "PUSH",
+       "right, phir left"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Morris traversal (threads)",
+    "hi": "Morris traversal (threads)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n), space O(1)"
+   },
+   "intuition": {
+    "en": "If cur has no left child, write it and go right. Otherwise find prev = rightmost node of cur.left. If prev.right is empty, this is the first visit: link prev.right = cur, write cur and go left. If prev.right already points to cur, the left side is done: cut the link and go right.",
+    "hi": "cur ka left nahi → likho aur right jao. Warna prev = cur.left ka rightmost node. prev.right khaali → pehli mulakaat: prev.right = cur, cur likho aur left jao. prev.right pehle se cur → left ho chuka: link kaato aur right jao."
+   },
+   "algo": {
+    "en": [
+     "No left → write cur, cur = cur.right.",
+     "prev = rightmost of cur.left (stop at cur).",
+     "    prev.right == null → prev.right = cur; write cur; cur = cur.left.",
+     "    else prev.right = null; cur = cur.right."
+    ],
+    "hi": [
+     "Left nahi → cur likho, cur = cur.right.",
+     "prev = cur.left ka rightmost (cur pe ruko).",
+     "    prev.right == null → prev.right = cur; cur likho; cur = cur.left.",
+     "    warna prev.right = null; cur = cur.right."
+    ]
+   },
+   "oneLiner": {
+    "en": "Thread to come back, cut it on return.",
+    "hi": "Wapas aane ka thread, lautne pe kaato."
+   },
+   "pseudo": "while cur:\n    if cur.left == null: write cur; cur = cur.right\n    else:\n        prev = rightmost of cur.left (not cur)\n        if prev.right == null: prev.right = cur; write cur; cur = cur.left\n        else: prev.right = null; cur = cur.right",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each edge is walked at most a few times (finding prev twice per node).",
+     "hi": "Har edge kuch hi baar (har node pe prev do baar)."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Only pointers.",
+     "hi": "Sirf pointers."
+    }
+   },
+   "formula": {
+    "en": "**Where preorder and inorder differ:** both make and cut the same threads. Preorder writes cur when the thread is **made** (first visit, before the left subtree). Inorder writes cur when the thread is **found** (second visit, after the left subtree). Nodes without a left child are written immediately in both.",
+    "hi": "**Preorder aur inorder kahan alag:** dono same threads banate aur kaatate. Preorder cur ko thread **banate** waqt likhta (pehli mulakaat, left subtree se pehle). Inorder thread **milne** pe likhta (dusri mulakaat, left subtree ke baad). Bina left child wale nodes dono me turant."
+   },
+   "approachBox": {
+    "en": {
+     "title": "Morris preorder",
+     "steps": [
+      [
+       "NOLEFT",
+       "write, go right"
+      ],
+      [
+       "THREAD",
+       "make thread, WRITE, go left"
+      ],
+      [
+       "UNTHREAD",
+       "cut thread, go right"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Morris preorder",
+     "steps": [
+      [
+       "NOLEFT",
+       "likho, right jao"
+      ],
+      [
+       "THREAD",
+       "thread banao, LIKHO, left jao"
+      ],
+      [
+       "UNTHREAD",
+       "thread kaato, right jao"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Not removing threads",
+    "hi": "Threads na hatana"
+   },
+   "f": {
+    "en": "The tree stays modified and the loop can run forever.",
+    "hi": "Tree badla reh jaata aur loop hamesha chal sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "Finding prev past cur",
+    "hi": "prev dhoondte cur ke aage"
+   },
+   "f": {
+    "en": "Stop the rightmost search when prev.right == cur (an existing thread).",
+    "hi": "Rightmost search prev.right == cur pe roko (existing thread)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Thread: rightmost of left subtree → cur.",
+   "First visit: make thread; second visit: remove it.",
+   "Preorder writes on first visit; O(1) space."
+  ],
+  "hi": [
+   "Thread: left subtree ka rightmost → cur.",
+   "Pehli mulakaat: thread banao; dusri: hatao.",
+   "Preorder pehli mulakaat pe likhta; O(1) space."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 3, 4, 5, null, 6]**, preorder [1, 2, 4, 5, 3, 6].\n1. **What do we want?** Preorder without a stack or recursion.\n2. **Why a stack normally?** After finishing 1's left subtree (2, 4, 5) we must get back to 1. The last node visited there is **5** — the rightmost node of 1's left subtree.\n3. **Trick:** before going left from 1, set 5.right = 1 (a thread). Later, finishing at 5 and \"going right\" lands us on 1 for free.\n4. **Second arrival at 1:** we see 5.right == 1 → the left side is done → cut the thread and go right. Same at 2 with thread 4 → 2.\n5. **Preorder writes a node when its thread is made.** Every thread is removed, the tree ends unchanged. O(n) time, O(1) space.",
+  "hi": "**root = [1, 2, 3, 4, 5, null, 6]**, preorder [1, 2, 4, 5, 3, 6].\n1. **Chahiye kya?** Bina stack ya recursion ke preorder.\n2. **Normally stack kyun?** 1 ka left subtree (2, 4, 5) khatam karke 1 pe wapas aana hai. Wahan aakhri visit **5** — 1 ke left subtree ka rightmost.\n3. **Trick:** 1 se left jaane se pehle 5.right = 1 (thread). Baad me 5 pe khatam karke \"right\" jaate hi free me 1 pe.\n4. **1 pe dusri baar:** 5.right == 1 dikha → left ho gaya → thread kaato aur right jao. 2 pe bhi thread 4 → 2 ke saath same.\n5. **Preorder node ko thread banate waqt likhta.** Har thread hat jaata, tree waisa hi. O(n) time, O(1) space."
+ }
+}
