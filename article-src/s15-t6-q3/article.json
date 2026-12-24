@@ -1,0 +1,246 @@
+{
+ "title": "Kosaraju's Algorithm",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Kosaraju's+algorithm+strongly+connected+components"
+  }
+ ],
+ "problem": {
+  "en": "In a directed graph, a **strongly connected component (SCC)** is a maximal group where every node can reach every other along arrows. Return the number of SCCs.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[1, 0], [0, 2], [2, 1], [0, 3], [3, 4]], \"directed\": true, \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [1, 1.4], \"3\": [2, 0], \"4\": [3, 0]}, \"name\": \"SCCs: {0, 1, 2}, {3}, {4}\"}]\n```",
+  "hi": "Directed graph me **strongly connected component (SCC)** = sabse bada group jisme har node arrows ke saath har dusre tak pahunch sake. SCCs ki ginti.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[1, 0], [0, 2], [2, 1], [0, 3], [3, 4]], \"directed\": true, \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [1, 1.4], \"3\": [2, 0], \"4\": [3, 0]}, \"name\": \"SCCs: {0, 1, 2}, {3}, {4}\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 5, edges = [[1,0],[0,2],[2,1],[0,3],[3,4]]",
+   "output": "3",
+   "explain": {
+    "en": "0 → 2 → 1 → 0 is a loop → one SCC. 3 and 4 can't get back → alone.",
+    "hi": "0 → 2 → 1 → 0 loop → ek SCC. 3 aur 4 wapas nahi aa sakte → akele."
+   }
+  },
+  {
+   "input": "V = 3, edges = [[0,1],[1,2]]",
+   "output": "3",
+   "explain": {
+    "en": "A chain: no one can go back.",
+    "hi": "Chain: koi wapas nahi ja sakta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 1. DFS, push nodes by FINISH time → the node on top belongs to a 'source' SCC\n 2. reverse all arrows → SCCs stay the same, but you can't leak into other SCCs from the top node anymore\n 3. pop the stack; each DFS on the reversed graph from an unvisited node = exactly one SCC\n```",
+  "hi": "```\n 1. DFS, nodes FINISH time ke order me push → top wala node 'source' SCC ka\n 2. saare arrows ulte → SCCs wahi rehte, par top node se ab dusre SCCs me nahi bhaag sakte\n 3. stack pop; ulte graph pe har unvisited node se DFS = exactly ek SCC\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Reachability from every node",
+    "hi": "Har node se reachability"
+   },
+   "short": {
+    "en": "O(V · (V + E))",
+    "hi": "O(V · (V + E))"
+   },
+   "intuition": {
+    "en": "BFS from every node to fill reach[i][j]. Nodes i and j share an SCC exactly when reach[i][j] and reach[j][i]. Count groups.",
+    "hi": "Har node se BFS karke reach[i][j]. i aur j ek SCC me tabhi jab reach[i][j] aur reach[j][i]. Groups gino."
+   },
+   "algo": {
+    "en": [
+     "reach[s][*] by BFS from each s.",
+     "For each unassigned i: count++, assign all j with mutual reach.",
+     "Return count."
+    ],
+    "hi": [
+     "Har s se BFS → reach[s][*].",
+     "Har unassigned i: count++, mutual reach wale saare j assign.",
+     "count return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Mutual reachability = same SCC.",
+    "hi": "Dono taraf pahunch = same SCC."
+   },
+   "pseudo": "for s: bfs(s) → reach[s]\nfor i: if not done[i]: cnt++; for j: if reach[i][j] and reach[j][i]: done[j] = true\nreturn cnt",
+   "tc": {
+    "v": "O(V · (V + E))",
+    "why": {
+     "en": "V BFS runs (+ V² grouping).",
+     "hi": "V BFS runs (+ V² grouping)."
+    }
+   },
+   "sc": {
+    "v": "O(V²)",
+    "why": {
+     "en": "reach matrix.",
+     "hi": "reach matrix."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "mutual reach",
+     "steps": [
+      [
+       "REACH",
+       "BFS from every node"
+      ],
+      [
+       "GROUP",
+       "reach[i][j] and reach[j][i]"
+      ],
+      [
+       "COUNT",
+       "groups"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "dono taraf pahunch",
+     "steps": [
+      [
+       "REACH",
+       "har node se BFS"
+      ],
+      [
+       "GROUP",
+       "reach[i][j] aur reach[j][i]"
+      ],
+      [
+       "GINO",
+       "groups"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Kosaraju: finish order + reversed graph",
+    "hi": "Kosaraju: finish order + ulta graph"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "First DFS pushes nodes as they finish. Reverse every edge. Pop nodes from the stack; for each unvisited one run DFS on the reversed graph — it visits exactly that node's SCC. Count the DFS starts.",
+    "hi": "Pehla DFS nodes ko finish pe push karta. Har edge ulta. Stack se pop; har unvisited ke liye ulte graph pe DFS — exactly uska SCC visit hota. DFS starts gino."
+   },
+   "algo": {
+    "en": [
+     "DFS all nodes; push on finish.",
+     "Build reversed graph.",
+     "Pop; unvisited → cnt++, DFS on reversed."
+    ],
+    "hi": [
+     "Saare nodes DFS; finish pe push.",
+     "Ulta graph banao.",
+     "Pop; unvisited → cnt++, ulte pe DFS."
+    ]
+   },
+   "oneLiner": {
+    "en": "Finish order, flip arrows, peel SCCs.",
+    "hi": "Finish order, arrows palto, SCCs nikaalo."
+   },
+   "pseudo": "for i: if not vis[i]: dfs1(i)   # push on finish\nrev = reverse(edges); vis = false\nwhile stack: u = pop; if not vis[u]: cnt++; dfs2(u, rev)\nreturn cnt",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Two DFS passes.",
+     "hi": "Do DFS passes."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Reversed graph + stack.",
+     "hi": "Ulta graph + stack."
+    }
+   },
+   "formula": {
+    "en": "**Why finish order + reverse works:** if SCC A has an arrow to SCC B, some node of A finishes after every node of B, so A is popped first. In the reversed graph that arrow points B → A, so a DFS from A can't leak into B. Example: finish order 1, 2, 4, 3, 0 → pop 0 first; reversed arrows 0 → 1 → 2 → 0 keep the DFS inside {0, 1, 2}, and 3 is NOT reached (the reversed arrow is 3 → 0).",
+    "hi": "**Finish order + ulta kyun chalta:** SCC A se SCC B me arrow ho to A ka koi node B ke saare nodes ke baad khatam, to A pehle pop. Ulte graph me wo arrow B → A, to A se DFS B me nahi bhaag sakta. Example: finish order 1, 2, 4, 3, 0 → pehle 0 pop; ulte arrows 0 → 1 → 2 → 0 DFS ko {0, 1, 2} me rakhte, aur 3 tak NAHI (ulta arrow 3 → 0)."
+   },
+   "approachBox": {
+    "en": {
+     "title": "Kosaraju",
+     "steps": [
+      [
+       "FINISH",
+       "DFS, push on finish"
+      ],
+      [
+       "FLIP",
+       "reverse all arrows"
+      ],
+      [
+       "PEEL",
+       "pop; DFS on reversed = one SCC"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Kosaraju",
+     "steps": [
+      [
+       "FINISH",
+       "DFS, finish pe push"
+      ],
+      [
+       "ULTA",
+       "saare arrows ulte"
+      ],
+      [
+       "NIKAALO",
+       "pop; ulte pe DFS = ek SCC"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Skipping the reverse step",
+    "hi": "Ulta step chhodna"
+   },
+   "f": {
+    "en": "DFS from 0 on the original graph also reaches 3 and 4, merging SCCs.",
+    "hi": "Asli graph pe 0 se DFS 3 aur 4 tak bhi jaata, SCCs mil jaate."
+   }
+  },
+  {
+   "m": {
+    "en": "Using start order instead of finish order",
+    "hi": "Finish ki jagah start order"
+   },
+   "f": {
+    "en": "Only finish order guarantees source SCCs come first.",
+    "hi": "Sirf finish order guarantee karta ki source SCCs pehle."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "SCC = mutual reachability.",
+   "Kosaraju: DFS finish stack → reverse edges → DFS in stack order.",
+   "O(V + E)."
+  ],
+  "hi": [
+   "SCC = dono taraf pahunch.",
+   "Kosaraju: DFS finish stack → edges ulte → stack order me DFS.",
+   "O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **1→0, 0→2, 2→1, 0→3, 3→4**.\n1. **What do we want?** Groups where everyone can reach everyone.\n2. **Loop 0 → 2 → 1 → 0:** all three reach each other → one SCC. **3:** 0 reaches 3, but 3 can't get back → its own SCC. Same for 4. Total **3**.\n3. **Problem with one DFS:** from 0 we also wander into 3 and 4, mixing groups.\n4. **Kosaraju's fix:** finish order puts 0's group on top; reversing arrows turns 0→3 into 3→0, so a DFS from 0 in the reversed graph stays inside {0, 1, 2}.\n5. **Then** pop 3 → {3}, pop 4 → {4}. Two DFS passes, O(V + E).",
+  "hi": "**1→0, 0→2, 2→1, 0→3, 3→4** lo.\n1. **Chahiye kya?** Groups jisme har koi har kisi tak pahunche.\n2. **Loop 0 → 2 → 1 → 0:** teeno ek dusre tak → ek SCC. **3:** 0 se 3 pahunchta, par 3 wapas nahi → apna SCC. 4 bhi. Total **3**.\n3. **Ek DFS ki dikkat:** 0 se 3 aur 4 me bhi chale jaate, groups mix.\n4. **Kosaraju ka fix:** finish order 0 ka group upar rakhta; arrows ulte karne se 0→3, 3→0 ban jaata, to ulte graph me 0 se DFS {0, 1, 2} ke andar rehta.\n5. **Phir** 3 pop → {3}, 4 pop → {4}. Do DFS passes, O(V + E)."
+ }
+}

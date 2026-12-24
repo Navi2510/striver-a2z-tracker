@@ -1,0 +1,78 @@
+{
+ "type": "topic",
+ "title": "Disjoint Set [Union by Rank]",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Disjoint+set+union+by+rank"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "The problem it solves",
+    "hi": "Ye kya solve karta"
+   },
+   "body": {
+    "en": "Edges keep arriving and we keep asking **'are u and v in the same component?'**. Re-running BFS/DFS after every edge is O(V + E) each time. A **Disjoint Set (Union-Find)** answers in almost O(1).\n\nEvery group is a little tree; its **root** is the group's name.\n```\n find(x)     : walk up parents to the root\n union(u, v) : attach one root under the other\n same group  ⇔ find(u) == find(v)\n```",
+    "hi": "Edges aate rehte aur hum poochte **'u aur v same component me?'**. Har edge ke baad BFS/DFS = har baar O(V + E). **Disjoint Set (Union-Find)** lagbhag O(1) me jawab deta.\n\nHar group ek chhota tree; uska **root** group ka naam.\n```\n find(x)     : parents pe upar chalo root tak\n union(u, v) : ek root ko dusre ke neeche lagao\n same group  ⇔ find(u) == find(v)\n```"
+   }
+  },
+  {
+   "h": {
+    "en": "Union by rank",
+    "hi": "Union by rank"
+   },
+   "body": {
+    "en": "**rank** ≈ height of the tree. Attach the root with the **smaller rank** under the bigger one, so the tree doesn't get taller. Equal ranks → pick either and increase its rank by 1.\n\n**Path compression:** inside find, point every node on the path straight to the root, so later finds are instant.\n\nWith both tricks every operation costs O(α(n)) — α is the inverse Ackermann function, ≤ 4 for any real n.",
+    "hi": "**rank** ≈ tree ki height. **Chhoti rank** wala root badi wale ke neeche, taaki tree lamba na ho. Barabar rank → koi bhi, uski rank + 1.\n\n**Path compression:** find ke andar raaste ke har node ko seedha root se jodo, taaki agli finds turant.\n\nDono tricks ke saath har operation O(α(n)) — α inverse Ackermann, kisi bhi real n ke liye ≤ 4."
+   },
+   "codeKey": "rank",
+   "output": "3 and 7 same? false\n3 and 7 same? true\nroot of 7: 4"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "find = root, union = attach roots.",
+   "Union by rank keeps trees flat.",
+   "Path compression + union by rank/size → ~O(1)."
+  ],
+  "hi": [
+   "find = root, union = roots jodo.",
+   "Union by rank trees ko chapta rakhta.",
+   "Path compression + union by rank/size → ~O(1)."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Comparing parent[u] == parent[v]",
+    "hi": "parent[u] == parent[v] compare"
+   },
+   "f": {
+    "en": "Parents aren't roots — always compare find(u) and find(v).",
+    "hi": "Parent root nahi — hamesha find(u) aur find(v) compare."
+   }
+  },
+  {
+   "m": {
+    "en": "Unioning non-roots",
+    "hi": "Non-roots ko jodna"
+   },
+   "f": {
+    "en": "Attach root to root, otherwise you split a group.",
+    "hi": "Root ko root se, warna group toot jaata."
+   }
+  },
+  {
+   "m": {
+    "en": "Updating rank after path compression",
+    "hi": "Path compression ke baad rank update"
+   },
+   "f": {
+    "en": "Ranks are only upper bounds; leave them.",
+    "hi": "Rank sirf upper bound; chhod do."
+   }
+  }
+ ]
+}

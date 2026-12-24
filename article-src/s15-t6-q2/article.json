@@ -1,0 +1,254 @@
+{
+ "title": "Articulation Point",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Articulation+point+in+graph"
+  }
+ ],
+ "problem": {
+  "en": "An **articulation point** is a node whose removal (with its edges) increases the number of connected components. Return them sorted, or [−1] if none.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[0, 1], [1, 4], [2, 4], [3, 4], [2, 3]], \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"4\": [2, 0], \"2\": [3, -0.6], \"3\": [3, 0.6]}, \"name\": \"removing 1 or 4 splits the graph\"}]\n```",
+  "hi": "**Articulation point** = wo node jise (edges samet) hatane se connected components badh jaayein. Sorted return karo, na ho to [−1].\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[0, 1], [1, 4], [2, 4], [3, 4], [2, 3]], \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"4\": [2, 0], \"2\": [3, -0.6], \"3\": [3, 0.6]}, \"name\": \"removing 1 or 4 splits the graph\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 5, edges = [[0,1],[1,4],[2,4],[3,4],[2,3]]",
+   "output": "[1, 4]",
+   "explain": {
+    "en": "Remove 1 → 0 is cut off. Remove 4 → {0,1} and {2,3} split.",
+    "hi": "1 hatao → 0 kat jaata. 4 hatao → {0,1} aur {2,3} alag."
+   }
+  },
+  {
+   "input": "V = 3, edges = [[0,1],[1,2],[2,0]]",
+   "output": "[-1]",
+   "explain": {
+    "en": "A triangle survives any single removal.",
+    "hi": "Triangle kisi bhi ek node ke hatne pe bacha rehta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n same tin/low as bridges, but about NODES:\n non-root u is critical  ⇔  some child v has low[v] ≥ tin[u]  (v's subtree can't get above u)\n root is critical          ⇔  it has 2+ DFS children (they're only connected through it)\n```",
+  "hi": "```\n bridges wala hi tin/low, par NODES ke baare me:\n non-root u critical  ⇔  kisi child v ka low[v] ≥ tin[u]  (v ka subtree u se upar nahi ja sakta)\n root critical          ⇔  uske 2+ DFS children (sirf uske through jude)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Remove each node, count components",
+    "hi": "Har node hata ke components gino"
+   },
+   "short": {
+    "en": "O(V · (V + E))",
+    "hi": "O(V · (V + E))"
+   },
+   "intuition": {
+    "en": "Count components normally. Then for each node x, count components while ignoring x; if the count went up, x is an articulation point.",
+    "hi": "Normal components gino. Phir har node x ko ignore karke gino; count badha to x articulation point."
+   },
+   "algo": {
+    "en": [
+     "base = components.",
+     "For each x: count components without x; > base → add x.",
+     "Empty → [−1]."
+    ],
+    "hi": [
+     "base = components.",
+     "Har x: x ke bina components; > base → x add.",
+     "Khaali → [−1]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Remove it and recount.",
+    "hi": "Hata ke dobara gino."
+   },
+   "pseudo": "base = components(-1)\nfor x in 0..V-1: if components(x) > base: res.add(x)\nreturn res or [-1]",
+   "tc": {
+    "v": "O(V · (V + E))",
+    "why": {
+     "en": "V traversals.",
+     "hi": "V traversals."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "adj + visited.",
+     "hi": "adj + visited."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "remove each node",
+     "steps": [
+      [
+       "BASE",
+       "count components"
+      ],
+      [
+       "REMOVE",
+       "recount without x"
+      ],
+      [
+       "TEST",
+       "more → articulation point"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har node hatao",
+     "steps": [
+      [
+       "BASE",
+       "components gino"
+      ],
+      [
+       "HATAO",
+       "x ke bina dobara gino"
+      ],
+      [
+       "TEST",
+       "zyada → articulation point"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tarjan: tin, low, child count",
+    "hi": "Tarjan: tin, low, child count"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "DFS with tin and low. For a non-root u, if some DFS child v has low[v] ≥ tin[u], removing u cuts v's subtree off → mark u. The root is special: it's critical only if it has more than one DFS child.",
+    "hi": "tin aur low ke saath DFS. Non-root u: kisi DFS child v ka low[v] ≥ tin[u] to u hatane se v ka subtree kat jaata → u mark. Root khaas: sirf tab critical jab ek se zyada DFS child."
+   },
+   "algo": {
+    "en": [
+     "dfs(u, parent): tin = low = ++timer; children = 0.",
+     "Unvisited v: dfs; low[u] = min(low[u], low[v]); low[v] ≥ tin[u] and u not root → mark; children++.",
+     "Visited v ≠ parent: low[u] = min(low[u], tin[v]).",
+     "Root with children > 1 → mark."
+    ],
+    "hi": [
+     "dfs(u, parent): tin = low = ++timer; children = 0.",
+     "Unvisited v: dfs; low[u] = min(low[u], low[v]); low[v] ≥ tin[u] aur u root nahi → mark; children++.",
+     "Visited v ≠ parent: low[u] = min(low[u], tin[v]).",
+     "Root ke children > 1 → mark."
+    ]
+   },
+   "oneLiner": {
+    "en": "Child can't climb above u → u is a cut node.",
+    "hi": "Child u se upar nahi chadh sakta → u cut node."
+   },
+   "pseudo": "dfs(u, p):\n    tin[u] = low[u] = ++timer; children = 0\n    for v in adj[u]:\n        if v == p: continue\n        if not vis[v]:\n            dfs(v, u); low[u] = min(low[u], low[v])\n            if low[v] >= tin[u] and p != -1: mark[u] = true\n            children++\n        else: low[u] = min(low[u], tin[v])\n    if p == -1 and children > 1: mark[u] = true",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Single DFS.",
+     "hi": "Ek DFS."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Arrays + recursion.",
+     "hi": "Arrays + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "tin / low + root rule",
+     "steps": [
+      [
+       "VISIT",
+       "tin = low = ++timer"
+      ],
+      [
+       "CHILD",
+       "low[v] ≥ tin[u] and not root → mark"
+      ],
+      [
+       "ROOT",
+       "root with 2+ children → mark"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "tin / low + root rule",
+     "steps": [
+      [
+       "VISIT",
+       "tin = low = ++timer"
+      ],
+      [
+       "CHILD",
+       "low[v] ≥ tin[u] aur root nahi → mark"
+      ],
+      [
+       "ROOT",
+       "root ke 2+ children → mark"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Applying the child rule to the root",
+    "hi": "Root pe child rule"
+   },
+   "f": {
+    "en": "The root always has low[v] ≥ tin[root]; use the 2-children rule instead.",
+    "hi": "Root pe hamesha low[v] ≥ tin[root]; 2-children rule use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "> instead of ≥",
+    "hi": "≥ ki jagah >"
+   },
+   "f": {
+    "en": "For nodes it's ≥: a subtree that can reach u but not above still dies when u is removed.",
+    "hi": "Nodes ke liye ≥: jo subtree u tak pahunche par upar nahi, u hatne pe kat jaata."
+   }
+  },
+  {
+   "m": {
+    "en": "Using low[v] on back edges",
+    "hi": "Back edge pe low[v]"
+   },
+   "f": {
+    "en": "Use tin[v] — low[v] can carry you past an articulation point.",
+    "hi": "tin[v] use karo — low[v] articulation point ke paar le ja sakta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Non-root: low[child] ≥ tin[u].",
+   "Root: 2+ DFS children.",
+   "Return sorted, or [−1]."
+  ],
+  "hi": [
+   "Non-root: low[child] ≥ tin[u].",
+   "Root: 2+ DFS children.",
+   "Sorted return, ya [−1]."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **0–1, 1–4, 4–2, 4–3, 2–3**.\n1. **What do we want?** Nodes whose removal breaks the graph apart.\n2. **Remove 1:** 0 loses its only link → split. **Remove 4:** {0, 1} and {2, 3} split. **Remove 2 or 3:** the other still links to 4 (triangle) → fine. **Remove 0:** nothing left behind.\n3. **DFS view from 0:** 0 → 1 → 4 → 2 → 3, and 3–4 is a back edge.\n4. **Node 4:** child 2's subtree can climb only to 4 (low = tin[4]) → can't get above 4 → 4 is critical. **Node 1:** child 4's subtree reaches at most tin[4] ≥ tin[1] → 1 is critical. **Root 0:** one child → not critical.\n5. **Answer [1, 4].** One DFS, O(V + E).",
+  "hi": "**0–1, 1–4, 4–2, 4–3, 2–3** lo.\n1. **Chahiye kya?** Wo nodes jinhe hatane se graph toot jaaye.\n2. **1 hatao:** 0 ka akela link gaya → alag. **4 hatao:** {0, 1} aur {2, 3} alag. **2 ya 3 hatao:** dusra abhi bhi 4 se juda (triangle) → theek. **0 hatao:** peeche kuch nahi.\n3. **0 se DFS:** 0 → 1 → 4 → 2 → 3, aur 3–4 back edge.\n4. **Node 4:** child 2 ka subtree sirf 4 tak chadh sakta (low = tin[4]) → 4 se upar nahi → 4 critical. **Node 1:** child 4 ka subtree max tin[4] ≥ tin[1] → 1 critical. **Root 0:** ek child → critical nahi.\n5. **Answer [1, 4].** Ek DFS, O(V + E)."
+ }
+}

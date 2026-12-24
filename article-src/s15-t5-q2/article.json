@@ -1,0 +1,246 @@
+{
+ "title": "Prim's Algorithm",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Prim's+algorithm+minimum+spanning+tree"
+  }
+ ],
+ "problem": {
+  "en": "Given a connected weighted undirected graph `edges[i] = [u, v, w]`, return the total weight of its **minimum spanning tree**.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[0, 1, 2], [0, 2, 1], [1, 2, 1], [2, 3, 2], [3, 4, 1], [4, 2, 2]], \"pos\": {\"0\": [0, 0], \"1\": [2, 0], \"2\": [1, 1], \"3\": [0, 2], \"4\": [2, 2]}, \"name\": \"V = 5, MST weight 5\"}]\n```",
+  "hi": "Connected weighted undirected graph `edges[i] = [u, v, w]` ka **minimum spanning tree** ka total weight return karo.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[0, 1, 2], [0, 2, 1], [1, 2, 1], [2, 3, 2], [3, 4, 1], [4, 2, 2]], \"pos\": {\"0\": [0, 0], \"1\": [2, 0], \"2\": [1, 1], \"3\": [0, 2], \"4\": [2, 2]}, \"name\": \"V = 5, MST weight 5\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 5, edges = [[0,1,2],[0,2,1],[1,2,1],[2,3,2],[3,4,1],[4,2,2]]",
+   "output": "5",
+   "explain": {
+    "en": "Take 0–2 (1), 2–1 (1), 2–3 (2), 3–4 (1) = 5.",
+    "hi": "0–2 (1), 2–1 (1), 2–3 (2), 3–4 (1) = 5."
+   }
+  },
+  {
+   "input": "V = 2, edges = [[0,1,5]]",
+   "output": "5",
+   "explain": {
+    "en": "The only edge.",
+    "hi": "Akela edge."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n grow a tree from node 0\n at every step add the CHEAPEST edge that goes from the tree to a new node\n (cut rule: that edge is always safe)\n```",
+  "hi": "```\n node 0 se tree badhao\n har step tree se naye node tak ka SABSE SASTA edge jodo\n (cut rule: wo edge hamesha safe)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "key[] array, scan for the minimum",
+    "hi": "key[] array, minimum scan"
+   },
+   "short": {
+    "en": "O(V²)",
+    "hi": "O(V²)"
+   },
+   "intuition": {
+    "en": "key[v] = cheapest edge connecting v to the current tree. V times: pick the outside node with the smallest key (scan), add it, and lower the keys of its neighbours.",
+    "hi": "key[v] = v ko current tree se jodne wala sabse sasta edge. V baar: sabse chhoti key wala bahar ka node (scan) lo, jodo, aur padosiyon ki key ghatao."
+   },
+   "algo": {
+    "en": [
+     "key = ∞, key[0] = 0.",
+     "V times: u = outside node with min key; sum += key[u].",
+     "    For each outside v: key[v] = min(key[v], w(u, v))."
+    ],
+    "hi": [
+     "key = ∞, key[0] = 0.",
+     "V baar: u = min key wala bahar ka node; sum += key[u].",
+     "    Har bahar wale v: key[v] = min(key[v], w(u, v))."
+    ]
+   },
+   "oneLiner": {
+    "en": "Cheapest link to the tree, by scanning.",
+    "hi": "Tree tak ka sasta link, scan se."
+   },
+   "pseudo": "key = [∞]*V; key[0] = 0\nrepeat V times:\n    u = argmin key over nodes not in tree\n    inTree[u] = true; sum += key[u]\n    for v not in tree: key[v] = min(key[v], w[u][v])\nreturn sum",
+   "tc": {
+    "v": "O(V²)",
+    "why": {
+     "en": "V scans; good for dense graphs.",
+     "hi": "V scans; dense graphs ke liye achha."
+    }
+   },
+   "sc": {
+    "v": "O(V²)",
+    "why": {
+     "en": "Weight matrix.",
+     "hi": "Weight matrix."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "key array",
+     "steps": [
+      [
+       "PICK",
+       "outside node with min key"
+      ],
+      [
+       "ADD",
+       "sum += key, into tree"
+      ],
+      [
+       "LOWER",
+       "update neighbours' keys"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "key array",
+     "steps": [
+      [
+       "CHUNO",
+       "min key wala bahar ka node"
+      ],
+      [
+       "JODO",
+       "sum += key, tree me"
+      ],
+      [
+       "GHATAO",
+       "padosiyon ki key update"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Min-heap of (weight, node)",
+    "hi": "(weight, node) ka min-heap"
+   },
+   "short": {
+    "en": "O(E log E)",
+    "hi": "O(E log E)"
+   },
+   "intuition": {
+    "en": "Push (0, 0). Pop the cheapest (w, u); if u is already in the tree skip it, otherwise add w and push all edges from u to nodes outside the tree.",
+    "hi": "(0, 0) push. Sabse sasta (w, u) pop; u pehle se tree me to skip, warna w jodo aur u se bahar ke nodes tak ke saare edges push."
+   },
+   "algo": {
+    "en": [
+     "heap = [(0, 0)].",
+     "Pop (w, u); in tree → skip.",
+     "Add u, sum += w; push (wt, v) for v outside."
+    ],
+    "hi": [
+     "heap = [(0, 0)].",
+     "(w, u) pop; tree me → skip.",
+     "u jodo, sum += w; bahar wale v ke (wt, v) push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Heap gives the cheapest edge leaving the tree.",
+    "hi": "Heap tree se nikalta sabse sasta edge deta."
+   },
+   "pseudo": "pq = [(0, 0)]\nwhile pq:\n    (w, u) = pop_min\n    if inTree[u]: continue\n    inTree[u] = true; sum += w\n    for (v, wt) in adj[u]: if not inTree[v]: push (wt, v)\nreturn sum",
+   "tc": {
+    "v": "O(E log E)",
+    "why": {
+     "en": "Each edge pushed at most twice.",
+     "hi": "Har edge max do baar push."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "adj + heap.",
+     "hi": "adj + heap."
+    }
+   },
+   "formula": {
+    "en": "**Why the cheapest leaving edge is safe (cut rule):** tree = {0, 2}, outside = {1, 3, 4}. Crossing edges: 0–1 (2), 2–1 (1), 2–3 (2), 2–4 (2). Any spanning tree must use at least one crossing edge. If an MST used 0–1 (2) instead of 2–1 (1), swapping them keeps it a tree and saves 1 — so taking the cheapest crossing edge never hurts.",
+    "hi": "**Sabse sasta nikalta edge safe kyun (cut rule):** tree = {0, 2}, bahar = {1, 3, 4}. Crossing edges: 0–1 (2), 2–1 (1), 2–3 (2), 2–4 (2). Har spanning tree kam se kam ek crossing edge use karega. Agar MST 2–1 (1) ki jagah 0–1 (2) le, to swap karo — tree hi rahega aur 1 bachega. To sabse sasta crossing edge lena kabhi nuksaan nahi."
+   },
+   "approachBox": {
+    "en": {
+     "title": "heap of edges",
+     "steps": [
+      [
+       "POP",
+       "cheapest (w, u)"
+      ],
+      [
+       "SKIP",
+       "u in tree → skip"
+      ],
+      [
+       "ADD",
+       "sum += w, push u's edges"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "edges ka heap",
+     "steps": [
+      [
+       "POP",
+       "sabse sasta (w, u)"
+      ],
+      [
+       "SKIP",
+       "u tree me → skip"
+      ],
+      [
+       "JODO",
+       "sum += w, u ke edges push"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Adding a node twice",
+    "hi": "Node do baar jodna"
+   },
+   "f": {
+    "en": "Skip popped nodes already in the tree, or you count extra edges.",
+    "hi": "Tree me pehle se wale popped nodes skip, warna extra edges gine jaate."
+   }
+  },
+  {
+   "m": {
+    "en": "Confusing with Dijkstra",
+    "hi": "Dijkstra se confuse"
+   },
+   "f": {
+    "en": "Prim pushes the EDGE weight wt, Dijkstra pushes d + wt.",
+    "hi": "Prim EDGE weight wt push karta, Dijkstra d + wt."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Grow one tree, add the cheapest leaving edge.",
+   "Heap: O(E log E); scan: O(V²).",
+   "Skip nodes already in the tree."
+  ],
+  "hi": [
+   "Ek tree badhao, sabse sasta nikalta edge jodo.",
+   "Heap: O(E log E); scan: O(V²).",
+   "Tree me pehle se nodes skip."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **0–1 (2), 0–2 (1), 1–2 (1), 2–3 (2), 3–4 (1), 4–2 (2)**.\n1. **What do we want?** Connect all 5 nodes with the cheapest total, no cycles.\n2. **Start at 0.** Edges leaving the tree: 0–2 (1), 0–1 (2) → take 0–2 (1).\n3. **Tree {0, 2}.** Leaving: 2–1 (1), 0–1 (2), 2–3 (2), 2–4 (2) → take 2–1 (1).\n4. **Tree {0, 1, 2}.** Cheapest leaving: 2–3 (2) (or 2–4) → take it; then 3–4 (1).\n5. **Total 1 + 1 + 2 + 1 = 5.** A heap hands us the cheapest leaving edge each time → O(E log E).",
+  "hi": "**0–1 (2), 0–2 (1), 1–2 (1), 2–3 (2), 3–4 (1), 4–2 (2)** lo.\n1. **Chahiye kya?** Saare 5 nodes sabse kam total me jodo, cycle nahi.\n2. **0 se shuru.** Tree se nikalte edges: 0–2 (1), 0–1 (2) → 0–2 (1) lo.\n3. **Tree {0, 2}.** Nikalte: 2–1 (1), 0–1 (2), 2–3 (2), 2–4 (2) → 2–1 (1) lo.\n4. **Tree {0, 1, 2}.** Sabse sasta: 2–3 (2) (ya 2–4) → lo; phir 3–4 (1).\n5. **Total 1 + 1 + 2 + 1 = 5.** Heap har baar sabse sasta nikalta edge deta → O(E log E)."
+ }
+}

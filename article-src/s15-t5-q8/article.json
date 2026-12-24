@@ -1,0 +1,169 @@
+{
+ "title": "Accounts merge",
+ "links": [
+  {
+   "name": "LeetCode 721",
+   "url": "https://leetcode.com/problems/accounts-merge/"
+  }
+ ],
+ "problem": {
+  "en": "Each account is [name, email, email, …]. Two accounts belong to the same person if they share **any** email. Merge them; return each person as [name, emails in sorted order].",
+  "hi": "Har account [name, email, email, …]. Do accounts same insaan ke agar **koi bhi** email common. Merge karo; har insaan [name, sorted emails]."
+ },
+ "examples": [
+  {
+   "input": "[[\"John\",\"johnsmith@mail.com\",\"john_newyork@mail.com\"],[\"John\",\"johnsmith@mail.com\",\"john00@mail.com\"],[\"Mary\",\"mary@mail.com\"],[\"John\",\"johnnybravo@mail.com\"]]",
+   "output": "[[\"John\",\"john00@mail.com\",\"john_newyork@mail.com\",\"johnsmith@mail.com\"],[\"Mary\",\"mary@mail.com\"],[\"John\",\"johnnybravo@mail.com\"]]",
+   "explain": {
+    "en": "Accounts 0 and 1 share johnsmith@ → merged. Account 3 is a different John (no shared email).",
+    "hi": "Accounts 0 aur 1 me johnsmith@ common → merge. Account 3 alag John (koi common email nahi)."
+   }
+  },
+  {
+   "input": "[[\"A\",\"a@x\"],[\"A\",\"b@x\"]]",
+   "output": "[[\"A\",\"a@x\"],[\"A\",\"b@x\"]]",
+   "explain": {
+    "en": "Same name but no common email → two people.",
+    "hi": "Naam same par common email nahi → do log."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n accounts = nodes; a shared email = an edge between two accounts\n people = connected groups of accounts → Disjoint Set\n same name is NOT enough\n```",
+  "hi": "```\n accounts = nodes; common email = do accounts ke beech edge\n log = accounts ke connected groups → Disjoint Set\n same naam kaafi NAHI\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DSU over account indices",
+    "hi": "Account indices pe DSU"
+   },
+   "short": {
+    "en": "O(N·K·log(N·K))",
+    "hi": "O(N·K·log(N·K))"
+   },
+   "intuition": {
+    "en": "Map each email to the first account where it appeared. If it shows up again in another account, unite the two accounts. Then group every email under its account's root, sort, and put the root account's name in front.",
+    "hi": "Har email ko us pehle account se map jisme dikha. Dusre account me dobara dikhe to dono accounts unite. Phir har email apne account ke root ke neeche, sort, aur aage root account ka naam."
+   },
+   "algo": {
+    "en": [
+     "owner = {}; for account i, email m: seen → unite(i, owner[m]); else owner[m] = i.",
+     "group[find(owner[m])].add(m) for every email.",
+     "Each group: [name of root account] + sorted emails."
+    ],
+    "hi": [
+     "owner = {}; account i, email m: dikha → unite(i, owner[m]); warna owner[m] = i.",
+     "Har email: group[find(owner[m])].add(m).",
+     "Har group: [root account ka naam] + sorted emails."
+    ]
+   },
+   "oneLiner": {
+    "en": "Shared email → union accounts.",
+    "hi": "Common email → accounts union."
+   },
+   "pseudo": "for i, acc in accounts:\n    for m in acc[1:]:\n        if m in owner: union(i, owner[m]) else owner[m] = i\nfor m, i in owner: group[find(i)].add(m)\nreturn [[accounts[r][0]] + sorted(g) for r, g in group]",
+   "tc": {
+    "v": "O(N·K·log(N·K))",
+    "why": {
+     "en": "Sorting emails dominates (N accounts, K emails each).",
+     "hi": "Emails sort sabse bhaari (N accounts, K emails har ek)."
+    }
+   },
+   "sc": {
+    "v": "O(N·K)",
+    "why": {
+     "en": "Maps of emails.",
+     "hi": "Emails ke maps."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "email → owner",
+     "steps": [
+      [
+       "MAP",
+       "first account per email"
+      ],
+      [
+       "UNION",
+       "seen again → union accounts"
+      ],
+      [
+       "GROUP",
+       "emails by root, sort, add name"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "email → owner",
+     "steps": [
+      [
+       "MAP",
+       "har email ka pehla account"
+      ],
+      [
+       "UNION",
+       "dobara dikha → accounts union"
+      ],
+      [
+       "GROUP",
+       "root se emails, sort, naam"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Merging by name",
+    "hi": "Naam se merge"
+   },
+   "f": {
+    "en": "Two different Johns stay separate.",
+    "hi": "Do alag John alag hi rahenge."
+   }
+  },
+  {
+   "m": {
+    "en": "Duplicate emails in the output",
+    "hi": "Output me duplicate emails"
+   },
+   "f": {
+    "en": "Use the owner map (each email once).",
+    "hi": "owner map use karo (har email ek baar)."
+   }
+  },
+  {
+   "m": {
+    "en": "Unsorted emails",
+    "hi": "Unsorted emails"
+   },
+   "f": {
+    "en": "Sort each person's emails.",
+    "hi": "Har insaan ke emails sort."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Accounts = nodes, shared email = union.",
+   "Group emails by root, sort.",
+   "Names alone never merge."
+  ],
+  "hi": [
+   "Accounts = nodes, common email = union.",
+   "Root se emails group, sort.",
+   "Sirf naam se merge nahi."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 4 accounts above.\n1. **What do we want?** Group accounts that belong to the same person.\n2. **When are two accounts the same person?** When they share an email. Account 0 and 1 both have johnsmith@ → same John.\n3. **Account 3** is also called John but shares nothing → a different person. Names can't decide.\n4. **Graph view:** accounts are nodes, a shared email is an edge; people = connected groups → Disjoint Set.\n5. **Output:** collect each group's emails (once each), sort them, put the name first → 3 people.",
+  "hi": "Upar ke 4 accounts lo.\n1. **Chahiye kya?** Same insaan ke accounts ek group me.\n2. **Do accounts kab same insaan?** Jab koi email common. Account 0 aur 1 dono me johnsmith@ → same John.\n3. **Account 3** bhi John par kuch common nahi → alag insaan. Naam se faisla nahi.\n4. **Graph view:** accounts nodes, common email edge; log = connected groups → Disjoint Set.\n5. **Output:** har group ke emails (ek-ek baar) jamao, sort, aage naam → 3 log."
+ }
+}

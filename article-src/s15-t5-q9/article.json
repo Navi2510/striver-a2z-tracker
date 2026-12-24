@@ -1,0 +1,244 @@
+{
+ "title": "Number of Islands II",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Number+of+islands+II+online+queries"
+  }
+ ],
+ "problem": {
+  "en": "An n × m grid starts as all water. Each operation turns one cell into land. After **every** operation report the number of islands (4-directional).",
+  "hi": "n × m grid shuru me poora paani. Har operation ek cell ko land banata. **Har** operation ke baad islands ki ginti (4-directional)."
+ },
+ "examples": [
+  {
+   "input": "n = 4, m = 5, ops = [[0,0],[0,0],[1,1],[1,0],[0,1],[0,3],[1,3],[0,4],[3,2],[2,2],[1,2],[0,2]]",
+   "output": "[1, 1, 2, 1, 1, 2, 2, 2, 3, 3, 1, 1]",
+   "explain": {
+    "en": "(1,0) joins (0,0) and (1,1) → 1. (1,2) finally links everything → 1.",
+    "hi": "(1,0), (0,0) aur (1,1) ko jodta → 1. (1,2) aakhir me sab jod deta → 1."
+   }
+  },
+  {
+   "input": "n = 1, m = 2, ops = [[0,0],[0,1]]",
+   "output": "[1, 1]",
+   "explain": {
+    "en": "Second cell joins the first.",
+    "hi": "Doosra cell pehle se judta."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n new land = +1 island\n for each land neighbour in a DIFFERENT group: merge → −1 island\n DSU tells 'different group?' in ~O(1) — no recount needed\n```",
+  "hi": "```\n naya land = +1 island\n har land padosi jo ALAG group me: merge → −1 island\n DSU ~O(1) me 'alag group?' batata — dobara ginti nahi\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Recount islands after every operation",
+    "hi": "Har operation ke baad dobara gino"
+   },
+   "short": {
+    "en": "O(k · n · m)",
+    "hi": "O(k · n · m)"
+   },
+   "intuition": {
+    "en": "Apply the operation and run a full BFS island count on the grid.",
+    "hi": "Operation lagao aur poore grid pe BFS se islands gino."
+   },
+   "algo": {
+    "en": [
+     "grid[r][c] = 1.",
+     "Count islands with BFS over the whole grid.",
+     "Append the count."
+    ],
+    "hi": [
+     "grid[r][c] = 1.",
+     "Poore grid pe BFS se islands gino.",
+     "Count append."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recount every time.",
+    "hi": "Har baar dobara gino."
+   },
+   "pseudo": "for (r, c) in ops:\n    grid[r][c] = 1\n    res.add(countIslands(grid))",
+   "tc": {
+    "v": "O(k · n · m)",
+    "why": {
+     "en": "k full scans.",
+     "hi": "k poore scans."
+    }
+   },
+   "sc": {
+    "v": "O(n · m)",
+    "why": {
+     "en": "grid + visited.",
+     "hi": "grid + visited."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recount",
+     "steps": [
+      [
+       "LAND",
+       "set the cell"
+      ],
+      [
+       "SCAN",
+       "BFS count whole grid"
+      ],
+      [
+       "SAVE",
+       "append count"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "dobara gino",
+     "steps": [
+      [
+       "LAND",
+       "cell set"
+      ],
+      [
+       "SCAN",
+       "poora grid BFS count"
+      ],
+      [
+       "SAVE",
+       "count append"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DSU with a running count",
+    "hi": "Running count ke saath DSU"
+   },
+   "short": {
+    "en": "O(k · α)",
+    "hi": "O(k · α)"
+   },
+   "intuition": {
+    "en": "Keep cnt. A repeated cell changes nothing. A new land cell adds 1; then for each land neighbour, if unite succeeds (they were different islands) subtract 1.",
+    "hi": "cnt rakho. Repeat cell se kuch nahi badalta. Naya land +1; phir har land padosi ke liye unite safal (alag islands the) to −1."
+   },
+   "algo": {
+    "en": [
+     "Already land → append cnt.",
+     "Mark land, cnt++.",
+     "Each land neighbour: unite(cell, nb) true → cnt−−.",
+     "Append cnt."
+    ],
+    "hi": [
+     "Pehle se land → cnt append.",
+     "Land mark, cnt++.",
+     "Har land padosi: unite(cell, nb) true → cnt−−.",
+     "cnt append."
+    ]
+   },
+   "oneLiner": {
+    "en": "+1 for land, −1 per merge.",
+    "hi": "Land pe +1, har merge pe −1."
+   },
+   "pseudo": "for (r, c) in ops:\n    if land[r][c]: res.add(cnt); continue\n    land[r][c] = true; cnt++\n    for nb in 4 neighbours: if land[nb] and union(id(r,c), id(nb)): cnt--\n    res.add(cnt)",
+   "tc": {
+    "v": "O(k · α)",
+    "why": {
+     "en": "4 unions per operation.",
+     "hi": "Har operation 4 unions."
+    }
+   },
+   "sc": {
+    "v": "O(n · m)",
+    "why": {
+     "en": "DSU over cells.",
+     "hi": "Cells pe DSU."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "running count",
+     "steps": [
+      [
+       "REPEAT",
+       "already land → same cnt"
+      ],
+      [
+       "NEW",
+       "cnt++"
+      ],
+      [
+       "MERGE",
+       "each successful union → cnt−−"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "running count",
+     "steps": [
+      [
+       "REPEAT",
+       "pehle se land → same cnt"
+      ],
+      [
+       "NAYA",
+       "cnt++"
+      ],
+      [
+       "MERGE",
+       "har safal union → cnt−−"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting a repeated cell again",
+    "hi": "Repeat cell dobara ginna"
+   },
+   "f": {
+    "en": "Check land first — (0,0) twice is still 1 island.",
+    "hi": "Pehle land check — (0,0) do baar bhi 1 island."
+   }
+  },
+  {
+   "m": {
+    "en": "Subtracting for every neighbour",
+    "hi": "Har padosi pe minus"
+   },
+   "f": {
+    "en": "Two neighbours of the same island → only one merge counts.",
+    "hi": "Same island ke do padosi → sirf ek merge gina."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Online connectivity → DSU.",
+   "+1 new land, −1 per successful union.",
+   "Cell id = r · m + c."
+  ],
+  "hi": [
+   "Online connectivity → DSU.",
+   "Naya land +1, har safal union −1.",
+   "Cell id = r · m + c."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 4 × 5 grid and the 12 operations.\n1. **What do we want?** The island count after each new land cell.\n2. **(0,0):** first land → 1. **(0,0) again:** nothing changes → 1.\n3. **(1,1):** no land neighbours → a new island → 2. **(1,0):** +1 = 3, but it touches (0,0) and (1,1), which are two different islands → two merges → 3 − 2 = **1**.\n4. **Pattern:** +1 for the new cell, −1 for every *different* island it touches. 'Different?' = DSU find.\n5. **(1,2)** at the end touches (1,1)-group, (1,3)-group and (2,2)-group → collapses to 1. O(k · α).",
+  "hi": "4 × 5 grid aur 12 operations lo.\n1. **Chahiye kya?** Har naye land cell ke baad islands ki ginti.\n2. **(0,0):** pehla land → 1. **(0,0) phir:** kuch nahi → 1.\n3. **(1,1):** koi land padosi nahi → naya island → 2. **(1,0):** +1 = 3, par (0,0) aur (1,1) ko chhoota jo do alag islands → do merges → 3 − 2 = **1**.\n4. **Pattern:** naye cell pe +1, har *alag* island jise chhoo pe −1. 'Alag?' = DSU find.\n5. **(1,2)** aakhir me (1,1)-group, (1,3)-group aur (2,2)-group ko chhoota → 1 ho jaata. O(k · α)."
+ }
+}

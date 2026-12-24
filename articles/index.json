@@ -368,7 +368,21 @@
   "s15-t4-q10",
   "s15-t4-q11",
   "s15-t4-q12",
-  "s15-t4-q13"
+  "s15-t4-q13",
+  "s15-t5-q1",
+  "s15-t5-q2",
+  "s15-t5-q3",
+  "s15-t5-q4",
+  "s15-t5-q5",
+  "s15-t5-q6",
+  "s15-t5-q7",
+  "s15-t5-q8",
+  "s15-t5-q9",
+  "s15-t5-q10",
+  "s15-t5-q11",
+  "s15-t6-q1",
+  "s15-t6-q2",
+  "s15-t6-q3"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -739,6 +753,20 @@
   "s15-t4-q10": "Minimum multiplications to reach end",
   "s15-t4-q11": "Bellman Ford Algorithm",
   "s15-t4-q12": "Floyd Warshall Algorithm",
-  "s15-t4-q13": "Find the city with the smallest number of neighbors in a threshold distance"
+  "s15-t4-q13": "Find the city with the smallest number of neighbors in a threshold distance",
+  "s15-t5-q1": "Minimum Spanning Tree - Theory",
+  "s15-t5-q2": "Prim's Algorithm",
+  "s15-t5-q3": "Disjoint Set [Union by Rank]",
+  "s15-t5-q4": "Disjoint Set [Union by Size]",
+  "s15-t5-q5": "Kruskal's Algorithm",
+  "s15-t5-q6": "Number of operations to make network connected",
+  "s15-t5-q7": "Most stones removed with same rows or columns",
+  "s15-t5-q8": "Accounts merge",
+  "s15-t5-q9": "Number of Islands II",
+  "s15-t5-q10": "Making a Large Island",
+  "s15-t5-q11": "Swim in rising water",
+  "s15-t6-q1": "Bridges in Graph",
+  "s15-t6-q2": "Articulation Point",
+  "s15-t6-q3": "Kosaraju's Algorithm"
  }
 }

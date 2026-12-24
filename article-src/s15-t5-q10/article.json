@@ -1,0 +1,242 @@
+{
+ "title": "Making a Large Island",
+ "links": [
+  {
+   "name": "LeetCode 827",
+   "url": "https://leetcode.com/problems/making-a-large-island/"
+  }
+ ],
+ "problem": {
+  "en": "n × n binary grid. You may change **at most one** 0 to 1. Return the size of the largest island possible.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 0, 1], [0, 0, 0], [0, 1, 1]], \"name\": \"grid\"}}]\n```",
+  "hi": "n × n binary grid. **Zyada se zyada ek** 0 ko 1 kar sakte. Sabse bade possible island ka size.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 0, 1], [0, 0, 0], [0, 1, 1]], \"name\": \"grid\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "grid = [[1,0,1],[0,0,0],[0,1,1]]",
+   "output": "4",
+   "explain": {
+    "en": "Flip (1,2): it joins (0,2) (size 1) and the bottom pair (size 2) → 1 + 2 + 1 = 4.",
+    "hi": "(1,2) flip: (0,2) (size 1) aur neeche ka joda (size 2) jodta → 1 + 2 + 1 = 4."
+   }
+  },
+  {
+   "input": "grid = [[1,1],[1,1]]",
+   "output": "4",
+   "explain": {
+    "en": "No 0 to flip; the whole grid is one island.",
+    "hi": "Flip karne ko 0 nahi; poora grid ek island."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n flipping a 0 merges all DIFFERENT islands around it:\n   new size = 1 + sum of sizes of distinct neighbour islands\n label islands once (DSU with sizes), then try every 0 in O(1)\n careful: two neighbours may belong to the SAME island → count it once\n```",
+  "hi": "```\n 0 flip karne se uske aas paas ke saare ALAG islands jud jaate:\n   naya size = 1 + alag padosi islands ke sizes ka sum\n islands ek baar label karo (sizes wala DSU), phir har 0 O(1) me try\n dhyan: do padosi SAME island ke ho sakte → ek hi baar gino\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Flip every 0 and BFS",
+    "hi": "Har 0 flip karke BFS"
+   },
+   "short": {
+    "en": "O(n⁴)",
+    "hi": "O(n⁴)"
+   },
+   "intuition": {
+    "en": "For each 0: set it to 1, BFS the island containing it, record the size, set it back. If there are no zeros the answer is n².",
+    "hi": "Har 0: 1 karo, uske island pe BFS, size note, wapas 0. Koi 0 nahi to answer n²."
+   },
+   "algo": {
+    "en": [
+     "For each 0 cell: flip, BFS size, unflip.",
+     "Track the maximum.",
+     "No zeros → n · n."
+    ],
+    "hi": [
+     "Har 0 cell: flip, BFS size, wapas.",
+     "Maximum track.",
+     "Koi 0 nahi → n · n."
+    ]
+   },
+   "oneLiner": {
+    "en": "Try every flip from scratch.",
+    "hi": "Har flip shuru se try."
+   },
+   "pseudo": "for each 0 cell: grid = 1; best = max(best, bfsSize(cell)); grid = 0\nreturn best if any zero else n*n",
+   "tc": {
+    "v": "O(n⁴)",
+    "why": {
+     "en": "n² flips × n² BFS.",
+     "hi": "n² flips × n² BFS."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "visited.",
+     "hi": "visited."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "flip and measure",
+     "steps": [
+      [
+       "FLIP",
+       "0 → 1"
+      ],
+      [
+       "BFS",
+       "island size"
+      ],
+      [
+       "UNDO",
+       "back to 0, keep max"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "flip aur naapo",
+     "steps": [
+      [
+       "FLIP",
+       "0 → 1"
+      ],
+      [
+       "BFS",
+       "island size"
+      ],
+      [
+       "WAPAS",
+       "wapas 0, max rakho"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DSU sizes + look around each 0",
+    "hi": "DSU sizes + har 0 ke aas paas"
+   },
+   "short": {
+    "en": "O(n² · α)",
+    "hi": "O(n² · α)"
+   },
+   "intuition": {
+    "en": "Unite every 1 with its 1-neighbours so each island is one DSU group with its size. For each 0, collect the distinct roots of its 1-neighbours (a set), sum their sizes + 1. Also consider the largest existing island (all-ones grid).",
+    "hi": "Har 1 ko uske 1-padosiyon se unite, to har island ek DSU group apne size ke saath. Har 0 ke 1-padosiyon ke alag roots (set) jamao, unke sizes + 1. Sabse bada maujooda island bhi dekho (sab 1 wala grid)."
+   },
+   "algo": {
+    "en": [
+     "Unite neighbouring 1s.",
+     "For each 0: roots = {find(nb) for 1-neighbours}; total = 1 + Σ size[root].",
+     "best = max(best, total, largest island)."
+    ],
+    "hi": [
+     "Padosi 1s unite.",
+     "Har 0: roots = {find(nb) 1-padosiyon ke}; total = 1 + Σ size[root].",
+     "best = max(best, total, sabse bada island)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Label once, then add distinct neighbours.",
+    "hi": "Ek baar label, phir alag padosi jodo."
+   },
+   "pseudo": "unite all adjacent 1s\nfor each 0:\n    roots = set(find(nb) for 1-neighbours)\n    best = max(best, 1 + sum(size[r] for r in roots))\nbest = max(best, max island size)\nreturn best",
+   "tc": {
+    "v": "O(n² · α)",
+    "why": {
+     "en": "Each cell handled a constant number of times.",
+     "hi": "Har cell constant baar."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "DSU over cells.",
+     "hi": "Cells pe DSU."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "label once",
+     "steps": [
+      [
+       "LABEL",
+       "DSU islands with sizes"
+      ],
+      [
+       "LOOK",
+       "distinct neighbour roots of each 0"
+      ],
+      [
+       "SUM",
+       "1 + their sizes"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek baar label",
+     "steps": [
+      [
+       "LABEL",
+       "sizes wale DSU islands"
+      ],
+      [
+       "DEKHO",
+       "har 0 ke alag padosi roots"
+      ],
+      [
+       "JODO",
+       "1 + unke sizes"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Adding the same island twice",
+    "hi": "Same island do baar jodna"
+   },
+   "f": {
+    "en": "Use a set of roots.",
+    "hi": "Roots ka set use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "All-ones grid",
+    "hi": "Sab 1 wala grid"
+   },
+   "f": {
+    "en": "No 0 to flip — answer is n².",
+    "hi": "Flip ko 0 nahi — answer n²."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Flip merges distinct neighbour islands + 1.",
+   "DSU with sizes labels islands once.",
+   "Set of roots avoids double counting."
+  ],
+  "hi": [
+   "Flip alag padosi islands + 1 jodta.",
+   "Sizes wala DSU islands ek baar label karta.",
+   "Roots ka set double count rokta."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **grid = [[1,0,1],[0,0,0],[0,1,1]]**.\n1. **What do we want?** The biggest island after turning one 0 into 1.\n2. **Islands now:** A = {(0,0)} size 1, B = {(0,2)} size 1, C = {(2,1), (2,2)} size 2.\n3. **Flipping a 0 glues together the islands touching it:** (1,2) touches B (above) and C (below) → 1 + 1 + 2 = **4**.\n4. **Other zeros:** (0,1) touches A and B → 3; (1,1) touches C → 3; (1,0) touches A → 2.\n5. **Speed-up:** label each island once with its size (DSU), then every 0 is just a lookup of its distinct neighbours. O(n² · α).",
+  "hi": "**grid = [[1,0,1],[0,0,0],[0,1,1]]** lo.\n1. **Chahiye kya?** Ek 0 ko 1 karne ke baad sabse bada island.\n2. **Abhi islands:** A = {(0,0)} size 1, B = {(0,2)} size 1, C = {(2,1), (2,2)} size 2.\n3. **0 flip karne se usse chhoone wale islands jud jaate:** (1,2), B (upar) aur C (neeche) ko chhoota → 1 + 1 + 2 = **4**.\n4. **Baaki zeros:** (0,1), A aur B → 3; (1,1), C → 3; (1,0), A → 2.\n5. **Tez:** har island ek baar size ke saath label (DSU), phir har 0 bas alag padosiyon ka lookup. O(n² · α)."
+ }
+}

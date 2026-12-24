@@ -1,0 +1,78 @@
+{
+ "type": "topic",
+ "title": "Minimum Spanning Tree - Theory",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Minimum+spanning+tree"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "Spanning tree",
+    "hi": "Spanning tree"
+   },
+   "body": {
+    "en": "A **spanning tree** of a connected undirected graph picks some of its edges so that **all V nodes stay connected** and there is **no cycle**. Such a tree always has exactly **V − 1 edges**: fewer can't connect V nodes, more must create a cycle.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 1], [1, 2, 2], [2, 3, 1], [0, 2, 4]], \"pos\": {\"0\": [0, 0], \"1\": [1.5, 0], \"2\": [1.5, 1.5], \"3\": [0, 1.5]}, \"name\": \"graph (V = 4)\"}, {\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 1], [1, 2, 2], [2, 3, 1], [0, 2, 4]], \"pos\": {\"0\": [0, 0], \"1\": [1.5, 0], \"2\": [1.5, 1.5], \"3\": [0, 1.5]}, \"name\": \"spanning tree A: 1 + 2 + 1 = 4\", \"pe\": [[\"0\", \"1\"], [\"1\", \"2\"], [\"2\", \"3\"]]}, {\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 1], [1, 2, 2], [2, 3, 1], [0, 2, 4]], \"pos\": {\"0\": [0, 0], \"1\": [1.5, 0], \"2\": [1.5, 1.5], \"3\": [0, 1.5]}, \"name\": \"spanning tree B: 1 + 4 + 1 = 6\", \"pe\": [[\"0\", \"1\"], [\"0\", \"2\"], [\"2\", \"3\"]]}]\n```",
+    "hi": "Connected undirected graph ka **spanning tree** kuch edges chunta jisse **saare V nodes jude rahein** aur **koi cycle na ho**. Aise tree me hamesha exactly **V − 1 edges**: kam se V nodes nahi judte, zyada se cycle banti.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 1], [1, 2, 2], [2, 3, 1], [0, 2, 4]], \"pos\": {\"0\": [0, 0], \"1\": [1.5, 0], \"2\": [1.5, 1.5], \"3\": [0, 1.5]}, \"name\": \"graph (V = 4)\"}, {\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 1], [1, 2, 2], [2, 3, 1], [0, 2, 4]], \"pos\": {\"0\": [0, 0], \"1\": [1.5, 0], \"2\": [1.5, 1.5], \"3\": [0, 1.5]}, \"name\": \"spanning tree A: 1 + 2 + 1 = 4\", \"pe\": [[\"0\", \"1\"], [\"1\", \"2\"], [\"2\", \"3\"]]}, {\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 1], [1, 2, 2], [2, 3, 1], [0, 2, 4]], \"pos\": {\"0\": [0, 0], \"1\": [1.5, 0], \"2\": [1.5, 1.5], \"3\": [0, 1.5]}, \"name\": \"spanning tree B: 1 + 4 + 1 = 6\", \"pe\": [[\"0\", \"1\"], [\"0\", \"2\"], [\"2\", \"3\"]]}]\n```"
+   }
+  },
+  {
+   "h": {
+    "en": "Minimum spanning tree (MST)",
+    "hi": "Minimum spanning tree (MST)"
+   },
+   "body": {
+    "en": "Among all spanning trees, the one with the **smallest total edge weight** is the MST. Above, A (weight 4) is the MST; B (weight 6) is a spanning tree but not minimum. Think: connect all cities with the cheapest total cable.\n\nThe program checks the two rules (V − 1 edges, no cycle) for three edge sets.",
+    "hi": "Saare spanning trees me jiska **total edge weight sabse kam** wo MST. Upar A (weight 4) MST hai; B (weight 6) spanning tree hai par minimum nahi. Socho: saare shehar sabse sasti kul cable se jodna.\n\nProgram teen edge sets pe dono rules (V − 1 edges, cycle nahi) check karta."
+   },
+   "codeKey": "mst",
+   "output": "a: true, weight 4\nb: true, weight 6\nc: false"
+  },
+  {
+   "h": {
+    "en": "How to build it: the cut rule",
+    "hi": "Kaise banaye: cut rule"
+   },
+   "body": {
+    "en": "**Cut property:** split the nodes into any two groups; the cheapest edge crossing between them is safe to put in the MST. Both classic algorithms use this greedily:\n\n```\n Prim    : grow ONE tree from a node; always add the cheapest edge leaving the tree (heap)\n Kruskal : sort all edges; take an edge if it joins two different groups (Disjoint Set)\n```\nBoth run in O(E log E).",
+    "hi": "**Cut property:** nodes ko kinhi bhi do groups me baanto; dono ke beech ka sabse sasta edge MST me daalna safe. Dono classic algorithms ye greedy use karte:\n\n```\n Prim    : EK tree ko node se badhao; hamesha tree se bahar jaane wala sabse sasta edge (heap)\n Kruskal : saare edges sort; edge lo agar do alag groups jodta (Disjoint Set)\n```\nDono O(E log E)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Spanning tree: all V nodes, V − 1 edges, no cycle.",
+   "MST = minimum total weight.",
+   "Prim (grow a tree) and Kruskal (sort + DSU)."
+  ],
+  "hi": [
+   "Spanning tree: saare V nodes, V − 1 edges, cycle nahi.",
+   "MST = minimum total weight.",
+   "Prim (tree badhao) aur Kruskal (sort + DSU)."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Thinking the MST is unique",
+    "hi": "MST unique samajhna"
+   },
+   "f": {
+    "en": "With equal weights there can be several MSTs — the total weight is unique.",
+    "hi": "Barabar weights pe kai MST ho sakte — total weight unique."
+   }
+  },
+  {
+   "m": {
+    "en": "MST = shortest paths",
+    "hi": "MST = shortest paths"
+   },
+   "f": {
+    "en": "No: MST minimizes the total, not the distance from a source.",
+    "hi": "Nahi: MST total kam karta, source se doori nahi."
+   }
+  }
+ ]
+}

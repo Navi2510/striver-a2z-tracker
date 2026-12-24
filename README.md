@@ -43,3 +43,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 - Step 12 → Greedy → Easy (5/5), Medium/Hard (11/11)
 - Step 13 → Binary Trees → Traversals (13/13), Medium (12/12), Hard (14/14) — dry runs draw the full tree at every step
 - Step 14 → Binary Search Trees → Concepts (3/3), Practice (13/13)
+- Step 15 → Graphs → Learning (6/6), BFS/DFS (14/14), Topo Sort (7/7), Shortest Path (13/13), MST / Disjoint Set (11/11), Other (3/3) — dry runs draw the full graph at every step

@@ -1,0 +1,254 @@
+{
+ "title": "Bridges in Graph",
+ "links": [
+  {
+   "name": "LeetCode 1192",
+   "url": "https://leetcode.com/problems/critical-connections-in-a-network/"
+  }
+ ],
+ "problem": {
+  "en": "n servers, undirected `connections`. A **critical connection (bridge)** is an edge whose removal disconnects some servers. Return all bridges in any order.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 5], [5, 3]], \"pos\": {\"0\": [0, 0], \"2\": [0, 1.4], \"1\": [1, 0.7], \"3\": [2.2, 0.7], \"4\": [3.2, 0], \"5\": [3.2, 1.4]}, \"name\": \"1 – 3 is the only bridge\"}]\n```",
+  "hi": "n servers, undirected `connections`. **Critical connection (bridge)** = wo edge jise hatane se kuch servers alag ho jaayein. Saare bridges kisi bhi order me.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 5], [5, 3]], \"pos\": {\"0\": [0, 0], \"2\": [0, 1.4], \"1\": [1, 0.7], \"3\": [2.2, 0.7], \"4\": [3.2, 0], \"5\": [3.2, 1.4]}, \"name\": \"1 – 3 is the only bridge\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "n = 6, connections = [[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,3]]",
+   "output": "[[1, 3]]",
+   "explain": {
+    "en": "Edges inside a triangle have a detour; 1–3 has none.",
+    "hi": "Triangle ke andar ke edges ka detour hai; 1–3 ka nahi."
+   }
+  },
+  {
+   "input": "n = 2, connections = [[0,1]]",
+   "output": "[[0, 1]]",
+   "explain": {
+    "en": "A single edge is always a bridge.",
+    "hi": "Akela edge hamesha bridge."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n an edge is NOT a bridge if it lies on a cycle (there's a detour)\n in DFS: tree edge u → v is a bridge  ⇔  nothing in v's subtree can climb back to u or above\n tin[x]  = when DFS first reached x\n low[x]  = smallest tin reachable from x's subtree using one back edge (not the parent edge)\n bridge  ⇔  low[v] > tin[u]\n```",
+  "hi": "```\n edge bridge NAHI agar cycle pe ho (detour hai)\n DFS me: tree edge u → v bridge  ⇔  v ke subtree se koi u ya upar nahi chadh sakta\n tin[x]  = DFS x pe pehli baar kab pahuncha\n low[x]  = x ke subtree se ek back edge (parent edge nahi) se sabse chhota tin\n bridge  ⇔  low[v] > tin[u]\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Remove each edge, check connectivity",
+    "hi": "Har edge hata ke connectivity check"
+   },
+   "short": {
+    "en": "O(E · (V + E))",
+    "hi": "O(E · (V + E))"
+   },
+   "intuition": {
+    "en": "For every edge u–v: build the graph without it and DFS from u. If v is no longer reachable, u–v was a bridge.",
+    "hi": "Har edge u–v: uske bina graph banao aur u se DFS. v ab nahi pahunchta to u–v bridge tha."
+   },
+   "algo": {
+    "en": [
+     "For each edge (u, v): skip it while building adj.",
+     "DFS from u; v unreachable → bridge."
+    ],
+    "hi": [
+     "Har edge (u, v): adj banate waqt skip.",
+     "u se DFS; v nahi pahuncha → bridge."
+    ]
+   },
+   "oneLiner": {
+    "en": "Cut it and see.",
+    "hi": "Kaat ke dekho."
+   },
+   "pseudo": "for each edge (u, v):\n    adj = graph without (u, v)\n    if not reach(u, v): res.add([u, v])",
+   "tc": {
+    "v": "O(E · (V + E))",
+    "why": {
+     "en": "One DFS per edge.",
+     "hi": "Har edge ek DFS."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Rebuilt adjacency.",
+     "hi": "Dobara bani adjacency."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "cut each edge",
+     "steps": [
+      [
+       "CUT",
+       "build graph without u–v"
+      ],
+      [
+       "REACH",
+       "DFS from u"
+      ],
+      [
+       "BRIDGE",
+       "v unreachable → bridge"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har edge kaato",
+     "steps": [
+      [
+       "KAATO",
+       "u–v ke bina graph"
+      ],
+      [
+       "REACH",
+       "u se DFS"
+      ],
+      [
+       "BRIDGE",
+       "v nahi pahuncha → bridge"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Tarjan: tin and low",
+    "hi": "Tarjan: tin aur low"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "One DFS. Give each node tin (visit time) and low (= tin at first). After finishing child v, low[u] = min(low[u], low[v]); if low[v] > tin[u], v's subtree can't get back to u without this edge → bridge. A back edge to an already visited non-parent x gives low[u] = min(low[u], tin[x]).",
+    "hi": "Ek DFS. Har node ko tin (visit time) aur low (shuru me = tin). Child v khatam hone ke baad low[u] = min(low[u], low[v]); low[v] > tin[u] to v ka subtree is edge ke bina u tak wapas nahi → bridge. Visited non-parent x pe back edge: low[u] = min(low[u], tin[x])."
+   },
+   "algo": {
+    "en": [
+     "dfs(u, parent): tin = low = ++timer.",
+     "Unvisited v: dfs(v, u); low[u] = min(low[u], low[v]); low[v] > tin[u] → bridge.",
+     "Visited v ≠ parent: low[u] = min(low[u], tin[v])."
+    ],
+    "hi": [
+     "dfs(u, parent): tin = low = ++timer.",
+     "Unvisited v: dfs(v, u); low[u] = min(low[u], low[v]); low[v] > tin[u] → bridge.",
+     "Visited v ≠ parent: low[u] = min(low[u], tin[v])."
+    ]
+   },
+   "oneLiner": {
+    "en": "Subtree can't climb back → bridge.",
+    "hi": "Subtree wapas nahi chadh sakta → bridge."
+   },
+   "pseudo": "dfs(u, p):\n    tin[u] = low[u] = ++timer\n    for v in adj[u]:\n        if v == p: continue\n        if not vis[v]:\n            dfs(v, u); low[u] = min(low[u], low[v])\n            if low[v] > tin[u]: bridges.add([u, v])\n        else: low[u] = min(low[u], tin[v])",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Single DFS.",
+     "hi": "Ek DFS."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "tin, low, adj, recursion.",
+     "hi": "tin, low, adj, recursion."
+    }
+   },
+   "formula": {
+    "en": "**Why low[v] > tin[u]:** low[v] is the earliest node v's subtree can reach without using u–v. If it's ≤ tin[u], there's another path back to u or above → edge on a cycle. Example: tin 1..6 for 0, 1, 2, 3, 4, 5. low[3] = low[4] = low[5] = 4 (they loop back to 3). For edge 1–3: low[3] = 4 > tin[1] = 2 → bridge. For edge 0–1: low[1] = 1 ≤ tin[0] = 1 → not a bridge.",
+    "hi": "**low[v] > tin[u] kyun:** low[v] = u–v ke bina v ka subtree sabse pehle kis node tak pahunch sakta. ≤ tin[u] ho to u ya upar wapas jaane ka dusra raasta → edge cycle pe. Example: 0, 1, 2, 3, 4, 5 ke tin 1..6. low[3] = low[4] = low[5] = 4 (3 pe ghoom ke). Edge 1–3: low[3] = 4 > tin[1] = 2 → bridge. Edge 0–1: low[1] = 1 ≤ tin[0] = 1 → bridge nahi."
+   },
+   "approachBox": {
+    "en": {
+     "title": "tin / low",
+     "steps": [
+      [
+       "VISIT",
+       "tin = low = ++timer"
+      ],
+      [
+       "LOW",
+       "child: min low; back edge: min tin"
+      ],
+      [
+       "TEST",
+       "low[v] > tin[u] → bridge"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "tin / low",
+     "steps": [
+      [
+       "VISIT",
+       "tin = low = ++timer"
+      ],
+      [
+       "LOW",
+       "child: min low; back edge: min tin"
+      ],
+      [
+       "TEST",
+       "low[v] > tin[u] → bridge"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using low[v] ≥ tin[u]",
+    "hi": "low[v] ≥ tin[u] use karna"
+   },
+   "f": {
+    "en": "That's the articulation-point test; bridges need strictly >.",
+    "hi": "Wo articulation-point test; bridges ko strictly > chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Updating low via the parent edge",
+    "hi": "Parent edge se low update"
+   },
+   "f": {
+    "en": "Skip the parent, otherwise every edge looks like it's on a cycle.",
+    "hi": "Parent skip karo, warna har edge cycle pe lagega."
+   }
+  },
+  {
+   "m": {
+    "en": "Using low[v] instead of tin[v] for back edges",
+    "hi": "Back edge pe tin[v] ki jagah low[v]"
+   },
+   "f": {
+    "en": "For bridges both work; tin[v] is the standard (and required for articulation points).",
+    "hi": "Bridges me dono chalte; tin[v] standard (articulation points me zaroori)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Bridge = edge on no cycle.",
+   "Tarjan: tin, low; bridge ⇔ low[v] > tin[u].",
+   "O(V + E)."
+  ],
+  "hi": [
+   "Bridge = kisi cycle pe nahi.",
+   "Tarjan: tin, low; bridge ⇔ low[v] > tin[u].",
+   "O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **triangle 0–1–2, triangle 3–4–5, joined by 1–3**.\n1. **What do we want?** Edges whose removal splits the network.\n2. **Cut 0–1:** 0 still reaches 1 via 2 → fine. Any triangle edge has such a detour.\n3. **Cut 1–3:** the left triangle and the right triangle can't talk → **bridge**.\n4. **So:** an edge is a bridge exactly when it lies on no cycle. Checking each edge separately costs E DFS runs.\n5. **One DFS (Tarjan):** for edge u → v, ask 'can v's subtree climb back to u or higher by another edge?' (low[v] ≤ tin[u]). Node 3's subtree only reaches 3 itself (low 4 > tin[1] = 2) → bridge. O(V + E).",
+  "hi": "**Triangle 0–1–2, triangle 3–4–5, 1–3 se jude** lo.\n1. **Chahiye kya?** Wo edges jinhe hatane se network toot jaaye.\n2. **0–1 kaato:** 0 ab bhi 2 ke through 1 tak → theek. Har triangle edge ka aisa detour.\n3. **1–3 kaato:** left aur right triangle baat nahi kar sakte → **bridge**.\n4. **To:** edge bridge tabhi jab kisi cycle pe na ho. Har edge alag check = E DFS runs.\n5. **Ek DFS (Tarjan):** edge u → v pe poochho 'v ka subtree dusre edge se u ya upar chadh sakta?' (low[v] ≤ tin[u]). Node 3 ka subtree sirf 3 tak (low 4 > tin[1] = 2) → bridge. O(V + E)."
+ }
+}

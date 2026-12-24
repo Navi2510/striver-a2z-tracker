@@ -1,0 +1,242 @@
+{
+ "title": "Swim in rising water",
+ "links": [
+  {
+   "name": "LeetCode 778",
+   "url": "https://leetcode.com/problems/swim-in-rising-water/"
+  }
+ ],
+ "problem": {
+  "en": "n × n grid of distinct elevations. At time t the water level is t and you can swim between adjacent cells whose elevations are both ≤ t (instantly). Return the least time to go from (0,0) to (n−1, n−1).\n\n```graph\n[{\"grid\": {\"vals\": [[0, 1, 2, 3, 4], [24, 23, 22, 21, 5], [12, 13, 14, 15, 16], [11, 17, 18, 19, 20], [10, 9, 8, 7, 6]], \"name\": \"elevation\"}}]\n```",
+  "hi": "Distinct elevations wala n × n grid. Time t pe paani t, aur un padosi cells ke beech turant tair sakte jinki elevation dono ≤ t. (0,0) se (n−1, n−1) ka sabse kam time.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 1, 2, 3, 4], [24, 23, 22, 21, 5], [12, 13, 14, 15, 16], [11, 17, 18, 19, 20], [10, 9, 8, 7, 6]], \"name\": \"elevation\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "grid = 5×5 spiral above",
+   "output": "16",
+   "explain": {
+    "en": "Follow 0 → 4 → 5 → 16 → 15 → … → 6: the highest cell on the best route is 16.",
+    "hi": "0 → 4 → 5 → 16 → 15 → … → 6 follow karo: best raaste ka sabse uncha cell 16."
+   }
+  },
+  {
+   "input": "grid = [[0,2],[1,3]]",
+   "output": "3",
+   "explain": {
+    "en": "You must stand on 3 (the target).",
+    "hi": "3 (target) pe khade hona hi padega."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n time needed for a route = the HIGHEST cell on it\n we want the route whose highest cell is lowest → 'minimize the max'\n same as Path With Minimum Effort: Dijkstra with max, or binary search on t\n```",
+  "hi": "```\n raaste ka time = uska sabse UNCHA cell\n wo raasta jiska sabse uncha cell sabse neecha → 'max ko minimize'\n Path With Minimum Effort jaisa: max wala Dijkstra, ya t pe binary search\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Binary search on t + DFS",
+    "hi": "t pe binary search + DFS"
+   },
+   "short": {
+    "en": "O(n² log n²)",
+    "hi": "O(n² log n²)"
+   },
+   "intuition": {
+    "en": "If you can make it at time t, you can at any later time. Binary search t in [grid[0][0], n² − 1]; check with a DFS that only steps on cells ≤ t.",
+    "hi": "Time t pe pahunch sakte to baad me bhi. t pe binary search [grid[0][0], n² − 1]; DFS se check jo sirf ≤ t cells pe chale."
+   },
+   "algo": {
+    "en": [
+     "lo = grid[0][0], hi = n² − 1.",
+     "DFS with cells ≤ mid reaches the end → hi = mid, else lo = mid + 1.",
+     "Return lo."
+    ],
+    "hi": [
+     "lo = grid[0][0], hi = n² − 1.",
+     "≤ mid cells wala DFS end tak → hi = mid, warna lo = mid + 1.",
+     "lo return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Guess t, check reachability.",
+    "hi": "t guess, pahunch check."
+   },
+   "pseudo": "lo, hi = grid[0][0], n*n - 1\nwhile lo < hi:\n    mid = (lo + hi) / 2\n    if dfs_le(mid): hi = mid else lo = mid + 1\nreturn lo",
+   "tc": {
+    "v": "O(n² log n²)",
+    "why": {
+     "en": "log(n²) DFS runs.",
+     "hi": "log(n²) DFS runs."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "visited + recursion.",
+     "hi": "visited + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "guess the time",
+     "steps": [
+      [
+       "MID",
+       "water level mid"
+      ],
+      [
+       "DFS",
+       "cells ≤ mid reach the end?"
+      ],
+      [
+       "MOVE",
+       "yes → hi = mid, no → lo = mid + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "time guess",
+     "steps": [
+      [
+       "MID",
+       "paani mid"
+      ],
+      [
+       "DFS",
+       "≤ mid cells end tak?"
+      ],
+      [
+       "SHIFT",
+       "haan → hi = mid, nahi → lo = mid + 1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Dijkstra on max elevation",
+    "hi": "Max elevation pe Dijkstra"
+   },
+   "short": {
+    "en": "O(n² log n)",
+    "hi": "O(n² log n)"
+   },
+   "intuition": {
+    "en": "Heap of (time so far, r, c), starting with (grid[0][0], 0, 0). Pop the smallest; reaching a neighbour costs max(time, its elevation). The first time the target is popped, that time is the answer.",
+    "hi": "(ab tak time, r, c) ka heap, (grid[0][0], 0, 0) se shuru. Sabse chhota pop; padosi tak max(time, uski elevation). Target pehli baar pop → wahi answer."
+   },
+   "algo": {
+    "en": [
+     "heap = [(grid[0][0], 0, 0)], mark seen.",
+     "Pop (t, r, c); target → return t.",
+     "Unseen neighbour: push (max(t, grid[x][y]), x, y)."
+    ],
+    "hi": [
+     "heap = [(grid[0][0], 0, 0)], seen mark.",
+     "(t, r, c) pop; target → t return.",
+     "Unseen padosi: push (max(t, grid[x][y]), x, y)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Always extend the lowest-water route.",
+    "hi": "Hamesha sabse kam paani wala raasta badhao."
+   },
+   "pseudo": "pq = [(g[0][0], 0, 0)]; seen[0][0] = true\nwhile pq:\n    (t, r, c) = pop_min\n    if (r, c) == target: return t\n    for unseen (x, y): seen; push (max(t, g[x][y]), x, y)",
+   "tc": {
+    "v": "O(n² log n)",
+    "why": {
+     "en": "Each cell pushed once.",
+     "hi": "Har cell ek baar push."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "heap + seen.",
+     "hi": "heap + seen."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Dijkstra with max",
+     "steps": [
+      [
+       "POP",
+       "lowest time so far"
+      ],
+      [
+       "STEP",
+       "max(time, elevation)"
+      ],
+      [
+       "END",
+       "target popped → answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "max wala Dijkstra",
+     "steps": [
+      [
+       "POP",
+       "sabse kam time"
+      ],
+      [
+       "KADAM",
+       "max(time, elevation)"
+      ],
+      [
+       "END",
+       "target pop → answer"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Summing elevations",
+    "hi": "Elevations jodna"
+   },
+   "f": {
+    "en": "Only the highest cell on the route matters.",
+    "hi": "Raaste ka sirf sabse uncha cell maayne rakhta."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting the start cell",
+    "hi": "Start cell bhoolna"
+   },
+   "f": {
+    "en": "Time is at least grid[0][0].",
+    "hi": "Time kam se kam grid[0][0]."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Route time = max elevation on it.",
+   "Dijkstra with max, or binary search + DFS.",
+   "Same idea as Minimum Effort Path."
+  ],
+  "hi": [
+   "Raaste ka time = uspe max elevation.",
+   "Max wala Dijkstra, ya binary search + DFS.",
+   "Minimum Effort Path wala idea."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 5 × 5 spiral grid.\n1. **What do we want?** The earliest water level at which a route exists from 0 to the bottom-right 6.\n2. **A route's time** is the highest cell on it — you wait until the water covers that cell.\n3. **Cheapest-looking route:** along the top 0, 1, 2, 3, 4, then 5. From 5 the only ways on are 21 (left), 16 (down). Down via 16 opens 15, 14, 13, 12, 11, 10, 9, 8, 7, 6 — all below 16.\n4. **Can we do better than 16?** Every route out of the top row must cross row 1 (24, 23, 22, 21, 5) and then row 2 starting at 12 or 16… through 5 the next step is 16 or 21 → **16** is the minimum.\n5. **Method:** always extend the route with the lowest 'max so far' (Dijkstra with max). O(n² log n).",
+  "hi": "5 × 5 spiral grid lo.\n1. **Chahiye kya?** Sabse pehla paani ka level jisme 0 se neeche-right 6 tak raasta ho.\n2. **Raaste ka time** = uska sabse uncha cell — us cell ke doobne tak rukna padta.\n3. **Sasta dikhne wala raasta:** upar 0, 1, 2, 3, 4, phir 5. 5 se aage sirf 21 (left), 16 (neeche). 16 se neeche 15, 14, 13, 12, 11, 10, 9, 8, 7, 6 khulte — sab 16 se kam.\n4. **16 se behtar?** Upar ki row se nikalne ko row 1 (24, 23, 22, 21, 5) paar karni padti; 5 se agla kadam 16 ya 21 → **16** minimum.\n5. **Tarika:** hamesha sabse kam 'ab tak max' wala raasta badhao (max wala Dijkstra). O(n² log n)."
+ }
+}
