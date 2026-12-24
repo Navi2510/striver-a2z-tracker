@@ -1,0 +1,234 @@
+{
+ "title": "Largest BST in Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 1373",
+   "url": "https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Return the **number of nodes** in the largest subtree that is a BST. (LeetCode 1373 asks for the largest **sum** instead; the same idea works with sums.)\n\n```tree\n[{\"vals\": [10, 5, 15, 1, 8, null, 7], \"name\": \"largest BST = subtree of 5 (3 nodes)\", \"hl\": [6], \"ok\": [1, 3, 4]}]\n```",
+  "hi": "Sabse bade aise subtree ke **nodes** return karo jo BST ho. (LeetCode 1373 sabse bada **sum** maangta; same idea sums ke saath.)\n\n```tree\n[{\"vals\": [10, 5, 15, 1, 8, null, 7], \"name\": \"largest BST = 5 ka subtree (3 nodes)\", \"hl\": [6], \"ok\": [1, 3, 4]}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [10, 5, 15, 1, 8, null, 7]",
+   "output": "3",
+   "explain": {
+    "en": "{5, 1, 8} is a BST; 15 → 7 breaks it (7 < 15 on the right).",
+    "hi": "{5, 1, 8} BST; 15 → 7 todta (right me 7 < 15)."
+   }
+  },
+  {
+   "input": "root = [2, 1, 3]",
+   "output": "3",
+   "explain": {
+    "en": "Whole tree.",
+    "hi": "Poora tree."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n a subtree at X is a BST if:\n   left is a BST, right is a BST, and  max(left) < X < min(right)\n so each subtree reports {min, max, size} upward — computed bottom-up once\n```",
+  "hi": "```\n X ka subtree BST hai agar:\n   left BST, right BST, aur  max(left) < X < min(right)\n to har subtree upar {min, max, size} bhejta — neeche se upar ek baar\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — validate every subtree",
+    "hi": "Brute — har subtree validate"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "At each node, check whether its subtree is a BST (range check) and if so count it; otherwise try both children.",
+    "hi": "Har node pe check karo uska subtree BST hai (range check) aur ho to gino; warna dono children try."
+   },
+   "algo": {
+    "en": [
+     "isBST(node) → return size(node).",
+     "Else max(largest(left), largest(right))."
+    ],
+    "hi": [
+     "isBST(node) → size(node) return.",
+     "Warna max(largest(left), largest(right))."
+    ]
+   },
+   "oneLiner": {
+    "en": "Validate each subtree.",
+    "hi": "Har subtree validate."
+   },
+   "pseudo": "largest(n): if !n: return 0\n    if isBST(n): return size(n)\n    return max(largest(n.left), largest(n.right))",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Validation at every node.",
+     "hi": "Har node pe validation."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "validate each subtree",
+     "steps": [
+      [
+       "CHECK",
+       "subtree is a BST → its size"
+      ],
+      [
+       "ELSE",
+       "max of both children"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subtree validate",
+     "steps": [
+      [
+       "CHECK",
+       "subtree BST → uska size"
+      ],
+      [
+       "WARNA",
+       "dono children ka max"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Postorder with {min, max, size}",
+    "hi": "{min, max, size} ke saath postorder"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Each call returns its subtree's min, max and size (size −1 = not a BST). A node forms a BST exactly when both children are BSTs and left.max < val < right.min. Null returns min = +∞, max = −∞ so leaves always pass.",
+    "hi": "Har call apne subtree ka min, max aur size deta (size −1 = BST nahi). Node BST tabhi jab dono children BST aur left.max < val < right.min. Null min = +∞, max = −∞ deta taaki leaves hamesha pass."
+   },
+   "algo": {
+    "en": [
+     "null → {+∞, −∞, 0}.",
+     "l, r = solve(children).",
+     "Both valid and l.max < val < r.min → size = l + r + 1, update best, return {min(l.min, val), max(r.max, val), size}.",
+     "Else return size −1."
+    ],
+    "hi": [
+     "null → {+∞, −∞, 0}.",
+     "l, r = solve(children).",
+     "Dono valid aur l.max < val < r.min → size = l + r + 1, best update, {min(l.min, val), max(r.max, val), size} return.",
+     "Warna size −1."
+    ]
+   },
+   "oneLiner": {
+    "en": "Bottom-up BST info.",
+    "hi": "Neeche se upar BST info."
+   },
+   "pseudo": "solve(n):\n    if !n: return (+inf, -inf, 0)\n    l = solve(n.left); r = solve(n.right)\n    if l.size != -1 and r.size != -1 and l.max < n.val < r.min:\n        size = l.size + r.size + 1; best = max(best, size)\n        return (min(l.min, n.val), max(r.max, n.val), size)\n    return (0, 0, -1)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One postorder pass.",
+     "hi": "Ek postorder pass."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "bottom-up info",
+     "steps": [
+      [
+       "ASK",
+       "{min, max, size} from children"
+      ],
+      [
+       "TEST",
+       "left.max < val < right.min"
+      ],
+      [
+       "SEND",
+       "pass up new info or size −1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "neeche se upar info",
+     "steps": [
+      [
+       "POOCHHO",
+       "children se {min, max, size}"
+      ],
+      [
+       "TEST",
+       "left.max < val < right.min"
+      ],
+      [
+       "BHEJO",
+       "nayi info ya size −1 upar"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Comparing only with children",
+    "hi": "Sirf children se compare"
+   },
+   "f": {
+    "en": "Need max of the WHOLE left subtree and min of the WHOLE right subtree.",
+    "hi": "POORE left subtree ka max aur POORE right subtree ka min."
+   }
+  },
+  {
+   "m": {
+    "en": "Null values",
+    "hi": "Null values"
+   },
+   "f": {
+    "en": "Null min = +∞ and max = −∞ make the check pass for leaves automatically.",
+    "hi": "Null min = +∞, max = −∞ se leaves apne aap pass."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Return {min, max, size} bottom-up.",
+   "Valid if left.max < val < right.min.",
+   "O(n)."
+  ],
+  "hi": [
+   "Neeche se upar {min, max, size}.",
+   "Valid agar left.max < val < right.min.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [10, 5, 15, 1, 8, null, 7]** (15's right child is 7).\n1. **What do we want?** The biggest subtree that is a BST.\n2. **Bottom-up:** leaves 1, 8, 7 are BSTs of size 1.\n3. **Node 5:** left max 1 < 5 < right min 8 → BST, range [1, 8], size 3.\n4. **Node 15:** left is empty, right min 7 — but 15 < 7 is false → not a BST. **Node 10:** a child is not a BST → not a BST.\n5. **Answer 3.** Each node uses its children's {min, max, size} → one O(n) pass instead of validating every subtree (O(n²)).",
+  "hi": "**root = [10, 5, 15, 1, 8, null, 7]** lete hain (15 ka right child 7).\n1. **Chahiye kya?** Sabse bada subtree jo BST ho.\n2. **Neeche se upar:** leaves 1, 8, 7 size 1 ke BST.\n3. **Node 5:** left max 1 < 5 < right min 8 → BST, range [1, 8], size 3.\n4. **Node 15:** left khaali, right min 7 — par 15 < 7 galat → BST nahi. **Node 10:** ek child BST nahi → BST nahi.\n5. **Answer 3.** Har node children ka {min, max, size} use karta → ek O(n) pass, har subtree validate (O(n²)) nahi."
+ }
+}

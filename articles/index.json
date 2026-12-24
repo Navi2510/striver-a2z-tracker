@@ -312,7 +312,23 @@
   "s13-t3-q11",
   "s13-t3-q12",
   "s13-t3-q13",
-  "s13-t3-q14"
+  "s13-t3-q14",
+  "s14-t1-q1",
+  "s14-t1-q2",
+  "s14-t1-q3",
+  "s14-t2-q1",
+  "s14-t2-q2",
+  "s14-t2-q3",
+  "s14-t2-q4",
+  "s14-t2-q5",
+  "s14-t2-q6",
+  "s14-t2-q7",
+  "s14-t2-q8",
+  "s14-t2-q9",
+  "s14-t2-q10",
+  "s14-t2-q11",
+  "s14-t2-q12",
+  "s14-t2-q13"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -627,6 +643,22 @@
   "s13-t3-q11": "Serialize and deserialize Binary Tree",
   "s13-t3-q12": "Morris Preorder Traversal of a Binary Tree",
   "s13-t3-q13": "Morris Inorder Traversal of a Binary Tree",
-  "s13-t3-q14": "Flatten Binary Tree to LinkedList"
+  "s13-t3-q14": "Flatten Binary Tree to LinkedList",
+  "s14-t1-q1": "Introduction to Binary Search Tree",
+  "s14-t1-q2": "Search in a Binary Search Tree",
+  "s14-t1-q3": "Find Min/Max in BST",
+  "s14-t2-q1": "Ceil in a Binary Search Tree",
+  "s14-t2-q2": "Floor in a Binary Search Tree",
+  "s14-t2-q3": "Insert a given Node in Binary Search Tree",
+  "s14-t2-q4": "Delete a Node in Binary Search Tree",
+  "s14-t2-q5": "Find K-th smallest/largest element in BST",
+  "s14-t2-q6": "Check if a tree is a BST or BT",
+  "s14-t2-q7": "LCA in Binary Search Tree",
+  "s14-t2-q8": "Construct a BST from a preorder traversal",
+  "s14-t2-q9": "Inorder Successor/Predecessor in BST",
+  "s14-t2-q10": "Merge 2 BSTs",
+  "s14-t2-q11": "Two Sum In BST | Check if there exists a pair with Sum K",
+  "s14-t2-q12": "Recover BST | Correct BST with two nodes swapped",
+  "s14-t2-q13": "Largest BST in Binary Tree"
  }
 }

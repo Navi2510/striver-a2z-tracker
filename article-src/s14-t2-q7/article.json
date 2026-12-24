@@ -1,0 +1,230 @@
+{
+ "title": "LCA in Binary Search Tree",
+ "links": [
+  {
+   "name": "LeetCode 235",
+   "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Return the lowest common ancestor of nodes p and q in a BST.\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"LCA(4, 7) = 6; LCA(1, 7) = 3\", \"hl\": [4], \"ok\": [9, 10]}]\n```",
+  "hi": "BST me nodes p aur q ka lowest common ancestor return karo.\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"LCA(4, 7) = 6; LCA(1, 7) = 3\", \"hl\": [4], \"ok\": [9, 10]}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = example BST, p = 4, q = 7",
+   "output": "6",
+   "explain": {
+    "en": "4 < 6 < 7 → they split at 6.",
+    "hi": "4 < 6 < 7 → 6 pe alag."
+   }
+  },
+  {
+   "input": "p = 6, q = 4",
+   "output": "6",
+   "explain": {
+    "en": "6 is an ancestor of 4.",
+    "hi": "6, 4 ka ancestor."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n both smaller than node → both in the left subtree → go left\n both larger  → go right\n otherwise they split here (or one IS this node) → this node is the LCA\n```",
+  "hi": "```\n dono node se chhote → dono left subtree me → left\n dono bade → right\n warna yahan alag hote (ya ek yahi node) → yahi LCA\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "General binary-tree LCA",
+    "hi": "General binary-tree LCA"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "The recursive LCA from Step 13 works on any binary tree, but it may visit every node.",
+    "hi": "Step 13 wala recursive LCA kisi bhi binary tree pe chalta, par har node visit ho sakta."
+   },
+   "algo": {
+    "en": [
+     "null/p/q → return node.",
+     "Recurse both sides; both non-null → node."
+    ],
+    "hi": [
+     "null/p/q → node return.",
+     "Dono side recurse; dono non-null → node."
+    ]
+   },
+   "oneLiner": {
+    "en": "Ignore the ordering.",
+    "hi": "Ordering ignore."
+   },
+   "pseudo": "lca(n): if !n or n == p or n == q: return n\n    l = lca(left); r = lca(right)\n    return l and r ? n : (l or r)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Whole tree.",
+     "hi": "Poora tree."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "general LCA",
+     "steps": [
+      [
+       "HIT",
+       "null/p/q → return node"
+      ],
+      [
+       "MERGE",
+       "both sides found → node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "general LCA",
+     "steps": [
+      [
+       "HIT",
+       "null/p/q → node"
+      ],
+      [
+       "MERGE",
+       "dono sides mile → node"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Walk using values",
+    "hi": "Values se walk"
+   },
+   "short": {
+    "en": "O(h)",
+    "hi": "O(h)"
+   },
+   "intuition": {
+    "en": "Values tell where p and q are. While both are on the same side, move there. The first node where they are on different sides (or equal to one of them) is the LCA.",
+    "hi": "Values batati p aur q kahan. Dono ek side ho to wahan chalo. Pehla node jahan wo alag sides pe (ya unme se ek) wahi LCA."
+   },
+   "algo": {
+    "en": [
+     "Both < cur → left.",
+     "Both > cur → right.",
+     "Else return cur."
+    ],
+    "hi": [
+     "Dono < cur → left.",
+     "Dono > cur → right.",
+     "Warna cur return."
+    ]
+   },
+   "oneLiner": {
+    "en": "First split point.",
+    "hi": "Pehla split point."
+   },
+   "pseudo": "while cur:\n    if p < cur and q < cur: cur = cur.left\n    elif p > cur and q > cur: cur = cur.right\n    else: return cur",
+   "tc": {
+    "v": "O(h)",
+    "why": {
+     "en": "One path.",
+     "hi": "Ek raasta."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Iterative.",
+     "hi": "Iterative."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "follow the values",
+     "steps": [
+      [
+       "LEFT",
+       "both < cur → left"
+      ],
+      [
+       "RIGHT",
+       "both > cur → right"
+      ],
+      [
+       "SPLIT",
+       "else cur is the LCA"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "values follow karo",
+     "steps": [
+      [
+       "LEFT",
+       "dono < cur → left"
+      ],
+      [
+       "RIGHT",
+       "dono > cur → right"
+      ],
+      [
+       "SPLIT",
+       "warna cur LCA"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting the 'one is the ancestor' case",
+    "hi": "'Ek ancestor' case bhoolna"
+   },
+   "f": {
+    "en": "p = 6, q = 4: at 6 they don't both go one way → answer 6 ✓ (handled by else).",
+    "hi": "p = 6, q = 4: 6 pe dono ek taraf nahi → answer 6 ✓ (else me)."
+   }
+  },
+  {
+   "m": {
+    "en": "Comparing nodes instead of values",
+    "hi": "Values ki jagah nodes"
+   },
+   "f": {
+    "en": "Use p.val and q.val against cur.val.",
+    "hi": "p.val, q.val ko cur.val se compare."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Same side → move; split → answer.",
+   "O(h)."
+  ],
+  "hi": [
+   "Same side → chalo; alag → answer.",
+   "O(h)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the example BST, **p = 4, q = 7**.\n1. **What do we want?** The deepest node with both 4 and 7 under it.\n2. **At 8:** 4 < 8 and 7 < 8 → both live in 8's left subtree → LCA is deeper on the left.\n3. **At 3:** 4 > 3 and 7 > 3 → both on the right.\n4. **At 6:** 4 < 6 < 7 → they go different ways → **6** is the split point.\n5. **No need to search for p and q** — values alone steer us. O(h).",
+  "hi": "Example BST, **p = 4, q = 7** lete hain.\n1. **Chahiye kya?** Sabse gehra node jiske neeche 4 aur 7 dono.\n2. **8 pe:** 4 < 8 aur 7 < 8 → dono 8 ke left subtree me → LCA left me gehra.\n3. **3 pe:** 4 > 3 aur 7 > 3 → dono right me.\n4. **6 pe:** 4 < 6 < 7 → alag raaste → **6** split point.\n5. **p aur q dhoondne ki zaroorat nahi** — values hi raasta batati. O(h)."
+ }
+}

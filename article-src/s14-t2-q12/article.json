@@ -1,0 +1,242 @@
+{
+ "title": "Recover BST | Correct BST with two nodes swapped",
+ "links": [
+  {
+   "name": "LeetCode 99",
+   "url": "https://leetcode.com/problems/recover-binary-search-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Exactly two nodes of a BST had their values swapped by mistake. Fix the tree **without changing its structure** (swap the two values back).\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 13, null, 14, null, null, 4, 7, 6], \"name\": \"6 and 13 were swapped\", \"hl\": [11, 4]}]\n```",
+  "hi": "BST ke exactly do nodes ki values galti se swap ho gayi. Tree ka **structure badle bina** theek karo (dono values wapas swap).\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 13, null, 14, null, null, 4, 7, 6], \"name\": \"6 aur 13 swap hue\", \"hl\": [11, 4]}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [8, 3, 10, 1, 13, null, 14, null, null, 4, 7, 6]",
+   "output": "[8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13]",
+   "explain": {
+    "en": "Inorder 1 3 4 13 7 8 10 6 14 → swap 13 and 6.",
+    "hi": "Inorder 1 3 4 13 7 8 10 6 14 → 13 aur 6 swap."
+   }
+  },
+  {
+   "input": "root = [1, 3, null, null, 2]",
+   "output": "[3, 1, null, null, 2]",
+   "explain": {
+    "en": "Inorder 3 2 1 → swap 3 and 1.",
+    "hi": "Inorder 3 2 1 → 3 aur 1 swap."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n inorder should be sorted; a swap creates 'drops' where prev > cur\n far-apart swap: 1 3 4 [13 7] 8 10 [6 14]  → two drops → swap FIRST drop's prev with SECOND drop's cur\n adjacent swap : 1 3 [6 4] 7 …              → one drop  → swap that prev and cur\n```",
+  "hi": "```\n inorder sorted hona chahiye; swap se 'drops' bante jahan prev > cur\n door ka swap : 1 3 4 [13 7] 8 10 [6 14]  → do drops → PEHLE drop ka prev aur DUSRE drop ka cur swap\n paas ka swap : 1 3 [6 4] 7 …              → ek drop  → wahi prev aur cur swap\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — sort the inorder values, write back",
+    "hi": "Brute — inorder values sort, wapas likho"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Read the inorder values, sort them, and write them back in inorder positions — every node gets the value it should have.",
+    "hi": "Inorder values padho, sort karo, aur inorder positions pe wapas likho — har node ko sahi value."
+   },
+   "algo": {
+    "en": [
+     "vals = inorder; sort.",
+     "Inorder again: node.val = vals[idx++]."
+    ],
+    "hi": [
+     "vals = inorder; sort.",
+     "Phir inorder: node.val = vals[idx++]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort and overwrite.",
+    "hi": "Sort aur overwrite."
+   },
+   "pseudo": "vals = sorted(inorder(root)); idx = 0\nwrite(n): write(n.left); n.val = vals[idx++]; write(n.right)",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "List.",
+     "hi": "List."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort and overwrite",
+     "steps": [
+      [
+       "READ",
+       "inorder values"
+      ],
+      [
+       "SORT",
+       "sort them"
+      ],
+      [
+       "WRITE",
+       "write back in inorder"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort aur overwrite",
+     "steps": [
+      [
+       "PADHO",
+       "inorder values"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "LIKHO",
+       "inorder me wapas likho"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "One inorder pass: first, middle, last",
+    "hi": "Ek inorder pass: first, middle, last"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Walk inorder keeping prev. At the first drop (prev > cur) remember first = prev and middle = cur. At a second drop, remember last = cur. If a second drop exists swap first & last, else first & middle.",
+    "hi": "prev ke saath inorder chalo. Pehle drop (prev > cur) pe first = prev aur middle = cur. Dusre drop pe last = cur. Dusra drop ho to first & last swap, warna first & middle."
+   },
+   "algo": {
+    "en": [
+     "Inorder with prev.",
+     "prev > cur: first null → first = prev, middle = cur; else last = cur.",
+     "prev = cur.",
+     "last ? swap(first, last) : swap(first, middle)."
+    ],
+    "hi": [
+     "prev ke saath inorder.",
+     "prev > cur: first null → first = prev, middle = cur; warna last = cur.",
+     "prev = cur.",
+     "last ? swap(first, last) : swap(first, middle)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Find the drops, swap.",
+    "hi": "Drops dhoondo, swap."
+   },
+   "pseudo": "inorder(n):\n    inorder(n.left)\n    if prev and prev.val > n.val:\n        if !first: first = prev; middle = n\n        else: last = n\n    prev = n\n    inorder(n.right)\nswap(first, last if last else middle)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion (Morris makes it O(1)).",
+     "hi": "Recursion (Morris se O(1))."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "find the drops",
+     "steps": [
+      [
+       "WALK",
+       "inorder with prev"
+      ],
+      [
+       "MARK",
+       "drop #1: first, middle; drop #2: last"
+      ],
+      [
+       "SWAP",
+       "last ? first↔last : first↔middle"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "drops dhoondo",
+     "steps": [
+      [
+       "WALK",
+       "prev ke saath inorder"
+      ],
+      [
+       "MARK",
+       "drop #1: first, middle; drop #2: last"
+      ],
+      [
+       "SWAP",
+       "last ? first↔last : first↔middle"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Only handling the far-apart case",
+    "hi": "Sirf door wala case"
+   },
+   "f": {
+    "en": "Adjacent swaps give a single drop — use middle.",
+    "hi": "Paas ke swap me ek hi drop — middle use."
+   }
+  },
+  {
+   "m": {
+    "en": "Changing structure",
+    "hi": "Structure badalna"
+   },
+   "f": {
+    "en": "Swap values only; don't relink nodes.",
+    "hi": "Sirf values swap; nodes relink nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Swapped BST → drops in the inorder.",
+   "Two drops: first.prev ↔ second.cur; one drop: prev ↔ cur.",
+   "O(n)."
+  ],
+  "hi": [
+   "Swap hua BST → inorder me drops.",
+   "Do drops: pehle ka prev ↔ dusre ka cur; ek drop: prev ↔ cur.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the example BST with **6 and 13 swapped**.\n1. **What do we want?** Find the two wrong nodes and swap their values back.\n2. **Read the inorder:** 1 3 4 **13** 7 8 10 **6** 14. It should be sorted.\n3. **Drops:** 13 > 7 (first drop: the bigger one, 13, is out of place) and 10 > 6 (second drop: the smaller one, 6, is out of place).\n4. **Swap first drop's prev (13) with second drop's cur (6)** → sorted again.\n5. **Neighbour swap case:** 1 3 6 4 7 … has only one drop (6 > 4) → swap those two. One inorder pass → O(n).",
+  "hi": "Example BST lo jisme **6 aur 13 swap** hue.\n1. **Chahiye kya?** Do galat nodes dhoondo aur values wapas swap.\n2. **Inorder padho:** 1 3 4 **13** 7 8 10 **6** 14. Sorted hona chahiye tha.\n3. **Drops:** 13 > 7 (pehla drop: bada wala 13 galat jagah) aur 10 > 6 (dusra drop: chhota wala 6 galat jagah).\n4. **Pehle drop ka prev (13) aur dusre drop ka cur (6) swap** → phir sorted.\n5. **Padosi swap case:** 1 3 6 4 7 … me ek hi drop (6 > 4) → wahi do swap. Ek inorder pass → O(n)."
+ }
+}

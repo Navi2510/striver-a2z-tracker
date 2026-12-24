@@ -1,0 +1,311 @@
+{
+ "title": "Merge 2 BSTs",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Merge+two+BST"
+  },
+  {
+   "name": "LeetCode 173 (BST Iterator)",
+   "url": "https://leetcode.com/problems/binary-search-tree-iterator/"
+  }
+ ],
+ "problem": {
+  "en": "Given two BSTs, return **all values of both in sorted order**. The key tool is a **BST iterator**: a stack holding the left chain, which hands out values in increasing order one at a time (`next()` pops a node and pushes the left chain of its right child) — LeetCode 173.\n\n```tree\n[{\"vals\": [3, 1, 5], \"name\": \"BST 1\"}, {\"vals\": [4, 2, 6], \"name\": \"BST 2\"}]\n```",
+  "hi": "Do BSTs diye hain; **dono ki saari values sorted order me** return karo. Asli tool **BST iterator**: left chain wala stack jo values ek ek karke badhte order me deta (`next()` node pop karta aur uske right child ki left chain push) — LeetCode 173.\n\n```tree\n[{\"vals\": [3, 1, 5], \"name\": \"BST 1\"}, {\"vals\": [4, 2, 6], \"name\": \"BST 2\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root1 = [3, 1, 5], root2 = [4, 2, 6]",
+   "output": "[1, 2, 3, 4, 5, 6]",
+   "explain": {
+    "en": "Both sorted streams merged.",
+    "hi": "Dono sorted streams merge."
+   }
+  },
+  {
+   "input": "root1 = [], root2 = [2, 1]",
+   "output": "[1, 2]",
+   "explain": {
+    "en": "One side empty.",
+    "hi": "Ek side khaali."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n inorder of each BST is a sorted stream\n merging two sorted streams = 'merge' step of merge sort\n a BST iterator produces the stream lazily with only O(h) memory\n```",
+  "hi": "```\n har BST ka inorder ek sorted stream\n do sorted streams ka merge = merge sort ka 'merge' step\n BST iterator stream ko lazily, sirf O(h) memory me deta\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — collect everything, sort",
+    "hi": "Brute — sab collect, sort"
+   },
+   "short": {
+    "en": "O((n+m) log(n+m))",
+    "hi": "O((n+m) log(n+m))"
+   },
+   "intuition": {
+    "en": "Dump both trees into one list and sort it.",
+    "hi": "Dono trees ek list me daalo aur sort."
+   },
+   "algo": {
+    "en": [
+     "all = inorder(1) + inorder(2).",
+     "Sort."
+    ],
+    "hi": [
+     "all = inorder(1) + inorder(2).",
+     "Sort."
+    ]
+   },
+   "oneLiner": {
+    "en": "Collect + sort.",
+    "hi": "Collect + sort."
+   },
+   "pseudo": "all = values(root1) + values(root2); sort(all)",
+   "tc": {
+    "v": "O((n+m) log(n+m))",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(n+m)",
+    "why": {
+     "en": "List.",
+     "hi": "List."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "collect + sort",
+     "steps": [
+      [
+       "COLLECT",
+       "values of both trees"
+      ],
+      [
+       "SORT",
+       "sort them"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "collect + sort",
+     "steps": [
+      [
+       "COLLECT",
+       "dono trees ki values"
+      ],
+      [
+       "SORT",
+       "sort"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Two inorders + merge",
+    "hi": "Do inorders + merge"
+   },
+   "short": {
+    "en": "O(n+m)",
+    "hi": "O(n+m)"
+   },
+   "intuition": {
+    "en": "Each inorder is already sorted — merge them like in merge sort, no sorting needed.",
+    "hi": "Har inorder already sorted — merge sort jaisa merge, sort nahi chahiye."
+   },
+   "algo": {
+    "en": [
+     "a = inorder(1), b = inorder(2).",
+     "Two pointers: take the smaller front."
+    ],
+    "hi": [
+     "a = inorder(1), b = inorder(2).",
+     "Two pointers: chhota front lo."
+    ]
+   },
+   "oneLiner": {
+    "en": "Merge two sorted lists.",
+    "hi": "Do sorted lists merge."
+   },
+   "pseudo": "a = inorder(root1); b = inorder(root2)\nmerge a and b with two pointers",
+   "tc": {
+    "v": "O(n+m)",
+    "why": {
+     "en": "Linear.",
+     "hi": "Linear."
+    }
+   },
+   "sc": {
+    "v": "O(n+m)",
+    "why": {
+     "en": "Both lists.",
+     "hi": "Dono lists."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "merge two lists",
+     "steps": [
+      [
+       "INORDER",
+       "sorted list per tree"
+      ],
+      [
+       "MERGE",
+       "two pointers"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do lists merge",
+     "steps": [
+      [
+       "INORDER",
+       "har tree ki sorted list"
+      ],
+      [
+       "MERGE",
+       "two pointers"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Two BST iterators (stacks)",
+    "hi": "Do BST iterators (stacks)"
+   },
+   "short": {
+    "en": "O(n+m)",
+    "hi": "O(n+m), space O(h1+h2)"
+   },
+   "intuition": {
+    "en": "Keep one stack per tree with its left chain. The smaller of the two tops is the next value overall; pop it and push the left chain of its right child. Same merge, but memory is only the two heights.",
+    "hi": "Har tree ka ek stack uski left chain ke saath. Dono tops me chhota agla value; pop karo aur uske right child ki left chain push. Wahi merge, par memory sirf do heights."
+   },
+   "algo": {
+    "en": [
+     "pushLeft(root1, s1), pushLeft(root2, s2).",
+     "Pick the stack with the smaller top; pop → add.",
+     "pushLeft(popped.right, that stack).",
+     "Until both stacks are empty."
+    ],
+    "hi": [
+     "pushLeft(root1, s1), pushLeft(root2, s2).",
+     "Chhote top wala stack; pop → add.",
+     "pushLeft(popped.right, wahi stack).",
+     "Dono stacks khaali hone tak."
+    ]
+   },
+   "oneLiner": {
+    "en": "Merge two iterators.",
+    "hi": "Do iterators merge."
+   },
+   "pseudo": "pushLeft(n, s): while n: s.push(n); n = n.left\npushLeft(root1, s1); pushLeft(root2, s2)\nwhile s1 or s2:\n    s = stack with smaller top; n = s.pop(); res.add(n.val); pushLeft(n.right, s)",
+   "tc": {
+    "v": "O(n+m)",
+    "why": {
+     "en": "Each node pushed/popped once.",
+     "hi": "Har node ek baar push/pop."
+    }
+   },
+   "sc": {
+    "v": "O(h1+h2)",
+    "why": {
+     "en": "Two stacks (plus the output).",
+     "hi": "Do stacks (output ke alawa)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "merge two iterators",
+     "steps": [
+      [
+       "INIT",
+       "push left chains"
+      ],
+      [
+       "PICK",
+       "pop the smaller top"
+      ],
+      [
+       "ADVANCE",
+       "push left chain of its right child"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do iterators merge",
+     "steps": [
+      [
+       "INIT",
+       "left chains push"
+      ],
+      [
+       "CHUNO",
+       "chhota top pop"
+      ],
+      [
+       "AAGE",
+       "uske right child ki left chain push"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Merging level orders",
+    "hi": "Level orders merge"
+   },
+   "f": {
+    "en": "Only inorder is sorted.",
+    "hi": "Sirf inorder sorted."
+   }
+  },
+  {
+   "m": {
+    "en": "Iterator next()",
+    "hi": "Iterator next()"
+   },
+   "f": {
+    "en": "After popping, push the LEFT chain of the RIGHT child — not just the right child.",
+    "hi": "Pop ke baad RIGHT child ki LEFT chain push — sirf right child nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Inorder = sorted stream.",
+   "Merge two streams like merge sort.",
+   "BST iterator: stack of left chain, O(h) memory."
+  ],
+  "hi": [
+   "Inorder = sorted stream.",
+   "Merge sort jaisa do streams merge.",
+   "BST iterator: left chain ka stack, O(h) memory."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **BST 1 = [3, 1, 5]** and **BST 2 = [4, 2, 6]**.\n1. **What do we want?** 1 2 3 4 5 6.\n2. **Each BST already gives a sorted list:** inorder 1 → 1 3 5, inorder 2 → 2 4 6. Merging two sorted lists is the merge-sort step → O(n + m).\n3. **Can we avoid storing both lists?** A BST iterator gives the next smallest value on demand: keep the left chain on a stack (s1 = [3, 1], s2 = [4, 2]).\n4. **Merge the iterators:** tops 1 vs 2 → take 1; 3 vs 2 → take 2 (push 2's right? none); 3 vs 4 → 3, push 5; 5 vs 4 → 4, push 6; 5 vs 6 → 5; then 6.\n5. **Memory:** only the two stacks, O(h1 + h2).",
+  "hi": "**BST 1 = [3, 1, 5]** aur **BST 2 = [4, 2, 6]** lete hain.\n1. **Chahiye kya?** 1 2 3 4 5 6.\n2. **Har BST already sorted list deta:** inorder 1 → 1 3 5, inorder 2 → 2 4 6. Do sorted lists ka merge = merge sort step → O(n + m).\n3. **Dono lists store kiye bina?** BST iterator maangne pe agla sabse chhota deta: left chain stack pe (s1 = [3, 1], s2 = [4, 2]).\n4. **Iterators merge:** tops 1 vs 2 → 1; 3 vs 2 → 2 (2 ka right? nahi); 3 vs 4 → 3, 5 push; 5 vs 4 → 4, 6 push; 5 vs 6 → 5; phir 6.\n5. **Memory:** sirf do stacks, O(h1 + h2)."
+ }
+}

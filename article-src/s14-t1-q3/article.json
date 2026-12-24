@@ -1,0 +1,218 @@
+{
+ "title": "Find Min/Max in BST",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Find+Min/Max+in+BST"
+  }
+ ],
+ "problem": {
+  "en": "Return the minimum and maximum values of a non-empty BST as [min, max].\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"example BST\"}]\n```",
+  "hi": "Non-empty BST ki minimum aur maximum values [min, max] return karo.\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"example BST\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = example BST",
+   "output": "[1, 14]",
+   "explain": {
+    "en": "Leftmost 1, rightmost 14.",
+    "hi": "Sabse left 1, sabse right 14."
+   }
+  },
+  {
+   "input": "root = [5]",
+   "output": "[5, 5]",
+   "explain": {
+    "en": "One node.",
+    "hi": "Ek node."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n smaller values live on the left → keep going left → min\n larger values live on the right → keep going right → max\n```",
+  "hi": "```\n chhoti values left me → left jaate raho → min\n badi values right me → right jaate raho → max\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — check every node",
+    "hi": "Brute — har node check"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Traverse the whole tree keeping a running min and max.",
+    "hi": "Poora tree traverse karo, running min aur max rakho."
+   },
+   "algo": {
+    "en": [
+     "DFS all nodes; update min and max."
+    ],
+    "hi": [
+     "Saare nodes DFS; min aur max update."
+    ]
+   },
+   "oneLiner": {
+    "en": "Look at all.",
+    "hi": "Sab dekho."
+   },
+   "pseudo": "dfs(n): min = min(min, n.val); max = max(max, n.val); dfs(left); dfs(right)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Every node.",
+     "hi": "Har node."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan all",
+     "steps": [
+      [
+       "DFS",
+       "visit every node"
+      ],
+      [
+       "UPDATE",
+       "running min and max"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sab scan",
+     "steps": [
+      [
+       "DFS",
+       "har node visit"
+      ],
+      [
+       "UPDATE",
+       "running min aur max"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Leftmost and rightmost",
+    "hi": "Sabse left aur sabse right"
+   },
+   "short": {
+    "en": "O(h)",
+    "hi": "O(h)"
+   },
+   "intuition": {
+    "en": "Anything smaller than a node is to its left, so the node with nothing to its left is the minimum. Symmetric for the maximum.",
+    "hi": "Node se chhota sab uske left me, to jiske left me kuch nahi wahi minimum. Maximum ulta."
+   },
+   "algo": {
+    "en": [
+     "n = root; while n.left: n = n.left → min.",
+     "n = root; while n.right: n = n.right → max."
+    ],
+    "hi": [
+     "n = root; n.left tak: n = n.left → min.",
+     "n = root; n.right tak: n = n.right → max."
+    ]
+   },
+   "oneLiner": {
+    "en": "Go all the way left / right.",
+    "hi": "Poora left / right."
+   },
+   "pseudo": "n = root; while n.left: n = n.left; mn = n.val\nn = root; while n.right: n = n.right; mx = n.val",
+   "tc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Two paths.",
+     "hi": "Do raaste."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Pointers.",
+     "hi": "Pointers."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two edges",
+     "steps": [
+      [
+       "MIN",
+       "keep going left"
+      ],
+      [
+       "MAX",
+       "keep going right"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do edges",
+     "steps": [
+      [
+       "MIN",
+       "left jaate raho"
+      ],
+      [
+       "MAX",
+       "right jaate raho"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Stopping at a leaf on the wrong side",
+    "hi": "Galat side ke leaf pe rukna"
+   },
+   "f": {
+    "en": "Follow only left pointers for min — don't take a right turn.",
+    "hi": "Min ke liye sirf left pointers — right mod nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Empty tree",
+    "hi": "Khaali tree"
+   },
+   "f": {
+    "en": "Handle null if the input can be empty.",
+    "hi": "Input khaali ho sakta to null handle."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Min = leftmost, max = rightmost.",
+   "O(h)."
+  ],
+  "hi": [
+   "Min = sabse left, max = sabse right.",
+   "O(h)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the example BST.\n1. **What do we want?** The smallest and largest values: 1 and 14.\n2. **Min:** from 8, anything smaller is on the left → 3; smaller than 3 is on the left → 1; 1 has no left child → nothing smaller exists → **min 1**.\n3. **Max:** from 8 go right → 10 → 14; 14 has no right child → **max 14** (13 is 14's left child, smaller).\n4. **Brute force** would check all 9 nodes.\n5. **Cost:** two paths, O(h).",
+  "hi": "Example BST lete hain.\n1. **Chahiye kya?** Sabse chhoti aur sabse badi values: 1 aur 14.\n2. **Min:** 8 se chhota sab left me → 3; 3 se chhota left me → 1; 1 ka left nahi → isse chhota kuch nahi → **min 1**.\n3. **Max:** 8 se right → 10 → 14; 14 ka right nahi → **max 14** (13, 14 ka left child, chhota).\n4. **Brute force** saare 9 nodes dekhta.\n5. **Cost:** do raaste, O(h)."
+ }
+}

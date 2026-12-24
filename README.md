@@ -42,3 +42,4 @@ Theory topics use `"type": "topic"` with `sections` (heading, body, optional `co
 - Step 11 → Heaps → Learning (4/4), Medium (7/7), Hard (6/6)
 - Step 12 → Greedy → Easy (5/5), Medium/Hard (11/11)
 - Step 13 → Binary Trees → Traversals (13/13), Medium (12/12), Hard (14/14) — dry runs draw the full tree at every step
+- Step 14 → Binary Search Trees → Concepts (3/3), Practice (13/13)

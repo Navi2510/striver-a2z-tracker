@@ -1,0 +1,238 @@
+{
+ "title": "Delete a Node in Binary Search Tree",
+ "links": [
+  {
+   "name": "LeetCode 450",
+   "url": "https://leetcode.com/problems/delete-node-in-a-bst/"
+  }
+ ],
+ "problem": {
+  "en": "Delete the node with value `key` (if present) and return the root of a valid BST.\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"example BST\"}]\n```",
+  "hi": "Value `key` wala node delete karo (ho to) aur valid BST ka root return karo.\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"example BST\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = example BST, key = 3",
+   "output": "[8, 1, 10, null, 6, null, 14, 4, 7, 13]",
+   "explain": {
+    "en": "3's left subtree (1) replaces it; 3's right subtree (6 …) hangs on 1's right.",
+    "hi": "3 ka left subtree (1) uski jagah; 3 ka right subtree (6 …) 1 ke right pe."
+   }
+  },
+  {
+   "input": "key = 20",
+   "output": "same tree",
+   "explain": {
+    "en": "Not found → unchanged.",
+    "hi": "Nahi mila → same."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n deleting node X:\n   no left child   → X's right subtree takes its place\n   no right child  → X's left subtree takes its place\n   both            → hang X.right on the RIGHTMOST node of X.left, then X.left takes X's place\n                     (rightmost of the left side < everything on the right side)\n```",
+  "hi": "```\n node X delete:\n   left child nahi   → X ka right subtree uski jagah\n   right child nahi  → X ka left subtree uski jagah\n   dono              → X.right ko X.left ke RIGHTMOST node pe latkao, phir X.left jagah le\n                       (left side ka rightmost < right side ka har node)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — rebuild from sorted values",
+    "hi": "Brute — sorted values se rebuild"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Collect the inorder (sorted) values without key and build a fresh balanced BST from them (middle as root).",
+    "hi": "Key chhod ke inorder (sorted) values collect karo aur unse naya balanced BST banao (beech wala root)."
+   },
+   "algo": {
+    "en": [
+     "vals = inorder without key.",
+     "build(lo, hi): mid = root, left = build(lo, mid−1), right = build(mid+1, hi)."
+    ],
+    "hi": [
+     "vals = key ke bina inorder.",
+     "build(lo, hi): mid = root, left = build(lo, mid−1), right = build(mid+1, hi)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sorted list → balanced BST.",
+    "hi": "Sorted list → balanced BST."
+   },
+   "pseudo": "vals = inorder(root) without key\nreturn build(vals, 0, len-1)  # middle element as root",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Visit and rebuild all.",
+     "hi": "Sab visit aur rebuild."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "List + new nodes.",
+     "hi": "List + naye nodes."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "rebuild",
+     "steps": [
+      [
+       "COLLECT",
+       "inorder without key"
+      ],
+      [
+       "BUILD",
+       "middle as root, recurse"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "rebuild",
+     "steps": [
+      [
+       "COLLECT",
+       "key ke bina inorder"
+      ],
+      [
+       "BANAO",
+       "beech wala root, recurse"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Splice out the node (Striver)",
+    "hi": "Node ko nikaalo (Striver)"
+   },
+   "short": {
+    "en": "O(h)",
+    "hi": "O(h)"
+   },
+   "intuition": {
+    "en": "Find the parent of key. Replace the key node with helper(node): if one side is empty, the other side is the replacement; if both exist, put the right subtree under the rightmost node of the left subtree and return the left subtree.",
+    "hi": "Key ka parent dhoondo. Key node ko helper(node) se badlo: ek side khaali → dusri side hi replacement; dono hon → right subtree ko left subtree ke rightmost ke neeche rakho aur left subtree return."
+   },
+   "algo": {
+    "en": [
+     "root is key → return helper(root).",
+     "Walk down; when a child equals key → child = helper(child).",
+     "helper: no left → right; no right → left.",
+     "    both → rightmost(left).right = right; return left."
+    ],
+    "hi": [
+     "root hi key → helper(root) return.",
+     "Neeche chalo; child == key → child = helper(child).",
+     "helper: left nahi → right; right nahi → left.",
+     "    dono → rightmost(left).right = right; left return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Hang right under left's rightmost.",
+    "hi": "Right ko left ke rightmost ke neeche."
+   },
+   "pseudo": "helper(x):\n    if !x.left: return x.right\n    if !x.right: return x.left\n    last = rightmost(x.left); last.right = x.right\n    return x.left",
+   "tc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Find + rightmost walk.",
+     "hi": "Dhoondo + rightmost walk."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Iterative.",
+     "hi": "Iterative."
+    }
+   },
+   "formula": {
+    "en": "**Why hanging the right subtree on the left's rightmost works:** let L = rightmost value of X's left subtree. All of X's left subtree ≤ L < X < every value in X's right subtree. So putting the right subtree as L's right child keeps 'left < node < right' everywhere. Example: delete 3 → left subtree is just 1 (its rightmost), 1.right = 6-subtree; 1 < 4, 6, 7 ✓.",
+    "hi": "**Left ke rightmost pe right subtree latkana kyun chalta:** L = X ke left subtree ki rightmost value. X ka left subtree ≤ L < X < X ke right subtree ki har value. To right subtree ko L ka right child banane se 'left < node < right' har jagah bana rehta. Example: 3 delete → left subtree sirf 1 (wahi rightmost), 1.right = 6-subtree; 1 < 4, 6, 7 ✓."
+   },
+   "approachBox": {
+    "en": {
+     "title": "splice out",
+     "steps": [
+      [
+       "FIND",
+       "parent of key"
+      ],
+      [
+       "ONE",
+       "one child → it replaces the node"
+      ],
+      [
+       "TWO",
+       "right under left's rightmost, left replaces"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "nikaalo",
+     "steps": [
+      [
+       "DHOONDO",
+       "key ka parent"
+      ],
+      [
+       "EK",
+       "ek child → wahi jagah le"
+      ],
+      [
+       "DO",
+       "right ko left ke rightmost ke neeche, left jagah le"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Losing a subtree",
+    "hi": "Subtree khona"
+   },
+   "f": {
+    "en": "Save X.right before reconnecting; both subtrees must survive.",
+    "hi": "Reconnect se pehle X.right bachao; dono subtrees bachne chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Deleting the root",
+    "hi": "Root delete"
+   },
+   "f": {
+    "en": "Handle it first — there is no parent.",
+    "hi": "Pehle handle karo — parent nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Find the parent of key.",
+   "One child → replace with it; two → hang right under left's rightmost.",
+   "O(h)."
+  ],
+  "hi": [
+   "Key ka parent dhoondo.",
+   "Ek child → usse badlo; do → right ko left ke rightmost ke neeche.",
+   "O(h)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the example BST and delete **key = 3** (3 has children 1 and 6 → (4, 7)).\n1. **What do we want?** Remove 3, keep a valid BST, change as little as possible.\n2. **Easy cases first:** a node with one or no child is replaced by that child (or null).\n3. **3 has two children.** Its left side {1} is all < 3, its right side {6, 4, 7} all > 3. If 1 takes 3's place, where does {6, 4, 7} go? It must sit to the right of every left-side value → under the **rightmost** node of the left side = 1.\n4. **Splice:** 1.right = 6-subtree; 8.left = 1. Inorder still 1, 4, 6, 7, 8, … ✓.\n5. **Cost:** find the parent + walk to the rightmost → O(h). (Brute: rebuild a BST from the sorted values, O(n).)",
+  "hi": "Example BST lo aur **key = 3** delete karo (3 ke children 1 aur 6 → (4, 7)).\n1. **Chahiye kya?** 3 hatao, valid BST rakho, kam se kam badlo.\n2. **Pehle easy cases:** ek ya zero child wala node usi child (ya null) se badalta.\n3. **3 ke do children.** Left side {1} sab < 3, right side {6, 4, 7} sab > 3. 1 agar 3 ki jagah le, {6, 4, 7} kahan? Left side ki har value ke right me → left side ke **rightmost** node ke neeche = 1.\n4. **Jodo:** 1.right = 6-subtree; 8.left = 1. Inorder phir bhi 1, 4, 6, 7, 8, … ✓.\n5. **Cost:** parent dhoondo + rightmost tak → O(h). (Brute: sorted values se naya BST, O(n).)"
+ }
+}

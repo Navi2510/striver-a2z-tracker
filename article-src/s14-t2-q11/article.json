@@ -1,0 +1,232 @@
+{
+ "title": "Two Sum In BST | Check if there exists a pair with Sum K",
+ "links": [
+  {
+   "name": "LeetCode 653",
+   "url": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/"
+  }
+ ],
+ "problem": {
+  "en": "Return true if two **different** nodes add up to `k`.\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"example BST\"}]\n```",
+  "hi": "Do **alag** nodes ka sum `k` ho to true.\n\n```tree\n[{\"vals\": [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], \"name\": \"example BST\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = example BST, k = 17",
+   "output": "true",
+   "explain": {
+    "en": "4 + 13 = 17 (also 7 + 10, 3 + 14).",
+    "hi": "4 + 13 = 17 (7 + 10, 3 + 14 bhi)."
+   }
+  },
+  {
+   "input": "k = 30",
+   "output": "false",
+   "explain": {
+    "en": "Largest pair 13 + 14 = 27.",
+    "hi": "Sabse bada pair 13 + 14 = 27."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n sorted array → two pointers from both ends\n a BST is a sorted array in disguise:\n   'next smaller from the left end'  = normal BST iterator\n   'next bigger from the right end'  = reverse BST iterator\n```",
+  "hi": "```\n sorted array → dono ends se two pointers\n BST bhes badla sorted array hai:\n   'left end se agla'  = normal BST iterator\n   'right end se agla' = ulta BST iterator\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Inorder list + two pointers",
+    "hi": "Inorder list + two pointers"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n), space O(n)"
+   },
+   "intuition": {
+    "en": "Write the inorder (sorted) and run the classic two-pointer search: sum too small → move left pointer right; too big → move right pointer left.",
+    "hi": "Inorder (sorted) likho aur classic two-pointer: sum chhota → left pointer aage; bada → right pointer peeche."
+   },
+   "algo": {
+    "en": [
+     "v = inorder; i = 0, j = n − 1.",
+     "While i < j: sum == k → true; < k → i++; > k → j−−."
+    ],
+    "hi": [
+     "v = inorder; i = 0, j = n − 1.",
+     "i < j tak: sum == k → true; < k → i++; > k → j−−."
+    ]
+   },
+   "oneLiner": {
+    "en": "Two pointers on the sorted list.",
+    "hi": "Sorted list pe two pointers."
+   },
+   "pseudo": "v = inorder(root); i = 0; j = n-1\nwhile i < j:\n    s = v[i] + v[j]\n    if s == k: return true\n    if s < k: i++ else: j--\nreturn false",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Inorder + one pass.",
+     "hi": "Inorder + ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "List.",
+     "hi": "List."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "list + two pointers",
+     "steps": [
+      [
+       "INORDER",
+       "sorted list"
+      ],
+      [
+       "POINTERS",
+       "small sum → i++, big → j−−"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "list + two pointers",
+     "steps": [
+      [
+       "INORDER",
+       "sorted list"
+      ],
+      [
+       "POINTERS",
+       "chhota sum → i++, bada → j−−"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Two BST iterators (next / before)",
+    "hi": "Do BST iterators (next / before)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n), space O(h)"
+   },
+   "intuition": {
+    "en": "Replace the array pointers with iterators: one stack gives values from the smallest up (left chain), the other from the largest down (right chain).",
+    "hi": "Array pointers ki jagah iterators: ek stack chhote se upar values deta (left chain), dusra bade se neeche (right chain)."
+   },
+   "algo": {
+    "en": [
+     "lo: push left chain; hi: push right chain.",
+     "i = next(lo), j = before(hi).",
+     "While i < j: equal → true; small → i = next; big → j = before."
+    ],
+    "hi": [
+     "lo: left chain push; hi: right chain push.",
+     "i = next(lo), j = before(hi).",
+     "i < j tak: barabar → true; chhota → i = next; bada → j = before."
+    ]
+   },
+   "oneLiner": {
+    "en": "Two pointers, lazily.",
+    "hi": "Lazily two pointers."
+   },
+   "pseudo": "next(s): n = pop; push left chain of n.right; return n.val\nbefore(s): n = pop; push right chain of n.left; return n.val\ni = next(lo); j = before(hi)\nwhile i < j: ...",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node popped at most once per iterator.",
+     "hi": "Har iterator me har node max ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Two stacks.",
+     "hi": "Do stacks."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "two iterators",
+     "steps": [
+      [
+       "LO",
+       "next() from the smallest"
+      ],
+      [
+       "HI",
+       "before() from the largest"
+      ],
+      [
+       "MOVE",
+       "like two pointers until i ≥ j"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "do iterators",
+     "steps": [
+      [
+       "LO",
+       "sabse chhote se next()"
+      ],
+      [
+       "HI",
+       "sabse bade se before()"
+      ],
+      [
+       "CHALO",
+       "two pointers jaisa, i ≥ j tak"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using the same node twice",
+    "hi": "Ek node do baar"
+   },
+   "f": {
+    "en": "Stop when i ≥ j; k = 2·8 = 16 must not use 8 twice.",
+    "hi": "i ≥ j pe ruko; k = 16 me 8 do baar nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Hash set alternative",
+    "hi": "Hash set alternative"
+   },
+   "f": {
+    "en": "A set of seen values also works in O(n) time and O(n) space, but ignores the BST order.",
+    "hi": "Seen values ka set bhi O(n) time aur O(n) space me, par BST order ignore."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "BST inorder = sorted → two pointers.",
+   "Iterators make it O(h) space.",
+   "i < j ensures two different nodes."
+  ],
+  "hi": [
+   "BST inorder = sorted → two pointers.",
+   "Iterators se O(h) space.",
+   "i < j se do alag nodes."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the example BST and **k = 17**.\n1. **What do we want?** Two different values adding to 17.\n2. **Sorted view:** inorder [1, 3, 4, 6, 7, 8, 10, 13, 14]. On a sorted list, two pointers work: 1 + 14 = 15 < 17 → move left pointer → 3 + 14 = 17 ✓.\n3. **Why it works:** if the sum is too small, the smallest value can't pair with anything bigger than the current max — drop it. Too big → drop the max.\n4. **No list needed:** a normal BST iterator walks 1, 3, 4 …; a reverse one walks 14, 13, 10 …. Run the same pointer logic on them.\n5. **Cost:** O(n) time, O(h) space; stop when the pointers meet so one node isn't used twice.",
+  "hi": "Example BST aur **k = 17** lete hain.\n1. **Chahiye kya?** Do alag values jinka sum 17.\n2. **Sorted view:** inorder [1, 3, 4, 6, 7, 8, 10, 13, 14]. Sorted list pe two pointers: 1 + 14 = 15 < 17 → left pointer aage → 3 + 14 = 17 ✓.\n3. **Kyun chalta:** sum chhota → sabse chhoti value current max se bhi pair nahi ban sakti — chhodo. Bada → max chhodo.\n4. **List nahi chahiye:** normal BST iterator 1, 3, 4 … chalta; ulta 14, 13, 10 …. Unpe same pointer logic.\n5. **Cost:** O(n) time, O(h) space; pointers milte hi ruko taaki ek node do baar na lage."
+ }
+}
