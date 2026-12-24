@@ -1,0 +1,256 @@
+{
+ "title": "N meetings in one room",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=N+meetings+in+one+room"
+  }
+ ],
+ "problem": {
+  "en": "There is one meeting room and n meetings with `start[i]` and `end[i]`. A meeting can start only **after** the previous one ends (start > previous end). Return the **maximum number of meetings** that fit.",
+  "hi": "Ek meeting room aur n meetings `start[i]`, `end[i]` ke saath. Meeting tabhi shuru ho sakti jab pichhli **khatam ho chuki** ho (start > pichhla end). **Maximum meetings** jo fit hon, return karo."
+ },
+ "examples": [
+  {
+   "input": "start = [1, 3, 0, 5, 8, 5], end = [2, 4, 6, 7, 9, 9]",
+   "output": "4",
+   "explain": {
+    "en": "(1,2), (3,4), (5,7), (8,9).",
+    "hi": "(1,2), (3,4), (5,7), (8,9)."
+   }
+  },
+  {
+   "input": "start = [10, 12, 20], end = [20, 25, 30]",
+   "output": "1",
+   "explain": {
+    "en": "They all overlap at the edges (20 is not > 20).",
+    "hi": "Sab edges pe overlap (20, 20 se bada nahi)."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 0 1 2 3 4 5 6 7 8 9\n   [1-2]\n       [3-4]\n [0---------6]       ← long meeting blocks a lot\n           [5---7]\n                 [8-9]\n```\nThe meeting that ends earliest leaves the most room for the rest.",
+  "hi": "```\n 0 1 2 3 4 5 6 7 8 9\n   [1-2]\n       [3-4]\n [0---------6]       ← lambi meeting bahut block karti\n           [5---7]\n                 [8-9]\n```\nJo meeting sabse jaldi khatam ho, baaki ke liye sabse zyada jagah chhodti."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — scan for the earliest-ending free meeting each round",
+    "hi": "Brute — har round free meeting me jaldi khatam wali scan"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Each round, among meetings that start after the room is free, pick the one that ends first. Repeat until none fits.",
+    "hi": "Har round, jo meetings room free hone ke baad shuru hoti, unme jo pehle khatam ho wo lo. Koi fit na ho tab tak repeat."
+   },
+   "algo": {
+    "en": [
+     "lastEnd = −1.",
+     "Loop: best = unused meeting with start > lastEnd and smallest end.",
+     "    None → stop; else count++, lastEnd = end[best]."
+    ],
+    "hi": [
+     "lastEnd = −1.",
+     "Loop: best = start > lastEnd aur sabse chhota end wali unused meeting.",
+     "    Nahi mili → stop; warna count++, lastEnd = end[best]."
+    ]
+   },
+   "oneLiner": {
+    "en": "Earliest end among the free ones.",
+    "hi": "Free me sabse jaldi end."
+   },
+   "pseudo": "lastEnd = -1\nloop:\n    best = unused i with start[i] > lastEnd and min end[i]\n    if none: break\n    count++; lastEnd = end[best]\nreturn count",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Up to n rounds × n scan.",
+     "hi": "n rounds × n scan."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "used array.",
+     "hi": "used array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan each round",
+     "steps": [
+      [
+       "FREE",
+       "meetings with start > lastEnd"
+      ],
+      [
+       "PICK",
+       "the one with the smallest end"
+      ],
+      [
+       "MOVE",
+       "lastEnd = its end, count++"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har round scan",
+     "steps": [
+      [
+       "FREE",
+       "start > lastEnd wali meetings"
+      ],
+      [
+       "CHUNO",
+       "sabse chhota end"
+      ],
+      [
+       "AAGE",
+       "lastEnd = uska end, count++"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — sort by end time",
+    "hi": "Optimal — end time se sort"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Sort meetings by end. Walk once: take a meeting if it starts after the last taken one ended.",
+    "hi": "Meetings ko end se sort. Ek baar chalo: meeting lo agar pichhli li hui ke end ke baad shuru ho."
+   },
+   "algo": {
+    "en": [
+     "Sort indices by end.",
+     "lastEnd = −1; for each: start > lastEnd → take, lastEnd = end.",
+     "Return count."
+    ],
+    "hi": [
+     "Indices end se sort.",
+     "lastEnd = −1; har ek: start > lastEnd → lo, lastEnd = end.",
+     "count return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Earliest finish first.",
+    "hi": "Jaldi khatam pehle."
+   },
+   "pseudo": "sort meetings by end\nlastEnd = -1\nfor m: if m.start > lastEnd: count++; lastEnd = m.end\nreturn count",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Index array.",
+     "hi": "Index array."
+    }
+   },
+   "formula": {
+    "en": "**Why earliest end is safe (exchange argument):** take any best schedule. Its first meeting ends at some time e. The earliest-ending meeting ends at e₁ ≤ e, so swapping it in keeps every later meeting valid — the count doesn't drop. Repeat for the rest. Example: best set {(0,6), (8,9)} has 2; swap (0,6) for (1,2) → still valid, and now (3,4), (5,7) also fit → 4.",
+    "hi": "**Jaldi end safe kyun (exchange argument):** koi bhi best schedule lo. Uski pehli meeting time e pe khatam. Sabse jaldi khatam wali e₁ ≤ e pe khatam, to use swap karne se baad ki har meeting valid rehti — count kam nahi hota. Baaki ke liye repeat. Example: best set {(0,6), (8,9)} me 2; (0,6) ko (1,2) se swap → valid, aur ab (3,4), (5,7) bhi fit → 4."
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort by end",
+     "steps": [
+      [
+       "SORT",
+       "meetings by end time"
+      ],
+      [
+       "TAKE",
+       "start > lastEnd → take it"
+      ],
+      [
+       "MOVE",
+       "lastEnd = its end"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "end se sort",
+     "steps": [
+      [
+       "SORT",
+       "meetings end time se"
+      ],
+      [
+       "LO",
+       "start > lastEnd → lo"
+      ],
+      [
+       "AAGE",
+       "lastEnd = uska end"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Sorting by start",
+    "hi": "Start se sort"
+   },
+   "f": {
+    "en": "(0,6) starts first but blocks three short meetings.",
+    "hi": "(0,6) pehle shuru par teen chhoti meetings block."
+   }
+  },
+  {
+   "m": {
+    "en": "Using ≥ instead of >",
+    "hi": "> ki jagah ≥"
+   },
+   "f": {
+    "en": "Here a meeting can't start at the same moment another ends.",
+    "hi": "Yahan meeting usi pal shuru nahi ho sakti jab dusri khatam."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting by duration",
+    "hi": "Duration se sort"
+   },
+   "f": {
+    "en": "A short meeting in the middle can still overlap two others.",
+    "hi": "Beech ki chhoti meeting bhi do ko overlap kar sakti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sort by end time.",
+   "Take a meeting if start > lastEnd.",
+   "O(n log n)."
+  ],
+  "hi": [
+   "End time se sort.",
+   "start > lastEnd ho to lo.",
+   "O(n log n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **meetings (1,2), (3,4), (0,6), (5,7), (8,9), (5,9)**.\n1. **What do we want?** Most meetings in one room without overlap.\n2. **Try \"earliest start first\":** (0,6) → next must start after 6 → (8,9) → only 2.\n3. **Try \"shortest first\":** (1,2), (3,4), (8,9), (5,7) … works here, but a short meeting placed across two others can break it in general.\n4. **What really matters:** after a meeting, the room is free from its end. Ending early = more time left. So pick the earliest end: (1,2) → free after 2 → earliest end that starts > 2 is (3,4) → then (5,7) → then (8,9) → **4**.\n5. **Cost:** sort by end once, then one pass → O(n log n). Searching each round would be O(n²).",
+  "hi": "**Meetings (1,2), (3,4), (0,6), (5,7), (8,9), (5,9)** lete hain.\n1. **Chahiye kya?** Ek room me bina overlap sabse zyada meetings.\n2. **\"Pehle shuru wali pehle\" try:** (0,6) → agli 6 ke baad → (8,9) → sirf 2.\n3. **\"Sabse chhoti pehle\" try:** (1,2), (3,4), (8,9), (5,7) … yahan chal gaya, par do meetings ke beech padi chhoti meeting general case me tod sakti.\n4. **Asli baat:** meeting ke baad room uske end se free. Jaldi khatam = zyada time bacha. To sabse jaldi end lo: (1,2) → 2 ke baad free → 2 ke baad shuru hone wali me jaldi end (3,4) → phir (5,7) → phir (8,9) → **4**.\n5. **Cost:** end se ek sort, phir ek pass → O(n log n). Har round search O(n²)."
+ }
+}

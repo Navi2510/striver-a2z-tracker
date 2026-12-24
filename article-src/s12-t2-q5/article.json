@@ -1,0 +1,258 @@
+{
+ "title": "Job Sequencing Problem",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Job+Sequencing+Problem"
+  }
+ ],
+ "problem": {
+  "en": "Each job takes 1 unit of time, has a `deadline[i]` (must finish by that day) and gives `profit[i]`. Only one job runs at a time. Return **[number of jobs done, maximum profit]**.",
+  "hi": "Har job 1 unit time leta, `deadline[i]` (us din tak khatam) aur `profit[i]` deta. Ek time pe ek hi job. **[kitne jobs, maximum profit]** return karo."
+ },
+ "examples": [
+  {
+   "input": "deadline = [4, 1, 1, 1], profit = [20, 10, 40, 30]",
+   "output": "[2, 60]",
+   "explain": {
+    "en": "Only one job fits on day 1 — take 40; the deadline-4 job (20) goes on a later day. 40 + 20 = 60.",
+    "hi": "Day 1 pe ek hi job — 40 lo; deadline-4 job (20) baad ke din. 40 + 20 = 60."
+   }
+  },
+  {
+   "input": "deadline = [2, 1, 2, 1, 1], profit = [100, 19, 27, 25, 15]",
+   "output": "[2, 127]",
+   "explain": {
+    "en": "Days 1 and 2: 27 and 100.",
+    "hi": "Day 1 aur 2: 27 aur 100."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n deadline 1 jobs: 10, 40, 30  → only day 1 can hold one of them\n deadline 4 job : 20          → any of days 1..4\n best: day 1 = 40, day 4 = 20 → 60\n```\nA job with deadline d can use any free day 1..d — put it as late as possible so early days stay free.",
+  "hi": "```\n deadline 1 jobs: 10, 40, 30  → sirf day 1 me ek\n deadline 4 job : 20          → days 1..4 me kahin\n best: day 1 = 40, day 4 = 20 → 60\n```\nDeadline d wala job 1..d ke kisi free din — jitna late ho sake rakho taaki pehle ke din free rahein."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute (Striver's) — high profit first, latest free slot",
+    "hi": "Brute (Striver wala) — zyada profit pehle, aakhri free slot"
+   },
+   "short": {
+    "en": "O(n log n + n·D)",
+    "hi": "O(n log n + n·D)"
+   },
+   "intuition": {
+    "en": "Sort jobs by profit, biggest first. Put each job on the latest free day ≤ its deadline (scan backwards); skip if none is free.",
+    "hi": "Jobs ko profit se sort, bada pehle. Har job ko deadline ≤ wale aakhri free din pe rakho (peeche scan); koi free nahi to skip."
+   },
+   "algo": {
+    "en": [
+     "Sort by profit desc.",
+     "slot[1..maxD] = free.",
+     "For each job: t = deadline … 1, first free → take."
+    ],
+    "hi": [
+     "Profit desc sort.",
+     "slot[1..maxD] = free.",
+     "Har job: t = deadline … 1, pehla free → lo."
+    ]
+   },
+   "oneLiner": {
+    "en": "Richest job, latest free day.",
+    "hi": "Sabse keemti job, aakhri free din."
+   },
+   "pseudo": "sort jobs by profit desc\nfor job:\n    for t = job.deadline down to 1:\n        if slot[t] free: slot[t] = used; count++; total += profit; break\nreturn [count, total]",
+   "tc": {
+    "v": "O(n log n + n·D)",
+    "why": {
+     "en": "Each job may scan D days.",
+     "hi": "Har job D din scan kar sakta."
+    }
+   },
+   "sc": {
+    "v": "O(D)",
+    "why": {
+     "en": "Slots.",
+     "hi": "Slots."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "fill slots",
+     "steps": [
+      [
+       "SORT",
+       "by profit, biggest first"
+      ],
+      [
+       "PLACE",
+       "latest free day ≤ deadline"
+      ],
+      [
+       "SUM",
+       "count jobs and profit"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "slots bharo",
+     "steps": [
+      [
+       "SORT",
+       "profit se, bada pehle"
+      ],
+      [
+       "RAKHO",
+       "deadline ≤ aakhri free din"
+      ],
+      [
+       "JODO",
+       "jobs aur profit gino"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — sort by deadline + min-heap",
+    "hi": "Optimal — deadline se sort + min-heap"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Go through jobs by increasing deadline and tentatively take each (push its profit into a min-heap). If the heap now holds more jobs than the current deadline allows, drop the least profitable one. The heap is always the best set that fits.",
+    "hi": "Jobs ko badhte deadline se chalo aur har ek ko le lo (profit min-heap me). Heap me current deadline se zyada jobs ho jaayein to sabse kam profit wala hatao. Heap hamesha fit hone wala best set."
+   },
+   "algo": {
+    "en": [
+     "Sort by deadline.",
+     "For each job: push profit.",
+     "    If heap size > deadline → pop the smallest.",
+     "Return [heap size, sum of heap]."
+    ],
+    "hi": [
+     "Deadline se sort.",
+     "Har job: profit push.",
+     "    heap size > deadline → sabse chhota pop.",
+     "[heap size, heap ka sum] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Take all, drop the cheapest when over.",
+    "hi": "Sab lo, zyada ho to sasta hatao."
+   },
+   "pseudo": "sort jobs by deadline\nfor job:\n    pq.push(job.profit)\n    if pq.size() > job.deadline: pq.pop()\nreturn [pq.size(), sum(pq)]",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting + heap ops.",
+     "hi": "Sorting + heap ops."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Heap.",
+     "hi": "Heap."
+    }
+   },
+   "formula": {
+    "en": "**Why 'size ≤ deadline' is the only check:** a set of jobs fits iff, sorted by deadline, the k-th job has deadline ≥ k. Processing in deadline order, the newest job has the biggest deadline d so far, so the set fits exactly when its size ≤ d. If size = d + 1, removing any one job fixes it — remove the cheapest. Example: deadlines 1, 1, 1 with profits 10, 40, 30 → after each push the size 2, 3 > 1 → pops 10 then 30 → keeps 40.",
+    "hi": "**Sirf 'size ≤ deadline' check kyun:** jobs ka set fit hota agar deadline se sort karne pe k-th job ka deadline ≥ k. Deadline order me chalne pe naye job ka deadline ab tak ka sabse bada d, to set tabhi fit jab size ≤ d. size = d + 1 ho to koi ek hatane se theek — sabse sasta hatao. Example: deadlines 1, 1, 1, profits 10, 40, 30 → size 2, 3 > 1 → 10 phir 30 pop → 40 bacha."
+   },
+   "approachBox": {
+    "en": {
+     "title": "heap by deadline",
+     "steps": [
+      [
+       "SORT",
+       "by deadline"
+      ],
+      [
+       "PUSH",
+       "push profit into a min-heap"
+      ],
+      [
+       "DROP",
+       "size > deadline → pop the cheapest"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "deadline se heap",
+     "steps": [
+      [
+       "SORT",
+       "deadline se"
+      ],
+      [
+       "PUSH",
+       "profit min-heap me"
+      ],
+      [
+       "HATAO",
+       "size > deadline → sasta pop"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Placing a job on the earliest free day",
+    "hi": "Job ko pehle free din pe"
+   },
+   "f": {
+    "en": "That blocks short-deadline jobs. Use the latest free day ≤ deadline.",
+    "hi": "Chhote deadline wale block hote. Deadline ≤ aakhri free din."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting by deadline in the slot method",
+    "hi": "Slot method me deadline se sort"
+   },
+   "f": {
+    "en": "Slot filling needs profit order; deadline order belongs to the heap method.",
+    "hi": "Slot filling me profit order; deadline order heap method me."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning only profit",
+    "hi": "Sirf profit return"
+   },
+   "f": {
+    "en": "Return both the count and the profit.",
+    "hi": "Count aur profit dono."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Slot method: richest first, latest free day.",
+   "Heap method: deadline order, drop the cheapest when over.",
+   "Answer = [jobs, profit]."
+  ],
+  "hi": [
+   "Slot method: keemti pehle, aakhri free din.",
+   "Heap method: deadline order, zyada ho to sasta hatao.",
+   "Answer = [jobs, profit]."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **jobs (deadline, profit) = (4, 20), (1, 10), (1, 40), (1, 30)**.\n1. **What do we want?** Pick jobs (one per day, each by its deadline) for the most profit.\n2. **Profit first:** the richest jobs should be tried first: 40, 30, 20, 10.\n3. **Where to place a job:** 40 has deadline 1 → day 1. 30 also needs day 1 → taken → skip. 20 has deadline 4 → put it on day **4**, not day 2 — keep early days free for urgent jobs. 10 → day 1 taken → skip. Total 40 + 20 = **60**, 2 jobs.\n4. **Cost of that:** each job scans back from its deadline → O(n · maxDeadline).\n5. **Another view:** go by deadline and keep a min-heap of chosen profits: deadline-1 jobs 10, 40, 30 → only 1 may stay → keep 40; then (4, 20) → heap {20, 40}, size 2 ≤ 4 → keep. Same 60 in O(n log n).",
+  "hi": "**Jobs (deadline, profit) = (4, 20), (1, 10), (1, 40), (1, 30)** lete hain.\n1. **Chahiye kya?** Jobs chuno (ek din me ek, har ek apne deadline tak) taaki profit max.\n2. **Profit pehle:** keemti jobs pehle try: 40, 30, 20, 10.\n3. **Job kahan rakhein:** 40 ka deadline 1 → day 1. 30 ko bhi day 1 chahiye → bhara → skip. 20 ka deadline 4 → day **4** pe, day 2 pe nahi — pehle ke din urgent jobs ke liye free. 10 → day 1 bhara → skip. Total 40 + 20 = **60**, 2 jobs.\n4. **Iska cost:** har job deadline se peeche scan → O(n · maxDeadline).\n5. **Dusra nazariya:** deadline se chalo aur chune profits ka min-heap: deadline-1 jobs 10, 40, 30 → sirf 1 reh sakta → 40 rakho; phir (4, 20) → heap {20, 40}, size 2 ≤ 4 → rakho. Wahi 60, O(n log n) me."
+ }
+}

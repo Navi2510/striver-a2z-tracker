@@ -1,0 +1,254 @@
+{
+ "title": "Non-overlapping Intervals",
+ "links": [
+  {
+   "name": "LeetCode 435",
+   "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+  }
+ ],
+ "problem": {
+  "en": "Return the **minimum number of intervals to remove** so the rest don't overlap. Intervals that only touch ([1,2] and [2,3]) do not overlap.",
+  "hi": "**Kam se kam kitne intervals hatao** ki baaki overlap na karein, return karo. Sirf chhoone wale ([1,2] aur [2,3]) overlap nahi karte."
+ },
+ "examples": [
+  {
+   "input": "intervals = [[1,2],[2,3],[3,4],[1,3]]",
+   "output": "1",
+   "explain": {
+    "en": "Remove [1,3]; the rest only touch.",
+    "hi": "[1,3] hatao; baaki sirf chhoote."
+   }
+  },
+  {
+   "input": "intervals = [[1,2],[1,2],[1,2]]",
+   "output": "2",
+   "explain": {
+    "en": "Keep one copy.",
+    "hi": "Ek copy rakho."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n remove the fewest  =  keep the most non-overlapping\n this is N meetings in one room with touching allowed\n answer = n − (max intervals we can keep)\n```",
+  "hi": "```\n kam se kam hatao  =  zyada se zyada non-overlapping rakho\n ye N meetings in one room hi hai, chhoona allowed\n answer = n − (max rakh sakte)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — DP on the longest chain",
+    "hi": "Brute — sabse lambi chain pe DP"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Sort by start. dp[i] = most intervals we can keep ending with interval i = 1 + max dp[j] over earlier j that end ≤ start of i. Keep = max dp; remove = n − keep.",
+    "hi": "Start se sort. dp[i] = interval i pe khatam hone wali max kept chain = 1 + un pehle j ka max dp jo i ke start ≤ pe khatam. Keep = max dp; remove = n − keep."
+   },
+   "algo": {
+    "en": [
+     "Sort by start.",
+     "dp[i] = 1 + max(dp[j]) for j < i with end[j] ≤ start[i].",
+     "Return n − max dp."
+    ],
+    "hi": [
+     "Start se sort.",
+     "dp[i] = 1 + max(dp[j]), j < i aur end[j] ≤ start[i].",
+     "n − max dp return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Longest compatible chain.",
+    "hi": "Sabse lambi compatible chain."
+   },
+   "pseudo": "sort by start\nfor i: dp[i] = 1 + max(dp[j] for j < i if end[j] <= start[i])\nreturn n - max(dp)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Pairs.",
+     "hi": "Pairs."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dp array.",
+     "hi": "dp array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "longest chain dp",
+     "steps": [
+      [
+       "SORT",
+       "by start"
+      ],
+      [
+       "DP",
+       "dp[i] = 1 + best compatible dp[j]"
+      ],
+      [
+       "ANS",
+       "n − max dp"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "lambi chain dp",
+     "steps": [
+      [
+       "SORT",
+       "start se"
+      ],
+      [
+       "DP",
+       "dp[i] = 1 + best compatible dp[j]"
+      ],
+      [
+       "ANS",
+       "n − max dp"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — sort by end, keep greedily",
+    "hi": "Optimal — end se sort, greedy rakho"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Same as N meetings: sort by end and keep an interval whenever it starts at or after the last kept end. The earliest end leaves the most room. Removed = n − kept.",
+    "hi": "N meetings jaisa: end se sort aur interval rakho jab wo last kept end pe ya baad me shuru ho. Jaldi end sabse zyada jagah chhodta. Hataye = n − kept."
+   },
+   "algo": {
+    "en": [
+     "Sort by end.",
+     "keep = 1, lastEnd = first end.",
+     "For each next: start ≥ lastEnd → keep++, lastEnd = end.",
+     "Return n − keep."
+    ],
+    "hi": [
+     "End se sort.",
+     "keep = 1, lastEnd = pehla end.",
+     "Agle har ek: start ≥ lastEnd → keep++, lastEnd = end.",
+     "n − keep return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Keep earliest finishers.",
+    "hi": "Jaldi khatam wale rakho."
+   },
+   "pseudo": "sort by end\nkeep = 1; lastEnd = iv[0].end\nfor i in 1..n-1:\n    if iv[i].start >= lastEnd: keep++; lastEnd = iv[i].end\nreturn n - keep",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Besides the sort.",
+     "hi": "Sort ke alawa."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "keep earliest finishers",
+     "steps": [
+      [
+       "SORT",
+       "by end"
+      ],
+      [
+       "KEEP",
+       "start ≥ lastEnd → keep"
+      ],
+      [
+       "ANS",
+       "n − kept"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "jaldi khatam wale rakho",
+     "steps": [
+      [
+       "SORT",
+       "end se"
+      ],
+      [
+       "RAKHO",
+       "start ≥ lastEnd → rakho"
+      ],
+      [
+       "ANS",
+       "n − kept"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using > instead of ≥",
+    "hi": "≥ ki jagah >"
+   },
+   "f": {
+    "en": "Touching intervals are fine here: [1,2], [2,3] both stay.",
+    "hi": "Chhoone wale yahan theek: [1,2], [2,3] dono rahein."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting by start for the greedy",
+    "hi": "Greedy ke liye start se sort"
+   },
+   "f": {
+    "en": "[1,100] starts first but blocks everything — sort by end.",
+    "hi": "[1,100] pehle shuru par sab block — end se sort."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning kept instead of removed",
+    "hi": "Hataye ki jagah rakhe hue return"
+   },
+   "f": {
+    "en": "Answer is n − keep.",
+    "hi": "Answer n − keep."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Fewest removals = n − most kept.",
+   "Most kept = sort by end, greedy (like N meetings).",
+   "Touching is allowed (≥)."
+  ],
+  "hi": [
+   "Kam se kam hatana = n − zyada se zyada rakhna.",
+   "Zyada rakhna = end se sort, greedy (N meetings jaisa).",
+   "Chhoona allowed (≥)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **intervals = [1,2], [2,3], [3,4], [1,3]**.\n1. **What do we want?** Fewest removals so nothing overlaps.\n2. **Flip it:** removing the fewest = keeping the most. That's \"N meetings in one room\" (touching allowed).\n3. **Which to keep first?** The one that ends earliest leaves the most room. Sort by end: [1,2] (2), [2,3] (3), [1,3] (3), [3,4] (4).\n4. **Walk:** keep [1,2] (lastEnd 2) · [2,3]: 2 ≥ 2 → keep (3) · [1,3]: 1 < 3 → remove · [3,4]: 3 ≥ 3 → keep. Kept 3.\n5. **Answer:** 4 − 3 = **1**. O(n log n). A DP over all pairs gives the same but in O(n²).",
+  "hi": "**intervals = [1,2], [2,3], [3,4], [1,3]** lete hain.\n1. **Chahiye kya?** Kam se kam hatao taaki kuch overlap na kare.\n2. **Ulta socho:** kam hatana = zyada rakhna. Ye \"N meetings in one room\" hai (chhoona allowed).\n3. **Pehle kise rakhein?** Jo sabse jaldi khatam ho, sabse zyada jagah chhodta. End se sort: [1,2] (2), [2,3] (3), [1,3] (3), [3,4] (4).\n4. **Chalo:** [1,2] rakho (lastEnd 2) · [2,3]: 2 ≥ 2 → rakho (3) · [1,3]: 1 < 3 → hatao · [3,4]: 3 ≥ 3 → rakho. 3 rakhe.\n5. **Answer:** 4 − 3 = **1**. O(n log n). Saare pairs pe DP same deta par O(n²)."
+ }
+}

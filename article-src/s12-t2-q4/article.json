@@ -1,0 +1,252 @@
+{
+ "title": "Minimum number of platforms required for a railway",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Minimum+number+of+platforms+required+for+a+railway"
+  }
+ ],
+ "problem": {
+  "en": "Given arrival `arr[i]` and departure `dep[i]` times of n trains at one station, return the **minimum number of platforms** so no train waits. A train arriving at the same time another departs still needs its own platform.",
+  "hi": "Ek station pe n trains ke arrival `arr[i]` aur departure `dep[i]` times. **Minimum platforms** return karo taaki koi train wait na kare. Jis time ek train jaa rahi ho usi time aane wali train ko bhi alag platform chahiye."
+ },
+ "examples": [
+  {
+   "input": "arr = [900, 940, 950, 1100, 1500, 1800], dep = [910, 1200, 1120, 1130, 1900, 2000]",
+   "output": "3",
+   "explain": {
+    "en": "Between 11:00 and 11:20 three trains (940, 950, 1100) are in the station.",
+    "hi": "11:00 se 11:20 ke beech teen trains (940, 950, 1100) station pe."
+   }
+  },
+  {
+   "input": "arr = [900, 1235, 1100], dep = [1000, 1240, 1200]",
+   "output": "1",
+   "explain": {
+    "en": "No two trains overlap.",
+    "hi": "Koi do overlap nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n time →  900  940 950  1100 1120 1130 1200\n train1  [--]\n train2       [-----------------------]\n train3            [-----------]\n train4                  [------]\n at 1100: trains 2, 3, 4 present → 3 platforms\n```\nThe answer is the maximum number of trains present at once.",
+  "hi": "```\n time →  900  940 950  1100 1120 1130 1200\n train1  [--]\n train2       [-----------------------]\n train3            [-----------]\n train4                  [------]\n 1100 pe: trains 2, 3, 4 → 3 platforms\n```\nAnswer = ek saath maximum trains."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — count trains present at each arrival",
+    "hi": "Brute — har arrival pe present trains gino"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "The crowd peaks at some arrival moment. For each train i, count trains j with arr[j] ≤ arr[i] ≤ dep[j]. Take the maximum.",
+    "hi": "Bheed kisi arrival pe peak hoti. Har train i ke liye wo j gino jinke arr[j] ≤ arr[i] ≤ dep[j]. Maximum lo."
+   },
+   "algo": {
+    "en": [
+     "For each i: count j with arr[j] ≤ arr[i] ≤ dep[j].",
+     "ans = max count."
+    ],
+    "hi": [
+     "Har i: arr[j] ≤ arr[i] ≤ dep[j] wale j gino.",
+     "ans = max count."
+    ]
+   },
+   "oneLiner": {
+    "en": "Crowd at every arrival.",
+    "hi": "Har arrival pe bheed."
+   },
+   "pseudo": "for i: count = #j with arr[j] <= arr[i] <= dep[j]\n    ans = max(ans, count)\nreturn ans",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n × n pairs.",
+     "hi": "n × n pairs."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Counters.",
+     "hi": "Counters."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "crowd at each arrival",
+     "steps": [
+      [
+       "PICK",
+       "arrival time of train i"
+      ],
+      [
+       "COUNT",
+       "trains with arr ≤ t ≤ dep"
+      ],
+      [
+       "MAX",
+       "keep the biggest count"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har arrival pe bheed",
+     "steps": [
+      [
+       "CHUNO",
+       "train i ka arrival"
+      ],
+      [
+       "GINO",
+       "arr ≤ t ≤ dep wali trains"
+      ],
+      [
+       "MAX",
+       "sabse bada count"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — sort arrivals and departures, sweep",
+    "hi": "Optimal — arrivals aur departures sort, sweep"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Which train leaves doesn't matter, only how many are inside. Sort arrivals and departures separately and sweep time: next event is an arrival (arr[i] ≤ dep[j]) → +1, else a departure → −1. Track the max.",
+    "hi": "Kaunsi train gayi matter nahi, sirf andar kitni. Arrivals aur departures alag sort, time sweep: agla event arrival (arr[i] ≤ dep[j]) → +1, warna departure → −1. Max track."
+   },
+   "algo": {
+    "en": [
+     "Sort arr and dep.",
+     "i = j = 0, cnt = 0.",
+     "While i < n: arr[i] ≤ dep[j] → cnt++, i++; else cnt−−, j++.",
+     "    ans = max(ans, cnt)."
+    ],
+    "hi": [
+     "arr aur dep sort.",
+     "i = j = 0, cnt = 0.",
+     "i < n tak: arr[i] ≤ dep[j] → cnt++, i++; warna cnt−−, j++.",
+     "    ans = max(ans, cnt)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sweep events in time order.",
+    "hi": "Events time order me sweep."
+   },
+   "pseudo": "sort(arr); sort(dep); i = j = cnt = ans = 0\nwhile i < n:\n    if arr[i] <= dep[j]: cnt++; i++\n    else: cnt--; j++\n    ans = max(ans, cnt)\nreturn ans",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting; sweep is linear.",
+     "hi": "Sorting; sweep linear."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Pointers.",
+     "hi": "Pointers."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sweep events",
+     "steps": [
+      [
+       "SORT",
+       "arr and dep separately"
+      ],
+      [
+       "STEP",
+       "arr[i] ≤ dep[j] → +1, else −1"
+      ],
+      [
+       "MAX",
+       "track the max count"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "events sweep",
+     "steps": [
+      [
+       "SORT",
+       "arr aur dep alag"
+      ],
+      [
+       "STEP",
+       "arr[i] ≤ dep[j] → +1, warna −1"
+      ],
+      [
+       "MAX",
+       "max count track"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using < for ties",
+    "hi": "Tie pe <"
+   },
+   "f": {
+    "en": "Arrival equal to a departure needs a new platform → use ≤.",
+    "hi": "Arrival = departure → naya platform → ≤."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting pairs together",
+    "hi": "Pairs saath sort"
+   },
+   "f": {
+    "en": "Sort arr and dep independently — identities don't matter.",
+    "hi": "arr aur dep alag sort — kaunsi train, matter nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Counting only overlaps with the previous train",
+    "hi": "Sirf pichhli train se overlap"
+   },
+   "f": {
+    "en": "Three trains can overlap even if neighbours don't.",
+    "hi": "Teen trains overlap kar sakti bhale neighbours na karein."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Answer = max trains present at once.",
+   "Sort arrivals and departures separately, sweep.",
+   "Tie → arrival first (≤)."
+  ],
+  "hi": [
+   "Answer = ek saath max trains.",
+   "Arrivals aur departures alag sort, sweep.",
+   "Tie → arrival pehle (≤)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **arr = [900, 940, 950, 1100, 1500, 1800], dep = [910, 1200, 1120, 1130, 1900, 2000]**.\n1. **What do we want?** Platforms = the most trains standing at the station at the same moment.\n2. **Simplest:** at each arrival count who's inside: 900 → 1; 940 → 1 (900 left at 910); 950 → 2; 1100 → 3 (940, 950, 1100); 1500 → 1; 1800 → 2 → max 3. O(n²).\n3. **Unused fact:** we never need to know *which* train leaves — only that one does. So sort arrivals [900 940 950 1100 1500 1800] and departures [910 1120 1130 1200 1900 2000] separately.\n4. **Sweep time:** 900 in (1) · 910 out (0) · 940 in (1) · 950 in (2) · 1100 in (3) · 1120 out (2) · 1130 out (1) · 1200 out (0) · 1500 in (1) · 1800 in (2). Max = **3**.\n5. **Tie:** if a train arrives at 1120 exactly, count the arrival first (≤) — the leaving train still occupies its platform.",
+  "hi": "**arr = [900, 940, 950, 1100, 1500, 1800], dep = [910, 1200, 1120, 1130, 1900, 2000]** lete hain.\n1. **Chahiye kya?** Platforms = ek hi pal me station pe khadi sabse zyada trains.\n2. **Sabse simple:** har arrival pe andar kaun: 900 → 1; 940 → 1 (900 wali 910 pe gayi); 950 → 2; 1100 → 3 (940, 950, 1100); 1500 → 1; 1800 → 2 → max 3. O(n²).\n3. **Jo fact use nahi kiya:** *kaunsi* train gayi, kabhi nahi chahiye — bas ek gayi. To arrivals [900 940 950 1100 1500 1800] aur departures [910 1120 1130 1200 1900 2000] alag sort.\n4. **Time sweep:** 900 in (1) · 910 out (0) · 940 in (1) · 950 in (2) · 1100 in (3) · 1120 out (2) · 1130 out (1) · 1200 out (0) · 1500 in (1) · 1800 in (2). Max = **3**.\n5. **Tie:** koi train exactly 1120 pe aaye to arrival pehle gino (≤) — jaane wali train abhi platform pe hai."
+ }
+}

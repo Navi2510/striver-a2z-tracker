@@ -1,0 +1,246 @@
+{
+ "title": "Jump Game",
+ "links": [
+  {
+   "name": "LeetCode 55",
+   "url": "https://leetcode.com/problems/jump-game/"
+  }
+ ],
+ "problem": {
+  "en": "You start at index 0. `nums[i]` is the **maximum** jump length from index i. Return `true` if you can reach the last index.",
+  "hi": "Index 0 se shuru. `nums[i]` = index i se **maximum** jump length. Last index tak pahunch sako to `true`."
+ },
+ "examples": [
+  {
+   "input": "nums = [2, 3, 1, 1, 4]",
+   "output": "true",
+   "explain": {
+    "en": "0 → 1 (jump 1) → 4 (jump 3).",
+    "hi": "0 → 1 (jump 1) → 4 (jump 3)."
+   }
+  },
+  {
+   "input": "nums = [3, 2, 1, 0, 4]",
+   "output": "false",
+   "explain": {
+    "en": "Every path lands on index 3, whose value is 0.",
+    "hi": "Har raasta index 3 pe atakta, value 0."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n nums  = 3 2 1 0 4\n index = 0 1 2 3 4\n from 0 reach ≤ 3, from 1 ≤ 3, from 2 ≤ 3, from 3 ≤ 3 → index 4 never reached\n```\nOnly the farthest reachable index matters.",
+  "hi": "```\n nums  = 3 2 1 0 4\n index = 0 1 2 3 4\n 0 se ≤ 3, 1 se ≤ 3, 2 se ≤ 3, 3 se ≤ 3 → index 4 kabhi nahi\n```\nSirf sabse door reachable index matter karta."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — mark every reachable index",
+    "hi": "Brute — har reachable index mark"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "reach[0] = true. From each reachable i, mark i+1 … i+nums[i] reachable. Answer is reach[n−1].",
+    "hi": "reach[0] = true. Har reachable i se i+1 … i+nums[i] mark. Answer reach[n−1]."
+   },
+   "algo": {
+    "en": [
+     "reach[0] = true.",
+     "For i: if reach[i], mark i+1 … i+nums[i].",
+     "Return reach[n − 1]."
+    ],
+    "hi": [
+     "reach[0] = true.",
+     "Har i: reach[i] ho to i+1 … i+nums[i] mark.",
+     "reach[n − 1] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Spread reachability forward.",
+    "hi": "Reachability aage failao."
+   },
+   "pseudo": "reach[0] = true\nfor i in 0..n-1:\n    if reach[i]: mark reach[i+1 .. i+nums[i]]\nreturn reach[n-1]",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Each index may mark up to n others.",
+     "hi": "Har index n tak mark kar sakta."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "reach array.",
+     "hi": "reach array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "mark reachable",
+     "steps": [
+      [
+       "START",
+       "reach[0] = true"
+      ],
+      [
+       "SPREAD",
+       "from each reachable i mark i+1 … i+nums[i]"
+      ],
+      [
+       "READ",
+       "reach[n − 1]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "reachable mark",
+     "steps": [
+      [
+       "START",
+       "reach[0] = true"
+      ],
+      [
+       "FAILAO",
+       "har reachable i se i+1 … i+nums[i] mark"
+      ],
+      [
+       "PADHO",
+       "reach[n − 1]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — track the farthest reach",
+    "hi": "Optimal — sabse door pahunch track"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "If you can reach index r, you can reach every index before it (jumps can be shorter). So reachability is one number: maxReach. Walk i; if i > maxReach you're stuck; else maxReach = max(maxReach, i + nums[i]).",
+    "hi": "Index r tak pahunch sakte to uske pehle ke saare bhi (chhota jump le sakte). To reachability ek number: maxReach. i chalao; i > maxReach → atke; warna maxReach = max(maxReach, i + nums[i])."
+   },
+   "algo": {
+    "en": [
+     "maxReach = 0.",
+     "For i: i > maxReach → false.",
+     "    maxReach = max(maxReach, i + nums[i]).",
+     "Return true."
+    ],
+    "hi": [
+     "maxReach = 0.",
+     "Har i: i > maxReach → false.",
+     "    maxReach = max(maxReach, i + nums[i]).",
+     "true return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Farthest reach so far.",
+    "hi": "Ab tak ki sabse door pahunch."
+   },
+   "pseudo": "maxReach = 0\nfor i in 0..n-1:\n    if i > maxReach: return false\n    maxReach = max(maxReach, i + nums[i])\nreturn true",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "One variable.",
+     "hi": "Ek variable."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "farthest reach",
+     "steps": [
+      [
+       "CHECK",
+       "i > maxReach → false"
+      ],
+      [
+       "GROW",
+       "maxReach = max(maxReach, i + nums[i])"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sabse door pahunch",
+     "steps": [
+      [
+       "CHECK",
+       "i > maxReach → false"
+      ],
+      [
+       "BADHAO",
+       "maxReach = max(maxReach, i + nums[i])"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Jumping exactly nums[i]",
+    "hi": "Exactly nums[i] jump"
+   },
+   "f": {
+    "en": "nums[i] is the maximum — shorter jumps are allowed.",
+    "hi": "nums[i] maximum hai — chhote jumps allowed."
+   }
+  },
+  {
+   "m": {
+    "en": "Zeros",
+    "hi": "Zeros"
+   },
+   "f": {
+    "en": "A 0 is only a trap if maxReach can't pass it.",
+    "hi": "0 sirf tab trap jab maxReach use cross na kar sake."
+   }
+  },
+  {
+   "m": {
+    "en": "Single element",
+    "hi": "Ek element"
+   },
+   "f": {
+    "en": "Already at the last index → true.",
+    "hi": "Pehle se last index → true."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Reachable set is always a prefix → one number maxReach.",
+   "i > maxReach → false.",
+   "O(n), O(1)."
+  ],
+  "hi": [
+   "Reachable set hamesha prefix → ek number maxReach.",
+   "i > maxReach → false.",
+   "O(n), O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **nums = [3, 2, 1, 0, 4]**.\n1. **What do we want?** Can index 4 be reached from index 0?\n2. **Simplest:** mark what each reachable index can reach: 0 → {1, 2, 3}; 1 → {2, 3}; 2 → {3}; 3 → {} (value 0). Index 4 never marked → false. That's O(n²) marking.\n3. **Unused fact:** if index 3 is reachable then 1 and 2 are too — you can always jump shorter. So \"reachable\" is just everything up to some **maxReach**.\n4. **Track one number:** i = 0 → maxReach 3; i = 1 → max(3, 3) = 3; i = 2 → 3; i = 3 → 3; i = 4 > 3 → stuck → false.\n5. **Check with [2, 3, 1, 1, 4]:** maxReach 2 → 4 → done (≥ last index) → true. O(n), O(1).",
+  "hi": "**nums = [3, 2, 1, 0, 4]** lete hain.\n1. **Chahiye kya?** Index 0 se index 4 tak pahunch sakte?\n2. **Sabse simple:** har reachable index kahan tak pahunchta mark karo: 0 → {1, 2, 3}; 1 → {2, 3}; 2 → {3}; 3 → {} (value 0). Index 4 kabhi mark nahi → false. O(n²) marking.\n3. **Jo fact use nahi kiya:** index 3 reachable to 1 aur 2 bhi — chhota jump hamesha le sakte. To \"reachable\" = kisi **maxReach** tak sab kuch.\n4. **Ek number track:** i = 0 → maxReach 3; i = 1 → max(3, 3) = 3; i = 2 → 3; i = 3 → 3; i = 4 > 3 → atke → false.\n5. **[2, 3, 1, 1, 4] pe check:** maxReach 2 → 4 → done (≥ last index) → true. O(n), O(1)."
+ }
+}

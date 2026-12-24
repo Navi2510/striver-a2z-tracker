@@ -257,7 +257,23 @@
   "s11-t3-q3",
   "s11-t3-q4",
   "s11-t3-q5",
-  "s11-t3-q6"
+  "s11-t3-q6",
+  "s12-t1-q1",
+  "s12-t1-q2",
+  "s12-t1-q3",
+  "s12-t1-q4",
+  "s12-t1-q5",
+  "s12-t2-q1",
+  "s12-t2-q2",
+  "s12-t2-q3",
+  "s12-t2-q4",
+  "s12-t2-q5",
+  "s12-t2-q6",
+  "s12-t2-q7",
+  "s12-t2-q8",
+  "s12-t2-q9",
+  "s12-t2-q10",
+  "s12-t2-q11"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -517,6 +533,22 @@
   "s11-t3-q3": "Kth largest element in a stream of running integers",
   "s11-t3-q4": "Maximum Sum Combination",
   "s11-t3-q5": "Find Median from Data Stream",
-  "s11-t3-q6": "K most frequent elements"
+  "s11-t3-q6": "K most frequent elements",
+  "s12-t1-q1": "Assign Cookies",
+  "s12-t1-q2": "Fractional Knapsack Problem",
+  "s12-t1-q3": "Greedy algorithm to find minimum number of coins",
+  "s12-t1-q4": "Lemonade Change",
+  "s12-t1-q5": "Valid Parenthesis Checker",
+  "s12-t2-q1": "N meetings in one room",
+  "s12-t2-q2": "Jump Game",
+  "s12-t2-q3": "Jump Game 2",
+  "s12-t2-q4": "Minimum number of platforms required for a railway",
+  "s12-t2-q5": "Job Sequencing Problem",
+  "s12-t2-q6": "Candy",
+  "s12-t2-q7": "Shortest Job First (SJF) CPU Scheduling",
+  "s12-t2-q8": "LRU Page Replacement Algorithm",
+  "s12-t2-q9": "Insert Interval",
+  "s12-t2-q10": "Merge Intervals",
+  "s12-t2-q11": "Non-overlapping Intervals"
  }
 }

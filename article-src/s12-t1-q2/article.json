@@ -1,0 +1,246 @@
+{
+ "title": "Fractional Knapsack Problem",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Fractional+Knapsack+Problem"
+  }
+ ],
+ "problem": {
+  "en": "Items have values `val[i]` and weights `wt[i]`; the bag holds weight `W`. You may take a **fraction** of an item (half the weight gives half the value). Return the **maximum total value**.",
+  "hi": "Items ki values `val[i]` aur weights `wt[i]`; bag `W` weight le sakta. Item ka **hissa** bhi le sakte (aadha weight = aadhi value). **Maximum total value** return karo."
+ },
+ "examples": [
+  {
+   "input": "val = [60, 100, 120], wt = [10, 20, 30], W = 50",
+   "output": "240.0",
+   "explain": {
+    "en": "Ratios 6, 5, 4. Take item 1 (10 kg, 60) and item 2 (20 kg, 100), then 20 of 30 kg of item 3 → 120 · 20/30 = 80. Total 240.",
+    "hi": "Ratios 6, 5, 4. Item 1 (10 kg, 60) aur item 2 (20 kg, 100), phir item 3 ka 30 me se 20 kg → 120 · 20/30 = 80. Total 240."
+   }
+  },
+  {
+   "input": "val = [60, 100], wt = [10, 20], W = 50",
+   "output": "160.0",
+   "explain": {
+    "en": "Everything fits.",
+    "hi": "Sab fit."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n item   val  wt  val/wt\n  A      60  10    6.0   ← best value per kg\n  B     100  20    5.0\n  C     120  30    4.0\n fill by val/wt: A (10) → B (20) → 20 kg of C\n```\nBecause items can be cut, every kilo should carry the most value possible.",
+  "hi": "```\n item   val  wt  val/wt\n  A      60  10    6.0   ← per kg sabse zyada value\n  B     100  20    5.0\n  C     120  30    4.0\n val/wt se bharo: A (10) → B (20) → C ka 20 kg\n```\nItems kat sakte, to har kilo me sabse zyada value aani chahiye."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — pick the best ratio each time by scanning",
+    "hi": "Brute — har baar scan karke best ratio"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "While the bag has room, scan all unused items for the highest value/weight, take as much of it as fits.",
+    "hi": "Bag me jagah ho tab tak saare unused items me sabse bada value/weight dhoondo, jitna fit ho utna lo."
+   },
+   "algo": {
+    "en": [
+     "While W > 0: best = unused item with max val/wt.",
+     "    wt ≤ W → take all; else take W/wt of it and stop."
+    ],
+    "hi": [
+     "W > 0 tak: best = max val/wt wala unused item.",
+     "    wt ≤ W → poora; warna W/wt hissa aur stop."
+    ]
+   },
+   "oneLiner": {
+    "en": "Best ratio first, found by scanning.",
+    "hi": "Best ratio pehle, scan se."
+   },
+   "pseudo": "while W > 0:\n    best = argmax val/wt among unused\n    if none: break\n    if wt[best] <= W: total += val[best]; W -= wt[best]\n    else: total += val[best]/wt[best]*W; W = 0",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n scans of n items.",
+     "hi": "n items ke n scans."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "used array.",
+     "hi": "used array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "best ratio by scanning",
+     "steps": [
+      [
+       "SCAN",
+       "unused item with max val/wt"
+      ],
+      [
+       "TAKE",
+       "all of it, or the fraction that fits"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "scan se best ratio",
+     "steps": [
+      [
+       "SCAN",
+       "max val/wt wala unused item"
+      ],
+      [
+       "LO",
+       "poora, ya jitna fit ho"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — sort by value/weight",
+    "hi": "Optimal — value/weight se sort"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Sort items once by value/weight, biggest first. Take whole items while they fit; the first one that doesn't fit is cut to fill the bag exactly.",
+    "hi": "Items ek baar value/weight se sort, bada pehle. Jab tak fit ho poore lo; pehla jo fit na ho use kaat ke bag exactly bharo."
+   },
+   "algo": {
+    "en": [
+     "Sort items by val/wt descending.",
+     "For each: wt ≤ W → take all, W −= wt.",
+     "    Else take val/wt · W and stop."
+    ],
+    "hi": [
+     "Items val/wt descending sort.",
+     "Har ek: wt ≤ W → poora, W −= wt.",
+     "    Warna val/wt · W lo aur stop."
+    ]
+   },
+   "oneLiner": {
+    "en": "Highest value per kg first.",
+    "hi": "Per kg sabse zyada value pehle."
+   },
+   "pseudo": "sort items by val/wt desc\nfor item:\n    if wt <= W: total += val; W -= wt\n    else: total += val/wt * W; break\nreturn total",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Index array.",
+     "hi": "Index array."
+    }
+   },
+   "formula": {
+    "en": "**Value from a fraction:** taking x kg of an item worth val for wt kg gives val · x / wt = (val/wt) · x. Item C: 120 for 30 kg, 20 kg left → (120/30) · 20 = 4 · 20 = 80. That's why the ratio val/wt is the right sort key: it's the value of one kilo.",
+    "hi": "**Hisse ki value:** wt kg ka item val ka ho, x kg lo to value val · x / wt = (val/wt) · x. Item C: 30 kg ke 120, 20 kg bachi → (120/30) · 20 = 4 · 20 = 80. Isiliye val/wt sahi sort key: ek kilo ki value."
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort by ratio",
+     "steps": [
+      [
+       "SORT",
+       "val/wt descending"
+      ],
+      [
+       "FILL",
+       "take whole items while they fit"
+      ],
+      [
+       "CUT",
+       "last item: val/wt × remaining W"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ratio se sort",
+     "steps": [
+      [
+       "SORT",
+       "val/wt descending"
+      ],
+      [
+       "BHARO",
+       "fit hone tak poore items"
+      ],
+      [
+       "KAATO",
+       "aakhri item: val/wt × bacha W"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Integer division for the ratio",
+    "hi": "Ratio me integer division"
+   },
+   "f": {
+    "en": "Cast to double: 100/30 as ints is 3, not 3.33.",
+    "hi": "double cast: int me 100/30 = 3, 3.33 nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting by value alone",
+    "hi": "Sirf value se sort"
+   },
+   "f": {
+    "en": "A heavy valuable item can lose to a light one: compare value per kg.",
+    "hi": "Bhaari keemti item halke se haar sakta: per kg compare."
+   }
+  },
+  {
+   "m": {
+    "en": "Using this for 0/1 knapsack",
+    "hi": "0/1 knapsack me ye use"
+   },
+   "f": {
+    "en": "Greedy is correct only when items can be split; 0/1 needs DP.",
+    "hi": "Greedy tabhi sahi jab items kat sakein; 0/1 me DP."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sort by val/wt descending.",
+   "Take whole items, cut the last one.",
+   "O(n log n); greedy works only because fractions are allowed."
+  ],
+  "hi": [
+   "val/wt descending sort.",
+   "Poore items lo, aakhri ko kaato.",
+   "O(n log n); greedy sirf isliye chalta kyunki hissa allowed."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **val = [60, 100, 120], wt = [10, 20, 30], W = 50**.\n1. **What do we want?** Fill 50 kg with the most value; items can be cut.\n2. **Try \"biggest value first\":** C (30 kg, 120) → 20 kg left → B (20 kg, 100) → full. Total 220.\n3. **Look per kilo:** A = 60/10 = 6, B = 100/20 = 5, C = 120/30 = 4. A kilo of A is worth more than a kilo of C, and since we can cut, we should spend every kilo on the richest item.\n4. **Fill by ratio:** A all (10 kg, 60) → B all (20 kg, 100) → 20 kg of C = 4 · 20 = 80. Total **240** > 220.\n5. **Cost:** one sort by ratio → O(n log n). Scanning for the best ratio every time would be O(n²).",
+  "hi": "**val = [60, 100, 120], wt = [10, 20, 30], W = 50** lete hain.\n1. **Chahiye kya?** 50 kg me sabse zyada value; items kat sakte.\n2. **\"Sabse badi value pehle\" try:** C (30 kg, 120) → 20 kg bacha → B (20 kg, 100) → full. Total 220.\n3. **Per kilo dekho:** A = 60/10 = 6, B = 100/20 = 5, C = 120/30 = 4. A ka kilo C ke kilo se keemti, aur kaat sakte, to har kilo sabse keemti item pe lagao.\n4. **Ratio se bharo:** A poora (10 kg, 60) → B poora (20 kg, 100) → C ka 20 kg = 4 · 20 = 80. Total **240** > 220.\n5. **Cost:** ratio se ek sort → O(n log n). Har baar best ratio scan O(n²)."
+ }
+}

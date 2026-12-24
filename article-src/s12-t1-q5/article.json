@@ -1,0 +1,349 @@
+{
+ "title": "Valid Parenthesis Checker",
+ "links": [
+  {
+   "name": "LeetCode 678",
+   "url": "https://leetcode.com/problems/valid-parenthesis-string/"
+  }
+ ],
+ "problem": {
+  "en": "A string has `(`, `)` and `*`. Each `*` can be `(`, `)` or empty. Return `true` if some choice makes the string a valid bracket sequence.",
+  "hi": "String me `(`, `)` aur `*` hain. Har `*` `(`, `)` ya khaali ho sakta. Agar koi choice string ko valid bracket sequence bana de to `true`."
+ },
+ "examples": [
+  {
+   "input": "s = \"(*)\"",
+   "output": "true",
+   "explain": {
+    "en": "* as empty → ().",
+    "hi": "* khaali → ()."
+   }
+  },
+  {
+   "input": "s = \"(*))\"",
+   "output": "true",
+   "explain": {
+    "en": "* as ( → (()).",
+    "hi": "* = ( → (())."
+   }
+  },
+  {
+   "input": "s = \"(()*((\"",
+   "output": "false",
+   "explain": {
+    "en": "Two ( at the end can never be closed.",
+    "hi": "End ke do ( kabhi band nahi ho sakte."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n track 'open' = unmatched ( so far\n without *: open must never go below 0 and must end at 0\n with *: open is not one number but a RANGE [min, max]\n \"(*)\": ( → [1,1]   * → [0,2]   ) → [−1→0, 1]  → 0 is possible ✓\n```",
+  "hi": "```\n 'open' = ab tak ke unmatched ( \n * ke bina: open kabhi 0 se neeche nahi aur end me 0\n * ke saath: open ek number nahi, ek RANGE [min, max]\n \"(*)\": ( → [1,1]   * → [0,2]   ) → [−1→0, 1]  → 0 possible ✓\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — try all 3 options for every *",
+    "hi": "Brute — har * ke 3 options try"
+   },
+   "short": {
+    "en": "O(3ⁿ)",
+    "hi": "O(3ⁿ)"
+   },
+   "intuition": {
+    "en": "Recurse with (index, open). For * branch three ways: open + 1, open − 1, same. Fail if open < 0, succeed at the end if open == 0.",
+    "hi": "(index, open) ke saath recursion. * pe teen branch: open + 1, open − 1, same. open < 0 → fail, end me open == 0 → success."
+   },
+   "algo": {
+    "en": [
+     "f(i, open): open < 0 → false; i == n → open == 0.",
+     "( → f(i+1, open+1); ) → f(i+1, open−1).",
+     "* → any of the three."
+    ],
+    "hi": [
+     "f(i, open): open < 0 → false; i == n → open == 0.",
+     "( → f(i+1, open+1); ) → f(i+1, open−1).",
+     "* → teeno me koi bhi."
+    ]
+   },
+   "oneLiner": {
+    "en": "Try every meaning of *.",
+    "hi": "* ka har matlab try."
+   },
+   "pseudo": "f(i, open):\n    if open < 0: return false\n    if i == n: return open == 0\n    if s[i] == '(': return f(i+1, open+1)\n    if s[i] == ')': return f(i+1, open-1)\n    return f(i+1, open+1) or f(i+1, open-1) or f(i+1, open)",
+   "tc": {
+    "v": "O(3ⁿ)",
+    "why": {
+     "en": "Three branches per *.",
+     "hi": "Har * pe teen branch."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth.",
+     "hi": "Recursion depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "try every *",
+     "steps": [
+      [
+       "BASE",
+       "open < 0 → false, end → open == 0"
+      ],
+      [
+       "FIXED",
+       "( → +1, ) → −1"
+      ],
+      [
+       "STAR",
+       "try +1, −1, 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har * try",
+     "steps": [
+      [
+       "BASE",
+       "open < 0 → false, end → open == 0"
+      ],
+      [
+       "FIXED",
+       "( → +1, ) → −1"
+      ],
+      [
+       "STAR",
+       "+1, −1, 0 try"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — memoize (i, open)",
+    "hi": "Better — (i, open) memo"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "The same (i, open) pair is reached through many paths. Store its answer; there are only n · n pairs.",
+    "hi": "Same (i, open) kai raaston se aata. Answer save karo; sirf n · n pairs."
+   },
+   "algo": {
+    "en": [
+     "Same recursion.",
+     "dp[i][open] cached → return it.",
+     "Save the result before returning."
+    ],
+    "hi": [
+     "Same recursion.",
+     "dp[i][open] cached → return.",
+     "Return se pehle save."
+    ]
+   },
+   "oneLiner": {
+    "en": "Recursion + cache.",
+    "hi": "Recursion + cache."
+   },
+   "pseudo": "f(i, open):\n    base cases\n    if dp[i][open] known: return it\n    dp[i][open] = (same choices)\n    return dp[i][open]",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n × n states, O(1) each.",
+     "hi": "n × n states, har ek O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "dp table.",
+     "hi": "dp table."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "recursion + memo",
+     "steps": [
+      [
+       "LOOK",
+       "dp[i][open] known → return"
+      ],
+      [
+       "SOLVE",
+       "same 3 choices"
+      ],
+      [
+       "SAVE",
+       "store the result"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "recursion + memo",
+     "steps": [
+      [
+       "DEKHO",
+       "dp[i][open] pata → return"
+      ],
+      [
+       "SOLVE",
+       "wahi 3 choices"
+      ],
+      [
+       "SAVE",
+       "result save"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — range of possible open counts",
+    "hi": "Optimal — possible open count ki range"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Instead of tracking every branch, keep the smallest and largest possible open count. ( raises both, ) lowers both, * lowers min and raises max. If max < 0 we have too many ) whatever we choose. min can't go below 0 (we'd just pick a different * meaning). Valid if 0 is reachable at the end: min == 0.",
+    "hi": "Har branch track karne ki jagah sabse chhota aur sabse bada possible open count rakho. ( dono badhata, ) dono ghatata, * min ghatata aur max badhata. max < 0 → kuch bhi chuno, ) zyada. min 0 se neeche nahi (alag * choice le lenge). End me 0 reachable ho: min == 0."
+   },
+   "algo": {
+    "en": [
+     "min = max = 0.",
+     "( → min++, max++; ) → min−−, max−−; * → min−−, max++.",
+     "max < 0 → false; min < 0 → min = 0.",
+     "Return min == 0."
+    ],
+    "hi": [
+     "min = max = 0.",
+     "( → min++, max++; ) → min−−, max−−; * → min−−, max++.",
+     "max < 0 → false; min < 0 → min = 0.",
+     "min == 0 return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Track [min, max] open.",
+    "hi": "[min, max] open track."
+   },
+   "pseudo": "min = max = 0\nfor c in s:\n    if c == '(': min++; max++\n    elif c == ')': min--; max--\n    else: min--; max++\n    if max < 0: return false\n    if min < 0: min = 0\nreturn min == 0",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One pass.",
+     "hi": "Ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Two counters.",
+     "hi": "Do counters."
+    }
+   },
+   "formula": {
+    "en": "**Why every value between min and max is reachable:** each * shifts open by −1, 0 or +1, so the possible counts form a continuous block. \"(*)\": after ( → {1}; after * → {0, 1, 2}; after ) → {−1, 0, 1} minus the invalid −1 → {0, 1} → min 0, max 1 → 0 reachable → true.",
+    "hi": "**min aur max ke beech har value reachable kyun:** har * open ko −1, 0 ya +1 shift karta, to possible counts ek lagaataar block. \"(*)\": ( ke baad {1}; * ke baad {0, 1, 2}; ) ke baad {−1, 0, 1} me se invalid −1 hatao → {0, 1} → min 0, max 1 → 0 reachable → true."
+   },
+   "approachBox": {
+    "en": {
+     "title": "range of open",
+     "steps": [
+      [
+       "UPDATE",
+       "( +1 +1, ) −1 −1, * −1 +1 on [min, max]"
+      ],
+      [
+       "FAIL",
+       "max < 0 → false"
+      ],
+      [
+       "CLAMP",
+       "min < 0 → 0; end: min == 0"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "open ki range",
+     "steps": [
+      [
+       "UPDATE",
+       "[min, max] pe ( +1 +1, ) −1 −1, * −1 +1"
+      ],
+      [
+       "FAIL",
+       "max < 0 → false"
+      ],
+      [
+       "CLAMP",
+       "min < 0 → 0; end: min == 0"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Letting min go negative",
+    "hi": "min negative hone dena"
+   },
+   "f": {
+    "en": "A negative open count is invalid — clamp min to 0.",
+    "hi": "Negative open invalid — min ko 0 pe clamp."
+   }
+  },
+  {
+   "m": {
+    "en": "Checking only max ≥ 0 at the end",
+    "hi": "End me sirf max ≥ 0 check"
+   },
+   "f": {
+    "en": "The end condition is min == 0 (zero open is possible).",
+    "hi": "End condition min == 0 (zero open possible)."
+   }
+  },
+  {
+   "m": {
+    "en": "Treating * as only ( or )",
+    "hi": "* ko sirf ( ya ) maanna"
+   },
+   "f": {
+    "en": "Empty is also allowed: \"(*)\" needs * = empty.",
+    "hi": "Khaali bhi allowed: \"(*)\" me * = khaali."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Without *, a single open counter decides validity.",
+   "With *, open becomes a range [min, max].",
+   "Clamp min at 0; fail if max < 0; answer min == 0."
+  ],
+  "hi": [
+   "* ke bina ek open counter kaafi.",
+   "* ke saath open ek range [min, max].",
+   "min 0 pe clamp; max < 0 → fail; answer min == 0."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **s = \"(*))\"**.\n1. **What do we want?** Can * be chosen so brackets match?\n2. **Without stars:** count open: ( → 1, ) → 0. Valid if it never drops below 0 and ends at 0.\n3. **Simplest:** try all meanings of * — here 3 options: \"(())\" ✓, \"()))\" ✗, \"()))\" with * empty = \"())\" ✗ → true. With many stars that's 3ⁿ.\n4. **Unused fact:** we don't care *which* choice, only whether open can be 0 at the end. Track the possible open counts as a range:\n   - ( → [1, 1] · * → [0, 2] · ) → [−1, 1] → clamp → [0, 1] · ) → [−1, 0] → clamp → [0, 0].\n5. **End:** min = 0 → zero open is possible → true. One pass, O(1).",
+  "hi": "**s = \"(*))\"** lete hain.\n1. **Chahiye kya?** * aise chun sakte ki brackets match hon?\n2. **Stars ke bina:** open gino: ( → 1, ) → 0. Valid agar kabhi 0 se neeche nahi aur end me 0.\n3. **Sabse simple:** * ke saare matlab try — yahan 3: \"(())\" ✓, \"()))\" ✗, * khaali \"())\" ✗ → true. Bahut stars pe 3ⁿ.\n4. **Jo fact use nahi kiya:** *kaunsi* choice se matlab nahi, bas end me open 0 ho sakta ya nahi. Possible open counts ko range ki tarah rakho:\n   - ( → [1, 1] · * → [0, 2] · ) → [−1, 1] → clamp → [0, 1] · ) → [−1, 0] → clamp → [0, 0].\n5. **End:** min = 0 → zero open possible → true. Ek pass, O(1)."
+ }
+}

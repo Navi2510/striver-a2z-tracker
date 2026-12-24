@@ -1,0 +1,254 @@
+{
+ "title": "Merge Intervals",
+ "links": [
+  {
+   "name": "LeetCode 56",
+   "url": "https://leetcode.com/problems/merge-intervals/"
+  }
+ ],
+ "problem": {
+  "en": "Given `intervals[i] = [start, end]` in any order, merge all overlapping intervals and return the non-overlapping result.",
+  "hi": "`intervals[i] = [start, end]` kisi bhi order me; saare overlapping intervals merge karke non-overlapping result return karo."
+ },
+ "examples": [
+  {
+   "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+   "output": "[[1,6],[8,10],[15,18]]",
+   "explain": {
+    "en": "[1,3] and [2,6] overlap.",
+    "hi": "[1,3] aur [2,6] overlap."
+   }
+  },
+  {
+   "input": "intervals = [[1,4],[4,5]]",
+   "output": "[[1,5]]",
+   "explain": {
+    "en": "Touching counts as overlapping.",
+    "hi": "Chhoona bhi overlap."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n unsorted: [8,10] [1,3] [15,18] [2,6]\n sorted:   [1,3] [2,6] [8,10] [15,18]\n after sorting, an interval can only merge with the one being built just before it\n```",
+  "hi": "```\n unsorted: [8,10] [1,3] [15,18] [2,6]\n sorted:   [1,3] [2,6] [8,10] [15,18]\n sort ke baad interval sirf usse pehle ban rahe interval se merge ho sakta\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — sort, then extend each by scanning ahead",
+    "hi": "Brute — sort, phir aage scan karke badhao"
+   },
+   "short": {
+    "en": "O(n log n + n²)",
+    "hi": "O(n log n + n²)"
+   },
+   "intuition": {
+    "en": "After sorting, start a merged interval at i and scan forward while the next starts ≤ the current end, extending the end. Skip intervals already inside the last merged one.",
+    "hi": "Sort ke baad i se merged interval shuru, aage scan jab tak agla current end ≤ pe shuru, end badhao. Jo last merged ke andar, skip."
+   },
+   "algo": {
+    "en": [
+     "Sort by start.",
+     "For i: inside last merged → skip.",
+     "    For j > i: start ≤ e → e = max; else break.",
+     "    Add [s, e]."
+    ],
+    "hi": [
+     "Start se sort.",
+     "Har i: last merged ke andar → skip.",
+     "    j > i: start ≤ e → e = max; warna break.",
+     "    [s, e] add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort, grow each by scanning.",
+    "hi": "Sort, har ek scan se badhao."
+   },
+   "pseudo": "sort by start\nfor i:\n    if res and iv[i].end <= res.last.end: continue\n    s, e = iv[i]\n    for j > i: if iv[j].start <= e: e = max(e, iv[j].end) else break\n    res.add([s, e])",
+   "tc": {
+    "v": "O(n log n + n²)",
+    "why": {
+     "en": "The inner scan can repeat work.",
+     "hi": "Inner scan kaam dohra sakta."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Result.",
+     "hi": "Result."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "grow by scanning",
+     "steps": [
+      [
+       "SORT",
+       "by start"
+      ],
+      [
+       "SKIP",
+       "inside the last merged → skip"
+      ],
+      [
+       "GROW",
+       "scan ahead while start ≤ end"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "scan se badhao",
+     "steps": [
+      [
+       "SORT",
+       "start se"
+      ],
+      [
+       "SKIP",
+       "last merged ke andar → skip"
+      ],
+      [
+       "BADHAO",
+       "start ≤ end tak aage scan"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — sort + one pass",
+    "hi": "Optimal — sort + ek pass"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "After sorting by start, compare each interval only with the last one in the answer: overlap (start ≤ last end) → extend; otherwise start a new one.",
+    "hi": "Start se sort ke baad har interval ko sirf answer ke last se compare: overlap (start ≤ last end) → badhao; warna naya."
+   },
+   "algo": {
+    "en": [
+     "Sort by start.",
+     "For each: res empty or last.end < start → add.",
+     "    Else last.end = max(last.end, end)."
+    ],
+    "hi": [
+     "Start se sort.",
+     "Har ek: res khaali ya last.end < start → add.",
+     "    Warna last.end = max(last.end, end)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Compare with the last merged only.",
+    "hi": "Sirf last merged se compare."
+   },
+   "pseudo": "sort by start\nfor cur:\n    if res empty or res.last.end < cur.start: res.add(cur)\n    else: res.last.end = max(res.last.end, cur.end)\nreturn res",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting; the pass is linear.",
+     "hi": "Sorting; pass linear."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Result.",
+     "hi": "Result."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "one pass",
+     "steps": [
+      [
+       "SORT",
+       "by start"
+      ],
+      [
+       "NEW",
+       "last.end < start → new interval"
+      ],
+      [
+       "EXTEND",
+       "else last.end = max"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek pass",
+     "steps": [
+      [
+       "SORT",
+       "start se"
+      ],
+      [
+       "NAYA",
+       "last.end < start → naya interval"
+      ],
+      [
+       "BADHAO",
+       "warna last.end = max"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Setting end = cur.end",
+    "hi": "end = cur.end set karna"
+   },
+   "f": {
+    "en": "[1,10] and [2,3] → keep 10: use max.",
+    "hi": "[1,10] aur [2,3] → 10 rakho: max."
+   }
+  },
+  {
+   "m": {
+    "en": "Skipping the sort",
+    "hi": "Sort skip"
+   },
+   "f": {
+    "en": "[8,10], [1,3], [2,6] unsorted gives wrong merges.",
+    "hi": "Unsorted [8,10], [1,3], [2,6] galat merge."
+   }
+  },
+  {
+   "m": {
+    "en": "Strict overlap",
+    "hi": "Strict overlap"
+   },
+   "f": {
+    "en": "[1,4] and [4,5] merge here (≤).",
+    "hi": "[1,4] aur [4,5] yahan merge (≤)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Sort by start.",
+   "Merge into the last interval or start a new one.",
+   "O(n log n)."
+  ],
+  "hi": [
+   "Start se sort.",
+   "Last interval me merge ya naya.",
+   "O(n log n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **intervals = [8,10], [1,3], [15,18], [2,6]**.\n1. **What do we want?** Combine every group of overlapping intervals.\n2. **Unsorted is hard:** [8,10] and [1,3] don't touch, but [2,6] touches [1,3] — we'd have to compare everyone with everyone.\n3. **Sort by start:** [1,3] [2,6] [8,10] [15,18]. Now an interval can only overlap the group just before it (anything earlier ended even sooner).\n4. **One pass:** [1,3] → new · [2,6]: 2 ≤ 3 → extend to [1,6] · [8,10]: 8 > 6 → new · [15,18]: 15 > 10 → new.\n5. **Result:** [1,6] [8,10] [15,18]. O(n log n) for the sort, O(n) for the pass.",
+  "hi": "**intervals = [8,10], [1,3], [15,18], [2,6]** lete hain.\n1. **Chahiye kya?** Overlap karne wale har group ko jodo.\n2. **Unsorted mushkil:** [8,10] aur [1,3] nahi chhoote, par [2,6], [1,3] ko chhoota — sab ko sab se compare karna padega.\n3. **Start se sort:** [1,3] [2,6] [8,10] [15,18]. Ab interval sirf theek pehle wale group se overlap kar sakta (usse pehle wale aur jaldi khatam).\n4. **Ek pass:** [1,3] → naya · [2,6]: 2 ≤ 3 → [1,6] tak badhao · [8,10]: 8 > 6 → naya · [15,18]: 15 > 10 → naya.\n5. **Result:** [1,6] [8,10] [15,18]. Sort O(n log n), pass O(n)."
+ }
+}

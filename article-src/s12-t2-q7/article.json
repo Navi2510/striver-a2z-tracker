@@ -1,0 +1,258 @@
+{
+ "title": "Shortest Job First (SJF) CPU Scheduling",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Shortest+Job+First+(SJF)+CPU+Scheduling"
+  }
+ ],
+ "problem": {
+  "en": "All jobs arrive at time 0 with burst times `bt[i]`. The CPU runs one job at a time, always picking the **shortest** remaining job (non-preemptive). Return the **average waiting time** (floor). A job's waiting time = when it starts.",
+  "hi": "Saare jobs time 0 pe aate, burst times `bt[i]`. CPU ek time pe ek job chalata, hamesha **sabse chhota** bacha job (non-preemptive). **Average waiting time** (floor) return karo. Job ka waiting time = jab wo shuru hua."
+ },
+ "examples": [
+  {
+   "input": "bt = [4, 3, 7, 1, 2]",
+   "output": "4",
+   "explain": {
+    "en": "Order 1, 2, 3, 4, 7 → waits 0, 1, 3, 6, 10 → 20 / 5 = 4.",
+    "hi": "Order 1, 2, 3, 4, 7 → waits 0, 1, 3, 6, 10 → 20 / 5 = 4."
+   }
+  },
+  {
+   "input": "bt = [1, 2, 3, 4]",
+   "output": "2",
+   "explain": {
+    "en": "Waits 0, 1, 3, 6 → 10 / 4 = 2.5 → 2.",
+    "hi": "Waits 0, 1, 3, 6 → 10 / 4 = 2.5 → 2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n order 1 2 3 4 7\n time  0 1 3 6 10 17\n       └ each job waits for all jobs before it\n a long job early makes EVERY later job wait longer\n```",
+  "hi": "```\n order 1 2 3 4 7\n time  0 1 3 6 10 17\n       └ har job apne pehle ke saare jobs ka wait karta\n pehle lamba job → BAAD ke har job ka wait badhta\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — pick the shortest by scanning each time",
+    "hi": "Brute — har baar scan karke chhota job"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Simulate the CPU: each time it's free, scan the jobs that haven't run and pick the shortest. Its wait is the current time.",
+    "hi": "CPU simulate: free hone pe jo jobs nahi chale unme scan karke sabse chhota lo. Uska wait = current time."
+   },
+   "algo": {
+    "en": [
+     "time = 0, wait = 0.",
+     "Repeat n times: best = shortest not done.",
+     "    wait += time; time += bt[best].",
+     "Return wait / n."
+    ],
+    "hi": [
+     "time = 0, wait = 0.",
+     "n baar: best = sabse chhota jo done nahi.",
+     "    wait += time; time += bt[best].",
+     "wait / n return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Simulate, shortest each time.",
+    "hi": "Simulate, har baar chhota."
+   },
+   "pseudo": "time = wait = 0\nrepeat n:\n    best = shortest unfinished job\n    wait += time; time += bt[best]\nreturn wait / n",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n scans of n jobs.",
+     "hi": "n jobs ke n scans."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "done array.",
+     "hi": "done array."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "simulate",
+     "steps": [
+      [
+       "PICK",
+       "shortest unfinished job"
+      ],
+      [
+       "WAIT",
+       "wait += time"
+      ],
+      [
+       "RUN",
+       "time += burst"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "simulate",
+     "steps": [
+      [
+       "CHUNO",
+       "sabse chhota bacha job"
+      ],
+      [
+       "WAIT",
+       "wait += time"
+      ],
+      [
+       "CHALAO",
+       "time += burst"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — sort once",
+    "hi": "Optimal — ek baar sort"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Since all arrive at 0, the run order is just the sorted order. One pass adds up waits.",
+    "hi": "Sab 0 pe aate, to run order bas sorted order. Ek pass me waits jodo."
+   },
+   "algo": {
+    "en": [
+     "Sort bt.",
+     "For each x: wait += time; time += x.",
+     "Return wait / n."
+    ],
+    "hi": [
+     "bt sort.",
+     "Har x: wait += time; time += x.",
+     "wait / n return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort, prefix sums are the waits.",
+    "hi": "Sort, prefix sums hi waits."
+   },
+   "pseudo": "sort(bt); time = wait = 0\nfor x in bt: wait += time; time += x\nreturn wait / n",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Copy of the array.",
+     "hi": "Array ki copy."
+    }
+   },
+   "formula": {
+    "en": "**Why shortest first minimises total wait:** with order b₁, b₂, …, bₙ the total wait is (n − 1)·b₁ + (n − 2)·b₂ + … + 0·bₙ — the first job is waited on by n − 1 jobs. To make this small, the biggest multiplier should get the smallest burst. bt = [4, 3, 7, 1, 2] sorted 1 2 3 4 7 → 4·1 + 3·2 + 2·3 + 1·4 + 0·7 = 20; running 7 first instead adds 4·7 = 28 alone.",
+    "hi": "**Chhota pehle total wait kam kyun:** order b₁, b₂, …, bₙ me total wait = (n − 1)·b₁ + (n − 2)·b₂ + … + 0·bₙ — pehle job ka wait n − 1 jobs karte. Kam karne ke liye sabse bade multiplier ko sabse chhota burst. bt = [4, 3, 7, 1, 2] sorted 1 2 3 4 7 → 4·1 + 3·2 + 2·3 + 1·4 + 0·7 = 20; 7 pehle chalao to akela 4·7 = 28."
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort once",
+     "steps": [
+      [
+       "SORT",
+       "bursts ascending"
+      ],
+      [
+       "SUM",
+       "wait += time; time += burst"
+      ],
+      [
+       "AVG",
+       "wait / n (floor)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ek sort",
+     "steps": [
+      [
+       "SORT",
+       "bursts ascending"
+      ],
+      [
+       "JODO",
+       "wait += time; time += burst"
+      ],
+      [
+       "AVG",
+       "wait / n (floor)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Adding the job's own burst to its wait",
+    "hi": "Job ka apna burst wait me jodna"
+   },
+   "f": {
+    "en": "Waiting time is when it starts, before running.",
+    "hi": "Waiting time = jab shuru hua, chalne se pehle."
+   }
+  },
+  {
+   "m": {
+    "en": "Rounding instead of floor",
+    "hi": "Floor ki jagah round"
+   },
+   "f": {
+    "en": "Integer division gives the floor: 10 / 4 = 2.",
+    "hi": "Integer division floor deta: 10 / 4 = 2."
+   }
+  },
+  {
+   "m": {
+    "en": "Overflow",
+    "hi": "Overflow"
+   },
+   "f": {
+    "en": "Sum of waits can be big — use long.",
+    "hi": "Waits ka sum bada — long."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Wait of a job = sum of bursts before it.",
+   "Shortest first minimises the weighted sum.",
+   "Sort → O(n log n)."
+  ],
+  "hi": [
+   "Job ka wait = pehle ke bursts ka sum.",
+   "Chhota pehle weighted sum kam karta.",
+   "Sort → O(n log n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **bt = [4, 3, 7, 1, 2]**.\n1. **What do we want?** Average time jobs spend waiting before they start.\n2. **Given order:** 4 (wait 0), 3 (4), 7 (7), 1 (14), 2 (15) → 40 / 5 = 8.\n3. **Who causes waiting?** The first job's length is waited on by the 4 jobs after it; the second by 3; … So the first slots should hold the shortest jobs.\n4. **Shortest first:** 1, 2, 3, 4, 7 → waits 0, 1, 3, 6, 10 → 20 / 5 = **4**.\n5. **Cost:** everyone arrives at 0, so the order is simply sorted → O(n log n). Scanning for the shortest each time works too but is O(n²).",
+  "hi": "**bt = [4, 3, 7, 1, 2]** lete hain.\n1. **Chahiye kya?** Jobs ka shuru hone se pehle ka average wait.\n2. **Diya hua order:** 4 (wait 0), 3 (4), 7 (7), 1 (14), 2 (15) → 40 / 5 = 8.\n3. **Wait kaun karwata?** Pehle job ki length ka wait baad ke 4 jobs karte; dusre ka 3; … To pehle slots me sabse chhote jobs.\n4. **Chhota pehle:** 1, 2, 3, 4, 7 → waits 0, 1, 3, 6, 10 → 20 / 5 = **4**.\n5. **Cost:** sab 0 pe aate, to order bas sorted → O(n log n). Har baar chhota scan bhi chalta par O(n²)."
+ }
+}

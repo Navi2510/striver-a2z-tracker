@@ -1,0 +1,254 @@
+{
+ "title": "LRU Page Replacement Algorithm",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=LRU+Page+Replacement+Algorithm"
+  }
+ ],
+ "problem": {
+  "en": "Memory holds `C` pages. Pages are requested in order `pages[]`. If a requested page isn't in memory it's a **page fault**: load it, and if memory is full first remove the **least recently used** page. Return the number of page faults.",
+  "hi": "Memory me `C` pages aate. Pages order `pages[]` me maange jaate. Maanga page memory me na ho to **page fault**: load karo, aur memory full ho to pehle **sabse pehle use hua (least recently used)** page hatao. Page faults ki ginti return karo."
+ },
+ "examples": [
+  {
+   "input": "pages = [5, 0, 1, 3, 2, 4, 1, 0, 5], C = 4",
+   "output": "8",
+   "explain": {
+    "en": "Only the second request for 1 is a hit.",
+    "hi": "Sirf 1 ki dusri request hit."
+   }
+  },
+  {
+   "input": "pages = [1, 2, 1, 4, 2, 3, 5], C = 3",
+   "output": "5",
+   "explain": {
+    "en": "Hits on the 2nd 1 and the 2nd 2.",
+    "hi": "Dusre 1 aur dusre 2 pe hit."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n C = 3, requests 1 2 1 4 2 3 5\n memory (old → recent)\n 1        fault\n 1 2      fault\n 2 1      hit   (1 becomes most recent)\n 2 1 4    fault\n 1 4 2    hit\n 4 2 3    fault (remove 1, least recent)\n 2 3 5    fault (remove 4)\n```",
+  "hi": "```\n C = 3, requests 1 2 1 4 2 3 5\n memory (purana → naya)\n 1        fault\n 1 2      fault\n 2 1      hit   (1 sabse naya)\n 2 1 4    fault\n 1 4 2    hit\n 4 2 3    fault (1 hatao, sabse purana use)\n 2 3 5    fault (4 hatao)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — list in use order",
+    "hi": "Brute — use order wali list"
+   },
+   "short": {
+    "en": "O(n·C)",
+    "hi": "O(n·C)"
+   },
+   "intuition": {
+    "en": "Keep pages in a list from least to most recently used. On each request search the list: hit → move it to the end; miss → fault, drop the front if full, append.",
+    "hi": "Pages ko list me rakho purane se naye use tak. Har request pe list me dhoondo: hit → end pe le jao; miss → fault, full ho to front hatao, append."
+   },
+   "algo": {
+    "en": [
+     "pos = index of p in list.",
+     "Found → remove it.",
+     "Not found → faults++; full → remove front.",
+     "Append p."
+    ],
+    "hi": [
+     "pos = list me p ka index.",
+     "Mila → hatao.",
+     "Nahi mila → faults++; full → front hatao.",
+     "p append."
+    ]
+   },
+   "oneLiner": {
+    "en": "Search, move to end.",
+    "hi": "Dhoondo, end pe."
+   },
+   "pseudo": "for p in pages:\n    if p in mem: remove p\n    else: faults++; if full: remove mem[0]\n    mem.append(p)\nreturn faults",
+   "tc": {
+    "v": "O(n·C)",
+    "why": {
+     "en": "Linear search + shifting.",
+     "hi": "Linear search + shift."
+    }
+   },
+   "sc": {
+    "v": "O(C)",
+    "why": {
+     "en": "The list.",
+     "hi": "List."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "list in use order",
+     "steps": [
+      [
+       "FIND",
+       "search the page in the list"
+      ],
+      [
+       "MISS",
+       "miss → fault, full → drop the front"
+      ],
+      [
+       "END",
+       "put the page at the end"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "use order list",
+     "steps": [
+      [
+       "DHOONDO",
+       "list me page dhoondo"
+      ],
+      [
+       "MISS",
+       "miss → fault, full → front hatao"
+      ],
+      [
+       "END",
+       "page end me"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — hash + ordered list (O(1) each)",
+    "hi": "Optimal — hash + ordered list (har op O(1))"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Same idea, but find and move pages in O(1). Java's LinkedHashSet keeps insertion order with O(1) contains/remove/add; in C++ a doubly linked list plus a map from page to its list node does the same.",
+    "hi": "Wahi idea, par page dhoondna aur move karna O(1). Java ka LinkedHashSet insertion order O(1) contains/remove/add ke saath rakhta; C++ me doubly linked list + page → node map same kaam."
+   },
+   "algo": {
+    "en": [
+     "Hit → remove p (O(1)).",
+     "Miss → faults++; full → remove the oldest (first).",
+     "Add p at the end."
+    ],
+    "hi": [
+     "Hit → p hatao (O(1)).",
+     "Miss → faults++; full → sabse purana (pehla) hatao.",
+     "p end me add."
+    ]
+   },
+   "oneLiner": {
+    "en": "O(1) lookup + O(1) reorder.",
+    "hi": "O(1) lookup + O(1) reorder."
+   },
+   "pseudo": "for p in pages:\n    if p in set: set.remove(p)\n    else: faults++; if size == C: remove first\n    set.addLast(p)\nreturn faults",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "O(1) per request.",
+     "hi": "Har request O(1)."
+    }
+   },
+   "sc": {
+    "v": "O(C)",
+    "why": {
+     "en": "Set / list + map.",
+     "hi": "Set / list + map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "hash + order",
+     "steps": [
+      [
+       "HIT",
+       "in set → remove (O(1))"
+      ],
+      [
+       "MISS",
+       "fault; full → remove the oldest"
+      ],
+      [
+       "ADD",
+       "add at the recent end"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "hash + order",
+     "steps": [
+      [
+       "HIT",
+       "set me → hatao (O(1))"
+      ],
+      [
+       "MISS",
+       "fault; full → sabse purana hatao"
+      ],
+      [
+       "ADD",
+       "naye end pe add"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Not refreshing on a hit",
+    "hi": "Hit pe refresh na karna"
+   },
+   "f": {
+    "en": "That's FIFO, not LRU — a used page must move to the most recent end.",
+    "hi": "Wo FIFO hai, LRU nahi — use hua page naye end pe jaana chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Counting hits as faults",
+    "hi": "Hits ko faults ginna"
+   },
+   "f": {
+    "en": "Only misses count.",
+    "hi": "Sirf misses ginte."
+   }
+  },
+  {
+   "m": {
+    "en": "C++ iterator after erase",
+    "hi": "C++ erase ke baad iterator"
+   },
+   "f": {
+    "en": "Update the map with the new node after push_back.",
+    "hi": "push_back ke baad map me naya node."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Order pages by last use.",
+   "Hit → move to recent end; miss → fault, evict the oldest.",
+   "Hash + linked list → O(1) per request."
+  ],
+  "hi": [
+   "Pages ko last use se order.",
+   "Hit → naye end pe; miss → fault, sabse purana hatao.",
+   "Hash + linked list → har request O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **pages = [1, 2, 1, 4, 2, 3, 5], C = 3**.\n1. **What do we want?** Count misses when memory holds 3 pages and we throw out the page unused for the longest time.\n2. **Need an order:** keep pages from least recently used (left) to most recent (right).\n3. **Walk:** 1 → [1] fault · 2 → [1, 2] fault · 1 → hit → move to the right → [2, 1] · 4 → [2, 1, 4] fault · 2 → hit → [1, 4, 2] · 3 → full → drop 1 → [4, 2, 3] fault · 5 → drop 4 → [2, 3, 5] fault → **5 faults**.\n4. **Simplest storage:** a list — but each request searches and shifts → O(C).\n5. **Better storage:** hash for \"is it here?\" + linked order for \"move to end / remove oldest\" → O(1) per request. Java's LinkedHashSet gives both.",
+  "hi": "**pages = [1, 2, 1, 4, 2, 3, 5], C = 3** lete hain.\n1. **Chahiye kya?** Misses gino jab memory 3 pages rakhti aur sabse lambe time se unused page phenkte.\n2. **Order chahiye:** pages ko sabse purane use (left) se sabse naye (right) tak rakho.\n3. **Chalo:** 1 → [1] fault · 2 → [1, 2] fault · 1 → hit → right pe → [2, 1] · 4 → [2, 1, 4] fault · 2 → hit → [1, 4, 2] · 3 → full → 1 hatao → [4, 2, 3] fault · 5 → 4 hatao → [2, 3, 5] fault → **5 faults**.\n4. **Simple storage:** list — par har request search aur shift → O(C).\n5. **Better storage:** \"yahan hai?\" ke liye hash + \"end pe le jao / purana hatao\" ke liye linked order → har request O(1). Java ka LinkedHashSet dono deta."
+ }
+}
