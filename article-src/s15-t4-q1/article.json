@@ -1,0 +1,159 @@
+{
+ "title": "Shortest Path in UG with unit weights",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Shortest+path+in+undirected+graph+having+unit+distance"
+  }
+ ],
+ "problem": {
+  "en": "Undirected graph, every edge has weight 1. Return the shortest distance from `src` to every node (−1 if unreachable).\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5, 6, 7, 8], \"edges\": [[0, 1], [0, 3], [3, 4], [4, 5], [5, 6], [1, 2], [2, 6], [6, 7], [7, 8], [6, 8]], \"pos\": {\"0\": [0, 1], \"1\": [1, 0], \"3\": [1, 2], \"2\": [2, 0], \"4\": [2, 2], \"5\": [3, 2], \"6\": [3, 1], \"7\": [4, 0], \"8\": [4, 2]}, \"name\": \"every edge costs 1\"}]\n```",
+  "hi": "Undirected graph, har edge ka weight 1. `src` se har node ki shortest doori return karo (na pahunche to −1).\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5, 6, 7, 8], \"edges\": [[0, 1], [0, 3], [3, 4], [4, 5], [5, 6], [1, 2], [2, 6], [6, 7], [7, 8], [6, 8]], \"pos\": {\"0\": [0, 1], \"1\": [1, 0], \"3\": [1, 2], \"2\": [2, 0], \"4\": [2, 2], \"5\": [3, 2], \"6\": [3, 1], \"7\": [4, 0], \"8\": [4, 2]}, \"name\": \"every edge costs 1\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "n = 9, src = 0, edges = [[0,1],[0,3],[3,4],[4,5],[5,6],[1,2],[2,6],[6,7],[7,8],[6,8]]",
+   "output": "[0, 1, 2, 1, 2, 3, 3, 4, 4]",
+   "explain": {
+    "en": "6 is 3 away (0 → 1 → 2 → 6); 8 is 4 away (… → 6 → 8).",
+    "hi": "6, 3 door (0 → 1 → 2 → 6); 8, 4 door (… → 6 → 8)."
+   }
+  },
+  {
+   "input": "n = 3, src = 0, edges = [[0,1]]",
+   "output": "[0, 1, -1]",
+   "explain": {
+    "en": "Node 2 is cut off.",
+    "hi": "Node 2 kata hua."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n all edges equal → 'fewest edges' = 'shortest distance'\n BFS visits nodes level by level: level 0, 1, 2, …\n the level where a node is FIRST seen = its distance\n```",
+  "hi": "```\n saare edges barabar → 'kam edges' = 'shortest doori'\n BFS level by level: level 0, 1, 2, …\n jis level pe node PEHLI baar dikhe = uski doori\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "BFS with a distance array",
+    "hi": "Distance array ke saath BFS"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Start BFS at src with dist 0. When a node u is popped, every unseen neighbour gets dist[u] + 1 and is pushed. Because BFS pops in order of distance, the first value written is the smallest possible.",
+    "hi": "src se BFS, dist 0. u pop ho to har unseen padosi ko dist[u] + 1 aur push. BFS doori ke order me pop karta, to pehli likhi value hi sabse chhoti."
+   },
+   "algo": {
+    "en": [
+     "dist[] = −1, dist[src] = 0, queue = [src].",
+     "Pop u; for each v with dist −1: dist[v] = dist[u] + 1, push.",
+     "Return dist."
+    ],
+    "hi": [
+     "dist[] = −1, dist[src] = 0, queue = [src].",
+     "u pop; har v jiska dist −1: dist[v] = dist[u] + 1, push.",
+     "dist return."
+    ]
+   },
+   "oneLiner": {
+    "en": "BFS level = distance.",
+    "hi": "BFS level = doori."
+   },
+   "pseudo": "dist = [-1]*V; dist[src] = 0; q = [src]\nwhile q:\n    u = q.pop()\n    for v in adj[u]:\n        if dist[v] == -1: dist[v] = dist[u] + 1; q.push(v)\nreturn dist",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Plain BFS.",
+     "hi": "Simple BFS."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "dist + queue.",
+     "hi": "dist + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS levels",
+     "steps": [
+      [
+       "START",
+       "dist[src] = 0"
+      ],
+      [
+       "SPREAD",
+       "unseen neighbour: dist + 1"
+      ],
+      [
+       "FINAL",
+       "first value is final"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "BFS levels",
+     "steps": [
+      [
+       "START",
+       "dist[src] = 0"
+      ],
+      [
+       "FAILAO",
+       "unseen padosi: dist + 1"
+      ],
+      [
+       "FINAL",
+       "pehli value final"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using Dijkstra here",
+    "hi": "Yahan Dijkstra"
+   },
+   "f": {
+    "en": "Works, but BFS is simpler and O(V + E).",
+    "hi": "Chalta, par BFS simple aur O(V + E)."
+   }
+  },
+  {
+   "m": {
+    "en": "Updating a node again later",
+    "hi": "Node ko baad me update"
+   },
+   "f": {
+    "en": "With unit weights the first visit is final — never overwrite.",
+    "hi": "Unit weights me pehli visit final — overwrite mat karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Unit weights → BFS.",
+   "First time seen = shortest distance.",
+   "O(V + E)."
+  ],
+  "hi": [
+   "Unit weights → BFS.",
+   "Pehli baar dikha = shortest doori.",
+   "O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 9-node graph, **src = 0**.\n1. **What do we want?** The fewest edges from 0 to every node (each edge = 1).\n2. **Distance 1:** direct neighbours of 0 → 1 and 3.\n3. **Distance 2:** unseen neighbours of 1 and 3 → 2 and 4. **Distance 3:** from 2 and 4 → 6 and 5.\n4. **Distance 4:** from 6 → 7 and 8. Each node got its value the **first** time we saw it — a later route can only be longer.\n5. **Answer [0, 1, 2, 1, 2, 3, 3, 4, 4].** This is exactly BFS. O(V + E).",
+  "hi": "9-node graph, **src = 0** lo.\n1. **Chahiye kya?** 0 se har node tak sabse kam edges (har edge = 1).\n2. **Doori 1:** 0 ke seedhe padosi → 1 aur 3.\n3. **Doori 2:** 1 aur 3 ke naye padosi → 2 aur 4. **Doori 3:** 2 aur 4 se → 6 aur 5.\n4. **Doori 4:** 6 se → 7 aur 8. Har node ko value **pehli** baar dikhte hi mili — baad ka raasta sirf lamba ho sakta.\n5. **Answer [0, 1, 2, 1, 2, 3, 3, 4, 4].** Yahi BFS. O(V + E)."
+ }
+}

@@ -1,0 +1,29 @@
+import java.util.*;
+
+class Solution {
+    public List<Integer> topoSort(int V, int[][] edges) {
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < V; i++) adj.add(new ArrayList<>());
+        for (int[] e : edges) adj.get(e[0]).add(e[1]);   // directed u → v
+
+        // Step 1: indegree = kitne arrows andar aate
+        int[] indeg = new int[V];
+        for (int u = 0; u < V; u++)
+            for (int v : adj.get(u)) indeg[v]++;
+
+        // Step 2: indegree 0 wale (kisi pe depend nahi) queue me
+        Queue<Integer> q = new LinkedList<>();
+        for (int i = 0; i < V; i++)
+            if (indeg[i] == 0) q.add(i);
+
+        // Step 3: nikaalo, order me daalo, uske arrows hatao → naye 0 queue me
+        List<Integer> order = new ArrayList<>();
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            order.add(u);
+            for (int v : adj.get(u))
+                if (--indeg[v] == 0) q.add(v);
+        }
+        return order;
+    }
+}

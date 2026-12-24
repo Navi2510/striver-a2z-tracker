@@ -1,0 +1,254 @@
+{
+ "title": "Course Schedule - II",
+ "links": [
+  {
+   "name": "LeetCode 210",
+   "url": "https://leetcode.com/problems/course-schedule-ii/"
+  }
+ ],
+ "problem": {
+  "en": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return **any order** to take all courses, or an empty array if it's impossible.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1], [0, 2], [1, 3], [2, 3]], \"directed\": true, \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [1, 2]}, \"name\": \"prereq [a, b] → arrow b → a\"}]\n```",
+  "hi": "`numCourses` courses hain. `prerequisites[i] = [a, b]` = a se pehle b lena. Saare courses ka **koi bhi order** return karo, na ho sake to khaali array.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1], [0, 2], [1, 3], [2, 3]], \"directed\": true, \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [1, 2]}, \"name\": \"prereq [a, b] → arrow b → a\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+   "output": "[0, 1, 2, 3]",
+   "explain": {
+    "en": "0 first, then 1 and 2, then 3. [0, 2, 1, 3] is also fine.",
+    "hi": "Pehle 0, phir 1 aur 2, phir 3. [0, 2, 1, 3] bhi sahi."
+   }
+  },
+  {
+   "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+   "output": "[]",
+   "explain": {
+    "en": "1 needs 0 and 0 needs 1 — a cycle.",
+    "hi": "1 ko 0 chahiye aur 0 ko 1 — cycle."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n courses = nodes, [a, b] = arrow b → a ('b unlocks a')\n the order we need IS a topo order; none exists ⇔ cycle\n careful: the pair is [a, b] but the arrow goes b → a\n```",
+  "hi": "```\n courses = nodes, [a, b] = arrow b → a ('b se a khulta')\n jo order chahiye wahi topo order; na ho ⇔ cycle\n dhyan: pair [a, b] par arrow b → a\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "DFS with 3 states",
+    "hi": "3 states wala DFS"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Build arrows b → a and run DFS keeping state 0 (new), 1 (on the current path), 2 (finished). An arrow into a state-1 node is a cycle. Push nodes when they finish; the reversed finish order is the course order.",
+    "hi": "Arrows b → a banao aur DFS me state rakho: 0 (naya), 1 (current path pe), 2 (khatam). State-1 node me arrow = cycle. Khatam hote node push; ulta finish order = course order."
+   },
+   "algo": {
+    "en": [
+     "adj: for [a, b] add b → a.",
+     "dfs(u): state 1; neighbour in state 1 → cycle; state 0 → dfs.",
+     "state 2, push u; answer = reversed pushes."
+    ],
+    "hi": [
+     "adj: [a, b] pe b → a.",
+     "dfs(u): state 1; padosi state 1 → cycle; state 0 → dfs.",
+     "state 2, u push; answer = ulte pushes."
+    ]
+   },
+   "oneLiner": {
+    "en": "Back on the path = cycle.",
+    "hi": "Path pe wapas = cycle."
+   },
+   "pseudo": "dfs(u):\n    state[u] = 1\n    for v in adj[u]:\n        if state[v] == 1: return false\n        if state[v] == 0 and not dfs(v): return false\n    state[u] = 2; stack.push(u)\n    return true",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Each node and arrow once.",
+     "hi": "Har node aur arrow ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "state + recursion.",
+     "hi": "state + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "3-state DFS + stack",
+     "steps": [
+      [
+       "DFS",
+       "cycle → return []"
+      ],
+      [
+       "PUSH",
+       "push on finish"
+      ],
+      [
+       "ORDER",
+       "reversed pushes = order"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "3-state DFS + stack",
+     "steps": [
+      [
+       "DFS",
+       "cycle → [] return"
+      ],
+      [
+       "PUSH",
+       "khatam pe push"
+      ],
+      [
+       "ORDER",
+       "ulte pushes = order"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Kahn's algorithm",
+    "hi": "Kahn's algorithm"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Start with courses that need nothing (indegree 0). Taking a course unlocks one prerequisite of each course it points to. The order in which they are taken is the answer; if fewer than numCourses come out, return [].",
+    "hi": "Wo courses jinhe kuch nahi chahiye (indegree 0) se shuru. Course lene se jinpe point karta unki ek shart poori. Lene ka order hi answer; numCourses se kam nikle to [] return."
+   },
+   "algo": {
+    "en": [
+     "indeg[a]++ for every [a, b]; adj b → a.",
+     "Queue the courses with indeg 0.",
+     "Pop, take it, decrement next courses, push new 0s.",
+     "taken == numCourses → order, else []."
+    ],
+    "hi": [
+     "Har [a, b] pe indeg[a]++; adj b → a.",
+     "Indeg 0 wale courses queue me.",
+     "Pop, lo, agle courses ghatao, naye 0 push.",
+     "taken == numCourses → order, warna []."
+    ]
+   },
+   "oneLiner": {
+    "en": "Take free courses, unlock the rest.",
+    "hi": "Free courses lo, baaki kholo."
+   },
+   "pseudo": "kahn on arrows b → a\nreturn taken == numCourses ? order : []",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Kahn.",
+     "hi": "Kahn."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "adj + indeg + queue.",
+     "hi": "adj + indeg + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Kahn order",
+     "steps": [
+      [
+       "ARROW",
+       "[a, b] → b → a"
+      ],
+      [
+       "TAKE",
+       "pop order = course order"
+      ],
+      [
+       "CHECK",
+       "fewer than n → []"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Kahn order",
+     "steps": [
+      [
+       "ARROW",
+       "[a, b] → b → a"
+      ],
+      [
+       "LO",
+       "pop order = course order"
+      ],
+      [
+       "CHECK",
+       "n se kam → []"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Building the arrow the wrong way",
+    "hi": "Arrow ulta banana"
+   },
+   "f": {
+    "en": "[a, b] means b → a. Reversed arrows give a reversed (wrong) order in II.",
+    "hi": "[a, b] = b → a. Ulte arrows se II me order ulta (galat)."
+   }
+  },
+  {
+   "m": {
+    "en": "Only checking direct pairs [a, b], [b, a]",
+    "hi": "Sirf seedhe [a, b], [b, a] check"
+   },
+   "f": {
+    "en": "Cycles can be long: 0 → 1 → 2 → 0.",
+    "hi": "Cycle lambi ho sakti: 0 → 1 → 2 → 0."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning a partial order",
+    "hi": "Adhoora order return"
+   },
+   "f": {
+    "en": "If a cycle exists the answer is [] — not the courses you managed.",
+    "hi": "Cycle ho to answer [] — jitne hue wo nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Courses + prerequisites = directed graph, [a, b] = b → a.",
+   "Answer = topo order, or [] if a cycle.",
+   "Kahn or 3-state DFS, O(V + E)."
+  ],
+  "hi": [
+   "Courses + prerequisites = directed graph, [a, b] = b → a.",
+   "Answer = topo order, cycle ho to [].",
+   "Kahn ya 3-state DFS, O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **4 courses, [[1,0],[2,0],[3,1],[3,2]]**.\n1. **What do the pairs mean?** [1,0] → take 0 before 1 → arrow 0 → 1. So arrows 0→1, 0→2, 1→3, 2→3.\n2. **Start:** 0 needs nothing → take it. That satisfies one need of 1 and of 2 → both free.\n3. **Take 1 and 2** → 3's two needs are met → take 3. Order 0, 1, 2, 3.\n4. **When is it impossible?** [[1,0],[0,1]]: 1 waits for 0 and 0 waits for 1 — nobody can start. That's a **cycle**.\n5. **So:** answer = Kahn order; fewer than numCourses out → []. O(V + E).",
+  "hi": "**4 courses, [[1,0],[2,0],[3,1],[3,2]]** lo.\n1. **Pairs ka matlab?** [1,0] → 1 se pehle 0 → arrow 0 → 1. To arrows 0→1, 0→2, 1→3, 2→3.\n2. **Shuru:** 0 ko kuch nahi chahiye → lo. Isse 1 aur 2 ki ek-ek shart poori → dono free.\n3. **1 aur 2 lo** → 3 ki dono shartein poori → 3 lo. Order 0, 1, 2, 3.\n4. **Kab impossible?** [[1,0],[0,1]]: 1, 0 ka wait; 0, 1 ka wait — koi shuru nahi. Ye **cycle**.\n5. **To:** answer = Kahn order; numCourses se kam nikle → []. O(V + E)."
+ }
+}

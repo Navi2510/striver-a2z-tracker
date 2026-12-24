@@ -1,0 +1,159 @@
+{
+ "title": "Cycle Detection in Directed Graph (BFS)",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Detect+cycle+in+directed+graph+using+BFS"
+  }
+ ],
+ "problem": {
+  "en": "Return true if the directed graph has a cycle — this time using **BFS** (Kahn's algorithm).\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 2], [0, 5]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0], \"3\": [3, 1], \"4\": [2, 1.4], \"5\": [0, 1]}, \"name\": \"cycle 2 → 3 → 4 → 2\"}]\n```",
+  "hi": "Directed graph me cycle ho to true — is baar **BFS** (Kahn's algorithm) se.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 2], [0, 5]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0], \"3\": [3, 1], \"4\": [2, 1.4], \"5\": [0, 1]}, \"name\": \"cycle 2 → 3 → 4 → 2\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 6, edges = [[0,1],[1,2],[2,3],[3,4],[4,2],[0,5]]",
+   "output": "true",
+   "explain": {
+    "en": "Kahn takes out 0, 1, 5 and then gets stuck: 2, 3, 4 each still have an arrow coming in.",
+    "hi": "Kahn 0, 1, 5 nikaalta phir atak jaata: 2, 3, 4 me abhi bhi arrow aata."
+   }
+  },
+  {
+   "input": "V = 3, edges = [[0,1],[1,2]]",
+   "output": "false",
+   "explain": {
+    "en": "All 3 come out.",
+    "hi": "Teeno nikalte."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n Kahn only takes out nodes whose indegree reaches 0\n nodes on a cycle wait for each other forever → never reach 0\n so: count of nodes taken out < V  ⇔  cycle\n```",
+  "hi": "```\n Kahn sirf wahi nodes nikaalta jinki indegree 0 ho\n cycle ke nodes ek dusre ka hamesha wait → kabhi 0 nahi\n to: nikle nodes < V  ⇔  cycle\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Kahn's algorithm + count",
+    "hi": "Kahn's algorithm + count"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Run Kahn's algorithm and count how many nodes come out. If it's V, a topo order exists → no cycle. If fewer, the leftover nodes are stuck on (or behind) a cycle.",
+    "hi": "Kahn chalao aur gino kitne nodes nikle. V nikle → topo order hai → cycle nahi. Kam nikle → bache nodes cycle pe (ya uske peeche) atke."
+   },
+   "algo": {
+    "en": [
+     "Compute indegrees, queue the 0s.",
+     "Pop, cnt++, decrement targets, push new 0s.",
+     "Return cnt != V."
+    ],
+    "hi": [
+     "Indegrees, 0 wale queue me.",
+     "Pop, cnt++, targets ghatao, naye 0 push.",
+     "cnt != V return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Stuck nodes mean a cycle.",
+    "hi": "Atke nodes = cycle."
+   },
+   "pseudo": "kahn; cnt = number popped\nreturn cnt != V",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Same as Kahn.",
+     "hi": "Kahn jaisa."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "indeg + queue.",
+     "hi": "indeg + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count the popped",
+     "steps": [
+      [
+       "KAHN",
+       "run Kahn"
+      ],
+      [
+       "COUNT",
+       "cnt++ on every pop"
+      ],
+      [
+       "CHECK",
+       "cnt < V → cycle"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "popped gino",
+     "steps": [
+      [
+       "KAHN",
+       "Kahn chalao"
+      ],
+      [
+       "GINO",
+       "har pop pe cnt++"
+      ],
+      [
+       "CHECK",
+       "cnt < V → cycle"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Returning true when the queue is empty at the start",
+    "hi": "Shuru me queue khaali → true"
+   },
+   "f": {
+    "en": "That's correct only if V > 0; the count check covers it automatically.",
+    "hi": "Sirf V > 0 pe sahi; count check khud sambhaal leta."
+   }
+  },
+  {
+   "m": {
+    "en": "Thinking leftover nodes are all on the cycle",
+    "hi": "Bache nodes sab cycle pe"
+   },
+   "f": {
+    "en": "Nodes after a cycle (reachable only through it) are stuck too.",
+    "hi": "Cycle ke baad wale (sirf uske through pahunchne wale) bhi atakte."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Kahn removes nodes with indegree 0.",
+   "Cycle nodes never reach 0.",
+   "Popped < V ⇔ cycle."
+  ],
+  "hi": [
+   "Kahn indegree 0 wale nikaalta.",
+   "Cycle nodes kabhi 0 nahi.",
+   "Popped < V ⇔ cycle."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take arrows **0→1, 1→2, 2→3, 3→4, 4→2, 0→5**.\n1. **What do we want?** Is there a loop of arrows?\n2. **Kahn's view:** a node can be taken out once nobody before it is left. 0 → out; then 1 and 5 → out.\n3. **Now 2:** arrows into 2 come from 1 (done) and 4 (not done). 4 waits for 3, 3 waits for 2. Each of 2, 3, 4 waits for the next — nobody ever goes.\n4. **Signal:** only 3 of 6 nodes came out.\n5. **Rule:** popped < V ⇔ cycle. O(V + E).",
+  "hi": "Arrows **0→1, 1→2, 2→3, 3→4, 4→2, 0→5** lo.\n1. **Chahiye kya?** Arrows ka koi loop hai?\n2. **Kahn ki nazar:** node tab nikalta jab usse pehle wala koi na bache. 0 → bahar; phir 1 aur 5 → bahar.\n3. **Ab 2:** 2 me arrows 1 (ho gaya) aur 4 (nahi hua) se. 4, 3 ka wait; 3, 2 ka wait. 2, 3, 4 ek dusre ka wait — koi nahi jaata.\n4. **Signal:** 6 me se sirf 3 nikle.\n5. **Rule:** popped < V ⇔ cycle. O(V + E)."
+ }
+}

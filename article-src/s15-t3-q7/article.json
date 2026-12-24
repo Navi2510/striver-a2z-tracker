@@ -1,0 +1,169 @@
+{
+ "title": "Alien dictionary",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Alien+dictionary"
+  }
+ ],
+ "problem": {
+  "en": "An alien language uses the first k letters of the English alphabet in an unknown order. Given a list of words **sorted** in that alien order, return a string with the k letters in a valid alien order.",
+  "hi": "Alien bhasha English ke pehle k letters kisi anjaan order me use karti. Us alien order me **sorted** words ki list di hai; k letters ka ek valid alien order string return karo."
+ },
+ "examples": [
+  {
+   "input": "dict = [\"baa\",\"abcd\",\"abca\",\"cab\",\"cad\"], k = 4",
+   "output": "\"bdac\"",
+   "explain": {
+    "en": "baa < abcd → b before a; abcd < abca → d before a; abca < cab → a before c; cab < cad → b before d.",
+    "hi": "baa < abcd → b pehle a; abcd < abca → d pehle a; abca < cab → a pehle c; cab < cad → b pehle d."
+   }
+  },
+  {
+   "input": "dict = [\"caa\",\"aaa\",\"aab\"], k = 3",
+   "output": "\"cab\"",
+   "explain": {
+    "en": "c before a, a before b.",
+    "hi": "c pehle a, a pehle b."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n two neighbouring sorted words tell us ONE fact: their first different letter\n   abcd\n   abca   → position 4: d vs a → d comes before a\n letters = nodes, facts = arrows → answer = topo order of the letters\n```",
+  "hi": "```\n do padosi sorted words ek hi baat batate: unka pehla alag letter\n   abcd\n   abca   → position 4: d vs a → d pehle a\n letters = nodes, baatein = arrows → answer = letters ka topo order\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Build letter graph + Kahn",
+    "hi": "Letter graph + Kahn"
+   },
+   "short": {
+    "en": "O(N·L + k)",
+    "hi": "O(N·L + k)"
+   },
+   "intuition": {
+    "en": "Compare each pair of adjacent words; at the first position where they differ, add an arrow (letter in the first word) → (letter in the second word) and stop comparing that pair. Then topo-sort the k letters with Kahn's algorithm.",
+    "hi": "Har padosi words ke jode compare karo; pehli alag position pe arrow (pehle word ka letter) → (dusre word ka letter) aur us jode ka compare band. Phir k letters ko Kahn se topo-sort."
+   },
+   "algo": {
+    "en": [
+     "For i: compare dict[i], dict[i+1] up to the shorter length.",
+     "    First mismatch → arrow a[j] → b[j]; break.",
+     "Kahn on letters 0..k−1 → string."
+    ],
+    "hi": [
+     "Har i: dict[i], dict[i+1] chhoti length tak compare.",
+     "    Pehla farak → arrow a[j] → b[j]; break.",
+     "Letters 0..k−1 pe Kahn → string."
+    ]
+   },
+   "oneLiner": {
+    "en": "First difference = one arrow; topo sort the letters.",
+    "hi": "Pehla farak = ek arrow; letters topo sort."
+   },
+   "pseudo": "for each adjacent pair (a, b):\n    j = first index with a[j] != b[j]\n    if found: adj[a[j]].add(b[j])\norder = kahn(letters)\nreturn order as string",
+   "tc": {
+    "v": "O(N·L + k)",
+    "why": {
+     "en": "Each pair compared once (L = word length), Kahn on k letters.",
+     "hi": "Har jodi ek baar (L = word length), k letters pe Kahn."
+    }
+   },
+   "sc": {
+    "v": "O(k + N)",
+    "why": {
+     "en": "At most N − 1 arrows.",
+     "hi": "Zyada se zyada N − 1 arrows."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "rules then topo",
+     "steps": [
+      [
+       "PAIR",
+       "adjacent words"
+      ],
+      [
+       "RULE",
+       "first different letter → arrow"
+      ],
+      [
+       "TOPO",
+       "Kahn on letters"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "rules phir topo",
+     "steps": [
+      [
+       "JODI",
+       "padosi words"
+      ],
+      [
+       "RULE",
+       "pehla alag letter → arrow"
+      ],
+      [
+       "TOPO",
+       "letters pe Kahn"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Comparing beyond the first difference",
+    "hi": "Pehle farak ke baad bhi compare"
+   },
+   "f": {
+    "en": "Letters after the first mismatch say nothing about order.",
+    "hi": "Pehle farak ke baad ke letters order ke baare me kuch nahi batate."
+   }
+  },
+  {
+   "m": {
+    "en": "Comparing non-adjacent words",
+    "hi": "Door ke words compare"
+   },
+   "f": {
+    "en": "Adjacent pairs already imply everything (transitivity).",
+    "hi": "Padosi jode kaafi (transitivity)."
+   }
+  },
+  {
+   "m": {
+    "en": "Prefix case",
+    "hi": "Prefix case"
+   },
+   "f": {
+    "en": "\"abc\" before \"ab\" is impossible in a sorted list — LeetCode 269 expects \"\" there; GFG guarantees valid input.",
+    "hi": "\"abc\" pehle \"ab\" sorted list me impossible — LeetCode 269 waha \"\" chahta; GFG valid input deta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Adjacent words → first differing letter → one arrow.",
+   "Letters graph is a DAG for valid input.",
+   "Topo sort (Kahn) gives the alphabet."
+  ],
+  "hi": [
+   "Padosi words → pehla alag letter → ek arrow.",
+   "Valid input pe letters graph DAG.",
+   "Topo sort (Kahn) = alphabet."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **[\"baa\",\"abcd\",\"abca\",\"cab\",\"cad\"]**, k = 4.\n1. **What do we want?** The alien alphabet order.\n2. **What does one sorted pair tell us?** baa before abcd: first letters differ, b vs a → **b comes before a**. Nothing else (the rest of the letters don't matter once a difference is found).\n3. **All pairs:** abcd/abca → d before a; abca/cab → a before c; cab/cad → b before d.\n4. **Rules as arrows:** b→a, d→a, a→c, b→d. We need an order where every arrow points forward → **topo sort**.\n5. **Kahn:** b (nothing before) → d → a → c. Answer **\"bdac\"**.",
+  "hi": "**[\"baa\",\"abcd\",\"abca\",\"cab\",\"cad\"]**, k = 4 lo.\n1. **Chahiye kya?** Alien alphabet ka order.\n2. **Ek sorted jodi kya batati?** baa pehle abcd: pehle letters alag, b vs a → **b, a se pehle**. Aur kuch nahi (farak milne ke baad baaki letters bekaar).\n3. **Saare jode:** abcd/abca → d pehle a; abca/cab → a pehle c; cab/cad → b pehle d.\n4. **Rules = arrows:** b→a, d→a, a→c, b→d. Aisa order chahiye jisme har arrow aage → **topo sort**.\n5. **Kahn:** b (pehle koi nahi) → d → a → c. Answer **\"bdac\"**."
+ }
+}

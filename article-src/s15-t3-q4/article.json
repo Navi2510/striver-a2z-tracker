@@ -1,0 +1,254 @@
+{
+ "title": "Course Schedule - I",
+ "links": [
+  {
+   "name": "LeetCode 207",
+   "url": "https://leetcode.com/problems/course-schedule/"
+  }
+ ],
+ "problem": {
+  "en": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return **true** if you can finish all courses.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1], [0, 2], [1, 3], [2, 3]], \"directed\": true, \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [1, 2]}, \"name\": \"prereq [a, b] → arrow b → a\"}]\n```",
+  "hi": "`numCourses` courses hain. `prerequisites[i] = [a, b]` = a se pehle b lena. Saare courses ho sakein to **true**.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1], [0, 2], [1, 3], [2, 3]], \"directed\": true, \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [1, 2]}, \"name\": \"prereq [a, b] → arrow b → a\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+   "output": "true",
+   "explain": {
+    "en": "0 first, then 1 and 2, then 3.",
+    "hi": "Pehle 0, phir 1 aur 2, phir 3."
+   }
+  },
+  {
+   "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+   "output": "false",
+   "explain": {
+    "en": "1 needs 0 and 0 needs 1 — a cycle.",
+    "hi": "1 ko 0 chahiye aur 0 ko 1 — cycle."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n courses = nodes, [a, b] = arrow b → a ('b unlocks a')\n can finish all  ⇔  no cycle  ⇔  topo order exists\n careful: the pair is [a, b] but the arrow goes b → a\n```",
+  "hi": "```\n courses = nodes, [a, b] = arrow b → a ('b se a khulta')\n saare ho sakte  ⇔  cycle nahi  ⇔  topo order hai\n dhyan: pair [a, b] par arrow b → a\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "DFS with 3 states",
+    "hi": "3 states wala DFS"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Build arrows b → a and run DFS keeping state 0 (new), 1 (on the current path), 2 (finished). An arrow into a state-1 node is a cycle. If no cycle → true.",
+    "hi": "Arrows b → a banao aur DFS me state rakho: 0 (naya), 1 (current path pe), 2 (khatam). State-1 node me arrow = cycle. Cycle nahi → true."
+   },
+   "algo": {
+    "en": [
+     "adj: for [a, b] add b → a.",
+     "dfs(u): state 1; neighbour in state 1 → cycle; state 0 → dfs.",
+     "state 2."
+    ],
+    "hi": [
+     "adj: [a, b] pe b → a.",
+     "dfs(u): state 1; padosi state 1 → cycle; state 0 → dfs.",
+     "state 2."
+    ]
+   },
+   "oneLiner": {
+    "en": "Back on the path = cycle.",
+    "hi": "Path pe wapas = cycle."
+   },
+   "pseudo": "dfs(u):\n    state[u] = 1\n    for v in adj[u]:\n        if state[v] == 1: return false\n        if state[v] == 0 and not dfs(v): return false\n    state[u] = 2\n    return true",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Each node and arrow once.",
+     "hi": "Har node aur arrow ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "state + recursion.",
+     "hi": "state + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "3-state DFS",
+     "steps": [
+      [
+       "ARROW",
+       "[a, b] → b → a"
+      ],
+      [
+       "PATH",
+       "state 1 while on the path"
+      ],
+      [
+       "CYCLE",
+       "arrow into state 1 → false"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "3-state DFS",
+     "steps": [
+      [
+       "ARROW",
+       "[a, b] → b → a"
+      ],
+      [
+       "PATH",
+       "path pe state 1"
+      ],
+      [
+       "CYCLE",
+       "state 1 me arrow → false"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Kahn's algorithm",
+    "hi": "Kahn's algorithm"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Start with courses that need nothing (indegree 0). Taking a course unlocks one prerequisite of each course it points to. If all courses get taken, return true.",
+    "hi": "Wo courses jinhe kuch nahi chahiye (indegree 0) se shuru. Course lene se jinpe point karta unki ek shart poori. Saare liye gaye to true."
+   },
+   "algo": {
+    "en": [
+     "indeg[a]++ for every [a, b]; adj b → a.",
+     "Queue the courses with indeg 0.",
+     "Pop, take it, decrement next courses, push new 0s.",
+     "taken == numCourses → true."
+    ],
+    "hi": [
+     "Har [a, b] pe indeg[a]++; adj b → a.",
+     "Indeg 0 wale courses queue me.",
+     "Pop, lo, agle courses ghatao, naye 0 push.",
+     "taken == numCourses → true."
+    ]
+   },
+   "oneLiner": {
+    "en": "Take free courses, unlock the rest.",
+    "hi": "Free courses lo, baaki kholo."
+   },
+   "pseudo": "kahn on arrows b → a\nreturn taken == numCourses",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Kahn.",
+     "hi": "Kahn."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "adj + indeg + queue.",
+     "hi": "adj + indeg + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Kahn on courses",
+     "steps": [
+      [
+       "ARROW",
+       "[a, b] → b → a, indeg[a]++"
+      ],
+      [
+       "TAKE",
+       "take free courses, unlock others"
+      ],
+      [
+       "CHECK",
+       "taken == n → true"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "courses pe Kahn",
+     "steps": [
+      [
+       "ARROW",
+       "[a, b] → b → a, indeg[a]++"
+      ],
+      [
+       "LO",
+       "free courses lo, baaki kholo"
+      ],
+      [
+       "CHECK",
+       "taken == n → true"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Building the arrow the wrong way",
+    "hi": "Arrow ulta banana"
+   },
+   "f": {
+    "en": "[a, b] means b → a. Reversed arrows give a reversed (wrong) order in II.",
+    "hi": "[a, b] = b → a. Ulte arrows se II me order ulta (galat)."
+   }
+  },
+  {
+   "m": {
+    "en": "Only checking direct pairs [a, b], [b, a]",
+    "hi": "Sirf seedhe [a, b], [b, a] check"
+   },
+   "f": {
+    "en": "Cycles can be long: 0 → 1 → 2 → 0.",
+    "hi": "Cycle lambi ho sakti: 0 → 1 → 2 → 0."
+   }
+  },
+  {
+   "m": {
+    "en": "Using visited only (2 states)",
+    "hi": "Sirf visited (2 states)"
+   },
+   "f": {
+    "en": "A finished node reached again is NOT a cycle; you need the 'on path' state.",
+    "hi": "Khatam node dobara mile to cycle NAHI; 'path pe' state chahiye."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Courses + prerequisites = directed graph, [a, b] = b → a.",
+   "Finishable ⇔ no cycle.",
+   "Kahn or 3-state DFS, O(V + E)."
+  ],
+  "hi": [
+   "Courses + prerequisites = directed graph, [a, b] = b → a.",
+   "Ho sakta ⇔ cycle nahi.",
+   "Kahn ya 3-state DFS, O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **4 courses, [[1,0],[2,0],[3,1],[3,2]]**.\n1. **What do the pairs mean?** [1,0] → take 0 before 1 → arrow 0 → 1. So arrows 0→1, 0→2, 1→3, 2→3.\n2. **Start:** 0 needs nothing → take it. That satisfies one need of 1 and of 2 → both free.\n3. **Take 1 and 2** → 3's two needs are met → take 3. All 4 done → true.\n4. **When is it impossible?** [[1,0],[0,1]]: 1 waits for 0 and 0 waits for 1 — nobody can start. That's a **cycle**.\n5. **So:** finishable ⇔ no cycle ⇔ Kahn takes out all nodes. O(V + E).",
+  "hi": "**4 courses, [[1,0],[2,0],[3,1],[3,2]]** lo.\n1. **Pairs ka matlab?** [1,0] → 1 se pehle 0 → arrow 0 → 1. To arrows 0→1, 0→2, 1→3, 2→3.\n2. **Shuru:** 0 ko kuch nahi chahiye → lo. Isse 1 aur 2 ki ek-ek shart poori → dono free.\n3. **1 aur 2 lo** → 3 ki dono shartein poori → 3 lo. Saare 4 → true.\n4. **Kab impossible?** [[1,0],[0,1]]: 1, 0 ka wait; 0, 1 ka wait — koi shuru nahi. Ye **cycle**.\n5. **To:** ho sakta ⇔ cycle nahi ⇔ Kahn saare nodes nikaale. O(V + E)."
+ }
+}

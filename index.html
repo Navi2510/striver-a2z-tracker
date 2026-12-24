@@ -405,11 +405,13 @@ function svgGraph(g){
   const pe=new Set((g.pe||[]).map(e=>e[0]+'>'+e[1])),de=new Set((g.de||[]).map(e=>e[0]+'>'+e[1]));
   const key=(u,v)=>g.directed?[u+'>'+v]:[u+'>'+v,v+'>'+u];
   let b='';
+  const has=new Set(E.map(e=>e[0]+'>'+e[1]));
   E.forEach(e=>{const[u,v,w]=e;let x1=X(u),y1=Y(u),x2=X(v),y2=Y(v);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
+    const off=g.directed&&has.has(v+'>'+u)?7:0,ox=-dy/L*off,oy=dx/L*off;x1+=ox;y1+=oy;x2+=ox;y2+=oy;
     const sx=x1+dx/L*R,sy=y1+dy/L*R,ex=x2-dx/L*(R+(g.directed?3:0)),ey=y2-dy/L*(R+(g.directed?3:0));
     const isP=key(u,v).some(k=>pe.has(k)),isD=key(u,v).some(k=>de.has(k));
     b+=`<line class="te${isP?' pe':''}${isD?' dim':''}" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"${g.directed?` marker-end="url(#gah${isP?'p':''})"`:''}/>`;
-    if(w!=null){const mxp=(x1+x2)/2,myp=(y1+y2)/2;b+=`<rect class="gw" x="${mxp-11}" y="${myp-9}" width="22" height="16" rx="4"/><text class="gwt" x="${mxp}" y="${myp}">${esc(String(w))}</text>`}});
+    if(w!=null){const mxp=(x1+x2)/2+ox,myp=(y1+y2)/2+oy;b+=`<rect class="gw" x="${mxp-11}" y="${myp-9}" width="22" height="16" rx="4"/><text class="gwt" x="${mxp}" y="${myp}">${esc(String(w))}</text>`}});
   ns.forEach(v=>{const k=String(v),cls=hl.has(k)?' hl':ok.has(k)?' ok':'';
     b+=`<circle class="cell${cls}${dim.has(k)?' dim':''}" cx="${X(v)}" cy="${Y(v)}" r="${R}"/><text class="cv${hl.has(k)?' w':''}" x="${X(v)}" y="${Y(v)}">${esc(k)}</text>`;
     if(lab[k]!=null)b+=`<text class="tl" x="${X(v)}" y="${Y(v)+R+12}">${esc(String(lab[k]))}</text>`});

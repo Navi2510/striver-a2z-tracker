@@ -1,0 +1,177 @@
+{
+ "title": "Number of ways to arrive at destination",
+ "links": [
+  {
+   "name": "LeetCode 1976",
+   "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/"
+  }
+ ],
+ "problem": {
+  "en": "Undirected roads `[u, v, time]` between intersections 0..n−1. Count the number of ways to go from 0 to n − 1 **in the shortest possible time**, modulo 10⁹ + 7.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5, 6], \"edges\": [[0, 6, 7], [0, 1, 2], [1, 2, 3], [1, 3, 3], [6, 3, 3], [3, 5, 1], [6, 5, 1], [2, 5, 1], [0, 4, 5], [4, 6, 2]], \"pos\": {\"0\": [0, 1.5], \"1\": [1, 0], \"4\": [1, 3], \"2\": [2, 0], \"3\": [2, 1.5], \"6\": [2, 3], \"5\": [3, 1.5]}, \"name\": \"0 to 6, shortest time 7\"}]\n```",
+  "hi": "Intersections 0..n−1 ke beech undirected roads `[u, v, time]`. 0 se n − 1 tak **sabse kam time** me jaane ke kitne tareeke, modulo 10⁹ + 7.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5, 6], \"edges\": [[0, 6, 7], [0, 1, 2], [1, 2, 3], [1, 3, 3], [6, 3, 3], [3, 5, 1], [6, 5, 1], [2, 5, 1], [0, 4, 5], [4, 6, 2]], \"pos\": {\"0\": [0, 1.5], \"1\": [1, 0], \"4\": [1, 3], \"2\": [2, 0], \"3\": [2, 1.5], \"6\": [2, 3], \"5\": [3, 1.5]}, \"name\": \"0 to 6, shortest time 7\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "n = 7, roads = [[0,6,7],[0,1,2],[1,2,3],[1,3,3],[6,3,3],[3,5,1],[6,5,1],[2,5,1],[0,4,5],[4,6,2]]",
+   "output": "4",
+   "explain": {
+    "en": "Shortest time is 7: 0→6, 0→4→6, 0→1→2→5→6, 0→1→3→5→6.",
+    "hi": "Shortest time 7: 0→6, 0→4→6, 0→1→2→5→6, 0→1→3→5→6."
+   }
+  },
+  {
+   "input": "n = 2, roads = [[1,0,10]]",
+   "output": "1",
+   "explain": {
+    "en": "Only one road.",
+    "hi": "Ek hi road."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n Dijkstra + a ways[] array\n found a STRICTLY shorter time to v → ways[v] = ways[u]   (old routes are useless now)\n found an EQUAL time to v          → ways[v] += ways[u]  (another equally good route)\n```",
+  "hi": "```\n Dijkstra + ways[] array\n v tak STRICTLY kam time mila → ways[v] = ways[u]   (purane raaste ab bekaar)\n v tak BARABAR time mila       → ways[v] += ways[u]  (ek aur utna hi achha raasta)\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Dijkstra counting shortest paths",
+    "hi": "Shortest paths ginta Dijkstra"
+   },
+   "short": {
+    "en": "O(E log n)",
+    "hi": "O(E log n)"
+   },
+   "intuition": {
+    "en": "Run Dijkstra (with long distances). When relaxing u → v: a strictly better time resets ways[v] to ways[u]; an equal time adds ways[u]. Because nodes are popped in order of distance, ways[u] is complete when u is used.",
+    "hi": "Dijkstra chalao (long distances). u → v relax pe: strictly behtar time → ways[v] = ways[u]; barabar time → ways[u] jodo. Nodes doori ke order me pop, to u use hote waqt ways[u] poora."
+   },
+   "algo": {
+    "en": [
+     "dist = ∞, dist[0] = 0, ways[0] = 1.",
+     "Pop (d, u); skip stale.",
+     "d + w < dist[v] → dist[v] = d + w, ways[v] = ways[u], push.",
+     "d + w == dist[v] → ways[v] += ways[u] (mod).",
+     "Return ways[n − 1]."
+    ],
+    "hi": [
+     "dist = ∞, dist[0] = 0, ways[0] = 1.",
+     "(d, u) pop; purani skip.",
+     "d + w < dist[v] → dist[v] = d + w, ways[v] = ways[u], push.",
+     "d + w == dist[v] → ways[v] += ways[u] (mod).",
+     "ways[n − 1] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Shorter resets, equal adds.",
+    "hi": "Chhota reset, barabar jodta."
+   },
+   "pseudo": "dist[0] = 0; ways[0] = 1; pq = [(0,0)]\nwhile pq:\n    (d, u) = pop_min; if d > dist[u]: continue\n    for (v, w) in adj[u]:\n        if d + w < dist[v]: dist[v] = d + w; ways[v] = ways[u]; push\n        elif d + w == dist[v]: ways[v] = (ways[v] + ways[u]) % MOD\nreturn ways[n-1]",
+   "tc": {
+    "v": "O(E log n)",
+    "why": {
+     "en": "Dijkstra.",
+     "hi": "Dijkstra."
+    }
+   },
+   "sc": {
+    "v": "O(n + E)",
+    "why": {
+     "en": "adj + dist + ways + heap.",
+     "hi": "adj + dist + ways + heap."
+    }
+   },
+   "formula": {
+    "en": "**Why ways add up:** every shortest route to v ends with some last road u → v where dist[u] + w = dist[v]. So ways[v] = sum of ways[u] over those u. Example: dist[6] = 7 from 0 → 6 (7, ways[0] = 1), 4 → 6 (5 + 2, ways[4] = 1) and 5 → 6 (6 + 1, ways[5] = 2) → 1 + 1 + 2 = 4.",
+    "hi": "**Ways judte kyun:** v ka har shortest raasta kisi aakhri road u → v pe khatam jahan dist[u] + w = dist[v]. To ways[v] = un sab u ke ways[u] ka sum. Example: dist[6] = 7: 0 → 6 (7, ways[0] = 1), 4 → 6 (5 + 2, ways[4] = 1), 5 → 6 (6 + 1, ways[5] = 2) → 1 + 1 + 2 = 4."
+   },
+   "approachBox": {
+    "en": {
+     "title": "Dijkstra + ways",
+     "steps": [
+      [
+       "SHORTER",
+       "dist[v] = d + w, ways[v] = ways[u]"
+      ],
+      [
+       "EQUAL",
+       "ways[v] += ways[u]"
+      ],
+      [
+       "MOD",
+       "keep mod 10⁹ + 7"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Dijkstra + ways",
+     "steps": [
+      [
+       "CHHOTA",
+       "dist[v] = d + w, ways[v] = ways[u]"
+      ],
+      [
+       "BARABAR",
+       "ways[v] += ways[u]"
+      ],
+      [
+       "MOD",
+       "mod 10⁹ + 7"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "int distances",
+    "hi": "int distances"
+   },
+   "f": {
+    "en": "Times up to 10⁹ × many roads overflow int — use long.",
+    "hi": "Times 10⁹ × kai roads int overflow — long use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Adding on strictly shorter",
+    "hi": "Strictly chhote pe jodna"
+   },
+   "f": {
+    "en": "A shorter time makes the old routes non-shortest — replace, don't add.",
+    "hi": "Chhota time purane raaston ko non-shortest bana deta — replace, jodo mat."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting mod",
+    "hi": "Mod bhoolna"
+   },
+   "f": {
+    "en": "Counts grow exponentially.",
+    "hi": "Ginti exponential badhti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Dijkstra + ways[].",
+   "Shorter → replace, equal → add.",
+   "Use long and mod 10⁹ + 7."
+  ],
+  "hi": [
+   "Dijkstra + ways[].",
+   "Chhota → replace, barabar → jodo.",
+   "long aur mod 10⁹ + 7."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 7-node road map, 0 to 6.\n1. **What do we want?** How many routes take the minimum time.\n2. **Shortest time first:** Dijkstra gives dist[6] = 7.\n3. **Count while relaxing:** reaching v with a smaller time → its count becomes u's count; with the same time → add u's count.\n4. **At 5:** via 2 (5 + 1 = 6) and via 3 (5 + 1 = 6) → ways[5] = 1 + 1 = 2. **At 6:** directly (7, 1 way), via 4 (5 + 2 = 7, 1 way), via 5 (6 + 1 = 7, 2 ways) → 4.\n5. **Answer 4.** O(E log n).",
+  "hi": "7-node road map lo, 0 se 6.\n1. **Chahiye kya?** Kitne raaste minimum time lete.\n2. **Pehle shortest time:** Dijkstra dist[6] = 7.\n3. **Relax karte gino:** v tak chhota time → uski ginti = u ki ginti; same time → u ki ginti jodo.\n4. **5 pe:** 2 se (5 + 1 = 6) aur 3 se (5 + 1 = 6) → ways[5] = 1 + 1 = 2. **6 pe:** seedha (7, 1 way), 4 se (5 + 2 = 7, 1 way), 5 se (6 + 1 = 7, 2 ways) → 4.\n5. **Answer 4.** O(E log n)."
+ }
+}

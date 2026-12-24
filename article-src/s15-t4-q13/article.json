@@ -1,0 +1,252 @@
+{
+ "title": "Find the city with the smallest number of neighbors in a threshold distance",
+ "links": [
+  {
+   "name": "LeetCode 1334",
+   "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/"
+  }
+ ],
+ "problem": {
+  "en": "n cities, weighted undirected edges. For each city count the other cities reachable within `distanceThreshold`. Return the city with the **smallest** count; on a tie return the one with the **largest** index.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 3], [1, 2, 1], [1, 3, 4], [2, 3, 1]], \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 1], \"3\": [1, 1.6]}, \"name\": \"threshold = 4\"}]\n```",
+  "hi": "n cities, weighted undirected edges. Har city ke liye gino kitni dusri cities `distanceThreshold` ke andar. **Sabse kam** count wali city; tie ho to **sabse bada** index.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3], \"edges\": [[0, 1, 3], [1, 2, 1], [1, 3, 4], [2, 3, 1]], \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 1], \"3\": [1, 1.6]}, \"name\": \"threshold = 4\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], threshold = 4",
+   "output": "3",
+   "explain": {
+    "en": "Counts: 0 → {1, 2} = 2, 1 → 3, 2 → 3, 3 → {1, 2} = 2. Tie between 0 and 3 → 3.",
+    "hi": "Counts: 0 → {1, 2} = 2, 1 → 3, 2 → 3, 3 → {1, 2} = 2. 0 aur 3 me tie → 3."
+   }
+  },
+  {
+   "input": "n = 2, edges = [[0,1,10]], threshold = 1",
+   "output": "1",
+   "explain": {
+    "en": "Both have 0 → larger index.",
+    "hi": "Dono 0 → bada index."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n we need shortest distances between ALL pairs → Floyd Warshall (or Dijkstra from every city)\n then just count per row and apply the tie rule (use <= to prefer the larger index)\n```",
+  "hi": "```\n SAARE pairs ki shortest doori chahiye → Floyd Warshall (ya har city se Dijkstra)\n phir har row gino aur tie rule (<= se bada index)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Dijkstra from every city",
+    "hi": "Har city se Dijkstra"
+   },
+   "short": {
+    "en": "O(n · E log n)",
+    "hi": "O(n · E log n)"
+   },
+   "intuition": {
+    "en": "Run Dijkstra from each city, count cities with dist ≤ threshold, keep the city with the smallest count (≤ so later cities win ties).",
+    "hi": "Har city se Dijkstra, dist ≤ threshold wali cities gino, sabse kam count wali rakho (≤ taaki baad wali tie jeete)."
+   },
+   "algo": {
+    "en": [
+     "For each s: dist = dijkstra(s).",
+     "cnt = #j ≠ s with dist[j] ≤ threshold.",
+     "cnt ≤ best → best = cnt, ans = s."
+    ],
+    "hi": [
+     "Har s: dist = dijkstra(s).",
+     "cnt = j ≠ s jinka dist[j] ≤ threshold.",
+     "cnt ≤ best → best = cnt, ans = s."
+    ]
+   },
+   "oneLiner": {
+    "en": "Dijkstra per city, count, ≤ for ties.",
+    "hi": "Har city Dijkstra, gino, tie pe ≤."
+   },
+   "pseudo": "for s in 0..n-1:\n    dist = dijkstra(s)\n    cnt = count(j != s and dist[j] <= t)\n    if cnt <= best: best = cnt; ans = s",
+   "tc": {
+    "v": "O(n · E log n)",
+    "why": {
+     "en": "n Dijkstras.",
+     "hi": "n Dijkstras."
+    }
+   },
+   "sc": {
+    "v": "O(n + E)",
+    "why": {
+     "en": "adj + dist.",
+     "hi": "adj + dist."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Dijkstra per city",
+     "steps": [
+      [
+       "RUN",
+       "Dijkstra from s"
+      ],
+      [
+       "COUNT",
+       "dist ≤ threshold"
+      ],
+      [
+       "TIE",
+       "cnt ≤ best → later city wins"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har city Dijkstra",
+     "steps": [
+      [
+       "CHALAO",
+       "s se Dijkstra"
+      ],
+      [
+       "GINO",
+       "dist ≤ threshold"
+      ],
+      [
+       "TIE",
+       "cnt ≤ best → baad wali jeete"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Floyd Warshall + count",
+    "hi": "Floyd Warshall + count"
+   },
+   "short": {
+    "en": "O(n³)",
+    "hi": "O(n³)"
+   },
+   "intuition": {
+    "en": "Fill the distance matrix with Floyd Warshall, then count each row. Simple and fine for n ≤ 100.",
+    "hi": "Floyd Warshall se distance matrix bharo, phir har row gino. Simple aur n ≤ 100 ke liye theek."
+   },
+   "algo": {
+    "en": [
+     "d = edges (both ways), ∞ elsewhere, 0 diagonal.",
+     "Floyd Warshall.",
+     "Count per row; ≤ keeps the larger index."
+    ],
+    "hi": [
+     "d = edges (dono taraf), baaki ∞, diagonal 0.",
+     "Floyd Warshall.",
+     "Har row gino; ≤ bada index rakhta."
+    ]
+   },
+   "oneLiner": {
+    "en": "All pairs, then count rows.",
+    "hi": "All pairs, phir rows gino."
+   },
+   "pseudo": "d = floyd(n, edges)\nfor i: cnt = count(j != i and d[i][j] <= t); if cnt <= best: best = cnt; ans = i\nreturn ans",
+   "tc": {
+    "v": "O(n³)",
+    "why": {
+     "en": "Floyd Warshall.",
+     "hi": "Floyd Warshall."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Matrix.",
+     "hi": "Matrix."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Floyd + count",
+     "steps": [
+      [
+       "FLOYD",
+       "all-pairs distances"
+      ],
+      [
+       "COUNT",
+       "per row ≤ threshold"
+      ],
+      [
+       "TIE",
+       "≤ keeps the larger index"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Floyd + count",
+     "steps": [
+      [
+       "FLOYD",
+       "saare pairs ki doori"
+      ],
+      [
+       "GINO",
+       "har row ≤ threshold"
+      ],
+      [
+       "TIE",
+       "≤ bada index"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Tie → smallest index",
+    "hi": "Tie → chhota index"
+   },
+   "f": {
+    "en": "The problem wants the LARGEST index; use ≤ while scanning upward.",
+    "hi": "Problem SABSE BADA index chahta; upar scan me ≤."
+   }
+  },
+  {
+   "m": {
+    "en": "Counting the city itself",
+    "hi": "City khud ko ginna"
+   },
+   "f": {
+    "en": "Skip j == i.",
+    "hi": "j == i skip."
+   }
+  },
+  {
+   "m": {
+    "en": "Edges in one direction",
+    "hi": "Ek direction me edges"
+   },
+   "f": {
+    "en": "Roads are undirected — fill d[u][v] and d[v][u].",
+    "hi": "Roads undirected — d[u][v] aur d[v][u] dono."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "All-pairs shortest paths.",
+   "Count per city within the threshold.",
+   "Tie → largest index (≤)."
+  ],
+  "hi": [
+   "All-pairs shortest paths.",
+   "Threshold ke andar har city ki ginti.",
+   "Tie → sabse bada index (≤)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **0–1 (3), 1–2 (1), 1–3 (4), 2–3 (1)**, threshold 4.\n1. **What do we want?** The city with the fewest neighbours within distance 4.\n2. **We need real shortest distances**, not just edges: 1 → 3 is 4 directly but 2 via 2 (1 + 1).\n3. **All pairs:** 0: (1: 3, 2: 4, 3: 5) → 2 within 4. 1: (0: 3, 2: 1, 3: 2) → 3. 2: (0: 4, 1: 1, 3: 1) → 3. 3: (0: 5, 1: 2, 2: 1) → 2.\n4. **Smallest count 2** at cities 0 and 3 → tie → larger index **3**.\n5. **Tool:** Floyd Warshall gives all pairs in O(n³) (or Dijkstra from each city).",
+  "hi": "**0–1 (3), 1–2 (1), 1–3 (4), 2–3 (1)**, threshold 4 lo.\n1. **Chahiye kya?** Wo city jiske 4 ke andar sabse kam padosi.\n2. **Asli shortest doori chahiye**, sirf edges nahi: 1 → 3 seedha 4, par 2 ke through 2 (1 + 1).\n3. **Saare pairs:** 0: (1: 3, 2: 4, 3: 5) → 4 ke andar 2. 1: (0: 3, 2: 1, 3: 2) → 3. 2: (0: 4, 1: 1, 3: 1) → 3. 3: (0: 5, 1: 2, 2: 1) → 2.\n4. **Sabse kam 2**, cities 0 aur 3 → tie → bada index **3**.\n5. **Tool:** Floyd Warshall O(n³) me saare pairs (ya har city se Dijkstra)."
+ }
+}

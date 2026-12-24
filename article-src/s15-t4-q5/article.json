@@ -1,0 +1,171 @@
+{
+ "title": "Shortest path in a binary maze",
+ "links": [
+  {
+   "name": "LeetCode 1091",
+   "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/"
+  }
+ ],
+ "problem": {
+  "en": "n × n grid of 0 (open) and 1 (blocked). Find the length (number of cells) of the shortest clear path from the top-left to the bottom-right, moving in **8 directions**. Return −1 if there's none.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 0, 0], [1, 1, 0], [1, 1, 0]], \"name\": \"grid\"}}]\n```",
+  "hi": "n × n grid, 0 (khula) aur 1 (band). Top-left se bottom-right tak sabse chhote khule path ki length (cells ki ginti), **8 directions** me chal ke. Na ho to −1.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 0, 0], [1, 1, 0], [1, 1, 0]], \"name\": \"grid\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "grid = [[0,0,0],[1,1,0],[1,1,0]]",
+   "output": "4",
+   "explain": {
+    "en": "(0,0) → (0,1) → (1,2) → (2,2): 4 cells (the diagonal step saves one).",
+    "hi": "(0,0) → (0,1) → (1,2) → (2,2): 4 cells (diagonal step se ek bacha)."
+   }
+  },
+  {
+   "input": "grid = [[1,0],[0,0]]",
+   "output": "-1",
+   "explain": {
+    "en": "Start is blocked.",
+    "hi": "Start hi band."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n each step costs 1 → BFS, not Dijkstra\n count CELLS, so start = 1\n check start and end cells first\n```",
+  "hi": "```\n har step 1 ka → BFS, Dijkstra nahi\n CELLS ginte, to start = 1\n pehle start aur end cell check\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "BFS in 8 directions",
+    "hi": "8 directions me BFS"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Every move costs the same, so BFS from (0,0) gives the shortest path. dist starts at 1 (the start cell counts). The first time we pop (n−1, n−1) we return its dist.",
+    "hi": "Har move ki cost same, to (0,0) se BFS shortest path deta. dist 1 se shuru (start cell bhi gina). (n−1, n−1) pehli baar pop → uska dist return."
+   },
+   "algo": {
+    "en": [
+     "Start or end blocked → −1.",
+     "dist[0][0] = 1, queue = [(0,0)].",
+     "Pop; reached end → return; push open unseen 8-neighbours with dist + 1.",
+     "Queue empty → −1."
+    ],
+    "hi": [
+     "Start ya end band → −1.",
+     "dist[0][0] = 1, queue = [(0,0)].",
+     "Pop; end mila → return; khule unseen 8 padosi dist + 1 se push.",
+     "Queue khaali → −1."
+    ]
+   },
+   "oneLiner": {
+    "en": "BFS on cells, 8 ways.",
+    "hi": "Cells pe BFS, 8 taraf."
+   },
+   "pseudo": "if grid[0][0] or grid[n-1][n-1]: return -1\ndist[0][0] = 1; q = [(0,0)]\nwhile q:\n    (r, c) = q.pop()\n    if (r, c) == end: return dist[r][c]\n    for 8 neighbours (x, y) open and unseen: dist = dist[r][c] + 1; push\nreturn -1",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Each cell once.",
+     "hi": "Har cell ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "dist + queue.",
+     "hi": "dist + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS on cells",
+     "steps": [
+      [
+       "CHECK",
+       "start/end blocked → −1"
+      ],
+      [
+       "SPREAD",
+       "8 directions, dist + 1"
+      ],
+      [
+       "END",
+       "pop end → return dist"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "cells pe BFS",
+     "steps": [
+      [
+       "CHECK",
+       "start/end band → −1"
+      ],
+      [
+       "FAILAO",
+       "8 directions, dist + 1"
+      ],
+      [
+       "END",
+       "end pop → dist return"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "4 directions only",
+    "hi": "Sirf 4 directions"
+   },
+   "f": {
+    "en": "Diagonals are allowed here.",
+    "hi": "Yahan diagonal allowed."
+   }
+  },
+  {
+   "m": {
+    "en": "Returning edges instead of cells",
+    "hi": "Cells ki jagah edges"
+   },
+   "f": {
+    "en": "Path length counts cells: a 1×1 open grid → 1.",
+    "hi": "Length cells ginti: 1×1 khula grid → 1."
+   }
+  },
+  {
+   "m": {
+    "en": "Using Dijkstra",
+    "hi": "Dijkstra use karna"
+   },
+   "f": {
+    "en": "Works, but BFS is enough for equal costs.",
+    "hi": "Chalta, par equal cost pe BFS kaafi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Equal costs → BFS.",
+   "8 directions, count cells.",
+   "O(n²)."
+  ],
+  "hi": [
+   "Equal cost → BFS.",
+   "8 directions, cells gino.",
+   "O(n²)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **grid = [[0,0,0],[1,1,0],[1,1,0]]**.\n1. **What do we want?** The fewest cells from (0,0) to (2,2) through 0s, diagonals allowed.\n2. **Every move costs 1**, so the first time BFS reaches a cell is the shortest way to it.\n3. **Level 1:** (0,0). **Level 2:** its open neighbours → (0,1) only ((1,0), (1,1) are walls).\n4. **Level 3:** from (0,1) → (0,2) and diagonally (1,2). **Level 4:** from (1,2) → (2,2) = end.\n5. **Answer 4** cells. O(n²).",
+  "hi": "**grid = [[0,0,0],[1,1,0],[1,1,0]]** lo.\n1. **Chahiye kya?** (0,0) se (2,2) tak 0s ke through sabse kam cells, diagonal allowed.\n2. **Har move 1 ka**, to BFS jab pehli baar cell pe pahunche wahi shortest.\n3. **Level 1:** (0,0). **Level 2:** khule padosi → sirf (0,1) ((1,0), (1,1) deewar).\n4. **Level 3:** (0,1) se → (0,2) aur diagonal (1,2). **Level 4:** (1,2) se → (2,2) = end.\n5. **Answer 4** cells. O(n²)."
+ }
+}

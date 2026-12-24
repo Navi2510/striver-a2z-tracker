@@ -1,0 +1,242 @@
+{
+ "title": "Network Delay time",
+ "links": [
+  {
+   "name": "LeetCode 743",
+   "url": "https://leetcode.com/problems/network-delay-time/"
+  }
+ ],
+ "problem": {
+  "en": "`times[i] = [u, v, w]`: a signal takes w time to go u → v. Nodes are 1..n. Send a signal from k; return the time until **all** nodes have it, or −1 if some never do.\n\n```graph\n[{\"nodes\": [1, 2, 3, 4], \"edges\": [[2, 1, 1], [2, 3, 1], [3, 4, 1], [1, 4, 4]], \"directed\": true, \"pos\": {\"2\": [0, 1], \"1\": [1, 0], \"3\": [1, 2], \"4\": [2, 1]}, \"name\": \"signal from k = 2\"}]\n```",
+  "hi": "`times[i] = [u, v, w]`: signal u → v me w time. Nodes 1..n. k se signal bhejo; **saare** nodes tak pahunchne ka time, koi na pahunche to −1.\n\n```graph\n[{\"nodes\": [1, 2, 3, 4], \"edges\": [[2, 1, 1], [2, 3, 1], [3, 4, 1], [1, 4, 4]], \"directed\": true, \"pos\": {\"2\": [0, 1], \"1\": [1, 0], \"3\": [1, 2], \"4\": [2, 1]}, \"name\": \"signal from k = 2\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "times = [[2,1,1],[2,3,1],[3,4,1],[1,4,4]], n = 4, k = 2",
+   "output": "2",
+   "explain": {
+    "en": "1 and 3 at time 1, 4 at time 2 (via 3; via 1 would be 5). The last arrival is at 2.",
+    "hi": "1 aur 3 time 1 pe, 4 time 2 pe (3 se; 1 se 5). Aakhri pahunch 2 pe."
+   }
+  },
+  {
+   "input": "times = [[1,2,1]], n = 2, k = 2",
+   "output": "-1",
+   "explain": {
+    "en": "Nothing leaves 2, so 1 never gets it.",
+    "hi": "2 se kuch nahi nikalta, 1 tak kabhi nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n each node receives the signal at its SHORTEST distance from k\n everyone has it when the farthest one has it → answer = max(dist)\n```",
+  "hi": "```\n har node ko signal uski k se SHORTEST doori pe milta\n sabko tab jab sabse door wale ko → answer = max(dist)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Bellman-Ford",
+    "hi": "Bellman-Ford"
+   },
+   "short": {
+    "en": "O(n · E)",
+    "hi": "O(n · E)"
+   },
+   "intuition": {
+    "en": "Relax all edges n − 1 times to get every shortest time, then take the max (−1 if any is ∞).",
+    "hi": "Saare edges n − 1 baar relax karke har shortest time, phir max (koi ∞ to −1)."
+   },
+   "algo": {
+    "en": [
+     "dist = ∞, dist[k] = 0.",
+     "n − 1 rounds of relaxing all edges.",
+     "Any ∞ → −1, else max."
+    ],
+    "hi": [
+     "dist = ∞, dist[k] = 0.",
+     "n − 1 rounds, saare edges relax.",
+     "Koi ∞ → −1, warna max."
+    ]
+   },
+   "oneLiner": {
+    "en": "All shortest times, then the max.",
+    "hi": "Saare shortest times, phir max."
+   },
+   "pseudo": "bellman-ford from k\nreturn -1 if any ∞ else max(dist)",
+   "tc": {
+    "v": "O(n · E)",
+    "why": {
+     "en": "n − 1 rounds.",
+     "hi": "n − 1 rounds."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "dist.",
+     "hi": "dist."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Bellman-Ford + max",
+     "steps": [
+      [
+       "RELAX",
+       "n − 1 rounds"
+      ],
+      [
+       "CHECK",
+       "any ∞ → −1"
+      ],
+      [
+       "MAX",
+       "largest dist"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Bellman-Ford + max",
+     "steps": [
+      [
+       "RELAX",
+       "n − 1 rounds"
+      ],
+      [
+       "CHECK",
+       "koi ∞ → −1"
+      ],
+      [
+       "MAX",
+       "sabse bada dist"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Dijkstra + max",
+    "hi": "Dijkstra + max"
+   },
+   "short": {
+    "en": "O(E log n)",
+    "hi": "O(E log n)"
+   },
+   "intuition": {
+    "en": "Weights are times (≥ 0) → Dijkstra from k gives every arrival time. Return the largest one, or −1 if some node is unreachable.",
+    "hi": "Weights time hain (≥ 0) → k se Dijkstra har arrival time deta. Sabse bada return, koi unreachable ho to −1."
+   },
+   "algo": {
+    "en": [
+     "Dijkstra from k (nodes 1..n).",
+     "Any ∞ → −1.",
+     "Return max dist."
+    ],
+    "hi": [
+     "k se Dijkstra (nodes 1..n).",
+     "Koi ∞ → −1.",
+     "Max dist return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Last arrival = max shortest distance.",
+    "hi": "Aakhri pahunch = max shortest doori."
+   },
+   "pseudo": "dist = dijkstra(k)\nif any dist[i] == ∞: return -1\nreturn max(dist[1..n])",
+   "tc": {
+    "v": "O(E log n)",
+    "why": {
+     "en": "Dijkstra.",
+     "hi": "Dijkstra."
+    }
+   },
+   "sc": {
+    "v": "O(n + E)",
+    "why": {
+     "en": "adj + heap.",
+     "hi": "adj + heap."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "Dijkstra + max",
+     "steps": [
+      [
+       "DIJKSTRA",
+       "from k"
+      ],
+      [
+       "CHECK",
+       "any ∞ → −1"
+      ],
+      [
+       "MAX",
+       "last arrival"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "Dijkstra + max",
+     "steps": [
+      [
+       "DIJKSTRA",
+       "k se"
+      ],
+      [
+       "CHECK",
+       "koi ∞ → −1"
+      ],
+      [
+       "MAX",
+       "aakhri pahunch"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "1-based nodes",
+    "hi": "1-based nodes"
+   },
+   "f": {
+    "en": "Size arrays n + 1 and ignore index 0 in the max.",
+    "hi": "Arrays n + 1 aur max me index 0 ignore."
+   }
+  },
+  {
+   "m": {
+    "en": "Summing all times",
+    "hi": "Saare times jodna"
+   },
+   "f": {
+    "en": "Signals travel in parallel; only the latest arrival matters.",
+    "hi": "Signal parallel chalte; sirf aakhri pahunch maayne rakhti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Answer = max shortest distance from k.",
+   "Dijkstra (weights ≥ 0).",
+   "Unreachable → −1."
+  ],
+  "hi": [
+   "Answer = k se max shortest doori.",
+   "Dijkstra (weights ≥ 0).",
+   "Unreachable → −1."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **2→1 (1), 2→3 (1), 3→4 (1), 1→4 (4)**, k = 2.\n1. **What do we want?** The moment the last node hears the signal.\n2. **Each node hears it at its fastest route:** 1 at 1, 3 at 1.\n3. **Node 4 has two routes:** 2→3→4 = 2 and 2→1→4 = 5. The signal is there at 2.\n4. **Everyone has it when the slowest one does:** max(1, 0, 1, 2) = **2**.\n5. **So:** shortest times (Dijkstra) then the max; any ∞ → −1. O(E log n).",
+  "hi": "**2→1 (1), 2→3 (1), 3→4 (1), 1→4 (4)**, k = 2 lo.\n1. **Chahiye kya?** Wo pal jab aakhri node signal sune.\n2. **Har node apne sabse tez raaste se sunta:** 1 ko 1 pe, 3 ko 1 pe.\n3. **Node 4 ke do raaste:** 2→3→4 = 2 aur 2→1→4 = 5. Signal 2 pe pahunch gaya.\n4. **Sabko tab jab sabse slow wale ko:** max(1, 0, 1, 2) = **2**.\n5. **To:** shortest times (Dijkstra) phir max; koi ∞ → −1. O(E log n)."
+ }
+}

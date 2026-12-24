@@ -1,0 +1,256 @@
+{
+ "title": "Find eventual safe states",
+ "links": [
+  {
+   "name": "LeetCode 802",
+   "url": "https://leetcode.com/problems/find-eventual-safe-states/"
+  }
+ ],
+ "problem": {
+  "en": "A node is **terminal** if it has no outgoing arrows. A node is **safe** if every path starting from it ends at a terminal node. Return all safe nodes in increasing order. Input: `graph[i]` = the nodes i points to.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5, 6], \"edges\": [[0, 1], [0, 2], [1, 2], [1, 3], [2, 5], [3, 0], [4, 5]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0.8], \"3\": [0.5, 1.2], \"4\": [3, 0], \"5\": [3, 1.6], \"6\": [1.5, 2]}, \"name\": \"cycle 0 → 1 → 3 → 0; 5 and 6 are terminal\"}]\n```",
+  "hi": "Jis node se koi arrow bahar nahi wo **terminal**. Node **safe** agar usse shuru hone wala har path terminal pe khatam ho. Saare safe nodes increasing order me. Input: `graph[i]` = i jinpe point karta.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5, 6], \"edges\": [[0, 1], [0, 2], [1, 2], [1, 3], [2, 5], [3, 0], [4, 5]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0.8], \"3\": [0.5, 1.2], \"4\": [3, 0], \"5\": [3, 1.6], \"6\": [1.5, 2]}, \"name\": \"cycle 0 → 1 → 3 → 0; 5 and 6 are terminal\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "graph = [[1,2],[2,3],[5],[0],[5],[],[]]",
+   "output": "[2, 4, 5, 6]",
+   "explain": {
+    "en": "0, 1, 3 can loop forever (0 → 1 → 3 → 0). 2 only goes to 5, 4 only to 5; 5 and 6 are terminal.",
+    "hi": "0, 1, 3 hamesha ghoom sakte (0 → 1 → 3 → 0). 2 sirf 5 pe, 4 sirf 5 pe; 5 aur 6 terminal."
+   }
+  },
+  {
+   "input": "graph = [[],[0]]",
+   "output": "[0, 1]",
+   "explain": {
+    "en": "No cycles anywhere.",
+    "hi": "Kahin cycle nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n unsafe = can reach a cycle (some path never ends)\n safe   = every arrow leads to safe nodes; terminal nodes are trivially safe\n reverse thinking: start from terminals and walk arrows BACKWARDS\n```",
+  "hi": "```\n unsafe = cycle tak pahunch sakta (koi path kabhi khatam nahi)\n safe   = har arrow safe nodes pe; terminal to safe hi hain\n ulta socho: terminals se shuru karke arrows ULTE chalo\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "DFS with states (cycle = unsafe)",
+    "hi": "States wala DFS (cycle = unsafe)"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Same 3-state DFS as cycle detection. If DFS from u ever hits a node on the current path (or an unsafe node), u stays in state 1 = unsafe. If all its arrows finish cleanly, u becomes state 2 = safe.",
+    "hi": "Cycle detection wala 3-state DFS. u se DFS kabhi current path ke node (ya unsafe node) pe pahunche to u state 1 = unsafe rehta. Saare arrows saaf khatam ho to u state 2 = safe."
+   },
+   "algo": {
+    "en": [
+     "For each unvisited u: dfs(u).",
+     "dfs: state 1; neighbour state 1 → return false (leave u at 1).",
+     "All neighbours safe → state 2.",
+     "Answer = nodes with state 2."
+    ],
+    "hi": [
+     "Har unvisited u: dfs(u).",
+     "dfs: state 1; padosi state 1 → false (u 1 pe hi).",
+     "Saare padosi safe → state 2.",
+     "Answer = state 2 wale nodes."
+    ]
+   },
+   "oneLiner": {
+    "en": "Stuck on a path = unsafe forever.",
+    "hi": "Path pe atka = hamesha unsafe."
+   },
+   "pseudo": "dfs(u):\n    state[u] = 1\n    for v in g[u]:\n        if state[v] == 1: return false\n        if state[v] == 0 and not dfs(v): return false\n    state[u] = 2; return true\nanswer = [i where state[i] == 2]",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Each node finishes once.",
+     "hi": "Har node ek baar khatam."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "state + recursion.",
+     "hi": "state + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "DFS states",
+     "steps": [
+      [
+       "DFS",
+       "state 1 on entry"
+      ],
+      [
+       "STUCK",
+       "hit state 1 → stay unsafe"
+      ],
+      [
+       "SAFE",
+       "all arrows fine → state 2"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "DFS states",
+     "steps": [
+      [
+       "DFS",
+       "aate state 1"
+      ],
+      [
+       "ATKA",
+       "state 1 mila → unsafe"
+      ],
+      [
+       "SAFE",
+       "saare arrows theek → state 2"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Reverse graph + Kahn",
+    "hi": "Ulta graph + Kahn"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Reverse every arrow. In the reversed graph, terminal nodes have indegree 0. Kahn from them: a node comes out only when **all** its original arrows lead to nodes that already came out — exactly the definition of safe. Cycle nodes never come out.",
+    "hi": "Har arrow ulta karo. Ulte graph me terminal nodes ki indegree 0. Unse Kahn: node tabhi nikalta jab uske **saare** asli arrows nikal chuke nodes pe hon — yahi safe ki definition. Cycle nodes kabhi nahi nikalte."
+   },
+   "algo": {
+    "en": [
+     "rev[v].add(u) for every u → v; indeg[u] = outdegree of u.",
+     "Queue ← nodes with indeg 0 (terminals).",
+     "Pop u → safe; for p in rev[u]: indeg[p]−−, 0 → push.",
+     "Return safe nodes sorted."
+    ],
+    "hi": [
+     "Har u → v pe rev[v].add(u); indeg[u] = u ki outdegree.",
+     "Queue ← indeg 0 wale (terminals).",
+     "u pop → safe; har p in rev[u]: indeg[p]−−, 0 → push.",
+     "Safe nodes sorted return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Peel safety backwards from the terminals.",
+    "hi": "Terminals se ulta safety failao."
+   },
+   "pseudo": "rev = reversed graph; indeg[u] = len(g[u])\nq = [u with indeg 0]\nwhile q: u = pop; safe[u] = true; for p in rev[u]: if --indeg[p] == 0: push p\nreturn sorted safe",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Kahn on the reversed graph.",
+     "hi": "Ulte graph pe Kahn."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Reversed adjacency list.",
+     "hi": "Ulti adjacency list."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "reverse + Kahn",
+     "steps": [
+      [
+       "FLIP",
+       "reverse arrows, indeg = outdegree"
+      ],
+      [
+       "SEED",
+       "terminals → queue"
+      ],
+      [
+       "PEEL",
+       "pop = safe; parents −1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "ulta + Kahn",
+     "steps": [
+      [
+       "ULTA",
+       "arrows ulte, indeg = outdegree"
+      ],
+      [
+       "SEED",
+       "terminals → queue"
+      ],
+      [
+       "CHHEELO",
+       "pop = safe; parents −1"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Thinking 'reaches a terminal' = safe",
+    "hi": "'Terminal tak pahunchta' = safe"
+   },
+   "f": {
+    "en": "0 can reach 5 too, but it can also loop — ALL paths must end.",
+    "hi": "0 bhi 5 tak pahunch sakta, par ghoom bhi sakta — SAARE paths khatam hone chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Using normal indegree",
+    "hi": "Normal indegree use karna"
+   },
+   "f": {
+    "en": "Here we count OUTgoing arrows (indegree in the reversed graph).",
+    "hi": "Yahan BAHAR jaate arrows ginte (ulte graph ki indegree)."
+   }
+  },
+  {
+   "m": {
+    "en": "Unsorted output",
+    "hi": "Unsorted output"
+   },
+   "f": {
+    "en": "Kahn's order isn't sorted — collect a boolean array and scan 0..V−1.",
+    "hi": "Kahn ka order sorted nahi — boolean array me rakho aur 0..V−1 scan."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Unsafe = can reach a cycle.",
+   "DFS states: nodes left on a path are unsafe.",
+   "Or: reverse arrows + Kahn from terminals."
+  ],
+  "hi": [
+   "Unsafe = cycle tak pahunch sakta.",
+   "DFS states: path pe atke nodes unsafe.",
+   "Ya: arrows ulte + terminals se Kahn."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **graph = [[1,2],[2,3],[5],[0],[5],[],[]]**.\n1. **What do we want?** Nodes from which you can never wander forever.\n2. **Terminal 5, 6:** nowhere to go → safe.\n3. **2 → 5 only:** every path ends at 5 → safe. **4 → 5** → safe.\n4. **0 → 1 → 3 → 0** is a loop, so 0, 1, 3 can wander forever → unsafe (even though 0 → 2 → 5 also exists — one bad path is enough).\n5. **Backward method:** reverse arrows and peel from the terminals: a node is safe once all its arrows point to already-safe nodes. Answer **[2, 4, 5, 6]**. O(V + E).",
+  "hi": "**graph = [[1,2],[2,3],[5],[0],[5],[],[]]** lo.\n1. **Chahiye kya?** Wo nodes jahan se hamesha ghoomte nahi reh sakte.\n2. **Terminal 5, 6:** kahin nahi jaate → safe.\n3. **2 → sirf 5:** har path 5 pe → safe. **4 → 5** → safe.\n4. **0 → 1 → 3 → 0** loop, to 0, 1, 3 hamesha ghoom sakte → unsafe (0 → 2 → 5 bhi hai par ek bura path kaafi).\n5. **Ulta tarika:** arrows ulte karo, terminals se chheelo: node tab safe jab uske saare arrows already-safe nodes pe. Answer **[2, 4, 5, 6]**. O(V + E)."
+ }
+}

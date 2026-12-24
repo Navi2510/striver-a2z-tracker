@@ -1,0 +1,256 @@
+{
+ "title": "Dijkstra's Algorithm",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Dijkstra's+algorithm"
+  }
+ ],
+ "problem": {
+  "en": "Weighted undirected graph with **non-negative** weights, `edges[i] = [u, v, w]`. Return the shortest distance from source S to every node.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1, 4], [0, 2, 4], [1, 2, 2], [2, 3, 3], [2, 4, 1], [2, 5, 6], [3, 5, 2], [4, 5, 3]], \"pos\": {\"0\": [0, 1], \"1\": [1, 0], \"2\": [1, 2], \"3\": [2, 3], \"4\": [2, 1], \"5\": [3, 2]}, \"name\": \"weighted undirected graph, source 0\"}]\n```",
+  "hi": "**Non-negative** weights wala weighted undirected graph, `edges[i] = [u, v, w]`. Source S se har node ki shortest doori.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1, 4], [0, 2, 4], [1, 2, 2], [2, 3, 3], [2, 4, 1], [2, 5, 6], [3, 5, 2], [4, 5, 3]], \"pos\": {\"0\": [0, 1], \"1\": [1, 0], \"2\": [1, 2], \"3\": [2, 3], \"4\": [2, 1], \"5\": [3, 2]}, \"name\": \"weighted undirected graph, source 0\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 6, S = 0, edges = [[0,1,4],[0,2,4],[1,2,2],[2,3,3],[2,4,1],[2,5,6],[3,5,2],[4,5,3]]",
+   "output": "[0, 4, 4, 7, 5, 8]",
+   "explain": {
+    "en": "5: 0 → 2 → 4 → 5 = 4 + 1 + 3 = 8 beats 0 → 2 → 5 = 10.",
+    "hi": "5: 0 → 2 → 4 → 5 = 4 + 1 + 3 = 8, 0 → 2 → 5 = 10 se kam."
+   }
+  },
+  {
+   "input": "V = 2, S = 0, edges = [[0,1,9]]",
+   "output": "[0, 9]",
+   "explain": {
+    "en": "One edge.",
+    "hi": "Ek edge."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n greedy: the unfinished node with the SMALLEST tentative distance is already final\n   why? any other route to it would go through a node that is at least as far, and weights ≥ 0 can't make it cheaper\n so: repeatedly take the closest unfinished node, relax its edges\n```",
+  "hi": "```\n greedy: sabse CHHOTI tentative doori wala unfinished node pakka final\n   kyun? usse doosra raasta kisi aise node se guzrega jo kam se kam utna door, aur weights ≥ 0 sasta nahi bana sakte\n to: baar baar sabse paas wala unfinished node lo, uske edges relax\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Pick the minimum by scanning (O(V²))",
+    "hi": "Scan karke minimum (O(V²))"
+   },
+   "short": {
+    "en": "O(V² + E)",
+    "hi": "O(V² + E)"
+   },
+   "intuition": {
+    "en": "Keep dist[] and done[]. V times: scan all nodes for the unfinished one with the smallest dist, mark it final, relax its edges. Good for dense graphs.",
+    "hi": "dist[] aur done[] rakho. V baar: saare nodes scan karke sabse chhota dist wala unfinished lo, final mark, edges relax. Dense graphs ke liye theek."
+   },
+   "algo": {
+    "en": [
+     "dist = ∞, dist[S] = 0.",
+     "Repeat: u = unfinished node with min dist (stop if none).",
+     "    done[u] = true; relax every (v, w)."
+    ],
+    "hi": [
+     "dist = ∞, dist[S] = 0.",
+     "Repeat: u = min dist wala unfinished (na mile to ruko).",
+     "    done[u] = true; har (v, w) relax."
+    ]
+   },
+   "oneLiner": {
+    "en": "Scan for the closest, fix it, relax.",
+    "hi": "Sabse paas dhoondo, pakka karo, relax."
+   },
+   "pseudo": "repeat V times:\n    u = argmin dist over not done (∞ excluded)\n    done[u] = true\n    for (v, w) in adj[u]: dist[v] = min(dist[v], dist[u] + w)",
+   "tc": {
+    "v": "O(V² + E)",
+    "why": {
+     "en": "V scans of V nodes.",
+     "hi": "V baar V nodes scan."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "dist + done.",
+     "hi": "dist + done."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan for the closest",
+     "steps": [
+      [
+       "PICK",
+       "unfinished node with min dist"
+      ],
+      [
+       "FIX",
+       "mark it final"
+      ],
+      [
+       "RELAX",
+       "update neighbours"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sabse paas scan",
+     "steps": [
+      [
+       "CHUNO",
+       "min dist wala unfinished"
+      ],
+      [
+       "PAKKA",
+       "final mark"
+      ],
+      [
+       "RELAX",
+       "padosi update"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Min-heap of (dist, node)",
+    "hi": "(dist, node) ka min-heap"
+   },
+   "short": {
+    "en": "O(E log V)",
+    "hi": "O(E log V)"
+   },
+   "intuition": {
+    "en": "Replace the scan with a min-heap. Push (0, S). Pop the smallest (d, u); if d is bigger than dist[u] it's an outdated copy → skip. Otherwise relax u's edges and push every improved (dist[v], v).",
+    "hi": "Scan ki jagah min-heap. (0, S) push. Sabse chhota (d, u) pop; d > dist[u] to purani copy → skip. Warna u ke edges relax aur har behtar (dist[v], v) push."
+   },
+   "algo": {
+    "en": [
+     "dist = ∞, dist[S] = 0, heap = [(0, S)].",
+     "Pop (d, u); d > dist[u] → skip.",
+     "For (v, w): d + w < dist[v] → update, push."
+    ],
+    "hi": [
+     "dist = ∞, dist[S] = 0, heap = [(0, S)].",
+     "(d, u) pop; d > dist[u] → skip.",
+     "Har (v, w): d + w < dist[v] → update, push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Heap gives the closest; skip stale entries.",
+    "hi": "Heap sabse paas deta; purani entries skip."
+   },
+   "pseudo": "dist = [∞]*V; dist[S] = 0; pq = [(0, S)]\nwhile pq:\n    (d, u) = pq.pop_min()\n    if d > dist[u]: continue\n    for (v, w) in adj[u]:\n        if d + w < dist[v]: dist[v] = d + w; pq.push((dist[v], v))\nreturn dist",
+   "tc": {
+    "v": "O(E log V)",
+    "why": {
+     "en": "Each edge can push once; heap ops are log.",
+     "hi": "Har edge ek push; heap ops log."
+    }
+   },
+   "sc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "adj + heap.",
+     "hi": "adj + heap."
+    }
+   },
+   "formula": {
+    "en": "**Why the closest unfinished node is final:** say node u has the smallest tentative dist = 4 among unfinished nodes. Any other path to u must leave the finished set through some unfinished node x with dist[x] ≥ 4, then add more edges with weight ≥ 0 → its cost ≥ 4. So 4 can't be beaten. With a negative edge this breaks: x at 5 plus an edge of −3 = 2 < 4.",
+    "hi": "**Sabse paas wala unfinished node final kyun:** maan lo u ki tentative dist = 4 sabse chhoti. u tak koi aur path finished set se kisi unfinished x (dist[x] ≥ 4) se niklega, phir weight ≥ 0 wale edges → cost ≥ 4. To 4 se kam nahi ho sakta. Negative edge ho to tootta: x pe 5 aur −3 ka edge = 2 < 4."
+   },
+   "approachBox": {
+    "en": {
+     "title": "min-heap",
+     "steps": [
+      [
+       "POP",
+       "smallest (d, u)"
+      ],
+      [
+       "SKIP",
+       "d > dist[u] → old copy"
+      ],
+      [
+       "RELAX",
+       "better → update, push"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "min-heap",
+     "steps": [
+      [
+       "POP",
+       "sabse chhota (d, u)"
+      ],
+      [
+       "SKIP",
+       "d > dist[u] → purani copy"
+      ],
+      [
+       "RELAX",
+       "behtar → update, push"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Negative weights",
+    "hi": "Negative weights"
+   },
+   "f": {
+    "en": "Dijkstra can finalize a node too early — use Bellman-Ford.",
+    "hi": "Dijkstra node ko jaldi final kar deta — Bellman-Ford use karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Not skipping stale heap entries",
+    "hi": "Purani heap entries skip na karna"
+   },
+   "f": {
+    "en": "Still correct but wastes work; the check d > dist[u] avoids re-relaxing.",
+    "hi": "Sahi rehta par kaam zyada; d > dist[u] check se dobara relax nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "int overflow with ∞",
+    "hi": "∞ ke saath overflow"
+   },
+   "f": {
+    "en": "Never add a weight to INT_MAX; only relax from finite dist.",
+    "hi": "INT_MAX me weight mat jodo; sirf finite dist se relax."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Non-negative weights only.",
+   "Closest unfinished node is final.",
+   "Min-heap → O(E log V); scan → O(V²)."
+  ],
+  "hi": [
+   "Sirf non-negative weights.",
+   "Sabse paas unfinished node final.",
+   "Min-heap → O(E log V); scan → O(V²)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 6-node graph, **S = 0**.\n1. **What do we want?** The cheapest cost from 0 to every node; edges have different costs, so BFS levels aren't enough.\n2. **Start:** dist 0 = 0. Its edges give 1: 4 and 2: 4 (tentative).\n3. **Which one is surely final?** The smallest tentative one. Take 1 (4): through 1, 2 would be 4 + 2 = 6 — worse than 4, no change.\n4. **Take 2 (4):** 3 → 7, 4 → 5, 5 → 10. **Take 4 (5):** 5 → 5 + 3 = 8 (better than 10). **Take 3 (7):** 5 via 3 = 9, no. **Take 5 (8).**\n5. **Answer [0, 4, 4, 7, 5, 8].** Always taking the closest is safe because no non-negative detour can be cheaper. A heap finds the closest in log time → O(E log V).",
+  "hi": "6-node graph, **S = 0** lo.\n1. **Chahiye kya?** 0 se har node ki sabse sasti cost; edges ki cost alag, to BFS levels kaafi nahi.\n2. **Shuru:** dist 0 = 0. Uske edges se 1: 4 aur 2: 4 (tentative).\n3. **Kaun pakka final?** Sabse chhota tentative. 1 (4) lo: 1 ke through 2 = 4 + 2 = 6 — 4 se bura, change nahi.\n4. **2 (4) lo:** 3 → 7, 4 → 5, 5 → 10. **4 (5) lo:** 5 → 5 + 3 = 8 (10 se behtar). **3 (7) lo:** 3 se 5 = 9, nahi. **5 (8) lo.**\n5. **Answer [0, 4, 4, 7, 5, 8].** Hamesha sabse paas wala lena safe kyunki non-negative detour sasta nahi ho sakta. Heap log time me sabse paas deta → O(E log V)."
+ }
+}
