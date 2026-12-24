@@ -76,3 +76,23 @@ def tstep(trees, **kw):
     s = step(**kw)
     s["trees"] = trees if isinstance(trees, list) else [trees]
     return s
+
+
+def graph(nodes, edges, directed=False, pos=None, name=None, hl=None, ok=None, dim=None, lab=None, ptr=None, pe=None, de=None):
+    """Graph picture. edges: (u, v) or (u, v, w). pos: {node: (x, y)} grid units. pe/de: edges to highlight / dim."""
+    g = {"nodes": list(nodes), "edges": [list(e) for e in edges]}
+    if directed: g["directed"] = True
+    if pos: g["pos"] = {str(k): list(v) for k, v in pos.items()}
+    if name: g["name"] = name
+    for k, v in (("hl", hl), ("ok", ok), ("dim", dim)):
+        if v: g[k] = [str(x) for x in v]
+    if lab: g["lab"] = {str(k): v for k, v in lab.items()}
+    if ptr: g["ptr"] = {k: str(v) for k, v in ptr.items() if v is not None}
+    if pe: g["pe"] = [[str(a), str(b)] for a, b in pe]
+    if de: g["de"] = [[str(a), str(b)] for a, b in de]
+    return g
+
+def gstep(graphs, **kw):
+    s = step(**kw)
+    s["trees"] = graphs if isinstance(graphs, list) else [graphs]
+    return s

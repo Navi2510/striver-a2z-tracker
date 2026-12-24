@@ -1,0 +1,159 @@
+{
+ "title": "Number of Distinct Islands [DFS multisource]",
+ "links": [
+  {
+   "name": "LeetCode 694",
+   "url": "https://leetcode.com/problems/number-of-distinct-islands/"
+  }
+ ],
+ "problem": {
+  "en": "Count islands (4-directional land groups) with **different shapes**. Two islands are the same if one can be moved (not rotated or flipped) onto the other.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 1, 0, 1, 1], [1, 0, 0, 0, 0], [0, 0, 0, 1, 1], [1, 1, 0, 1, 0]], \"name\": \"grid\"}}]\n```",
+  "hi": "**Alag shapes** wale islands (4-direction land groups) gino. Do islands same agar ek ko khiska ke (ghuma ya palat ke nahi) dusre pe rakh sakein.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 1, 0, 1, 1], [1, 0, 0, 0, 0], [0, 0, 0, 1, 1], [1, 1, 0, 1, 0]], \"name\": \"grid\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "grid above",
+   "output": "2",
+   "explain": {
+    "en": "Two L-shapes (top-left, middle-right) and two horizontal pairs (top-right, bottom-left) → 2 shapes.",
+    "hi": "Do L-shapes (top-left, middle-right) aur do horizontal pairs (top-right, bottom-left) → 2 shapes."
+   }
+  },
+  {
+   "input": "[[1,1],[1,1]]",
+   "output": "1",
+   "explain": {
+    "en": "One island.",
+    "hi": "Ek island."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n record every cell of an island relative to its first cell (r − r0, c − c0)\n same list of offsets = same shape → put lists in a set\n```",
+  "hi": "```\n island ke har cell ko pehle cell se relative likho (r − r0, c − c0)\n same offsets list = same shape → lists ko set me\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DFS + relative coordinates in a set",
+    "hi": "DFS + relative coordinates set me"
+   },
+   "short": {
+    "en": "O(n·m · log)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "For each new island, DFS in a fixed direction order and record (r − r0, c − c0) for each cell. Identical shapes produce identical lists; a set counts the unique ones.",
+    "hi": "Har naye island pe fixed direction order me DFS aur har cell ka (r − r0, c − c0) record. Same shapes = same lists; set unique ginta."
+   },
+   "algo": {
+    "en": [
+     "For each unvisited land: shape = [], dfs(r0, c0).",
+     "dfs adds (r − r0, c − c0), recurses in a fixed order.",
+     "Add shape to a set; answer = set size."
+    ],
+    "hi": [
+     "Har unvisited land: shape = [], dfs(r0, c0).",
+     "dfs (r − r0, c − c0) add, fixed order me recurse.",
+     "Shape set me; answer = set size."
+    ]
+   },
+   "oneLiner": {
+    "en": "Shape = offsets from the start.",
+    "hi": "Shape = start se offsets."
+   },
+   "pseudo": "for each new island at (r0, c0): shape = dfs collecting (r-r0, c-c0); shapes.add(shape)\nreturn len(shapes)",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each cell once (+ hashing shapes).",
+     "hi": "Har cell ek baar (+ shapes hashing)."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Set of shapes.",
+     "hi": "Shapes ka set."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "normalized shapes",
+     "steps": [
+      [
+       "DFS",
+       "fixed direction order"
+      ],
+      [
+       "OFFSET",
+       "record (r − r0, c − c0)"
+      ],
+      [
+       "SET",
+       "set of shapes → size"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "normalized shapes",
+     "steps": [
+      [
+       "DFS",
+       "fixed direction order"
+      ],
+      [
+       "OFFSET",
+       "(r − r0, c − c0) record"
+      ],
+      [
+       "SET",
+       "shapes ka set → size"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Storing absolute positions",
+    "hi": "Absolute positions rakhna"
+   },
+   "f": {
+    "en": "Same shapes at different places would look different — subtract the start.",
+    "hi": "Alag jagah same shapes alag lagenge — start ghatao."
+   }
+  },
+  {
+   "m": {
+    "en": "Changing the DFS order between islands",
+    "hi": "Islands ke beech DFS order badalna"
+   },
+   "f": {
+    "en": "Use the same direction order every time so equal shapes give equal lists.",
+    "hi": "Har baar same order taaki equal shapes = equal lists."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Normalize by the first cell.",
+   "Set of shape lists.",
+   "O(n·m)."
+  ],
+  "hi": [
+   "Pehle cell se normalize.",
+   "Shape lists ka set.",
+   "O(n·m)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 4×5 grid with four islands.\n1. **What do we want?** How many different shapes (moving allowed, no rotation).\n2. **Describe a shape independent of position:** list every cell as an offset from the island's first cell.\n3. **Top-left island:** (0,0), (0,1), (1,0) → offsets (0,0), (0,1), (1,0). **Top-right pair:** (0,3), (0,4) → (0,0), (0,1).\n4. **Middle-right:** (2,3), (2,4), (3,3) → (0,0), (0,1), (1,0) — same as the top-left L. **Bottom-left pair** → (0,0), (0,1) — same as the top-right pair.\n5. **Set of shapes = {L, pair} → 2.** One DFS per island, O(n·m).",
+  "hi": "4×5 grid lo, chaar islands.\n1. **Chahiye kya?** Kitne alag shapes (khiskana allowed, ghumana nahi).\n2. **Shape ko jagah se alag likho:** har cell ko island ke pehle cell se offset.\n3. **Top-left island:** (0,0), (0,1), (1,0) → offsets (0,0), (0,1), (1,0). **Top-right pair:** (0,3), (0,4) → (0,0), (0,1).\n4. **Middle-right:** (2,3), (2,4), (3,3) → (0,0), (0,1), (1,0) — top-left L jaisa. **Bottom-left pair** → (0,0), (0,1) — top-right pair jaisa.\n5. **Shapes ka set = {L, pair} → 2.** Har island ek DFS, O(n·m)."
+ }
+}

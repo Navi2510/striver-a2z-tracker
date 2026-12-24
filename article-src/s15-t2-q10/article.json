@@ -1,0 +1,234 @@
+{
+ "title": "Word ladder - 1",
+ "links": [
+  {
+   "name": "LeetCode 127",
+   "url": "https://leetcode.com/problems/word-ladder/"
+  }
+ ],
+ "problem": {
+  "en": "Transform `beginWord` into `endWord` changing **one letter at a time**; every intermediate word must be in `wordList`. Return the number of words in the shortest sequence (0 if impossible).\n\n```graph\n[{\"nodes\": [\"hit\", \"hot\", \"dot\", \"lot\", \"dog\", \"log\", \"cog\"], \"edges\": [[\"hit\", \"hot\"], [\"hot\", \"dot\"], [\"hot\", \"lot\"], [\"dot\", \"dog\"], [\"lot\", \"log\"], [\"dot\", \"lot\"], [\"dog\", \"log\"], [\"dog\", \"cog\"], [\"log\", \"cog\"]], \"pos\": {\"hit\": [0, 1], \"hot\": [1, 1], \"dot\": [2, 0], \"lot\": [2, 2], \"dog\": [3, 0], \"log\": [3, 2], \"cog\": [4, 1]}, \"name\": \"words that differ by one letter are joined\"}]\n```",
+  "hi": "`beginWord` ko `endWord` me badlo, **ek baar me ek letter**; har beech ka word `wordList` me ho. Sabse chhote sequence me words ki ginti (na ho sake to 0).\n\n```graph\n[{\"nodes\": [\"hit\", \"hot\", \"dot\", \"lot\", \"dog\", \"log\", \"cog\"], \"edges\": [[\"hit\", \"hot\"], [\"hot\", \"dot\"], [\"hot\", \"lot\"], [\"dot\", \"dog\"], [\"lot\", \"log\"], [\"dot\", \"lot\"], [\"dog\", \"log\"], [\"dog\", \"cog\"], [\"log\", \"cog\"]], \"pos\": {\"hit\": [0, 1], \"hot\": [1, 1], \"dot\": [2, 0], \"lot\": [2, 2], \"dog\": [3, 0], \"log\": [3, 2], \"cog\": [4, 1]}, \"name\": \"words that differ by one letter are joined\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "begin = \"hit\", end = \"cog\", wordList = [hot, dot, dog, lot, log, cog]",
+   "output": "5",
+   "explain": {
+    "en": "hit → hot → dot → dog → cog.",
+    "hi": "hit → hot → dot → dog → cog."
+   }
+  },
+  {
+   "input": "same but without \"cog\"",
+   "output": "0",
+   "explain": {
+    "en": "End word not in the list.",
+    "hi": "End word list me nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n words = nodes, one-letter change = edge (unweighted)\n shortest number of changes = BFS levels from beginWord\n```",
+  "hi": "```\n words = nodes, ek letter ka badlaav = edge (unweighted)\n sabse kam badlaav = beginWord se BFS levels\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "BFS comparing with every word",
+    "hi": "Har word se compare karke BFS"
+   },
+   "short": {
+    "en": "O(N²·L)",
+    "hi": "O(N²·L)"
+   },
+   "intuition": {
+    "en": "BFS where the neighbours of a word are found by scanning the whole list for words that differ in exactly one position.",
+    "hi": "BFS jisme word ke neighbours poori list scan karke milte jo exactly ek position pe alag."
+   },
+   "algo": {
+    "en": [
+     "Queue = [begin], steps = 1.",
+     "For each word popped: scan list for unused words with one difference → push.",
+     "Level done → steps++; end found → return."
+    ],
+    "hi": [
+     "Queue = [begin], steps = 1.",
+     "Har popped word: list scan, ek farak wale unused words → push.",
+     "Level khatam → steps++; end mila → return."
+    ]
+   },
+   "oneLiner": {
+    "en": "BFS, neighbours by scanning.",
+    "hi": "BFS, scan se neighbours."
+   },
+   "pseudo": "bfs from begin; neighbours = words in list differing in one letter",
+   "tc": {
+    "v": "O(N²·L)",
+    "why": {
+     "en": "Every word compared with every word.",
+     "hi": "Har word har word se compare."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Queue + used set.",
+     "hi": "Queue + used set."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "scan neighbours",
+     "steps": [
+      [
+       "BFS",
+       "level by level from begin"
+      ],
+      [
+       "SCAN",
+       "list words with one difference"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "neighbours scan",
+     "steps": [
+      [
+       "BFS",
+       "begin se level by level"
+      ],
+      [
+       "SCAN",
+       "ek farak wale list words"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "BFS generating neighbours (a–z per position)",
+    "hi": "BFS, har position pe a–z se neighbours"
+   },
+   "short": {
+    "en": "O(N·L·26)",
+    "hi": "O(N·L·26)"
+   },
+   "intuition": {
+    "en": "Put the words in a set. For a popped word, try replacing each position with a–z; every candidate found in the set is a neighbour — remove it from the set so it's never visited again.",
+    "hi": "Words set me. Popped word ki har position pe a–z try; set me mila har candidate neighbour — set se hatao taaki dobara visit na ho."
+   },
+   "algo": {
+    "en": [
+     "dict = set(wordList); remove begin.",
+     "BFS by levels; end popped → return steps.",
+     "For each position and each letter: in dict → remove, push."
+    ],
+    "hi": [
+     "dict = set(wordList); begin hatao.",
+     "Levels se BFS; end pop → steps return.",
+     "Har position aur letter: dict me → hatao, push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Generate, look up, remove.",
+    "hi": "Banao, dhoondo, hatao."
+   },
+   "pseudo": "dict = set(list); q = [begin]; steps = 1\nwhile q:\n    for each word in level:\n        if word == end: return steps\n        for i, ch in positions × a..z: nw = word with ch at i; if nw in dict: dict.remove(nw); q.push(nw)\n    steps++\nreturn 0",
+   "tc": {
+    "v": "O(N·L·26)",
+    "why": {
+     "en": "Each word generates 26·L candidates.",
+     "hi": "Har word 26·L candidates."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Set + queue.",
+     "hi": "Set + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "generate neighbours",
+     "steps": [
+      [
+       "SET",
+       "words in a set"
+      ],
+      [
+       "TRY",
+       "each position × a–z"
+      ],
+      [
+       "TAKE",
+       "in set → remove, push"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "neighbours banao",
+     "steps": [
+      [
+       "SET",
+       "words set me"
+      ],
+      [
+       "TRY",
+       "har position × a–z"
+      ],
+      [
+       "LO",
+       "set me → hatao, push"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting transformations instead of words",
+    "hi": "Words ki jagah transformations"
+   },
+   "f": {
+    "en": "LeetCode counts words: hit→…→cog = 5.",
+    "hi": "LeetCode words ginta: hit→…→cog = 5."
+   }
+  },
+  {
+   "m": {
+    "en": "Marking visited too late",
+    "hi": "Visited late mark"
+   },
+   "f": {
+    "en": "Remove from the set when pushing, not when popping.",
+    "hi": "Push karte set se hatao, pop pe nahi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Implicit graph: one-letter changes.",
+   "BFS = shortest.",
+   "Generate neighbours with a–z + set."
+  ],
+  "hi": [
+   "Implicit graph: ek letter ke badlaav.",
+   "BFS = shortest.",
+   "a–z + set se neighbours."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **hit → cog** with list [hot, dot, dog, lot, log, cog].\n1. **What do we want?** The fewest words in a chain where neighbours differ by one letter.\n2. **Graph view:** each word is a node; an edge joins words that differ in one letter. Fewest steps in an unweighted graph → **BFS**.\n3. **Level 1:** hit. **Level 2:** hot (change i → o). **Level 3:** dot, lot. **Level 4:** dog, log. **Level 5:** cog.\n4. **Finding neighbours:** don't compare with every word — change each letter of the current word to a…z and look it up in a set.\n5. **Answer 5.** Removing words from the set when pushed keeps every word visited once.",
+  "hi": "**hit → cog** lo, list [hot, dot, dog, lot, log, cog].\n1. **Chahiye kya?** Sabse kam words ki chain jisme padosi ek letter se alag.\n2. **Graph view:** har word node; ek letter alag wale words me edge. Unweighted graph me kam steps → **BFS**.\n3. **Level 1:** hit. **Level 2:** hot (i → o). **Level 3:** dot, lot. **Level 4:** dog, log. **Level 5:** cog.\n4. **Neighbours dhoondna:** har word se compare mat karo — current word ka har letter a…z karke set me dekho.\n5. **Answer 5.** Push pe set se hatane se har word ek baar visit."
+ }
+}

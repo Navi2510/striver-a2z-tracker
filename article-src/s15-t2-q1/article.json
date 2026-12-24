@@ -1,0 +1,222 @@
+{
+ "title": "Number of provinces",
+ "links": [
+  {
+   "name": "LeetCode 547",
+   "url": "https://leetcode.com/problems/number-of-provinces/"
+  }
+ ],
+ "problem": {
+  "en": "`isConnected[i][j] = 1` means cities i and j are directly connected. A **province** is a group of cities connected directly or through others. Return the number of provinces.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 1, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 1, 1, 0], [0, 0, 1, 1, 0], [0, 0, 0, 0, 1]], \"name\": \"isConnected\"}}, {\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[0, 1], [2, 3]], \"pos\": {\"0\": [0, 0], \"1\": [0, 1], \"2\": [1.5, 0], \"3\": [1.5, 1], \"4\": [3, 0.5]}, \"name\": \"as a graph: 3 provinces\"}]\n```",
+  "hi": "`isConnected[i][j] = 1` matlab city i aur j seedhe jude. **Province** = cities ka group jo seedhe ya dusron ke through jude. Provinces ki ginti return karo.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 1, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 1, 1, 0], [0, 0, 1, 1, 0], [0, 0, 0, 0, 1]], \"name\": \"isConnected\"}}, {\"nodes\": [0, 1, 2, 3, 4], \"edges\": [[0, 1], [2, 3]], \"pos\": {\"0\": [0, 0], \"1\": [0, 1], \"2\": [1.5, 0], \"3\": [1.5, 1], \"4\": [3, 0.5]}, \"name\": \"graph me: 3 provinces\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "isConnected = 5×5 above",
+   "output": "3",
+   "explain": {
+    "en": "{0, 1}, {2, 3}, {4}.",
+    "hi": "{0, 1}, {2, 3}, {4}."
+   }
+  },
+  {
+   "input": "[[1,0,0],[0,1,0],[0,0,1]]",
+   "output": "3",
+   "explain": {
+    "en": "Every city alone.",
+    "hi": "Har city akeli."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n provinces = connected components\n the matrix row i lists i's neighbours (1s)\n count how many traversals are needed to visit every city\n```",
+  "hi": "```\n provinces = connected components\n matrix ki row i = i ke neighbours (1s)\n saari cities visit karne ke liye kitne traversals → wahi ginti\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "BFS per component",
+    "hi": "Har component pe BFS"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Loop over cities; from each unvisited one run a BFS over the matrix row to mark its whole province.",
+    "hi": "Cities pe loop; har unvisited se matrix row pe BFS chalao aur poora province mark karo."
+   },
+   "algo": {
+    "en": [
+     "For each unvisited i: count++, BFS from i.",
+     "Neighbours of u = all v with isConnected[u][v] = 1."
+    ],
+    "hi": [
+     "Har unvisited i: count++, i se BFS.",
+     "u ke neighbours = jinka isConnected[u][v] = 1."
+    ]
+   },
+   "oneLiner": {
+    "en": "One BFS per province.",
+    "hi": "Har province ek BFS."
+   },
+   "pseudo": "for i: if not vis[i]: count++; bfs(i)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Each matrix row scanned once.",
+     "hi": "Har matrix row ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Queue + visited.",
+     "hi": "Queue + visited."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS per province",
+     "steps": [
+      [
+       "START",
+       "unvisited city → count++"
+      ],
+      [
+       "SPREAD",
+       "BFS over row 1s"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har province BFS",
+     "steps": [
+      [
+       "START",
+       "unvisited city → count++"
+      ],
+      [
+       "FAILAO",
+       "row ke 1s pe BFS"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DFS per component",
+    "hi": "Har component pe DFS"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Same counting loop with a recursive DFS. (A Disjoint Set can also count components — see the DSU section.)",
+    "hi": "Wahi counting loop, recursive DFS ke saath. (Disjoint Set se bhi components gin sakte — DSU section dekho.)"
+   },
+   "algo": {
+    "en": [
+     "For each unvisited i: count++, dfs(i).",
+     "dfs(u): mark; for v with 1 and unvisited → dfs(v)."
+    ],
+    "hi": [
+     "Har unvisited i: count++, dfs(i).",
+     "dfs(u): mark; 1 wale unvisited v → dfs(v)."
+    ]
+   },
+   "oneLiner": {
+    "en": "One DFS per province.",
+    "hi": "Har province ek DFS."
+   },
+   "pseudo": "for i: if not vis[i]: count++; dfs(i)\ndfs(u): vis[u] = true; for v: if g[u][v] and not vis[v]: dfs(v)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "Matrix input forces n² reads.",
+     "hi": "Matrix input n² padhwata."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion + visited.",
+     "hi": "Recursion + visited."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "DFS per province",
+     "steps": [
+      [
+       "START",
+       "unvisited city → count++"
+      ],
+      [
+       "SPREAD",
+       "DFS marks the whole group"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har province DFS",
+     "steps": [
+      [
+       "START",
+       "unvisited city → count++"
+      ],
+      [
+       "FAILAO",
+       "DFS poora group mark"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Counting 1s",
+    "hi": "1s ginna"
+   },
+   "f": {
+    "en": "Edges aren't provinces; count traversal starts.",
+    "hi": "Edges provinces nahi; traversal starts gino."
+   }
+  },
+  {
+   "m": {
+    "en": "Diagonal 1s",
+    "hi": "Diagonal 1s"
+   },
+   "f": {
+    "en": "isConnected[i][i] = 1 is just the city itself.",
+    "hi": "isConnected[i][i] = 1 bas city khud."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Provinces = connected components.",
+   "Count traversal starts.",
+   "O(n²) for matrix input."
+  ],
+  "hi": [
+   "Provinces = connected components.",
+   "Traversal starts gino.",
+   "Matrix input pe O(n²)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 5×5 matrix: 0–1 connected, 2–3 connected, 4 alone.\n1. **What do we want?** Groups of cities linked directly or indirectly → 3.\n2. **See it as a graph:** row i's 1s are i's neighbours. A province is a connected component.\n3. **Start at 0:** DFS reaches 1 → province 1 = {0, 1}.\n4. **Next unvisited is 2:** DFS reaches 3 → province 2. **Next unvisited 4:** alone → province 3.\n5. **Count = number of traversal starts = 3.** Reading the matrix is O(n²).",
+  "hi": "5×5 matrix lo: 0–1 jude, 2–3 jude, 4 akela.\n1. **Chahiye kya?** Seedhe ya ghuma ke jude cities ke groups → 3.\n2. **Graph ki tarah dekho:** row i ke 1s = i ke neighbours. Province = connected component.\n3. **0 se shuru:** DFS 1 tak → province 1 = {0, 1}.\n4. **Agla unvisited 2:** DFS 3 tak → province 2. **Agla unvisited 4:** akela → province 3.\n5. **Ginti = traversal starts = 3.** Matrix padhna O(n²)."
+ }
+}

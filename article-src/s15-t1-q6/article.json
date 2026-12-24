@@ -1,0 +1,157 @@
+{
+ "title": "DFS",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=DFS+of+graph"
+  }
+ ],
+ "problem": {
+  "en": "Return the **Depth First Search** order from node 0: go as deep as possible along one neighbour before backing up to try the next.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [4, 5]], \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [0, 2], \"4\": [1.5, 2], \"5\": [1.5, 3]}, \"name\": \"example graph (V = 6)\"}]\n```",
+  "hi": "Node 0 se **Depth First Search** order: ek neighbour ke saath jitna gehra ja sako jao, phir wapas aake agla try karo.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [4, 5]], \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [0, 2], \"4\": [1.5, 2], \"5\": [1.5, 3]}, \"name\": \"example graph (V = 6)\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 6, same edges",
+   "output": "[0, 1, 3, 4, 2, 5]",
+   "explain": {
+    "en": "0 → 1 → 3 (dead end) → back to 1 → 4 → 2 (dead end) → back to 4 → 5.",
+    "hi": "0 → 1 → 3 (dead end) → 1 pe wapas → 4 → 2 (dead end) → 4 pe wapas → 5."
+   }
+  },
+  {
+   "input": "V = 1",
+   "output": "[0]",
+   "explain": {
+    "en": "Only the start.",
+    "hi": "Sirf start."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n dfs(u): mark u, then for each neighbour v not visited → dfs(v)\n recursion (or a stack) remembers where to come back\n```",
+  "hi": "```\n dfs(u): u mark, phir har unvisited neighbour v → dfs(v)\n recursion (ya stack) yaad rakhta kahan wapas aana\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Recursive DFS",
+    "hi": "Recursive DFS"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Visit a node, then immediately dive into its first unvisited neighbour; only when that whole branch is finished do we try the next neighbour.",
+    "hi": "Node visit karo, phir turant uske pehle unvisited neighbour me ghuso; wo poori branch khatam hone pe hi agla neighbour."
+   },
+   "algo": {
+    "en": [
+     "dfs(u): vis[u] = true; add u.",
+     "For v in adj[u]: if not visited → dfs(v)."
+    ],
+    "hi": [
+     "dfs(u): vis[u] = true; u add.",
+     "adj[u] ke v: unvisited → dfs(v)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Dive first, back up later.",
+    "hi": "Pehle gehra, baad me wapas."
+   },
+   "pseudo": "dfs(u):\n    vis[u] = true; res.add(u)\n    for v in adj[u]:\n        if not vis[v]: dfs(v)",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Each node once, each edge twice.",
+     "hi": "Har node ek baar, har edge do baar."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "Recursion stack + visited.",
+     "hi": "Recursion stack + visited."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "go deep first",
+     "steps": [
+      [
+       "VISIT",
+       "mark u, write it"
+      ],
+      [
+       "DIVE",
+       "first unvisited neighbour → dfs"
+      ],
+      [
+       "BACK",
+       "branch done → next neighbour"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "pehle gehra",
+     "steps": [
+      [
+       "VISIT",
+       "u mark, likho"
+      ],
+      [
+       "GHUSO",
+       "pehla unvisited padosi → dfs"
+      ],
+      [
+       "WAPAS",
+       "branch khatam → agla padosi"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "No visited array",
+    "hi": "Visited array nahi"
+   },
+   "f": {
+    "en": "Cycles make the recursion loop forever.",
+    "hi": "Cycles se recursion hamesha chalta."
+   }
+  },
+  {
+   "m": {
+    "en": "Deep graphs",
+    "hi": "Gehre graphs"
+   },
+   "f": {
+    "en": "Very long paths may overflow the recursion stack — use an explicit stack if needed.",
+    "hi": "Bahut lambe paths pe recursion stack overflow — zaroorat ho to explicit stack."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Recursion = go deep first.",
+   "Visited prevents loops.",
+   "O(V + E)."
+  ],
+  "hi": [
+   "Recursion = pehle gehra.",
+   "Visited loops rokta.",
+   "O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the example graph.\n1. **What do we want?** Go deep along one route before trying others.\n2. **From 0:** first neighbour 1 → from 1: first unvisited 3 → 3 has nothing new → back to 1.\n3. **From 1 next:** 4 → from 4: first unvisited is 2 (0 and 1 are visited) → 2's neighbours are all visited → back to 4.\n4. **From 4 next:** 5 → done → back to 4, 1, 0. 0's other neighbour 2 is already visited.\n5. **Order:** 0 1 3 4 2 5. Recursion remembers the way back; visited stops loops. O(V + E).",
+  "hi": "Example graph lo.\n1. **Chahiye kya?** Dusre raaste try karne se pehle ek raaste pe gehra jao.\n2. **0 se:** pehla neighbour 1 → 1 se: pehla unvisited 3 → 3 me naya kuch nahi → 1 pe wapas.\n3. **1 se agla:** 4 → 4 se: pehla unvisited 2 (0 aur 1 visited) → 2 ke neighbours sab visited → 4 pe wapas.\n4. **4 se agla:** 5 → khatam → 4, 1, 0 pe wapas. 0 ka dusra neighbour 2 already visited.\n5. **Order:** 0 1 3 4 2 5. Recursion wapas ka raasta yaad rakhta; visited loops rokta. O(V + E)."
+ }
+}

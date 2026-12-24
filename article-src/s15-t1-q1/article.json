@@ -1,0 +1,78 @@
+{
+ "type": "topic",
+ "title": "Graph and Types",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Graph+and+Types"
+  }
+ ],
+ "sections": [
+  {
+   "h": {
+    "en": "What is a graph?",
+    "hi": "Graph kya hai?"
+   },
+   "body": {
+    "en": "A **graph** is a set of **nodes** (vertices) connected by **edges**. Unlike a tree, a graph can have cycles, many roots, or separate pieces. Cities and roads, people and friendships, web pages and links — all graphs.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [4, 5]], \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [0, 2], \"4\": [1.5, 2], \"5\": [1.5, 3]}, \"name\": \"example graph (V = 6)\"}]\n```",
+    "hi": "**Graph** = **nodes** (vertices) ka set jo **edges** se jude. Tree ke ulat, graph me cycles, kai roots, ya alag tukde ho sakte. Shehar aur sadkein, log aur dosti, web pages aur links — sab graphs.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [4, 5]], \"pos\": {\"0\": [1, 0], \"1\": [0, 1], \"2\": [2, 1], \"3\": [0, 2], \"4\": [1.5, 2], \"5\": [1.5, 3]}, \"name\": \"example graph (V = 6)\"}]\n```"
+   }
+  },
+  {
+   "h": {
+    "en": "Directed vs undirected, weighted vs unweighted",
+    "hi": "Directed vs undirected, weighted vs unweighted"
+   },
+   "body": {
+    "en": "- **Undirected:** an edge u — v works both ways (friendship).\n- **Directed:** an edge u → v goes one way (Instagram follow).\n- **Weighted:** each edge has a cost (road length).\n\n```graph\n[{\"nodes\": [0, 1, 2], \"edges\": [[0, 1], [1, 2], [0, 2]], \"pos\": {\"0\": [0, 0], \"1\": [1, 1], \"2\": [2, 0]}, \"name\": \"undirected\"}, {\"nodes\": [0, 1, 2], \"edges\": [[0, 1], [1, 2], [2, 0]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 1], \"2\": [2, 0]}, \"name\": \"directed (a cycle)\"}, {\"nodes\": [0, 1, 2], \"edges\": [[0, 1, 4], [1, 2, 1], [0, 2, 7]], \"pos\": {\"0\": [0, 0], \"1\": [1, 1], \"2\": [2, 0]}, \"name\": \"weighted\"}]\n```",
+    "hi": "- **Undirected:** edge u — v dono taraf (dosti).\n- **Directed:** edge u → v ek taraf (Instagram follow).\n- **Weighted:** har edge ki cost (sadak ki lambai).\n\n```graph\n[{\"nodes\": [0, 1, 2], \"edges\": [[0, 1], [1, 2], [0, 2]], \"pos\": {\"0\": [0, 0], \"1\": [1, 1], \"2\": [2, 0]}, \"name\": \"undirected\"}, {\"nodes\": [0, 1, 2], \"edges\": [[0, 1], [1, 2], [2, 0]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 1], \"2\": [2, 0]}, \"name\": \"directed (cycle)\"}, {\"nodes\": [0, 1, 2], \"edges\": [[0, 1, 4], [1, 2, 1], [0, 2, 7]], \"pos\": {\"0\": [0, 0], \"1\": [1, 1], \"2\": [2, 0]}, \"name\": \"weighted\"}]\n```"
+   }
+  },
+  {
+   "h": {
+    "en": "Paths, cycles and degree",
+    "hi": "Paths, cycles aur degree"
+   },
+   "body": {
+    "en": "- **Path:** a sequence of nodes where consecutive ones are joined and no node repeats (0 → 1 → 4 → 5).\n- **Cycle:** a path that comes back to its start (0 → 1 → 4 → 2 → 0 in the example).\n- **Degree** (undirected): number of edges at a node. In a directed graph there's **in-degree** (arrows in) and **out-degree** (arrows out).\n- Sum of all degrees = **2 × edges**, because every edge touches two nodes.",
+    "hi": "- **Path:** nodes ka sequence jisme lagaataar wale jude aur koi node repeat nahi (0 → 1 → 4 → 5).\n- **Cycle:** path jo start pe wapas aaye (example me 0 → 1 → 4 → 2 → 0).\n- **Degree** (undirected): node pe kitne edges. Directed me **in-degree** (andar aate arrows) aur **out-degree** (bahar jaate).\n- Saari degrees ka sum = **2 × edges**, kyunki har edge do nodes ko chhoota."
+   },
+   "codeKey": "types",
+   "output": "degree of 0: 2\ndegree of 1: 2\ndegree of 2: 3\ndegree of 3: 1\nsum of degrees: 8 = 2 x 4"
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Graph = nodes + edges; may have cycles and many components.",
+   "Directed / undirected, weighted / unweighted.",
+   "Sum of degrees = 2E."
+  ],
+  "hi": [
+   "Graph = nodes + edges; cycles aur kai components ho sakte.",
+   "Directed / undirected, weighted / unweighted.",
+   "Degrees ka sum = 2E."
+  ]
+ },
+ "gotchas": [
+  {
+   "m": {
+    "en": "Treating a graph like a tree",
+    "hi": "Graph ko tree samajhna"
+   },
+   "f": {
+    "en": "Graphs can loop back — always keep a visited array.",
+    "hi": "Graph wapas ghoom sakta — hamesha visited array."
+   }
+  },
+  {
+   "m": {
+    "en": "1- vs 0-based nodes",
+    "hi": "1 vs 0 based nodes"
+   },
+   "f": {
+    "en": "Read the problem: GFG often uses 1..n; size arrays n + 1.",
+    "hi": "Problem padho: GFG aksar 1..n; arrays n + 1 size."
+   }
+  }
+ ]
+}

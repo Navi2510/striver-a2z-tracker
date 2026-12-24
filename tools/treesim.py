@@ -68,3 +68,19 @@ def ser(r):
         out.append(n.val); q.append(n.left); q.append(n.right)
     while out and out[-1] is None: out.pop()
     return out
+
+from dryhelp import graph, gstep, mstep
+
+def gcard(G, hl=None, ok=(), dim=(), lab=None, ptr=None, pe=None, de=None, arrays=(), vars=None, check=None,
+          en="", hi=None, title=None, final=False, changed=None, extra=()):
+    """Graph card. G = dict(nodes=..., edges=..., directed=..., pos=...)."""
+    hls = [hl] if hl is not None and not isinstance(hl, (list, tuple, set)) else list(hl or [])
+    g = graph(G["nodes"], G["edges"], directed=G.get("directed", False), pos=G.get("pos"), name=G.get("name"),
+              hl=hls, ok=[x for x in ok if x not in hls], dim=list(dim), lab=lab, ptr=ptr, pe=pe, de=de)
+    return gstep([g] + list(extra), arrays=list(arrays) or None, vars=vars, check=check, en=en, hi=hi, title=title, final=final, changed=changed)
+
+def grid(rows, hl=(), ok=(), dim=(), arrays=(), vars=None, check=None, en="", hi=None, title=None, final=False, changed=None, name=None):
+    """Grid card (matrix). hl/ok/dim = lists of (r, c)."""
+    s = mstep(rows, name=name, hl=list(hl), ok=list(ok), dim=list(dim), vars=vars, check=check, en=en, hi=hi, title=title, final=final, changed=changed)
+    if arrays: s["arrays"] = list(arrays)
+    return s

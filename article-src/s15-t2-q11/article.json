@@ -1,0 +1,244 @@
+{
+ "title": "Word ladder - 2",
+ "links": [
+  {
+   "name": "LeetCode 126",
+   "url": "https://leetcode.com/problems/word-ladder-ii/"
+  }
+ ],
+ "problem": {
+  "en": "Same as Word Ladder 1, but return **all** shortest transformation sequences.\n\n```graph\n[{\"nodes\": [\"hit\", \"hot\", \"dot\", \"lot\", \"dog\", \"log\", \"cog\"], \"edges\": [[\"hit\", \"hot\"], [\"hot\", \"dot\"], [\"hot\", \"lot\"], [\"dot\", \"dog\"], [\"lot\", \"log\"], [\"dot\", \"lot\"], [\"dog\", \"log\"], [\"dog\", \"cog\"], [\"log\", \"cog\"]], \"pos\": {\"hit\": [0, 1], \"hot\": [1, 1], \"dot\": [2, 0], \"lot\": [2, 2], \"dog\": [3, 0], \"log\": [3, 2], \"cog\": [4, 1]}, \"name\": \"words that differ by one letter are joined\"}]\n```",
+  "hi": "Word Ladder 1 jaisa, par **saare** shortest sequences return karo.\n\n```graph\n[{\"nodes\": [\"hit\", \"hot\", \"dot\", \"lot\", \"dog\", \"log\", \"cog\"], \"edges\": [[\"hit\", \"hot\"], [\"hot\", \"dot\"], [\"hot\", \"lot\"], [\"dot\", \"dog\"], [\"lot\", \"log\"], [\"dot\", \"lot\"], [\"dog\", \"log\"], [\"dog\", \"cog\"], [\"log\", \"cog\"]], \"pos\": {\"hit\": [0, 1], \"hot\": [1, 1], \"dot\": [2, 0], \"lot\": [2, 2], \"dog\": [3, 0], \"log\": [3, 2], \"cog\": [4, 1]}, \"name\": \"words that differ by one letter are joined\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "begin = \"hit\", end = \"cog\", list as above",
+   "output": "[[hit, hot, dot, dog, cog], [hit, hot, lot, log, cog]]",
+   "explain": {
+    "en": "Two chains of length 5.",
+    "hi": "Length 5 ki do chains."
+   }
+  },
+  {
+   "input": "end not reachable",
+   "output": "[]",
+   "explain": {
+    "en": "No sequence.",
+    "hi": "Koi sequence nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n still BFS (shortest), but now keep ALL ways to reach a word at its level\n a word may be reached by several words of the previous level → don't remove it until the level ends\n```",
+  "hi": "```\n phir bhi BFS (shortest), par ab word tak apne level pe pahunchne ke SAARE raaste rakho\n word ko pichhle level ke kai words pahunch sakte → level khatam hone tak mat hatao\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "BFS over whole sequences (Striver)",
+    "hi": "Poore sequences pe BFS (Striver)"
+   },
+   "short": {
+    "en": "exponential in the worst case",
+    "hi": "worst case exponential"
+   },
+   "intuition": {
+    "en": "Queue stores entire sequences. Extend the last word of each sequence; words used in a level are removed from the set only after the level, so other sequences at the same level can still use them. Stop after the level where end appears.",
+    "hi": "Queue poore sequences rakhti. Har sequence ka last word badhao; level me use hue words level ke baad hi set se hatao, taaki same level ke dusre sequences bhi use kar sakein. Jis level pe end aaye uske baad ruko."
+   },
+   "algo": {
+    "en": [
+     "Queue = [[begin]].",
+     "Per level: extend each sequence by every one-letter neighbour in the set.",
+     "End reached → collect; stop after this level.",
+     "After the level remove all used words."
+    ],
+    "hi": [
+     "Queue = [[begin]].",
+     "Har level: har sequence ko har one-letter neighbour se badhao.",
+     "End mila → collect; is level ke baad ruko.",
+     "Level ke baad saare used words hatao."
+    ]
+   },
+   "oneLiner": {
+    "en": "BFS of paths, level-wise removal.",
+    "hi": "Paths ka BFS, level-wise hatana."
+   },
+   "pseudo": "q = [[begin]]\nwhile q and no answer:\n    used = []\n    for seq in level: last = seq[-1]; if last == end: res.add(seq); continue\n        for nw in neighbours(last) in set: q.push(seq + [nw]); used.add(nw)\n    set -= used",
+   "tc": {
+    "v": "exponential",
+    "why": {
+     "en": "Number of shortest paths can explode.",
+     "hi": "Shortest paths ki ginti phat sakti."
+    }
+   },
+   "sc": {
+    "v": "large",
+    "why": {
+     "en": "Stores whole sequences.",
+     "hi": "Poore sequences."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS of sequences",
+     "steps": [
+      [
+       "QUEUE",
+       "queue holds whole paths"
+      ],
+      [
+       "EXTEND",
+       "extend by one-letter words"
+      ],
+      [
+       "LEVEL",
+       "remove used words after the level"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sequences ka BFS",
+     "steps": [
+      [
+       "QUEUE",
+       "queue me poore paths"
+      ],
+      [
+       "BADHAO",
+       "one-letter words se badhao"
+      ],
+      [
+       "LEVEL",
+       "level ke baad used words hatao"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "BFS levels + backtrack from end",
+    "hi": "BFS levels + end se backtrack"
+   },
+   "short": {
+    "en": "O(N·L·26 + paths)",
+    "hi": "O(N·L·26 + paths)"
+   },
+   "intuition": {
+    "en": "First BFS once to record each word's level (distance from begin). Then DFS backwards from end, stepping only to words exactly one level smaller — every such route is a shortest sequence, and no dead ends are explored.",
+    "hi": "Pehle ek BFS se har word ka level (begin se doori). Phir end se ulta DFS, sirf exactly ek level chhote word pe — har aisa raasta shortest sequence, aur dead ends nahi."
+   },
+   "algo": {
+    "en": [
+     "BFS: depth[word] for all reachable words.",
+     "If end unreached → [].",
+     "DFS from end: neighbour with depth − 1 → add, recurse; at begin → save reversed path."
+    ],
+    "hi": [
+     "BFS: har reachable word ka depth.",
+     "end nahi pahuncha → [].",
+     "end se DFS: depth − 1 wala padosi → add, recurse; begin pe → path ulta save."
+    ]
+   },
+   "oneLiner": {
+    "en": "Levels forward, paths backward.",
+    "hi": "Aage levels, peeche paths."
+   },
+   "pseudo": "bfs: depth[w]\nback(w, path):\n    if w == begin: res.add(reverse(path)); return\n    for nw in neighbours(w): if depth[nw] == depth[w] - 1: back(nw, path + [nw])",
+   "tc": {
+    "v": "O(N·L·26 + output)",
+    "why": {
+     "en": "One BFS + walking only shortest paths.",
+     "hi": "Ek BFS + sirf shortest paths."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "depth map (+ output).",
+     "hi": "depth map (+ output)."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "levels + backtrack",
+     "steps": [
+      [
+       "BFS",
+       "depth of every word"
+      ],
+      [
+       "BACK",
+       "from end go to depth − 1 neighbours"
+      ],
+      [
+       "SAVE",
+       "at begin → save reversed path"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "levels + backtrack",
+     "steps": [
+      [
+       "BFS",
+       "har word ka depth"
+      ],
+      [
+       "PEECHE",
+       "end se depth − 1 padosi"
+      ],
+      [
+       "SAVE",
+       "begin pe → path ulta save"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Removing a word as soon as it's reached",
+    "hi": "Pahunchte hi word hatana"
+   },
+   "f": {
+    "en": "Then the second shortest route to it (via lot) is lost.",
+    "hi": "Phir uska dusra shortest raasta (lot se) kho jaata."
+   }
+  },
+  {
+   "m": {
+    "en": "Searching forward with DFS",
+    "hi": "Aage DFS se search"
+   },
+   "f": {
+    "en": "Explores many dead ends; backtrack from end using levels instead.",
+    "hi": "Bahut dead ends; levels ke saath end se backtrack."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "BFS gives levels; keep all parents at the same level.",
+   "Backtrack from end through depth − 1.",
+   "Remove used words per level, not per word."
+  ],
+  "hi": [
+   "BFS levels deta; same level ke saare parents rakho.",
+   "End se depth − 1 ke through backtrack.",
+   "Used words level-wise hatao, word-wise nahi."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **hit → cog** with the same list.\n1. **What do we want?** Every chain of the minimum length (5 words).\n2. **Levels by BFS:** hit 1, hot 2, dot 3, lot 3, dog 4, log 4, cog 5.\n3. **Trap:** in Ladder 1 we removed a word as soon as we reached it. Here log can come from lot only, dog from dot only — but cog comes from **both** dog and log, at the same level. Removing too early loses one chain.\n4. **Clean way:** walk back from cog, only to neighbours exactly one level lower: cog → dog → dot → hot → hit, and cog → log → lot → hot → hit.\n5. **Answer:** both chains, reversed to start from hit.",
+  "hi": "**hit → cog** lo, same list.\n1. **Chahiye kya?** Minimum length (5 words) ki har chain.\n2. **BFS levels:** hit 1, hot 2, dot 3, lot 3, dog 4, log 4, cog 5.\n3. **Trap:** Ladder 1 me word milte hi hata diya. Yahan cog **dono** dog aur log se aata, same level pe. Jaldi hataoge to ek chain kho jaayegi.\n4. **Saaf tarika:** cog se peeche chalo, sirf exactly ek level chhote padosi pe: cog → dog → dot → hot → hit, aur cog → log → lot → hot → hit.\n5. **Answer:** dono chains, ulti karke hit se shuru."
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "title": "Cycle Detection in Directed Graph (DFS)",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Detect+cycle+in+a+directed+graph"
+  }
+ ],
+ "problem": {
+  "en": "Return true if the directed graph has a cycle (a path following arrows that returns to its start).\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 2], [0, 5]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0], \"3\": [3, 0.5], \"4\": [2, 1], \"5\": [0, 1]}, \"name\": \"cycle 2 → 3 → 4 → 2\"}]\n```",
+  "hi": "Directed graph me cycle (arrows follow karke start pe wapas aane wala path) ho to true.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 2], [0, 5]], \"directed\": true, \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0], \"3\": [3, 0.5], \"4\": [2, 1], \"5\": [0, 1]}, \"name\": \"cycle 2 → 3 → 4 → 2\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 6, edges = [[0,1],[1,2],[2,3],[3,4],[4,2],[0,5]]",
+   "output": "true",
+   "explain": {
+    "en": "2 → 3 → 4 → 2.",
+    "hi": "2 → 3 → 4 → 2."
+   }
+  },
+  {
+   "input": "V = 3, edges = [[0,1],[0,2],[1,2]]",
+   "output": "false",
+   "explain": {
+    "en": "0 → 2 and 0 → 1 → 2 meet at 2, but no loop.",
+    "hi": "0 → 2 aur 0 → 1 → 2, 2 pe milte, par loop nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n undirected trick (visited & not parent) FAILS here: two arrows into the same node aren't a cycle\n a cycle means we reach a node that is still on the CURRENT DFS path\n keep onPath[]: set on entry, cleared on exit\n```",
+  "hi": "```\n undirected wali trick (visited aur parent nahi) yahan FAIL: ek node me do arrows cycle nahi\n cycle = aisa node mile jo abhi bhi CURRENT DFS path pe ho\n onPath[] rakho: aate set, jaate clear\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DFS with a path-visited array",
+    "hi": "Path-visited array ke saath DFS"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "vis[] says 'explored before', onPath[] says 'on the recursion stack right now'. Meeting a node with onPath = true means we've come back along arrows → cycle. On returning, clear onPath.",
+    "hi": "vis[] = 'pehle explore hua', onPath[] = 'abhi recursion stack pe'. onPath = true wala node mile → arrows ke saath wapas aaye → cycle. Wapas jaate onPath clear."
+   },
+   "algo": {
+    "en": [
+     "For each unvisited s: dfs(s).",
+     "dfs(u): vis = onPath = true.",
+     "    v unvisited → dfs(v) (true → true); v onPath → true.",
+     "    onPath[u] = false; return false."
+    ],
+    "hi": [
+     "Har unvisited s: dfs(s).",
+     "dfs(u): vis = onPath = true.",
+     "    v unvisited → dfs(v) (true → true); v onPath → true.",
+     "    onPath[u] = false; false return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Back on the current path → cycle.",
+    "hi": "Current path pe wapas → cycle."
+   },
+   "pseudo": "dfs(u):\n    vis[u] = onPath[u] = true\n    for v in adj[u]:\n        if not vis[v]: if dfs(v): return true\n        elif onPath[v]: return true\n    onPath[u] = false\n    return false",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Each node/edge once.",
+     "hi": "Har node/edge ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "Two arrays + recursion.",
+     "hi": "Do arrays + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "path-visited DFS",
+     "steps": [
+      [
+       "ENTER",
+       "vis = onPath = true"
+      ],
+      [
+       "CHECK",
+       "neighbour onPath → cycle"
+      ],
+      [
+       "EXIT",
+       "onPath = false on return"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "path-visited DFS",
+     "steps": [
+      [
+       "ENTER",
+       "vis = onPath = true"
+      ],
+      [
+       "CHECK",
+       "padosi onPath → cycle"
+      ],
+      [
+       "EXIT",
+       "return pe onPath = false"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Using the undirected method",
+    "hi": "Undirected wala tarika"
+   },
+   "f": {
+    "en": "0 → 1 → 2 and 0 → 2: 2 is visited but there is no cycle.",
+    "hi": "0 → 1 → 2 aur 0 → 2: 2 visited par cycle nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Not clearing onPath",
+    "hi": "onPath clear na karna"
+   },
+   "f": {
+    "en": "Then finished branches look like part of the current path.",
+    "hi": "Phir khatam branches current path jaisi lagti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Cycle ⇔ edge to a node on the current DFS path.",
+   "onPath set on entry, cleared on exit.",
+   "O(V + E)."
+  ],
+  "hi": [
+   "Cycle ⇔ current DFS path ke node pe edge.",
+   "onPath aate set, jaate clear.",
+   "O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **0 → 1 → 2 → 3 → 4 → 2** and **0 → 5**.\n1. **What do we want?** Can we follow arrows and come back to where we started?\n2. **Why the undirected trick fails:** in 0 → 1 → 2, 0 → 2, node 2 is reached twice but there's no loop — arrows only go forward.\n3. **What a loop really looks like:** DFS path 0 → 1 → 2 → 3 → 4, and 4 points to 2, which is **still on this path** → we've closed a circle.\n4. **Track the path:** onPath[u] = true when entering, false when leaving. Visited-but-not-on-path nodes (finished branches) are safe.\n5. **Answer true.** O(V + E).",
+  "hi": "**0 → 1 → 2 → 3 → 4 → 2** aur **0 → 5** lete hain.\n1. **Chahiye kya?** Arrows follow karke start pe wapas aa sakte?\n2. **Undirected trick kyun fail:** 0 → 1 → 2, 0 → 2 me 2 do baar milta par loop nahi — arrows sirf aage.\n3. **Asli loop kaisa:** DFS path 0 → 1 → 2 → 3 → 4, aur 4 → 2, jo **abhi bhi isi path pe** → circle band.\n4. **Path track karo:** aate onPath[u] = true, jaate false. Visited par path pe nahi (khatam branches) safe.\n5. **Answer true.** O(V + E)."
+ }
+}

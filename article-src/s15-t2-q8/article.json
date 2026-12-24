@@ -1,0 +1,157 @@
+{
+ "title": "Surrounded Regions (DFS)",
+ "links": [
+  {
+   "name": "LeetCode 130",
+   "url": "https://leetcode.com/problems/surrounded-regions/"
+  }
+ ],
+ "problem": {
+  "en": "Flip every region of 'O' that is completely surrounded by 'X' into 'X'. An 'O' region touching the border (directly or through other 'O's) is **not** surrounded.\n\n```graph\n[{\"grid\": {\"vals\": [[\"X\", \"X\", \"X\", \"X\"], [\"X\", \"O\", \"O\", \"X\"], [\"X\", \"X\", \"O\", \"X\"], [\"X\", \"O\", \"X\", \"X\"]], \"name\": \"board\"}}]\n```",
+  "hi": "Har 'O' region jo poori tarah 'X' se ghira ho use 'X' karo. Jo 'O' region border ko chhoota (seedhe ya dusre 'O' ke through) wo ghira **nahi**.\n\n```graph\n[{\"grid\": {\"vals\": [[\"X\", \"X\", \"X\", \"X\"], [\"X\", \"O\", \"O\", \"X\"], [\"X\", \"X\", \"O\", \"X\"], [\"X\", \"O\", \"X\", \"X\"]], \"name\": \"board\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "board = [XXXX, XOOX, XXOX, XOXX]",
+   "output": "[XXXX, XXXX, XXXX, XOXX]",
+   "explain": {
+    "en": "The middle 'O's are trapped; the bottom 'O' is on the border.",
+    "hi": "Beech ke 'O' phanse; neeche wala 'O' border pe."
+   }
+  },
+  {
+   "input": "board = [X]",
+   "output": "[X]",
+   "explain": {
+    "en": "Nothing to flip.",
+    "hi": "Kuch nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n hard question: 'is this O surrounded?'\n easy question: 'which O can reach the border?' → start from border Os, mark everything they reach\n everything else that is O → flip\n```",
+  "hi": "```\n mushkil sawaal: 'ye O ghira hai?'\n aasaan sawaal: 'kaunsa O border tak pahunch sakta?' → border ke O se shuru, jahan tak pahunche mark\n baaki har O → flip\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DFS from border 'O's",
+    "hi": "Border ke 'O' se DFS"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Only 'O's connected to the border survive. Run DFS from every border 'O' to mark safe cells, then turn every unmarked 'O' into 'X'.",
+    "hi": "Sirf border se jude 'O' bachte. Har border 'O' se DFS chala ke safe mark karo, phir har unmarked 'O' ko 'X'."
+   },
+   "algo": {
+    "en": [
+     "For each border cell with 'O' → dfs mark safe.",
+     "Every 'O' not safe → 'X'."
+    ],
+    "hi": [
+     "Har border cell jisme 'O' → dfs se safe mark.",
+     "Har 'O' jo safe nahi → 'X'."
+    ]
+   },
+   "oneLiner": {
+    "en": "Save the border-connected, flip the rest.",
+    "hi": "Border-jude bachao, baaki flip."
+   },
+   "pseudo": "for border cells: if 'O': dfs(cell) marks safe\nfor all cells: if 'O' and not safe: board = 'X'",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each cell visited once.",
+     "hi": "Har cell ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "safe grid + recursion.",
+     "hi": "safe grid + recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "save the border",
+     "steps": [
+      [
+       "BORDER",
+       "DFS from every border O"
+      ],
+      [
+       "MARK",
+       "reached O = safe"
+      ],
+      [
+       "FLIP",
+       "other O → X"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "border bachao",
+     "steps": [
+      [
+       "BORDER",
+       "har border O se DFS"
+      ],
+      [
+       "MARK",
+       "pahuncha O = safe"
+      ],
+      [
+       "FLIP",
+       "baaki O → X"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Searching from every inner 'O'",
+    "hi": "Har andar ke 'O' se search"
+   },
+   "f": {
+    "en": "Works but repeats work; start from the border instead.",
+    "hi": "Chalta par kaam dohraata; border se shuru karo."
+   }
+  },
+  {
+   "m": {
+    "en": "Flipping during the DFS",
+    "hi": "DFS ke dauran flip"
+   },
+   "f": {
+    "en": "Mark first, flip after — otherwise you lose which cells are safe.",
+    "hi": "Pehle mark, baad me flip — warna pata nahi kaun safe."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Reverse the question: start from the border.",
+   "Mark border-connected 'O's, flip the rest.",
+   "O(n·m)."
+  ],
+  "hi": [
+   "Sawaal ulta: border se shuru.",
+   "Border-jude 'O' mark, baaki flip.",
+   "O(n·m)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **board = XXXX / XOOX / XXOX / XOXX**.\n1. **What do we want?** Turn trapped 'O's into 'X'.\n2. **Which 'O's escape?** Only those that can walk (through 'O's) to the edge. (3,1) sits on the edge → safe.\n3. **Inner group** (1,1), (1,2), (2,2): none touches the border, and their neighbours are all 'X' → trapped.\n4. **Method:** DFS from every border 'O' and mark what it reaches; then flip every unmarked 'O'.\n5. **Result:** only (3,1) stays 'O'. O(n·m).",
+  "hi": "**board = XXXX / XOOX / XXOX / XOXX** lete hain.\n1. **Chahiye kya?** Phanse 'O' ko 'X' karo.\n2. **Kaunse 'O' bachte?** Sirf wo jo ('O' ke through) edge tak chal sakein. (3,1) edge pe → safe.\n3. **Andar ka group** (1,1), (1,2), (2,2): koi border ko nahi chhoota, padosi sab 'X' → phanse.\n4. **Tarika:** har border 'O' se DFS, jahan tak pahunche mark; phir har unmarked 'O' flip.\n5. **Result:** sirf (3,1) 'O' rehta. O(n·m)."
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "title": "0/1 Matrix (BFS Problem)",
+ "links": [
+  {
+   "name": "LeetCode 542",
+   "url": "https://leetcode.com/problems/01-matrix/"
+  }
+ ],
+ "problem": {
+  "en": "For every cell, return its distance (number of up/down/left/right steps) to the **nearest 0**.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 0, 0], [0, 1, 0], [1, 1, 1]], \"name\": \"mat\"}}]\n```",
+  "hi": "Har cell ke liye **sabse paas ke 0** tak ki doori (upar/neeche/left/right steps) return karo.\n\n```graph\n[{\"grid\": {\"vals\": [[0, 0, 0], [0, 1, 0], [1, 1, 1]], \"name\": \"mat\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "mat = [[0,0,0],[0,1,0],[1,1,1]]",
+   "output": "[[0,0,0],[0,1,0],[1,2,1]]",
+   "explain": {
+    "en": "(2,1) needs 2 steps to reach a 0.",
+    "hi": "(2,1) ko 0 tak 2 steps."
+   }
+  },
+  {
+   "input": "all zeros",
+   "output": "all zeros",
+   "explain": {
+    "en": "Distance 0 everywhere.",
+    "hi": "Har jagah 0."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n instead of asking every 1 'where is the nearest 0?' (one BFS each),\n start ONE BFS from all 0s together — a cell's distance is the BFS level where it's first reached\n```",
+  "hi": "```\n har 1 se 'sabse paas 0 kahan?' poochhne ki jagah (har ek ka BFS),\n saare 0s se EK BFS ek saath — cell ki doori = jis level pe pehli baar mila\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — BFS from every 1",
+    "hi": "Brute — har 1 se BFS"
+   },
+   "short": {
+    "en": "O((n·m)²)",
+    "hi": "O((n·m)²)"
+   },
+   "intuition": {
+    "en": "For each 1, run a BFS until a 0 is reached; the level is its distance.",
+    "hi": "Har 1 se BFS jab tak 0 mile; level hi doori."
+   },
+   "algo": {
+    "en": [
+     "For each cell with 1: BFS outward.",
+     "First 0 popped → its distance."
+    ],
+    "hi": [
+     "Har 1 wale cell: bahar ki taraf BFS.",
+     "Pehla 0 pop → doori."
+    ]
+   },
+   "oneLiner": {
+    "en": "One BFS per cell.",
+    "hi": "Har cell ek BFS."
+   },
+   "pseudo": "for each 1-cell: bfs until a 0 is found; res = level",
+   "tc": {
+    "v": "O((n·m)²)",
+    "why": {
+     "en": "n·m BFS runs.",
+     "hi": "n·m BFS runs."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "visited per run.",
+     "hi": "Har run ka visited."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS from every 1",
+     "steps": [
+      [
+       "EACH",
+       "for each 1-cell"
+      ],
+      [
+       "BFS",
+       "first 0 reached → distance"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har 1 se BFS",
+     "steps": [
+      [
+       "HAR",
+       "har 1-cell"
+      ],
+      [
+       "BFS",
+       "pehla 0 → doori"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Multi-source BFS from all 0s",
+    "hi": "Saare 0s se multi-source BFS"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Put every 0 in the queue with distance 0. BFS outwards; the first time a cell is reached it gets dist = parent + 1 — that is its shortest distance to any 0.",
+    "hi": "Har 0 doori 0 ke saath queue me. Bahar BFS; cell pehli baar mile to dist = parent + 1 — kisi bhi 0 se sabse kam doori."
+   },
+   "algo": {
+    "en": [
+     "Queue ← all 0s, mark visited.",
+     "Pop; for each unvisited neighbour: dist = cur + 1, mark, push."
+    ],
+    "hi": [
+     "Queue ← saare 0, visited.",
+     "Pop; har unvisited padosi: dist = cur + 1, mark, push."
+    ]
+   },
+   "oneLiner": {
+    "en": "BFS from all zeros at once.",
+    "hi": "Saare zeros se ek saath BFS."
+   },
+   "pseudo": "q = all 0-cells (dist 0)\nwhile q: c = pop; for nb unvisited: dist[nb] = dist[c] + 1; push",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each cell once.",
+     "hi": "Har cell ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "dist + queue.",
+     "hi": "dist + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS from all 0s",
+     "steps": [
+      [
+       "SEED",
+       "all 0s in queue, dist 0"
+      ],
+      [
+       "SPREAD",
+       "unvisited neighbour: dist + 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "saare 0s se BFS",
+     "steps": [
+      [
+       "SEED",
+       "saare 0 queue me, dist 0"
+      ],
+      [
+       "FAILAO",
+       "unvisited padosi: dist + 1"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Starting BFS from the 1s",
+    "hi": "1s se BFS"
+   },
+   "f": {
+    "en": "That's the brute force; reverse it — start from the 0s.",
+    "hi": "Wo brute; ulta karo — 0s se shuru."
+   }
+  },
+  {
+   "m": {
+    "en": "DFS",
+    "hi": "DFS"
+   },
+   "f": {
+    "en": "DFS doesn't give shortest distances; use BFS.",
+    "hi": "DFS shortest doori nahi deta; BFS."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Many targets → start BFS from all targets.",
+   "First visit = shortest distance.",
+   "O(n·m)."
+  ],
+  "hi": [
+   "Kai targets → saare targets se BFS.",
+   "Pehli mulakaat = shortest doori.",
+   "O(n·m)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **mat = [[0,0,0],[0,1,0],[1,1,1]]**.\n1. **What do we want?** For each cell, steps to the closest 0.\n2. **Slow way:** BFS from each 1 until a 0 appears — 4 separate searches here, n·m in general.\n3. **Flip it:** every 0 is a source at distance 0. Grow all of them together, one ring per step.\n4. **Ring 1:** (1,1), (2,0), (2,2) are next to a 0 → 1. **Ring 2:** (2,1) is next to those → 2.\n5. **First touch = shortest distance**, every cell once → O(n·m).",
+  "hi": "**mat = [[0,0,0],[0,1,0],[1,1,1]]** lete hain.\n1. **Chahiye kya?** Har cell se sabse paas 0 tak steps.\n2. **Slow tarika:** har 1 se BFS jab tak 0 aaye — yahan 4 alag searches, general me n·m.\n3. **Ulta socho:** har 0 doori 0 wala source. Sab ko ek saath badhao, har step ek ring.\n4. **Ring 1:** (1,1), (2,0), (2,2) kisi 0 ke paas → 1. **Ring 2:** (2,1) unke paas → 2.\n5. **Pehli baar chhoona = shortest doori**, har cell ek baar → O(n·m)."
+ }
+}

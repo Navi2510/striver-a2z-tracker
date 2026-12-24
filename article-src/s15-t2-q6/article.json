@@ -1,0 +1,159 @@
+{
+ "title": "Cycle Detection in undirected Graph (DFS)",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Detect+cycle+in+an+undirected+graph"
+  }
+ ],
+ "problem": {
+  "en": "Return true if the undirected graph (possibly disconnected) contains a cycle, using **DFS**.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 3], [3, 4], [1, 4], [4, 5]], \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0], \"3\": [2, 1], \"4\": [1, 1], \"5\": [1, 2]}, \"name\": \"cycle 1 – 2 – 3 – 4 – 1\"}]\n```",
+  "hi": "Undirected graph (disconnected bhi ho sakta) me cycle ho to true, **DFS** se.\n\n```graph\n[{\"nodes\": [0, 1, 2, 3, 4, 5], \"edges\": [[0, 1], [1, 2], [2, 3], [3, 4], [1, 4], [4, 5]], \"pos\": {\"0\": [0, 0], \"1\": [1, 0], \"2\": [2, 0], \"3\": [2, 1], \"4\": [1, 1], \"5\": [1, 2]}, \"name\": \"cycle 1 – 2 – 3 – 4 – 1\"}]\n```"
+ },
+ "examples": [
+  {
+   "input": "V = 6, edges = [[0,1],[1,2],[2,3],[3,4],[1,4],[4,5]]",
+   "output": "true",
+   "explain": {
+    "en": "1 – 2 – 3 – 4 – 1.",
+    "hi": "1 – 2 – 3 – 4 – 1."
+   }
+  },
+  {
+   "input": "V = 3, edges = [[0,1],[1,2]]",
+   "output": "false",
+   "explain": {
+    "en": "A simple path.",
+    "hi": "Seedha path."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n in an undirected graph every edge looks back to the node we came from (the parent) — that's not a cycle\n reaching an already-visited node that is NOT the parent means two different routes meet → cycle\n```",
+  "hi": "```\n undirected graph me har edge wapas parent ko dikhata — wo cycle nahi\n kisi visited node pe pahunche jo parent NAHI → do alag raaste mile → cycle\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DFS with parent tracking",
+    "hi": "Parent tracking ke saath DFS"
+   },
+   "short": {
+    "en": "O(V + E)",
+    "hi": "O(V + E)"
+   },
+   "intuition": {
+    "en": "Run DFS from every unvisited node, remembering each node's parent. Seeing a visited neighbour that isn't the parent means it was reached by another route → cycle.",
+    "hi": "Har unvisited node se DFS, har node ka parent yaad. Visited padosi jo parent nahi → kisi aur raaste se pahuncha → cycle."
+   },
+   "algo": {
+    "en": [
+     "For each unvisited start: dfs(start, −1).",
+     "Unvisited neighbour → visit with parent = current.",
+     "Visited neighbour ≠ parent → cycle."
+    ],
+    "hi": [
+     "Har unvisited start: dfs(start, −1).",
+     "Unvisited padosi → parent = current ke saath visit.",
+     "Visited padosi ≠ parent → cycle."
+    ]
+   },
+   "oneLiner": {
+    "en": "Visited and not parent → cycle.",
+    "hi": "Visited aur parent nahi → cycle."
+   },
+   "pseudo": "dfs(u, p):\n    vis[u] = true\n    for v in adj[u]:\n        if not vis[v]: if dfs(v, u): return true\n        elif v != p: return true\n    return false",
+   "tc": {
+    "v": "O(V + E)",
+    "why": {
+     "en": "Each node and edge once.",
+     "hi": "Har node aur edge ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(V)",
+    "why": {
+     "en": "visited + queue/stack.",
+     "hi": "visited + queue/stack."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "DFS + parent",
+     "steps": [
+      [
+       "VISIT",
+       "mark u"
+      ],
+      [
+       "DIVE",
+       "unvisited v → dfs(v, u)"
+      ],
+      [
+       "CYCLE",
+       "visited v ≠ parent → true"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "DFS + parent",
+     "steps": [
+      [
+       "VISIT",
+       "u mark"
+      ],
+      [
+       "GHUSO",
+       "unvisited v → dfs(v, u)"
+      ],
+      [
+       "CYCLE",
+       "visited v ≠ parent → true"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Ignoring the parent",
+    "hi": "Parent ignore"
+   },
+   "f": {
+    "en": "Every undirected edge would look like a cycle (u → v → u).",
+    "hi": "Har undirected edge cycle lagega (u → v → u)."
+   }
+  },
+  {
+   "m": {
+    "en": "Only checking from node 0",
+    "hi": "Sirf node 0 se"
+   },
+   "f": {
+    "en": "The cycle can be in another component.",
+    "hi": "Cycle dusre component me ho sakti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Visited neighbour ≠ parent → cycle.",
+   "Run from every component.",
+   "O(V + E)."
+  ],
+  "hi": [
+   "Visited padosi ≠ parent → cycle.",
+   "Har component se chalao.",
+   "O(V + E)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **edges 0–1, 1–2, 2–3, 3–4, 1–4, 4–5**.\n1. **What do we want?** Is there a loop? (Yes: 1 – 2 – 3 – 4 – 1.)\n2. **Trap:** from 1 we go to 2; 2's neighbour list contains 1 again — but that's just the edge we came on (the parent).\n3. **Real cycle signal:** we reach a node that is already visited by a **different** route. DFS: 0 → 1 → 2 → 3 → 4; at 4 we see neighbour 1, visited and not 4's parent (3) → cycle.\n4. **Disconnected graphs:** repeat from every unvisited node.\n5. **Cost:** O(V + E).",
+  "hi": "**Edges 0–1, 1–2, 2–3, 3–4, 1–4, 4–5** lete hain.\n1. **Chahiye kya?** Loop hai? (Haan: 1 – 2 – 3 – 4 – 1.)\n2. **Trap:** 1 se 2 gaye; 2 ki list me phir 1 — par wo wahi edge jisse aaye (parent).\n3. **Asli cycle signal:** aisa node mile jo **dusre** raaste se already visited. DFS: 0 → 1 → 2 → 3 → 4; 4 pe padosi 1, visited aur 4 ka parent (3) nahi → cycle.\n4. **Disconnected graph:** har unvisited node se repeat.\n5. **Cost:** O(V + E)."
+ }
+}

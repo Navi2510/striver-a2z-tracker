@@ -1,0 +1,222 @@
+{
+ "title": "Connected Components Problem in Matrix",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/search/?gq=Find+the+number+of+islands"
+  }
+ ],
+ "problem": {
+  "en": "In a grid of 1 (land) and 0 (water), an **island** is a group of land cells connected in any of the **8 directions** (including diagonals). Count the islands.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 1, 0, 0, 0], [0, 1, 0, 0, 1], [1, 0, 0, 1, 1], [0, 0, 0, 0, 0], [1, 0, 1, 0, 1]], \"name\": \"grid\"}}]\n```",
+  "hi": "1 (land) aur 0 (paani) ke grid me **island** = land cells ka group jo **8 directions** (diagonal bhi) me jude. Islands gino.\n\n```graph\n[{\"grid\": {\"vals\": [[1, 1, 0, 0, 0], [0, 1, 0, 0, 1], [1, 0, 0, 1, 1], [0, 0, 0, 0, 0], [1, 0, 1, 0, 1]], \"name\": \"grid\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "grid above",
+   "output": "5",
+   "explain": {
+    "en": "{(0,0),(0,1),(1,1),(2,0)} diagonally joined, {(1,4),(2,3),(2,4)}, {(4,0)}, {(4,2)}, {(4,4)}.",
+    "hi": "{(0,0),(0,1),(1,1),(2,0)} diagonal se jude, {(1,4),(2,3),(2,4)}, {(4,0)}, {(4,2)}, {(4,4)}."
+   }
+  },
+  {
+   "input": "[[0]]",
+   "output": "0",
+   "explain": {
+    "en": "No land.",
+    "hi": "Land nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n each cell = a node; neighbours = the up-to-8 surrounding land cells\n islands = connected components of land\n```",
+  "hi": "```\n har cell = node; neighbours = aas paas ke max 8 land cells\n islands = land ke connected components\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "BFS from each new land cell",
+    "hi": "Har naye land cell se BFS"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Scan the grid; an unvisited land cell starts a new island — BFS marks every land cell reachable through the 8 directions.",
+    "hi": "Grid scan; unvisited land cell naya island — BFS 8 directions se pahunchne wala har land mark karta."
+   },
+   "algo": {
+    "en": [
+     "For each cell: land and unvisited → count++, BFS.",
+     "BFS: for dr, dc in −1..1 → in range, land, unvisited → mark, push."
+    ],
+    "hi": [
+     "Har cell: land aur unvisited → count++, BFS.",
+     "BFS: dr, dc −1..1 → range me, land, unvisited → mark, push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count BFS starts.",
+    "hi": "BFS starts gino."
+   },
+   "pseudo": "for each cell: if land and not vis: count++; bfs(cell)  # 8 neighbours",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each cell ≤ once in a queue, 8 checks.",
+     "hi": "Har cell max ek baar queue me, 8 checks."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "visited + queue.",
+     "hi": "visited + queue."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "BFS per island",
+     "steps": [
+      [
+       "START",
+       "new land → count++"
+      ],
+      [
+       "SPREAD",
+       "BFS 8 directions"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har island BFS",
+     "steps": [
+      [
+       "START",
+       "naya land → count++"
+      ],
+      [
+       "FAILAO",
+       "8 directions BFS"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "DFS flood from each new land cell",
+    "hi": "Har naye land cell se DFS flood"
+   },
+   "short": {
+    "en": "O(n·m)",
+    "hi": "O(n·m)"
+   },
+   "intuition": {
+    "en": "Same idea with a recursive DFS that returns immediately on water, outside cells or visited cells.",
+    "hi": "Wahi idea, recursive DFS jo paani, bahar ya visited pe turant return."
+   },
+   "algo": {
+    "en": [
+     "For each cell: land and unvisited → count++, dfs.",
+     "dfs: stop if out / water / visited; mark; recurse 8 ways."
+    ],
+    "hi": [
+     "Har cell: land aur unvisited → count++, dfs.",
+     "dfs: bahar / paani / visited pe ruko; mark; 8 taraf recurse."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count DFS starts.",
+    "hi": "DFS starts gino."
+   },
+   "pseudo": "dfs(r, c): if out or water or vis: return\n    vis = true; for dr, dc in -1..1: dfs(r+dr, c+dc)",
+   "tc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Each cell once.",
+     "hi": "Har cell ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n·m)",
+    "why": {
+     "en": "Recursion in the worst case.",
+     "hi": "Worst case recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "DFS flood",
+     "steps": [
+      [
+       "START",
+       "new land → count++"
+      ],
+      [
+       "SPREAD",
+       "DFS 8 directions, stop at water"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "DFS flood",
+     "steps": [
+      [
+       "START",
+       "naya land → count++"
+      ],
+      [
+       "FAILAO",
+       "8 directions DFS, paani pe ruko"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Only 4 directions",
+    "hi": "Sirf 4 directions"
+   },
+   "f": {
+    "en": "This version counts diagonals; LeetCode 200 uses only 4 — read the problem.",
+    "hi": "Is version me diagonal bhi; LeetCode 200 me sirf 4 — problem padho."
+   }
+  },
+  {
+   "m": {
+    "en": "Bounds",
+    "hi": "Bounds"
+   },
+   "f": {
+    "en": "Check r, c in range before reading grid[r][c].",
+    "hi": "grid[r][c] padhne se pehle r, c range check."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Grid cells are graph nodes.",
+   "Islands = components; count traversal starts.",
+   "O(n·m)."
+  ],
+  "hi": [
+   "Grid cells graph nodes.",
+   "Islands = components; traversal starts gino.",
+   "O(n·m)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the 5×5 grid.\n1. **What do we want?** The number of land groups, where touching diagonally also counts.\n2. **Graph view:** each land cell is a node; it's joined to land cells among its 8 neighbours.\n3. **Scan row by row:** (0,0) is new land → island 1; flood it: (0,1), (1,1), and (2,0) (diagonal from (1,1)).\n4. **Keep scanning:** (1,4) → island 2 with (2,3), (2,4). Then (4,0), (4,2), (4,4) are each alone → islands 3, 4, 5.\n5. **Answer 5.** Each cell is flooded once → O(n·m).",
+  "hi": "5×5 grid lo.\n1. **Chahiye kya?** Land groups ki ginti, diagonal chhoona bhi juda.\n2. **Graph view:** har land cell node; apne 8 padosiyon me land se juda.\n3. **Row by row scan:** (0,0) naya land → island 1; flood: (0,1), (1,1), aur (2,0) ((1,1) se diagonal).\n4. **Scan jaari:** (1,4) → island 2, (2,3), (2,4) ke saath. Phir (4,0), (4,2), (4,4) akele → islands 3, 4, 5.\n5. **Answer 5.** Har cell ek baar flood → O(n·m)."
+ }
+}
