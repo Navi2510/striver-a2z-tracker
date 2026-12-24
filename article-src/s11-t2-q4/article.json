@@ -1,0 +1,329 @@
+{
+ "title": "Merge M sorted Lists",
+ "links": [
+  {
+   "name": "LeetCode 23",
+   "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/linked-list/merge-k-sorted-lists"
+  }
+ ],
+ "problem": {
+  "en": "You are given an array of `k` linked lists, each sorted in ascending order. Merge them into **one sorted linked list** and return its head.",
+  "hi": "`k` linked lists ka array diya hai, har ek ascending sorted. Inhe **ek sorted linked list** me merge karke head return karo."
+ },
+ "examples": [
+  {
+   "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+   "output": "[1,1,2,3,4,4,5,6]",
+   "explain": {
+    "en": "All values in order.",
+    "hi": "Saari values order me."
+   }
+  },
+  {
+   "input": "lists = []",
+   "output": "[]",
+   "explain": {
+    "en": "Nothing to merge.",
+    "hi": "Kuch nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n 1 → 4 → 5\n 1 → 3 → 4\n 2 → 6\n heads: 1, 1, 2 → smallest 1 goes first, then that list's next (4) joins the race\n```\nAt any moment the next answer node is one of the k current heads.",
+  "hi": "```\n 1 → 4 → 5\n 1 → 3 → 4\n 2 → 6\n heads: 1, 1, 2 → sabse chhota 1 pehle, phir us list ka next (4) race me\n```\nKisi bhi waqt agla answer node k current heads me se ek hai."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — collect, sort, rebuild",
+    "hi": "Brute — collect, sort, rebuild"
+   },
+   "short": {
+    "en": "O(N log N)",
+    "hi": "O(N log N)"
+   },
+   "intuition": {
+    "en": "Throw every value into a list, sort it, and build a new linked list. N = total nodes.",
+    "hi": "Har value ek list me, sort, nayi linked list banao. N = total nodes."
+   },
+   "algo": {
+    "en": [
+     "Collect all values.",
+     "Sort.",
+     "Build a new list."
+    ],
+    "hi": [
+     "Saari values collect.",
+     "Sort.",
+     "Nayi list banao."
+    ]
+   },
+   "oneLiner": {
+    "en": "Values out, sort, back in.",
+    "hi": "Values bahar, sort, wapas."
+   },
+   "pseudo": "vals = all node values\nsort(vals)\nreturn buildList(vals)",
+   "tc": {
+    "v": "O(N log N)",
+    "why": {
+     "en": "Sorting N values.",
+     "hi": "N values sort."
+    }
+   },
+   "sc": {
+    "v": "O(N)",
+    "why": {
+     "en": "Values + new nodes.",
+     "hi": "Values + naye nodes."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "collect and rebuild",
+     "steps": [
+      [
+       "COLLECT",
+       "all values into a list"
+      ],
+      [
+       "SORT",
+       "sort them"
+      ],
+      [
+       "BUILD",
+       "make a new linked list"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "collect aur rebuild",
+     "steps": [
+      [
+       "COLLECT",
+       "saari values list me"
+      ],
+      [
+       "SORT",
+       "sort"
+      ],
+      [
+       "BANAO",
+       "nayi linked list"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — merge one list at a time",
+    "hi": "Better — ek-ek list merge"
+   },
+   "short": {
+    "en": "O(N·k)",
+    "hi": "O(N·k)"
+   },
+   "intuition": {
+    "en": "Use the two-list merge from merge sort: merge list 1 into the result, then list 2, and so on. No extra nodes, but the result is walked again for every list.",
+    "hi": "Merge sort wala two-list merge: list 1 result me merge, phir list 2, aise hi. Extra nodes nahi, par har list pe result dobara chalta."
+   },
+   "algo": {
+    "en": [
+     "res = null.",
+     "For each list: res = merge(res, list)."
+    ],
+    "hi": [
+     "res = null.",
+     "Har list: res = merge(res, list)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Fold with two-list merge.",
+    "hi": "Two-list merge se fold."
+   },
+   "pseudo": "res = null\nfor h in lists: res = merge(res, h)\nreturn res",
+   "tc": {
+    "v": "O(N·k)",
+    "why": {
+     "en": "The growing result is re-walked k times.",
+     "hi": "Badhta result k baar dobara chalta."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Relinking only.",
+     "hi": "Sirf relink."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "fold with merge",
+     "steps": [
+      [
+       "START",
+       "res = null"
+      ],
+      [
+       "MERGE",
+       "res = merge(res, next list)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "merge se fold",
+     "steps": [
+      [
+       "START",
+       "res = null"
+      ],
+      [
+       "MERGE",
+       "res = merge(res, agli list)"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — min-heap of heads",
+    "hi": "Optimal — heads ka min-heap"
+   },
+   "short": {
+    "en": "O(N log k)",
+    "hi": "O(N log k)"
+   },
+   "intuition": {
+    "en": "The next node of the answer is always the smallest of the k current heads. Keep those heads in a min-heap: pop the smallest, attach it, and push its next node.",
+    "hi": "Answer ka agla node hamesha k current heads me sabse chhota. Un heads ko min-heap me rakho: sabse chhota pop, jodo, uska next push."
+   },
+   "algo": {
+    "en": [
+     "Push every non-null head.",
+     "While heap not empty: node = pop; attach to answer.",
+     "    If node.next → push it."
+    ],
+    "hi": [
+     "Har non-null head push.",
+     "Heap khaali hone tak: node = pop; answer me jodo.",
+     "    node.next ho → push."
+    ]
+   },
+   "oneLiner": {
+    "en": "Always take the smallest head.",
+    "hi": "Hamesha sabse chhota head lo."
+   },
+   "pseudo": "for h in lists: if h: pq.push(h)\nwhile pq:\n    node = pq.pop()\n    tail.next = node; tail = node\n    if node.next: pq.push(node.next)\nreturn dummy.next",
+   "tc": {
+    "v": "O(N log k)",
+    "why": {
+     "en": "Each of N nodes is pushed and popped once on a heap of size ≤ k.",
+     "hi": "N nodes me har ek ek baar push/pop, heap size ≤ k."
+    }
+   },
+   "sc": {
+    "v": "O(k)",
+    "why": {
+     "en": "The heap.",
+     "hi": "Heap."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "heap of heads",
+     "steps": [
+      [
+       "SEED",
+       "push every non-null head"
+      ],
+      [
+       "POP",
+       "pop smallest, attach to answer"
+      ],
+      [
+       "REFILL",
+       "push its next node"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "heads ka heap",
+     "steps": [
+      [
+       "SEED",
+       "har non-null head push"
+      ],
+      [
+       "POP",
+       "sabse chhota pop, answer me jodo"
+      ],
+      [
+       "REFILL",
+       "uska next push"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Pushing null heads",
+    "hi": "Null heads push karna"
+   },
+   "f": {
+    "en": "Skip empty lists, or the comparator crashes.",
+    "hi": "Khaali lists skip, warna comparator crash."
+   }
+  },
+  {
+   "m": {
+    "en": "Comparator overflow (a.val − b.val)",
+    "hi": "Comparator overflow (a.val − b.val)"
+   },
+   "f": {
+    "en": "Fine for LeetCode ranges; use Integer.compare for huge values.",
+    "hi": "LeetCode range me theek; bade values pe Integer.compare."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting the next node",
+    "hi": "Next node bhoolna"
+   },
+   "f": {
+    "en": "After popping a node, push node.next so its list stays in the race.",
+    "hi": "Node pop ke baad node.next push taaki uski list race me rahe."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Next answer node = smallest current head.",
+   "Min-heap of k heads → O(N log k).",
+   "Merging one by one is O(N·k)."
+  ],
+  "hi": [
+   "Agla answer node = sabse chhota current head.",
+   "k heads ka min-heap → O(N log k).",
+   "Ek-ek merge O(N·k)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **lists 1→4→5, 1→3→4, 2→6**.\n1. **What do we want?** One sorted list → 1 1 2 3 4 4 5 6.\n2. **Simplest:** dump all 8 values, sort, rebuild → O(N log N) and new nodes.\n3. **Better:** merge list 1 with list 2 → 1 1 3 4 4 5; then with list 3 → final. Each merge walks the whole result again → O(N·k).\n4. **Unused fact:** the next answer node is always one of the 3 current heads. Keep them in a min-heap:\n   - heads {1, 1, 2} → pop 1 (list 1), push 4 → {1, 2, 4}\n   - pop 1 (list 2), push 3 → {2, 3, 4} → pop 2, push 6 → {3, 4, 6}\n   - pop 3, push 4 → pop 4 → pop 4, push 5 → pop 5 → pop 6.\n5. **Gain:** each node in and out of a heap of size 3 → O(N log k).",
+  "hi": "**lists 1→4→5, 1→3→4, 2→6** lete hain.\n1. **Chahiye kya?** Ek sorted list → 1 1 2 3 4 4 5 6.\n2. **Sabse simple:** saari 8 values, sort, rebuild → O(N log N) aur naye nodes.\n3. **Better:** list 1 ko list 2 se merge → 1 1 3 4 4 5; phir list 3 se → final. Har merge poora result dobara chalta → O(N·k).\n4. **Jo fact use nahi kiya:** agla answer node hamesha 3 current heads me se ek. Unhe min-heap me rakho:\n   - heads {1, 1, 2} → 1 pop (list 1), 4 push → {1, 2, 4}\n   - 1 pop (list 2), 3 push → {2, 3, 4} → 2 pop, 6 push → {3, 4, 6}\n   - 3 pop, 4 push → 4 pop → 4 pop, 5 push → 5 pop → 6 pop.\n5. **Fayda:** har node size 3 ke heap me aata-jaata → O(N log k)."
+ }
+}

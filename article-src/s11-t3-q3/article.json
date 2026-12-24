@@ -1,0 +1,232 @@
+{
+ "title": "Kth largest element in a stream of running integers",
+ "links": [
+  {
+   "name": "LeetCode 703",
+   "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/kth-largest-element-in-a-stream"
+  }
+ ],
+ "problem": {
+  "en": "Design `KthLargest(k, nums)` with `add(val)`: after adding val to the stream, return the **k-th largest** value seen so far.\n\n**Heap recap:** a min-heap keeps the smallest value on top; push and pop cost O(log n), peek is O(1). A max-heap is the same with the order flipped. Java: `PriorityQueue` (min by default, `Collections.reverseOrder()` for max). C++: `priority_queue` (max by default, `greater<int>` for min).",
+  "hi": "`KthLargest(k, nums)` banao jisme `add(val)`: val stream me add karne ke baad ab tak ka **k-th largest** return karo.\n\n**Heap recap:** min-heap me sabse chhoti value top pe; push aur pop O(log n), peek O(1). Max-heap me order ulta. Java: `PriorityQueue` (default min, max ke liye `Collections.reverseOrder()`). C++: `priority_queue` (default max, min ke liye `greater<int>`)."
+ },
+ "examples": [
+  {
+   "input": "k = 3, nums = [4, 5, 8, 2]; add 3, 5, 10, 9, 4",
+   "output": "4, 5, 5, 8, 8",
+   "explain": {
+    "en": "After add 3: values 2 3 4 5 8 → 3rd largest 4. After add 5: 8 5 5 → 5 …",
+    "hi": "add 3 ke baad: 2 3 4 5 8 → 3rd largest 4. add 5 ke baad: 8 5 5 → 5 …"
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n k = 3, stream so far: 2 3 4 5 8\n top 3: 8 5 4 → answer 4 (the smallest of the top 3)\n add 10 → top 3: 10 8 5 → answer 5\n```\nOnly the top k values ever matter.",
+  "hi": "```\n k = 3, ab tak stream: 2 3 4 5 8\n top 3: 8 5 4 → answer 4 (top 3 me sabse chhota)\n 10 add → top 3: 10 8 5 → answer 5\n```\nSirf top k values matter karti."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — keep a sorted list",
+    "hi": "Brute — sorted list rakho"
+   },
+   "short": {
+    "en": "O(n) per add",
+    "hi": "add O(n)"
+   },
+   "intuition": {
+    "en": "Keep every value sorted; insert each new value at its place; answer = element at size − k.",
+    "hi": "Har value sorted rakho; nayi value apni jagah insert; answer = size − k wala element."
+   },
+   "algo": {
+    "en": [
+     "Constructor: sort nums.",
+     "add(val): binary-search the place, insert.",
+     "    Return list[size − k]."
+    ],
+    "hi": [
+     "Constructor: nums sort.",
+     "add(val): jagah binary search, insert.",
+     "    list[size − k] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sorted list, read size − k.",
+    "hi": "Sorted list, size − k padho."
+   },
+   "pseudo": "add(val):\n    insert val in sorted position\n    return list[size - k]",
+   "tc": {
+    "v": "O(n) add",
+    "why": {
+     "en": "Insert shifts elements.",
+     "hi": "Insert me shift."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "All values.",
+     "hi": "Saari values."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sorted list",
+     "steps": [
+      [
+       "INSERT",
+       "binary-search place, insert"
+      ],
+      [
+       "READ",
+       "list[size − k]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sorted list",
+     "steps": [
+      [
+       "INSERT",
+       "jagah binary search, insert"
+      ],
+      [
+       "PADHO",
+       "list[size − k]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — min-heap of size k",
+    "hi": "Optimal — size k ka min-heap"
+   },
+   "short": {
+    "en": "O(log k) per add",
+    "hi": "add O(log k)"
+   },
+   "intuition": {
+    "en": "Keep only the k largest in a min-heap. Each add pushes and, if size > k, pops the smallest. The top is always the k-th largest.",
+    "hi": "Sirf k sabse bade min-heap me. Har add push aur size > k ho to sabse chhota pop. Top hamesha k-th largest."
+   },
+   "algo": {
+    "en": [
+     "Constructor: add every num.",
+     "add(val): push val; if size > k → pop.",
+     "    Return top."
+    ],
+    "hi": [
+     "Constructor: har num add.",
+     "add(val): val push; size > k → pop.",
+     "    top return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Min-heap keeps the top k.",
+    "hi": "Min-heap top k rakhta."
+   },
+   "pseudo": "add(val):\n    pq.push(val)\n    if pq.size() > k: pq.pop()\n    return pq.top()",
+   "tc": {
+    "v": "O(log k) add",
+    "why": {
+     "en": "Heap of size ≤ k + 1.",
+     "hi": "Size ≤ k + 1 heap."
+    }
+   },
+   "sc": {
+    "v": "O(k)",
+    "why": {
+     "en": "The heap.",
+     "hi": "Heap."
+    }
+   },
+   "formula": {
+    "en": "**The size-k heap trick:** to keep the k *largest* values, use a *min*-heap and pop whenever its size goes above k — the value popped is the smallest of k + 1, so it can never be among the k largest. At the end the top is the k-th largest. For the k *smallest*, flip it: a max-heap of size k.",
+    "hi": "**Size-k heap trick:** k sabse *bade* values rakhne ke liye *min*-heap lo aur size k se upar jaate hi pop karo — pop hone wali value k + 1 me sabse chhoti hai, to wo kabhi k sabse bado me nahi ho sakti. End me top = k-th largest. k sabse *chhote* ke liye ulta: size k ka max-heap."
+   },
+   "approachBox": {
+    "en": {
+     "title": "keep top k",
+     "steps": [
+      [
+       "PUSH",
+       "push val into the min-heap"
+      ],
+      [
+       "TRIM",
+       "size > k → pop"
+      ],
+      [
+       "TOP",
+       "return top"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "top k rakho",
+     "steps": [
+      [
+       "PUSH",
+       "val min-heap me"
+      ],
+      [
+       "TRIM",
+       "size > k → pop"
+      ],
+      [
+       "TOP",
+       "top return"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Popping before pushing",
+    "hi": "Push se pehle pop"
+   },
+   "f": {
+    "en": "Push first, then trim — otherwise a new big value can be lost.",
+    "hi": "Pehle push, phir trim — warna naya bada value kho sakta."
+   }
+  },
+  {
+   "m": {
+    "en": "Fewer than k values at start",
+    "hi": "Shuru me k se kam values"
+   },
+   "f": {
+    "en": "nums can have k − 1 values; the first add fills the heap to k.",
+    "hi": "nums me k − 1 ho sakte; pehla add heap k tak bharta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Streaming version of k-th largest.",
+   "Min-heap of size k, O(log k) per add."
+  ],
+  "hi": [
+   "k-th largest ka streaming version.",
+   "Size k min-heap, har add O(log k)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **k = 3, nums = [4, 5, 8, 2]**, then add 3, 5, 10.\n1. **What do we want?** After each add, the 3rd biggest so far.\n2. **Simplest:** keep everything sorted: [2, 4, 5, 8] → add 3 → [2, 3, 4, 5, 8] → 3rd from the end = 4. Each insert shifts values → O(n).\n3. **Unused fact:** 2 and 3 can never become the 3rd largest again — values only get added. Keep just the top 3 in a min-heap:\n   - start {4, 5, 8} (2 dropped)\n   - add 3 → {3, 4, 5, 8} → pop 3 → top 4\n   - add 5 → pop 4 → {5, 5, 8} → top 5\n   - add 10 → pop 5 → {5, 8, 10} → top 5.\n4. **Gain:** O(log k) per add, O(k) memory.",
+  "hi": "**k = 3, nums = [4, 5, 8, 2]** lete hain, phir 3, 5, 10 add.\n1. **Chahiye kya?** Har add ke baad ab tak ka 3rd sabse bada.\n2. **Sabse simple:** sab sorted: [2, 4, 5, 8] → 3 add → [2, 3, 4, 5, 8] → end se 3rd = 4. Har insert shift → O(n).\n3. **Jo fact use nahi kiya:** 2 aur 3 kabhi 3rd largest nahi ban sakte — values sirf add hoti. Sirf top 3 min-heap me:\n   - start {4, 5, 8} (2 drop)\n   - 3 add → {3, 4, 5, 8} → 3 pop → top 4\n   - 5 add → 4 pop → {5, 5, 8} → top 5\n   - 10 add → 5 pop → {5, 8, 10} → top 5.\n4. **Fayda:** har add O(log k), memory O(k)."
+ }
+}

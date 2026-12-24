@@ -1,0 +1,343 @@
+{
+ "title": "K most frequent elements",
+ "links": [
+  {
+   "name": "LeetCode 347",
+   "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/top-k-frequent-elements"
+  }
+ ],
+ "problem": {
+  "en": "Given an integer array `nums` and `k`, return the `k` most frequent elements (any order). The answer is unique.",
+  "hi": "Integer array `nums` aur `k` diye hain; `k` sabse frequent elements return karo (koi bhi order). Answer unique hai."
+ },
+ "examples": [
+  {
+   "input": "nums = [1, 1, 1, 2, 2, 3], k = 2",
+   "output": "[1, 2]",
+   "explain": {
+    "en": "1 appears 3 times, 2 twice, 3 once.",
+    "hi": "1 teen baar, 2 do baar, 3 ek baar."
+   }
+  },
+  {
+   "input": "nums = [1], k = 1",
+   "output": "[1]",
+   "explain": {
+    "en": "Only one value.",
+    "hi": "Ek hi value."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n nums = [1, 1, 1, 2, 2, 3]\n count: 1 → 3, 2 → 2, 3 → 1\n rank by count: 1 (3), 2 (2) | 3 (1)  → top 2 = [1, 2]\n```\nFirst count, then pick the k biggest counts.",
+  "hi": "```\n nums = [1, 1, 1, 2, 2, 3]\n count: 1 → 3, 2 → 2, 3 → 1\n count se rank: 1 (3), 2 (2) | 3 (1)  → top 2 = [1, 2]\n```\nPehle gino, phir k sabse bade counts lo."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — count, sort by count",
+    "hi": "Brute — gino, count se sort"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Count with a map, sort the distinct values by count descending, take the first k.",
+    "hi": "Map se gino, distinct values ko count descending sort, pehle k lo."
+   },
+   "algo": {
+    "en": [
+     "Count with a map.",
+     "Sort keys by count desc.",
+     "Return the first k."
+    ],
+    "hi": [
+     "Map se count.",
+     "Keys ko count desc sort.",
+     "Pehle k return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Count, sort, take k.",
+    "hi": "Gino, sort, k lo."
+   },
+   "pseudo": "cnt = counts(nums)\nkeys sorted by cnt desc\nreturn first k",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting distinct values.",
+     "hi": "Distinct values sort."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map.",
+     "hi": "Map."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "count and sort",
+     "steps": [
+      [
+       "COUNT",
+       "map value → count"
+      ],
+      [
+       "SORT",
+       "keys by count desc"
+      ],
+      [
+       "TAKE",
+       "first k"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "gino aur sort",
+     "steps": [
+      [
+       "GINO",
+       "map value → count"
+      ],
+      [
+       "SORT",
+       "keys count desc"
+      ],
+      [
+       "LO",
+       "pehle k"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — min-heap of size k by count",
+    "hi": "Better — count se size k ka min-heap"
+   },
+   "short": {
+    "en": "O(n log k)",
+    "hi": "O(n log k)"
+   },
+   "intuition": {
+    "en": "Same size-k trick as k-th largest, but compare by count: keep the k most frequent in a min-heap ordered by count; pop whenever size > k.",
+    "hi": "k-th largest wala size-k trick, par count se compare: k sabse frequent count-ordered min-heap me; size > k pe pop."
+   },
+   "algo": {
+    "en": [
+     "Count with a map.",
+     "For each value: push; size > k → pop the least frequent.",
+     "Heap contents = answer."
+    ],
+    "hi": [
+     "Map se count.",
+     "Har value: push; size > k → sabse kam frequent pop.",
+     "Heap ka content = answer."
+    ]
+   },
+   "oneLiner": {
+    "en": "Min-heap by count, size k.",
+    "hi": "Count se min-heap, size k."
+   },
+   "pseudo": "for (v, c) in cnt:\n    pq.push((c, v))\n    if pq.size() > k: pq.pop()\nreturn values in pq",
+   "tc": {
+    "v": "O(n log k)",
+    "why": {
+     "en": "Heap of size ≤ k + 1.",
+     "hi": "Size ≤ k + 1 heap."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map + heap.",
+     "hi": "Map + heap."
+    }
+   },
+   "formula": {
+    "en": "**The size-k heap trick:** to keep the k *largest* values, use a *min*-heap and pop whenever its size goes above k — the value popped is the smallest of k + 1, so it can never be among the k largest. At the end the top is the k-th largest. For the k *smallest*, flip it: a max-heap of size k.",
+    "hi": "**Size-k heap trick:** k sabse *bade* values rakhne ke liye *min*-heap lo aur size k se upar jaate hi pop karo — pop hone wali value k + 1 me sabse chhoti hai, to wo kabhi k sabse bado me nahi ho sakti. End me top = k-th largest. k sabse *chhote* ke liye ulta: size k ka max-heap."
+   },
+   "approachBox": {
+    "en": {
+     "title": "heap of size k",
+     "steps": [
+      [
+       "COUNT",
+       "map value → count"
+      ],
+      [
+       "PUSH",
+       "push (count, value)"
+      ],
+      [
+       "TRIM",
+       "size > k → pop least frequent"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "size k ka heap",
+     "steps": [
+      [
+       "GINO",
+       "map value → count"
+      ],
+      [
+       "PUSH",
+       "(count, value) push"
+      ],
+      [
+       "TRIM",
+       "size > k → sabse kam frequent pop"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — bucket by frequency",
+    "hi": "Optimal — frequency ke buckets"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "A count is between 1 and n. Make buckets 0..n where bucket[c] lists the values that appear c times. Walk buckets from n down to 1 and collect until k values.",
+    "hi": "Count 1 se n ke beech. Buckets 0..n banao, bucket[c] me wo values jo c baar aati. Buckets n se 1 tak chalo aur k values tak collect."
+   },
+   "algo": {
+    "en": [
+     "Count with a map.",
+     "bucket[c].add(v) for each value.",
+     "For c = n down to 1: add bucket values until k collected."
+    ],
+    "hi": [
+     "Map se count.",
+     "Har value: bucket[c].add(v).",
+     "c = n se 1: k hone tak bucket values add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Index buckets by count.",
+    "hi": "Count se buckets index."
+   },
+   "pseudo": "cnt = counts(nums)\nbucket = n+1 empty lists\nfor (v, c) in cnt: bucket[c].add(v)\nfor c = n down to 1:\n    for v in bucket[c]:\n        res.add(v); if res.size == k: return res",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Counting + one pass over buckets.",
+     "hi": "Counting + buckets pe ek pass."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Map + buckets.",
+     "hi": "Map + buckets."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "buckets by count",
+     "steps": [
+      [
+       "COUNT",
+       "map value → count"
+      ],
+      [
+       "BUCKET",
+       "bucket[count].add(value)"
+      ],
+      [
+       "COLLECT",
+       "from n down to 1 until k values"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "count ke buckets",
+     "steps": [
+      [
+       "GINO",
+       "map value → count"
+      ],
+      [
+       "BUCKET",
+       "bucket[count].add(value)"
+      ],
+      [
+       "COLLECT",
+       "n se 1 tak, k values tak"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Comparing values instead of counts",
+    "hi": "Counts ki jagah values compare"
+   },
+   "f": {
+    "en": "The heap must be ordered by frequency.",
+    "hi": "Heap frequency se ordered ho."
+   }
+  },
+  {
+   "m": {
+    "en": "Bucket array of size n instead of n + 1",
+    "hi": "n + 1 ki jagah n size bucket"
+   },
+   "f": {
+    "en": "A value can appear n times → index n.",
+    "hi": "Value n baar aa sakti → index n."
+   }
+  },
+  {
+   "m": {
+    "en": "Pushing every element, not every distinct value",
+    "hi": "Har element push, distinct nahi"
+   },
+   "f": {
+    "en": "Push each distinct value once with its count.",
+    "hi": "Har distinct value ek baar count ke saath."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Count first with a hash map.",
+   "Heap of size k by count → O(n log k).",
+   "Bucket by frequency → O(n)."
+  ],
+  "hi": [
+   "Pehle hash map se gino.",
+   "Count se size k heap → O(n log k).",
+   "Frequency buckets → O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **nums = [1, 1, 1, 2, 2, 3], k = 2**.\n1. **What do we want?** The 2 values that appear most → [1, 2].\n2. **Count first:** 1 → 3, 2 → 2, 3 → 1. Now it's \"top k by count\".\n3. **Simplest:** sort the values by count: 1 (3), 2 (2), 3 (1) → take 2. O(n log n).\n4. **Better:** size-2 min-heap by count: push (3,1), (2,2), (1,3) → size 3 → pop the least frequent (1,3) → left {1, 2}. O(n log k).\n5. **Unused fact:** a count can only be 1 … 6 here (at most n). So use buckets: bucket[3] = [1], bucket[2] = [2], bucket[1] = [3]. Walk from 6 down: 1, then 2 → done. O(n), no sorting at all.",
+  "hi": "**nums = [1, 1, 1, 2, 2, 3], k = 2** lete hain.\n1. **Chahiye kya?** 2 values jo sabse zyada aati → [1, 2].\n2. **Pehle gino:** 1 → 3, 2 → 2, 3 → 1. Ab ye \"count se top k\" hai.\n3. **Sabse simple:** values ko count se sort: 1 (3), 2 (2), 3 (1) → 2 lo. O(n log n).\n4. **Better:** count se size-2 min-heap: (3,1), (2,2), (1,3) push → size 3 → sabse kam frequent (1,3) pop → bache {1, 2}. O(n log k).\n5. **Jo fact use nahi kiya:** count yahan sirf 1 … 6 (max n). To buckets: bucket[3] = [1], bucket[2] = [2], bucket[1] = [3]. 6 se neeche chalo: 1, phir 2 → done. O(n), sorting hi nahi."
+ }
+}

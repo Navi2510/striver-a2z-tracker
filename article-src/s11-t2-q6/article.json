@@ -1,0 +1,272 @@
+{
+ "title": "Task Scheduler",
+ "links": [
+  {
+   "name": "LeetCode 621",
+   "url": "https://leetcode.com/problems/task-scheduler/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/task-scheduler"
+  }
+ ],
+ "problem": {
+  "en": "You have CPU tasks labelled A–Z. Each takes one unit of time. Two tasks with the **same label** must be at least `n` units apart (the CPU may stay idle). Return the **minimum total time** to finish all tasks.",
+  "hi": "CPU tasks A–Z labels ke saath. Har task 1 unit leta. **Same label** ke do tasks ke beech kam se kam `n` units ka gap (CPU idle reh sakta). Saare tasks ka **minimum total time** return karo."
+ },
+ "examples": [
+  {
+   "input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2",
+   "output": "8",
+   "explain": {
+    "en": "A B idle A B idle A B → 8 units.",
+    "hi": "A B idle A B idle A B → 8 units."
+   }
+  },
+  {
+   "input": "tasks = [\"A\",\"C\",\"A\",\"B\",\"D\",\"B\"], n = 1",
+   "output": "6",
+   "explain": {
+    "en": "A B A B C D — no idle needed.",
+    "hi": "A B A B C D — idle nahi."
+   }
+  },
+  {
+   "input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 3",
+   "output": "10",
+   "explain": {
+    "en": "A B _ _ A B _ _ A B.",
+    "hi": "A B _ _ A B _ _ A B."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n tasks A×3, B×3, n = 2\n row 1: A B _\n row 2: A B _\n last : A B\n (maxF − 1) rows of length n + 1, plus the last row with every task that has maxF\n = 2·3 + 2 = 8\n```\nThe most frequent task decides the skeleton.",
+  "hi": "```\n tasks A×3, B×3, n = 2\n row 1: A B _\n row 2: A B _\n last : A B\n (maxF − 1) rows, har ek length n + 1, plus last row me har task jiska maxF\n = 2·3 + 2 = 8\n```\nSabse frequent task skeleton decide karta."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — simulate with a max-heap and a cooldown queue",
+    "hi": "Brute — max-heap aur cooldown queue se simulate"
+   },
+   "short": {
+    "en": "O(time · log 26)",
+    "hi": "O(time · log 26)"
+   },
+   "intuition": {
+    "en": "Each unit of time, run the task with the most copies left (greedy keeps big piles from blocking the end). After running it, it waits in a queue until `time + n`, then returns to the heap. Count time until both are empty.",
+    "hi": "Har time unit me jiske sabse zyada copies bache wo task chalao (greedy, bade piles end me na atkein). Chalane ke baad wo queue me `time + n` tak wait karta, phir heap me wapas. Dono khaali hone tak time gino."
+   },
+   "algo": {
+    "en": [
+     "Max-heap of counts; empty cooldown queue; time = 0.",
+     "While heap or queue: time++.",
+     "    If heap: c = pop − 1; if c > 0 → queue (c, time + n).",
+     "    If queue front ready at time → back to heap.",
+     "Return time."
+    ],
+    "hi": [
+     "Counts ka max-heap; khaali cooldown queue; time = 0.",
+     "Heap ya queue ho tab tak: time++.",
+     "    Heap ho: c = pop − 1; c > 0 → queue (c, time + n).",
+     "    Queue front time pe ready → heap me wapas.",
+     "time return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Run the biggest pile each tick.",
+    "hi": "Har tick sabse bada pile chalao."
+   },
+   "pseudo": "pq = maxHeap(counts); time = 0\nwhile pq or cool:\n    time += 1\n    if pq:\n        c = pq.pop() - 1\n        if c > 0: cool.push((c, time + n))\n    if cool and cool.front().ready == time:\n        pq.push(cool.pop().count)\nreturn time",
+   "tc": {
+    "v": "O(T log 26)",
+    "why": {
+     "en": "One heap op per time unit T.",
+     "hi": "Har time unit T pe ek heap op."
+    }
+   },
+   "sc": {
+    "v": "O(26)",
+    "why": {
+     "en": "Counts.",
+     "hi": "Counts."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "simulate each tick",
+     "steps": [
+      [
+       "RUN",
+       "pop the biggest pile, run one copy"
+      ],
+      [
+       "COOL",
+       "park it until time + n"
+      ],
+      [
+       "BACK",
+       "ready → back into the heap"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har tick simulate",
+     "steps": [
+      [
+       "CHALAO",
+       "sabse bada pile pop, ek copy chalao"
+      ],
+      [
+       "COOL",
+       "time + n tak park"
+      ],
+      [
+       "WAPAS",
+       "ready → heap me wapas"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — counting formula",
+    "hi": "Optimal — counting formula"
+   },
+   "short": {
+    "en": "O(N)",
+    "hi": "O(N)"
+   },
+   "intuition": {
+    "en": "The most frequent task (count maxF) needs maxF − 1 full gaps of length n + 1, plus a final row holding every task that also has maxF. If there are so many other tasks that no idle slot remains, the answer is just the number of tasks.",
+    "hi": "Sabse frequent task (count maxF) ko maxF − 1 poore gaps chahiye, har ek length n + 1, plus last row jisme har task jiska bhi maxF. Agar itne doosre tasks hain ki idle slot bachta hi nahi, to answer bas tasks ki ginti."
+   },
+   "algo": {
+    "en": [
+     "Count each task.",
+     "maxF = largest count; countMax = tasks with that count.",
+     "Return max((maxF − 1)(n + 1) + countMax, tasks.length)."
+    ],
+    "hi": [
+     "Har task gino.",
+     "maxF = sabse bada count; countMax = utne count wale tasks.",
+     "max((maxF − 1)(n + 1) + countMax, tasks.length) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Skeleton of the most frequent task.",
+    "hi": "Sabse frequent task ka skeleton."
+   },
+   "pseudo": "cnt = counts of tasks\nmaxF = max(cnt); countMax = #letters with cnt == maxF\nreturn max((maxF-1)*(n+1) + countMax, len(tasks))",
+   "tc": {
+    "v": "O(N)",
+    "why": {
+     "en": "One counting pass.",
+     "hi": "Ek counting pass."
+    }
+   },
+   "sc": {
+    "v": "O(26)",
+    "why": {
+     "en": "Counts.",
+     "hi": "Counts."
+    }
+   },
+   "formula": {
+    "en": "**Where (maxF − 1)(n + 1) + countMax comes from:** A appears maxF = 3 times with n = 2 → place A at times 0, 3, 6: that's 2 blocks of length 3 (A plus 2 slots) and a final A. Every other task fits into the blocks' slots; tasks that also appear maxF times need one slot in each block **and** one in the last row → + countMax. A×3, B×3, n = 2: 2·3 + 2 = 8. If the slots overflow (lots of different tasks), there is no idle time and the answer is the task count: A, C, A, B, D, B with n = 1 → formula gives 1·2 + 2 = 4 < 6 → answer 6.",
+    "hi": "**(maxF − 1)(n + 1) + countMax kahan se:** A maxF = 3 baar, n = 2 → A ko times 0, 3, 6 pe rakho: 2 blocks length 3 (A + 2 slots) aur ek last A. Baaki tasks blocks ke slots me fit; jo tasks bhi maxF baar aate unhe har block me ek slot **aur** last row me ek → + countMax. A×3, B×3, n = 2: 2·3 + 2 = 8. Slots overflow ho jaayein (bahut alag tasks), to idle nahi aur answer = tasks ki ginti: A, C, A, B, D, B, n = 1 → formula 1·2 + 2 = 4 < 6 → answer 6."
+   },
+   "approachBox": {
+    "en": {
+     "title": "formula",
+     "steps": [
+      [
+       "COUNT",
+       "count each task"
+      ],
+      [
+       "MAX",
+       "maxF and how many have it"
+      ],
+      [
+       "FORMULA",
+       "max((maxF−1)(n+1)+countMax, len)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "formula",
+     "steps": [
+      [
+       "GINO",
+       "har task gino"
+      ],
+      [
+       "MAX",
+       "maxF aur kitno ka"
+      ],
+      [
+       "FORMULA",
+       "max((maxF−1)(n+1)+countMax, len)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting the max with tasks.length",
+    "hi": "tasks.length ke saath max bhoolna"
+   },
+   "f": {
+    "en": "With many distinct tasks the formula is smaller than the real time.",
+    "hi": "Bahut distinct tasks pe formula asli time se chhota."
+   }
+  },
+  {
+   "m": {
+    "en": "Counting only one task with maxF",
+    "hi": "maxF wala sirf ek task ginna"
+   },
+   "f": {
+    "en": "Every task with count maxF adds one to the last row.",
+    "hi": "maxF count wala har task last row me +1."
+   }
+  },
+  {
+   "m": {
+    "en": "Simulation without a cooldown queue",
+    "hi": "Cooldown queue ke bina simulation"
+   },
+   "f": {
+    "en": "A task just run can't go back to the heap until n units pass.",
+    "hi": "Abhi chala task n units tak heap me wapas nahi ja sakta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Answer = max(tasks, (maxF − 1)(n + 1) + countMax).",
+   "Simulation: max-heap + cooldown queue.",
+   "O(N) with the formula."
+  ],
+  "hi": [
+   "Answer = max(tasks, (maxF − 1)(n + 1) + countMax).",
+   "Simulation: max-heap + cooldown queue.",
+   "Formula se O(N)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **tasks A A A B B B, n = 2**.\n1. **What do we want?** Shortest schedule where equal tasks are ≥ 2 apart → A B _ A B _ A B = 8.\n2. **Simplest (simulate):** every tick run the task with most copies left; a run task cools down for 2 ticks:\n   - t1 A (A:2 cooling till t3) · t2 B · t3 idle → A back · t4 A · t5 B · t6 idle · t7 A · t8 B → 8.\n3. **Unused fact:** the most frequent task alone fixes the shape. A needs 3 copies 3 apart → A _ _ A _ _ A: 2 blocks of length n + 1 = 3, plus the last A.\n4. **Fill in:** B also appears 3 times → one B in each block and one after the last A → 2·3 + 2 = 8.\n5. **Overflow case:** A C A B D B, n = 1 → formula 1·2 + 2 = 4, but there are 6 tasks → no idle needed → max(4, 6) = 6. O(N).",
+  "hi": "**tasks A A A B B B, n = 2** lete hain.\n1. **Chahiye kya?** Sabse chhota schedule jisme same tasks ≥ 2 door → A B _ A B _ A B = 8.\n2. **Sabse simple (simulate):** har tick jiske sabse zyada copies bache wo chalao; chala hua task 2 tick cooldown:\n   - t1 A (A:2, t3 tak cooling) · t2 B · t3 idle → A wapas · t4 A · t5 B · t6 idle · t7 A · t8 B → 8.\n3. **Jo fact use nahi kiya:** sabse frequent task akela shape fix karta. A ke 3 copies 3 door → A _ _ A _ _ A: 2 blocks length n + 1 = 3, plus last A.\n4. **Bharo:** B bhi 3 baar → har block me ek B aur last A ke baad ek → 2·3 + 2 = 8.\n5. **Overflow case:** A C A B D B, n = 1 → formula 1·2 + 2 = 4, par 6 tasks → idle nahi → max(4, 6) = 6. O(N)."
+ }
+}

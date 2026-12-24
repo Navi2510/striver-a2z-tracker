@@ -1,0 +1,230 @@
+{
+ "title": "Sort K sorted array",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/nearly-sorted-1587115620/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/sort-k-sorted-array"
+  }
+ ],
+ "problem": {
+  "en": "An array is **k-sorted** if every element is at most `k` positions away from where it would be in the sorted array. Given such an array and `k`, return it sorted.",
+  "hi": "Array **k-sorted** hai agar har element sorted array me apni jagah se max `k` positions door hai. Aisa array aur `k` diya hai; use sorted return karo."
+ },
+ "examples": [
+  {
+   "input": "arr = [6, 5, 3, 2, 8, 10, 9], k = 3",
+   "output": "[2, 3, 5, 6, 8, 9, 10]",
+   "explain": {
+    "en": "2 is at index 3 but belongs at 0 — exactly 3 away; nothing is farther.",
+    "hi": "2 index 3 pe hai par jagah 0 — exactly 3 door; koi aur zyada door nahi."
+   }
+  },
+  {
+   "input": "arr = [3, 1, 2], k = 2",
+   "output": "[1, 2, 3]",
+   "explain": {
+    "en": "Every element is within 2 of its place.",
+    "hi": "Har element apni jagah se 2 ke andar."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n arr = [6, 5, 3, 2, 8, 10, 9], k = 3\n sorted index 0 must come from arr[0..3] = {6, 5, 3, 2} → smallest 2\n sorted index 1 must come from the rest of arr[0..4] → 3 …\n```\nAt each position the right value is within the next k + 1 elements.",
+  "hi": "```\n arr = [6, 5, 3, 2, 8, 10, 9], k = 3\n sorted index 0 arr[0..3] = {6, 5, 3, 2} se hi aayega → sabse chhota 2\n sorted index 1 arr[0..4] ke bache hue se → 3 …\n```\nHar position ki sahi value agle k + 1 elements ke andar."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — plain sort",
+    "hi": "Brute — seedha sort"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Ignore k and sort normally.",
+    "hi": "k ignore karke normal sort."
+   },
+   "algo": {
+    "en": [
+     "Sort.",
+     "Return."
+    ],
+    "hi": [
+     "Sort.",
+     "Return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Ignore k, sort.",
+    "hi": "k ignore, sort."
+   },
+   "pseudo": "sort(arr)\nreturn arr",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Extra.",
+     "hi": "Extra."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "plain sort",
+     "steps": [
+      [
+       "SORT",
+       "ignore k, sort"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "seedha sort",
+     "steps": [
+      [
+       "SORT",
+       "k ignore, sort"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — min-heap of size k + 1",
+    "hi": "Optimal — size k + 1 ka min-heap"
+   },
+   "short": {
+    "en": "O(n log k)",
+    "hi": "O(n log k)"
+   },
+   "intuition": {
+    "en": "The value for sorted position 0 is among arr[0..k]. Keep a sliding min-heap of k + 1 values: once it has k + 1, its minimum is the next sorted value — pop it into the answer and keep going. At the end pop the rest.",
+    "hi": "Sorted position 0 ki value arr[0..k] me hai. k + 1 values ka sliding min-heap rakho: k + 1 hote hi uska minimum agla sorted value — pop karke answer me, aage chalo. End me baaki pop."
+   },
+   "algo": {
+    "en": [
+     "For each x: push x.",
+     "    If size > k → ans.add(pop).",
+     "While heap not empty → ans.add(pop)."
+    ],
+    "hi": [
+     "Har x: push.",
+     "    size > k → ans.add(pop).",
+     "Heap khaali hone tak → ans.add(pop)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Window of k + 1, pop the min.",
+    "hi": "k + 1 ki window, min pop."
+   },
+   "pseudo": "for x in arr:\n    pq.push(x)\n    if pq.size() > k: ans.add(pq.pop())\nwhile pq: ans.add(pq.pop())",
+   "tc": {
+    "v": "O(n log k)",
+    "why": {
+     "en": "Heap size ≤ k + 1.",
+     "hi": "Heap size ≤ k + 1."
+    }
+   },
+   "sc": {
+    "v": "O(k)",
+    "why": {
+     "en": "Heap (plus the answer).",
+     "hi": "Heap (+ answer)."
+    }
+   },
+   "formula": {
+    "en": "**Why the min of the first k + 1 is correct:** the element that belongs at sorted index 0 is at most k positions away, so it's inside arr[0..k]; and it is the smallest of all, so it's the heap's min. After removing it, the same argument applies to index 1 with the window arr[0..k+1] minus what's gone.",
+    "hi": "**Pehle k + 1 ka min sahi kyun:** sorted index 0 wala element max k door hai, to arr[0..k] me hai; aur wo sab me sabse chhota, to heap ka min wahi. Use hatane ke baad wahi logic index 1 pe, window arr[0..k+1] minus jo nikal gaya."
+   },
+   "approachBox": {
+    "en": {
+     "title": "sliding window of k + 1",
+     "steps": [
+      [
+       "PUSH",
+       "push the next value"
+      ],
+      [
+       "POP",
+       "size > k → pop min into ans"
+      ],
+      [
+       "DRAIN",
+       "pop the rest at the end"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "k + 1 ki sliding window",
+     "steps": [
+      [
+       "PUSH",
+       "agli value push"
+      ],
+      [
+       "POP",
+       "size > k → min ans me"
+      ],
+      [
+       "KHAALI",
+       "end me baaki pop"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Heap of size k instead of k + 1",
+    "hi": "k + 1 ki jagah k size"
+   },
+   "f": {
+    "en": "With k = 3 you need 4 candidates for the first slot (indices 0..3).",
+    "hi": "k = 3 pe pehle slot ke 4 candidates (indices 0..3) chahiye."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting to drain the heap",
+    "hi": "Heap khaali na karna"
+   },
+   "f": {
+    "en": "After the loop the last k values are still inside — pop them.",
+    "hi": "Loop ke baad last k values andar — pop karo."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Each element is ≤ k away → window of k + 1.",
+   "Min-heap pops values in sorted order, O(n log k)."
+  ],
+  "hi": [
+   "Har element ≤ k door → k + 1 ki window.",
+   "Min-heap sorted order me values deta, O(n log k)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **arr = [6, 5, 3, 2, 8, 10, 9], k = 3**.\n1. **What do we want?** Sorted → [2, 3, 5, 6, 8, 9, 10], knowing nobody is more than 3 places off.\n2. **Simplest:** sort → O(n log n). Ignores the hint.\n3. **Unused fact:** the value for position 0 must be within arr[0..3] = {6, 5, 3, 2} → min 2. So keep a heap of 4 values:\n   - push 6, 5, 3, 2 → size 4 → pop 2 → ans [2]\n   - push 8 → {3, 5, 6, 8} → pop 3 → [2, 3]\n   - push 10 → pop 5 · push 9 → pop 6 → [2, 3, 5, 6]\n   - drain {8, 9, 10} → [2, 3, 5, 6, 8, 9, 10].\n4. **Gain:** heap never exceeds k + 1 → O(n log k).",
+  "hi": "**arr = [6, 5, 3, 2, 8, 10, 9], k = 3** lete hain.\n1. **Chahiye kya?** Sorted → [2, 3, 5, 6, 8, 9, 10], ye jaante hue ki koi 3 jagah se zyada door nahi.\n2. **Sabse simple:** sort → O(n log n). Hint ignore.\n3. **Jo fact use nahi kiya:** position 0 ki value arr[0..3] = {6, 5, 3, 2} me hi → min 2. To 4 values ka heap:\n   - 6, 5, 3, 2 push → size 4 → 2 pop → ans [2]\n   - 8 push → {3, 5, 6, 8} → 3 pop → [2, 3]\n   - 10 push → 5 pop · 9 push → 6 pop → [2, 3, 5, 6]\n   - {8, 9, 10} drain → [2, 3, 5, 6, 8, 9, 10].\n4. **Fayda:** heap kabhi k + 1 se bada nahi → O(n log k)."
+ }
+}

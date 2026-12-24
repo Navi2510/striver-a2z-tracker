@@ -1,0 +1,246 @@
+{
+ "title": "Check if an array represents a min-heap or not",
+ "links": [
+  {
+   "name": "GFG",
+   "url": "https://www.geeksforgeeks.org/problems/does-array-represent-heap4345/1"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/heap/check-if-an-array-represents-a-min-heap-or-not"
+  }
+ ],
+ "problem": {
+  "en": "Given an array `arr`, return `true` if it is a valid **min-heap** when read as a complete binary tree (children of index i are 2i + 1 and 2i + 2), otherwise `false`.",
+  "hi": "Array `arr` diya hai; complete binary tree ki tarah padhne pe (index i ke children 2i + 1 aur 2i + 2) agar ye valid **min-heap** hai to `true`, warna `false`."
+ },
+ "examples": [
+  {
+   "input": "arr = [10, 20, 30, 21, 23]",
+   "output": "true",
+   "explain": {
+    "en": "10 ≤ 20, 30; 20 ≤ 21, 23. Every parent is ≤ its children.",
+    "hi": "10 ≤ 20, 30; 20 ≤ 21, 23. Har parent apne children se ≤."
+   }
+  },
+  {
+   "input": "arr = [10, 20, 30, 25, 15]",
+   "output": "false",
+   "explain": {
+    "en": "Index 1 (20) has child index 4 = 15 < 20.",
+    "hi": "Index 1 (20) ka child index 4 = 15 < 20."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n        10               index 0\n      /    \\\n    20      30           index 1, 2\n   /  \\\n  25   15  ← 15 < parent 20 → not a min-heap\n```\nOnly parents need checking; leaves have no children.",
+  "hi": "```\n        10               index 0\n      /    \\\n    20      30           index 1, 2\n   /  \\\n  25   15  ← 15 < parent 20 → min-heap nahi\n```\nSirf parents check karne hain; leaves ke children nahi hote."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — compare each node with its whole subtree",
+    "hi": "Brute — har node ko uske poore subtree se compare"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Straight from the definition of \"smallest on top\": every node must be ≤ every value below it. For each index i, walk its subtree recursively and check nothing is smaller.",
+    "hi": "\"Top pe sabse chhota\" ki definition se seedha: har node apne neeche ki har value se ≤ ho. Har index i ke liye uska subtree recursively chalo aur check karo koi chhota na ho."
+   },
+   "algo": {
+    "en": [
+     "For each i: check both subtrees rooted at 2i+1 and 2i+2.",
+     "    ok(j): j out of range → true; arr[j] < arr[i] → false; else ok(2j+1) and ok(2j+2).",
+     "All pass → true."
+    ],
+    "hi": [
+     "Har i: 2i+1 aur 2i+2 ke subtrees check.",
+     "    ok(j): j bahar → true; arr[j] < arr[i] → false; warna ok(2j+1) aur ok(2j+2).",
+     "Sab pass → true."
+    ]
+   },
+   "oneLiner": {
+    "en": "Every node ≤ its whole subtree.",
+    "hi": "Har node ≤ poora subtree."
+   },
+   "pseudo": "for i in 0..n-1:\n    if not ok(2i+1, i) or not ok(2i+2, i): return false\nreturn true\nok(j, root):\n    if j >= n: return true\n    if arr[j] < arr[root]: return false\n    return ok(2j+1, root) and ok(2j+2, root)",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Each value is visited once per ancestor (≤ log n ancestors).",
+     "hi": "Har value har ancestor ke liye ek baar (≤ log n ancestors)."
+    }
+   },
+   "sc": {
+    "v": "O(log n)",
+    "why": {
+     "en": "Recursion depth.",
+     "hi": "Recursion depth."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "check every subtree",
+     "steps": [
+      [
+       "PICK",
+       "take each node i"
+      ],
+      [
+       "SCAN",
+       "nothing below it may be smaller"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har subtree check",
+     "steps": [
+      [
+       "CHUNO",
+       "har node i lo"
+      ],
+      [
+       "SCAN",
+       "neeche koi chhota na ho"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — check only parent vs children",
+    "hi": "Optimal — sirf parent vs children"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "If every parent ≤ its two children, then by chaining (10 ≤ 20 ≤ 21) every node is ≤ its whole subtree. So one loop over the parents, indices 0 … (n − 2)/2, is enough.",
+    "hi": "Agar har parent ≤ uske do children, to chain se (10 ≤ 20 ≤ 21) har node ≤ poora subtree. To parents (indices 0 … (n − 2)/2) pe ek loop kaafi."
+   },
+   "algo": {
+    "en": [
+     "For i = 0 .. (n − 2)/2:",
+     "    l = 2i + 1, r = 2i + 2.",
+     "    l < n and arr[i] > arr[l] → false; same for r.",
+     "Return true."
+    ],
+    "hi": [
+     "i = 0 .. (n − 2)/2:",
+     "    l = 2i + 1, r = 2i + 2.",
+     "    l < n aur arr[i] > arr[l] → false; r ke liye bhi.",
+     "true return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each parent ≤ both children.",
+    "hi": "Har parent ≤ dono children."
+   },
+   "pseudo": "for i in 0..(n-2)/2:\n    l = 2i+1; r = 2i+2\n    if l < n and arr[i] > arr[l]: return false\n    if r < n and arr[i] > arr[r]: return false\nreturn true",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "n/2 parents, 2 checks each.",
+     "hi": "n/2 parents, har ek ke 2 checks."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "No extra space.",
+     "hi": "Extra space nahi."
+    }
+   },
+   "formula": {
+    "en": "**Last parent = (n − 2)/2:** the last index is n − 1 and its parent is ((n − 1) − 1)/2 = (n − 2)/2. Every index after it is a leaf. For n = 5: (5 − 2)/2 = 1 → only indices 0 and 1 have children.",
+    "hi": "**Last parent = (n − 2)/2:** last index n − 1 hai aur uska parent ((n − 1) − 1)/2 = (n − 2)/2. Uske baad sab leaves. n = 5: (5 − 2)/2 = 1 → sirf index 0 aur 1 ke children."
+   },
+   "approachBox": {
+    "en": {
+     "title": "only parents",
+     "steps": [
+      [
+       "LOOP",
+       "i = 0 .. (n − 2)/2"
+      ],
+      [
+       "CHECK",
+       "parent ≤ left and right child"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf parents",
+     "steps": [
+      [
+       "LOOP",
+       "i = 0 .. (n − 2)/2"
+      ],
+      [
+       "CHECK",
+       "parent ≤ left aur right child"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Looping over leaves too",
+    "hi": "Leaves pe bhi loop"
+   },
+   "f": {
+    "en": "Not wrong but wasteful; stop at (n − 2)/2 and check l < n, r < n.",
+    "hi": "Galat nahi par bekaar; (n − 2)/2 pe ruko aur l < n, r < n check."
+   }
+  },
+  {
+   "m": {
+    "en": "Forgetting r may not exist",
+    "hi": "r na ho sakta ye bhoolna"
+   },
+   "f": {
+    "en": "The last parent can have only a left child — guard with r < n.",
+    "hi": "Last parent ka sirf left child ho sakta — r < n check."
+   }
+  },
+  {
+   "m": {
+    "en": "Using < instead of >",
+    "hi": "> ki jagah <"
+   },
+   "f": {
+    "en": "Equal values are allowed in a heap: fail only when parent > child.",
+    "hi": "Heap me equal values allowed: sirf parent > child pe fail."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Heap property is local: parent ≤ children.",
+   "Check parents 0 … (n − 2)/2.",
+   "O(n), O(1)."
+  ],
+  "hi": [
+   "Heap property local hai: parent ≤ children.",
+   "Parents 0 … (n − 2)/2 check.",
+   "O(n), O(1)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **arr = [10, 20, 30, 25, 15]**.\n1. **What do we want?** Is every value ≤ everything below it in the tree?\n2. **Tree view:** index 0 → children 1, 2; index 1 → children 3, 4. So 10 is above 20, 30; 20 is above 25, 15.\n3. **Simplest:** for each node, check its whole subtree: 10 vs {20, 30, 25, 15} ✓; 20 vs {25, 15} → 15 < 20 ✗. Each value gets checked against all its ancestors → O(n log n).\n4. **Unused fact:** if every parent ≤ its two children, chaining gives the rest (10 ≤ 20 ≤ 25). So just check parent vs children:\n   - i = 0: 10 ≤ 20 ✓, 10 ≤ 30 ✓\n   - i = 1: 20 ≤ 25 ✓, 20 ≤ 15 ✗ → false.\n5. **Only parents matter:** last parent = (5 − 2)/2 = 1. Cost O(n), O(1).",
+  "hi": "**arr = [10, 20, 30, 25, 15]** lete hain.\n1. **Chahiye kya?** Har value tree me apne neeche sab se ≤ hai?\n2. **Tree view:** index 0 → children 1, 2; index 1 → children 3, 4. To 10 upar 20, 30 ke; 20 upar 25, 15 ke.\n3. **Sabse simple:** har node ka poora subtree check: 10 vs {20, 30, 25, 15} ✓; 20 vs {25, 15} → 15 < 20 ✗. Har value apne saare ancestors se check → O(n log n).\n4. **Jo fact use nahi kiya:** har parent ≤ uske do children ho to chain se baaki apne aap (10 ≤ 20 ≤ 25). To sirf parent vs children:\n   - i = 0: 10 ≤ 20 ✓, 10 ≤ 30 ✓\n   - i = 1: 20 ≤ 25 ✓, 20 ≤ 15 ✗ → false.\n5. **Sirf parents:** last parent = (5 − 2)/2 = 1. Cost O(n), O(1)."
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "title": "Kth largest element in an array",
+ "links": [
+  {
+   "name": "LeetCode 215",
+   "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+  },
+  {
+   "name": "Striver article",
+   "url": "https://takeuforward.org/data-structure/kth-largest-smallest-element-in-an-array"
+  }
+ ],
+ "problem": {
+  "en": "Given an integer array `nums` and an integer `k`, return the **k-th largest** element (in sorted order, not the k-th distinct).\n\n**Heap recap:** a min-heap keeps the smallest value on top; push and pop cost O(log n), peek is O(1). A max-heap is the same with the order flipped. Java: `PriorityQueue` (min by default, `Collections.reverseOrder()` for max). C++: `priority_queue` (max by default, `greater<int>` for min).",
+  "hi": "Integer array `nums` aur integer `k` diye hain; **k-th largest** element return karo (sorted order me, k-th distinct nahi).\n\n**Heap recap:** min-heap me sabse chhoti value top pe; push aur pop O(log n), peek O(1). Max-heap me order ulta. Java: `PriorityQueue` (default min, max ke liye `Collections.reverseOrder()`). C++: `priority_queue` (default max, min ke liye `greater<int>`)."
+ },
+ "examples": [
+  {
+   "input": "nums = [3, 2, 1, 5, 6, 4], k = 2",
+   "output": "5",
+   "explain": {
+    "en": "Sorted descending: 6, 5, 4, … → the 2nd is 5.",
+    "hi": "Descending: 6, 5, 4, … → 2nd 5."
+   }
+  },
+  {
+   "input": "nums = [3, 2, 3, 1, 2, 4, 5, 5, 6], k = 4",
+   "output": "4",
+   "explain": {
+    "en": "Descending: 6, 5, 5, 4 → duplicates count separately.",
+    "hi": "Descending: 6, 5, 5, 4 → duplicates alag gine jaate."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n nums = [3, 2, 1, 5, 6, 4], k = 2\n descending: 6 5 | 4 3 2 1\n             ↑ 2nd largest = 5\n```\nWe only care about the top k values.",
+  "hi": "```\n nums = [3, 2, 1, 5, 6, 4], k = 2\n descending: 6 5 | 4 3 2 1\n             ↑ 2nd largest = 5\n```\nSirf top k values se matlab."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — sort",
+    "hi": "Brute — sort"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Sort ascending; the k-th largest sits at index n − k. [1, 2, 3, 4, 5, 6] → index 6 − 2 = 4 → 5.",
+    "hi": "Ascending sort; k-th largest index n − k pe. [1, 2, 3, 4, 5, 6] → index 6 − 2 = 4 → 5."
+   },
+   "algo": {
+    "en": [
+     "Sort nums.",
+     "Return nums[n − k]."
+    ],
+    "hi": [
+     "nums sort.",
+     "nums[n − k] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort, read index n − k.",
+    "hi": "Sort, index n − k padho."
+   },
+   "pseudo": "sort(nums)\nreturn nums[n - k]",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting.",
+     "hi": "Sorting."
+    }
+   },
+   "sc": {
+    "v": "O(1)",
+    "why": {
+     "en": "Ignoring the sort's own space.",
+     "hi": "Sort ki apni space chhod ke."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort and read",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "READ",
+       "nums[n − k]"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sort aur padho",
+     "steps": [
+      [
+       "SORT",
+       "ascending"
+      ],
+      [
+       "PADHO",
+       "nums[n − k]"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "better",
+   "level": "better",
+   "name": {
+    "en": "Better — max-heap, pop k − 1 times",
+    "hi": "Better — max-heap, k − 1 baar pop"
+   },
+   "short": {
+    "en": "O(n + k log n)",
+    "hi": "O(n + k log n)"
+   },
+   "intuition": {
+    "en": "Put everything into a max-heap. The top is the largest; pop it k − 1 times and the new top is the k-th largest.",
+    "hi": "Sab max-heap me daalo. Top sabse bada; k − 1 baar pop karo, naya top k-th largest."
+   },
+   "algo": {
+    "en": [
+     "Build a max-heap of all values.",
+     "Pop k − 1 times.",
+     "Return the top."
+    ],
+    "hi": [
+     "Saari values ka max-heap.",
+     "k − 1 baar pop.",
+     "Top return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Pop the k − 1 biggest.",
+    "hi": "k − 1 sabse bade pop."
+   },
+   "pseudo": "pq = maxHeap(nums)\nrepeat k-1 times: pq.pop()\nreturn pq.top()",
+   "tc": {
+    "v": "O(n + k log n)",
+    "why": {
+     "en": "Heap build O(n) (or n log n with adds) + k pops.",
+     "hi": "Heap build O(n) (add se n log n) + k pops."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Heap of all values.",
+     "hi": "Saari values ka heap."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "pop the biggest",
+     "steps": [
+      [
+       "HEAP",
+       "max-heap of all"
+      ],
+      [
+       "POP",
+       "pop k − 1 times"
+      ],
+      [
+       "TOP",
+       "top is the answer"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sabse bade pop",
+     "steps": [
+      [
+       "HEAP",
+       "sab ka max-heap"
+      ],
+      [
+       "POP",
+       "k − 1 baar pop"
+      ],
+      [
+       "TOP",
+       "top = answer"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — min-heap of size k",
+    "hi": "Optimal — size k ka min-heap"
+   },
+   "short": {
+    "en": "O(n log k)",
+    "hi": "O(n log k)"
+   },
+   "intuition": {
+    "en": "Keep only the k biggest seen so far in a min-heap. Push each value; if the heap grows to k + 1, pop the smallest — it can't be in the top k. The top at the end is the smallest of the top k = the k-th largest.",
+    "hi": "Ab tak ke k sabse bade min-heap me rakho. Har value push; heap k + 1 ho jaaye to sabse chhota pop — wo top k me nahi ho sakta. End me top = top k me sabse chhota = k-th largest."
+   },
+   "algo": {
+    "en": [
+     "For each x: push x.",
+     "    If size > k → pop.",
+     "Return top."
+    ],
+    "hi": [
+     "Har x: push.",
+     "    size > k → pop.",
+     "Top return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Min-heap keeps the k biggest.",
+    "hi": "Min-heap k sabse bade rakhta."
+   },
+   "pseudo": "pq = minHeap()\nfor x in nums:\n    pq.push(x)\n    if pq.size() > k: pq.pop()\nreturn pq.top()",
+   "tc": {
+    "v": "O(n log k)",
+    "why": {
+     "en": "n pushes on a heap of size ≤ k + 1.",
+     "hi": "Size ≤ k + 1 heap pe n pushes."
+    }
+   },
+   "sc": {
+    "v": "O(k)",
+    "why": {
+     "en": "The heap.",
+     "hi": "Heap."
+    }
+   },
+   "formula": {
+    "en": "**The size-k heap trick:** to keep the k *largest* values, use a *min*-heap and pop whenever its size goes above k — the value popped is the smallest of k + 1, so it can never be among the k largest. At the end the top is the k-th largest. For the k *smallest*, flip it: a max-heap of size k.",
+    "hi": "**Size-k heap trick:** k sabse *bade* values rakhne ke liye *min*-heap lo aur size k se upar jaate hi pop karo — pop hone wali value k + 1 me sabse chhoti hai, to wo kabhi k sabse bado me nahi ho sakti. End me top = k-th largest. k sabse *chhote* ke liye ulta: size k ka max-heap."
+   },
+   "approachBox": {
+    "en": {
+     "title": "keep only k",
+     "steps": [
+      [
+       "PUSH",
+       "push each value into a min-heap"
+      ],
+      [
+       "TRIM",
+       "size > k → pop the smallest"
+      ],
+      [
+       "TOP",
+       "top = k-th largest"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sirf k rakho",
+     "steps": [
+      [
+       "PUSH",
+       "har value min-heap me"
+      ],
+      [
+       "TRIM",
+       "size > k → sabse chhota pop"
+      ],
+      [
+       "TOP",
+       "top = k-th largest"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Returning the k-th distinct value",
+    "hi": "k-th distinct return karna"
+   },
+   "f": {
+    "en": "Duplicates count: [5, 5, 4], k = 2 → 5.",
+    "hi": "Duplicates gine jaate: [5, 5, 4], k = 2 → 5."
+   }
+  },
+  {
+   "m": {
+    "en": "Using a max-heap of size k",
+    "hi": "Size k ka max-heap"
+   },
+   "f": {
+    "en": "For the k largest keep a MIN-heap so the smallest of them is on top and gets evicted.",
+    "hi": "k sabse bade ke liye MIN-heap taaki unme sabse chhota top pe ho aur nikle."
+   }
+  },
+  {
+   "m": {
+    "en": "Off-by-one in sort index",
+    "hi": "Sort index me off-by-one"
+   },
+   "f": {
+    "en": "Ascending → index n − k (not n − k − 1).",
+    "hi": "Ascending → index n − k (n − k − 1 nahi)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "k-th largest = smallest of the top k.",
+   "Min-heap of size k → O(n log k).",
+   "Duplicates count separately."
+  ],
+  "hi": [
+   "k-th largest = top k me sabse chhota.",
+   "Size k min-heap → O(n log k).",
+   "Duplicates alag ginte."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **nums = [3, 2, 1, 5, 6, 4], k = 2**.\n1. **What do we want?** The 2nd biggest → 6 is 1st, 5 is 2nd → 5.\n2. **Simplest:** sort → [1, 2, 3, 4, 5, 6] → index 6 − 2 = 4 → 5. O(n log n), but we sorted 4 values we never needed.\n3. **Better:** max-heap of all → top 6 → pop once → top 5. Still holds all 6 values.\n4. **Unused fact:** we only ever need the top 2. Keep a min-heap of at most 2 values:\n   - 3 → {3} · 2 → {2, 3} · 1 → {1, 2, 3} → pop 1 → {2, 3}\n   - 5 → pop 2 → {3, 5} · 6 → pop 3 → {5, 6} · 4 → pop 4 → {5, 6}\n   - top (smallest of the two) = 5.\n5. **Gain:** each push costs log 2, not log 6 → O(n log k), O(k) space.",
+  "hi": "**nums = [3, 2, 1, 5, 6, 4], k = 2** lete hain.\n1. **Chahiye kya?** 2nd sabse bada → 6 pehla, 5 dusra → 5.\n2. **Sabse simple:** sort → [1, 2, 3, 4, 5, 6] → index 6 − 2 = 4 → 5. O(n log n), par 4 values sort ki jo chahiye hi nahi thi.\n3. **Better:** sab ka max-heap → top 6 → ek pop → top 5. Phir bhi saari 6 values rakhta.\n4. **Jo fact use nahi kiya:** sirf top 2 chahiye. Max 2 values ka min-heap rakho:\n   - 3 → {3} · 2 → {2, 3} · 1 → {1, 2, 3} → 1 pop → {2, 3}\n   - 5 → 2 pop → {3, 5} · 6 → 3 pop → {5, 6} · 4 → 4 pop → {5, 6}\n   - top (dono me chhota) = 5.\n5. **Fayda:** har push log 2 ka, log 6 ka nahi → O(n log k), O(k) space."
+ }
+}
