@@ -1,0 +1,232 @@
+{
+ "title": "Check if two trees are identical or not",
+ "links": [
+  {
+   "name": "LeetCode 100",
+   "url": "https://leetcode.com/problems/same-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Given the roots of two trees `p` and `q`, return true if they have the **same shape and the same values**.\n\n```tree\n[{\"vals\": [1, 2, 3, null, 4], \"name\": \"p\"}, {\"vals\": [1, 2, 3, null, 5], \"name\": \"q\", \"hl\": [4]}]\n```",
+  "hi": "Do trees `p` aur `q` ke roots diye hain; agar **shape aur values dono same** hon to true.\n\n```tree\n[{\"vals\": [1, 2, 3, null, 4], \"name\": \"p\"}, {\"vals\": [1, 2, 3, null, 5], \"name\": \"q\", \"hl\": [4]}]\n```"
+ },
+ "examples": [
+  {
+   "input": "p = [1, 2, 3, null, 4], q = [1, 2, 3, null, 5]",
+   "output": "false",
+   "explain": {
+    "en": "2's right child is 4 in p but 5 in q.",
+    "hi": "2 ka right child p me 4, q me 5."
+   }
+  },
+  {
+   "input": "p = [1, 2], q = [1, null, 2]",
+   "output": "false",
+   "explain": {
+    "en": "Same values, different shape.",
+    "hi": "Values same, shape alag."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n same(p, q):\n   both null           → true\n   one null            → false\n   values differ       → false\n   else same(p.left, q.left) and same(p.right, q.right)\n```",
+  "hi": "```\n same(p, q):\n   dono null           → true\n   ek null             → false\n   values alag         → false\n   warna same(p.left, q.left) aur same(p.right, q.right)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — compare serialized strings",
+    "hi": "Brute — serialized strings compare"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n), space O(n)"
+   },
+   "intuition": {
+    "en": "Write each tree as a preorder string **including null markers** (otherwise [1, 2] and [1, null, 2] look the same), then compare the strings.",
+    "hi": "Har tree ko preorder string me likho **null markers ke saath** (warna [1, 2] aur [1, null, 2] same dikhenge), phir strings compare."
+   },
+   "algo": {
+    "en": [
+     "ser(p), ser(q) with '#' for null.",
+     "Return the strings are equal."
+    ],
+    "hi": [
+     "ser(p), ser(q), null ke liye '#'.",
+     "Strings barabar → return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Same string = same tree.",
+    "hi": "Same string = same tree."
+   },
+   "pseudo": "ser(node): if null: '#,' else val + ',' + ser(left) + ser(right)\nreturn ser(p) == ser(q)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Build both strings.",
+     "hi": "Dono strings."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "The strings.",
+     "hi": "Strings."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "compare strings",
+     "steps": [
+      [
+       "SER",
+       "preorder with # for null"
+      ],
+      [
+       "EQUAL",
+       "strings equal?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "strings compare",
+     "steps": [
+      [
+       "SER",
+       "null ke liye # ke saath preorder"
+      ],
+      [
+       "EQUAL",
+       "strings barabar?"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — recursive comparison",
+    "hi": "Optimal — recursive compare"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Walk both trees together. At each pair: both null → fine; one null or different values → not same; otherwise both left pairs and both right pairs must match. Stops at the first difference.",
+    "hi": "Dono trees saath chalo. Har pair pe: dono null → theek; ek null ya values alag → same nahi; warna left pairs aur right pairs dono match hon. Pehle farak pe ruk jaata."
+   },
+   "algo": {
+    "en": [
+     "Both null → true.",
+     "One null → false.",
+     "Return p.val == q.val && same(left) && same(right)."
+    ],
+    "hi": [
+     "Dono null → true.",
+     "Ek null → false.",
+     "p.val == q.val && same(left) && same(right) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Match node by node.",
+    "hi": "Node by node match."
+   },
+   "pseudo": "same(p, q):\n    if p == null and q == null: return true\n    if p == null or q == null: return false\n    return p.val == q.val and same(p.left, q.left) and same(p.right, q.right)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each pair once.",
+     "hi": "Har pair ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "walk both together",
+     "steps": [
+      [
+       "NULLS",
+       "both null → true, one null → false"
+      ],
+      [
+       "VALUE",
+       "values equal?"
+      ],
+      [
+       "KIDS",
+       "same(left) && same(right)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "dono saath chalo",
+     "steps": [
+      [
+       "NULLS",
+       "dono null → true, ek null → false"
+      ],
+      [
+       "VALUE",
+       "values barabar?"
+      ],
+      [
+       "KIDS",
+       "same(left) && same(right)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Serializing without nulls",
+    "hi": "Nulls ke bina serialize"
+   },
+   "f": {
+    "en": "[1, 2] and [1, null, 2] both give '1,2' — add null markers.",
+    "hi": "[1, 2] aur [1, null, 2] dono '1,2' — null markers jodo."
+   }
+  },
+  {
+   "m": {
+    "en": "Comparing only values in some traversal",
+    "hi": "Sirf kisi traversal ki values"
+   },
+   "f": {
+    "en": "Different trees can share an inorder.",
+    "hi": "Alag trees ka inorder same ho sakta."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Both null → true; one null → false.",
+   "Values equal and both subtrees equal.",
+   "O(n)."
+  ],
+  "hi": [
+   "Dono null → true; ek null → false.",
+   "Values equal aur dono subtrees equal.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **p = [1, 2, 3, null, 4]** and **q = [1, 2, 3, null, 5]**.\n1. **What do we want?** Same shape and same values everywhere.\n2. **Compare roots:** 1 vs 1 ✓. Then left children 2 vs 2 ✓.\n3. **Go deeper:** 2's left: null vs null ✓ (both missing is fine). 2's right: 4 vs 5 ✗ → **false**, stop.\n4. **Shape matters too:** [1, 2] vs [1, null, 2]: at the root's left, 2 vs null → one missing → false.\n5. **Rule:** both null → true; one null → false; values must match and both subtree pairs must match. O(n), stops early.",
+  "hi": "**p = [1, 2, 3, null, 4]** aur **q = [1, 2, 3, null, 5]** lete hain.\n1. **Chahiye kya?** Har jagah same shape aur same values.\n2. **Roots compare:** 1 vs 1 ✓. Phir left children 2 vs 2 ✓.\n3. **Aur neeche:** 2 ka left: null vs null ✓ (dono missing theek). 2 ka right: 4 vs 5 ✗ → **false**, ruko.\n4. **Shape bhi matter:** [1, 2] vs [1, null, 2]: root ke left pe 2 vs null → ek missing → false.\n5. **Rule:** dono null → true; ek null → false; values match aur dono subtree pairs match. O(n), jaldi rukta."
+ }
+}

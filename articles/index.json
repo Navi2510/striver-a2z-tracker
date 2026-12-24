@@ -286,7 +286,19 @@
   "s13-t1-q10",
   "s13-t1-q11",
   "s13-t1-q12",
-  "s13-t1-q13"
+  "s13-t1-q13",
+  "s13-t2-q1",
+  "s13-t2-q2",
+  "s13-t2-q3",
+  "s13-t2-q4",
+  "s13-t2-q5",
+  "s13-t2-q6",
+  "s13-t2-q7",
+  "s13-t2-q8",
+  "s13-t2-q9",
+  "s13-t2-q10",
+  "s13-t2-q11",
+  "s13-t2-q12"
  ],
  "titles": {
   "s1-t1-q1": "User Input / Output",
@@ -575,6 +587,18 @@
   "s13-t1-q10": "Iterative Inorder Traversal of Binary Tree",
   "s13-t1-q11": "Post-order Traversal of Binary Tree using 2 stacks",
   "s13-t1-q12": "Post-order Traversal of Binary Tree using 1 stack",
-  "s13-t1-q13": "Preorder, Inorder, and Postorder Traversal in one Traversal"
+  "s13-t1-q13": "Preorder, Inorder, and Postorder Traversal in one Traversal",
+  "s13-t2-q1": "Height of a Binary Tree",
+  "s13-t2-q2": "Check if the Binary Tree is height-balanced or not",
+  "s13-t2-q3": "Diameter of Binary Tree",
+  "s13-t2-q4": "Maximum path sum",
+  "s13-t2-q5": "Check if two trees are identical or not",
+  "s13-t2-q6": "Zig Zag Traversal of Binary Tree",
+  "s13-t2-q7": "Boundary Traversal of Binary Tree",
+  "s13-t2-q8": "Vertical Order Traversal of Binary Tree",
+  "s13-t2-q9": "Top View of Binary Tree",
+  "s13-t2-q10": "Bottom View of Binary Tree",
+  "s13-t2-q11": "Right/Left View of Binary Tree",
+  "s13-t2-q12": "Symmetric Binary Tree"
  }
 }

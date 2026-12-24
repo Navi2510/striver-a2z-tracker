@@ -1,0 +1,244 @@
+{
+ "title": "Check if the Binary Tree is height-balanced or not",
+ "links": [
+  {
+   "name": "LeetCode 110",
+   "url": "https://leetcode.com/problems/balanced-binary-tree/"
+  }
+ ],
+ "problem": {
+  "en": "A tree is **height-balanced** if, at **every** node, the heights of the left and right subtrees differ by at most 1. Return true or false.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, null, 6], \"name\": \"not balanced: at 1, left h=3, right h=1\", \"hl\": [0], \"lab\": {\"0\": \"3 vs 1\"}}]\n```",
+  "hi": "Tree **height-balanced** hai agar **har** node pe left aur right subtree ki height me max 1 ka farak ho. true ya false return karo.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, null, null, 6], \"name\": \"balanced nahi: 1 pe left h=3, right h=1\", \"hl\": [0], \"lab\": {\"0\": \"3 vs 1\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, null, null, 6]",
+   "output": "false",
+   "explain": {
+    "en": "At the root: left height 3, right height 1.",
+    "hi": "Root pe: left height 3, right height 1."
+   }
+  },
+  {
+   "input": "root = [3, 9, 20, null, null, 15, 7]",
+   "output": "true",
+   "explain": {
+    "en": "Every node differs by ≤ 1.",
+    "hi": "Har node pe farak ≤ 1."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n check |lh − rh| ≤ 1 at EVERY node, not just the root\n heights are computed bottom-up anyway → check while returning\n```",
+  "hi": "```\n |lh − rh| ≤ 1 HAR node pe check, sirf root pe nahi\n heights neeche se upar bante hi hain → return karte waqt check\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Brute — height at every node",
+    "hi": "Brute — har node pe height"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "Straight from the definition: at each node compute both heights from scratch, compare, and recurse into both children.",
+    "hi": "Definition se seedha: har node pe dono heights shuru se nikalo, compare karo, aur dono children me recurse."
+   },
+   "algo": {
+    "en": [
+     "null → true.",
+     "|height(left) − height(right)| > 1 → false.",
+     "Return isBalanced(left) && isBalanced(right)."
+    ],
+    "hi": [
+     "null → true.",
+     "|height(left) − height(right)| > 1 → false.",
+     "isBalanced(left) && isBalanced(right) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Check every node, heights from scratch.",
+    "hi": "Har node check, heights shuru se."
+   },
+   "pseudo": "isBalanced(node):\n    if node == null: return true\n    if abs(height(left) - height(right)) > 1: return false\n    return isBalanced(left) and isBalanced(right)",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "height() is O(n) and runs at every node (skewed tree).",
+     "hi": "height() O(n) aur har node pe chalta (skewed tree)."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "check every node",
+     "steps": [
+      [
+       "HEIGHTS",
+       "height(left), height(right) from scratch"
+      ],
+      [
+       "DIFF",
+       "> 1 → false"
+      ],
+      [
+       "RECURSE",
+       "both children balanced?"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har node check",
+     "steps": [
+      [
+       "HEIGHTS",
+       "height(left), height(right) shuru se"
+      ],
+      [
+       "FARAK",
+       "> 1 → false"
+      ],
+      [
+       "RECURSE",
+       "dono children balanced?"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Optimal — height or −1 in one pass",
+    "hi": "Optimal — ek pass me height ya −1"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Compute heights bottom-up once. While returning from a node we already know lh and rh, so check the difference right there. Return −1 as a signal for 'unbalanced somewhere below' and stop early.",
+    "hi": "Heights ek baar neeche se upar. Node se return karte waqt lh aur rh pata hote, to wahin farak check karo. −1 return karo matlab 'neeche kahin unbalanced' aur jaldi ruk jao."
+   },
+   "algo": {
+    "en": [
+     "null → 0.",
+     "lh = check(left); −1 → return −1.",
+     "rh = check(right); −1 → return −1.",
+     "|lh − rh| > 1 → −1; else 1 + max."
+    ],
+    "hi": [
+     "null → 0.",
+     "lh = check(left); −1 → −1 return.",
+     "rh = check(right); −1 → −1 return.",
+     "|lh − rh| > 1 → −1; warna 1 + max."
+    ]
+   },
+   "oneLiner": {
+    "en": "Height, or −1 if unbalanced.",
+    "hi": "Height, ya unbalanced ho to −1."
+   },
+   "pseudo": "check(node):\n    if node == null: return 0\n    lh = check(left); if lh == -1: return -1\n    rh = check(right); if rh == -1: return -1\n    if abs(lh - rh) > 1: return -1\n    return 1 + max(lh, rh)\nisBalanced = check(root) != -1",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "One postorder pass.",
+     "hi": "Ek postorder pass."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "height or −1",
+     "steps": [
+      [
+       "LEFT",
+       "lh = check(left); −1 → −1"
+      ],
+      [
+       "RIGHT",
+       "rh = check(right); −1 → −1"
+      ],
+      [
+       "DIFF",
+       "|lh − rh| > 1 → −1, else 1 + max"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "height ya −1",
+     "steps": [
+      [
+       "LEFT",
+       "lh = check(left); −1 → −1"
+      ],
+      [
+       "RIGHT",
+       "rh = check(right); −1 → −1"
+      ],
+      [
+       "FARAK",
+       "|lh − rh| > 1 → −1, warna 1 + max"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Checking only the root",
+    "hi": "Sirf root check"
+   },
+   "f": {
+    "en": "[1, 2, 2, 3, null, null, 3, 4, null, null, 4] is equal at the root but unbalanced at 2.",
+    "hi": "[1, 2, 2, 3, null, null, 3, 4, null, null, 4] root pe barabar par 2 pe unbalanced."
+   }
+  },
+  {
+   "m": {
+    "en": "Not propagating −1",
+    "hi": "−1 aage na bhejna"
+   },
+   "f": {
+    "en": "Once a child returns −1, return −1 immediately.",
+    "hi": "Child ne −1 diya to turant −1."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Balanced = |lh − rh| ≤ 1 at every node.",
+   "Return height or −1 → O(n).",
+   "Brute recomputes heights → O(n²)."
+  ],
+  "hi": [
+   "Balanced = har node pe |lh − rh| ≤ 1.",
+   "Height ya −1 return → O(n).",
+   "Brute heights dobara nikalta → O(n²)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take the tree **1 → (2 → (4 → 6), 5), 3**.\n1. **What do we want?** At every node, left and right heights differ by at most 1.\n2. **Simplest:** at 1, height(2) = 3 and height(3) = 1 → difference 2 → false. But on a long chain we'd recompute heights at every node → O(n²).\n3. **Unused fact:** heights are built bottom-up anyway (6 → 1, 4 → 2, 5 → 1, 2 → 3 …). When a node returns its height, it already has lh and rh — check right there.\n4. **Walk it:** 6: |0 − 0| ok, h 1 · 4: |1 − 0| ok, h 2 · 5: h 1 · 2: |2 − 1| ok, h 3 · 3: h 1 · 1: |3 − 1| = 2 → return −1.\n5. **Result:** −1 at the root → **false**, in one O(n) pass.",
+  "hi": "Tree **1 → (2 → (4 → 6), 5), 3** lete hain.\n1. **Chahiye kya?** Har node pe left aur right height me max 1 ka farak.\n2. **Sabse simple:** 1 pe height(2) = 3 aur height(3) = 1 → farak 2 → false. Par lambi chain pe har node pe heights dobara → O(n²).\n3. **Jo fact use nahi kiya:** heights neeche se upar bante hi hain (6 → 1, 4 → 2, 5 → 1, 2 → 3 …). Node height return karte waqt lh aur rh pata — wahin check.\n4. **Chalo:** 6: |0 − 0| ok, h 1 · 4: |1 − 0| ok, h 2 · 5: h 1 · 2: |2 − 1| ok, h 3 · 3: h 1 · 1: |3 − 1| = 2 → −1 return.\n5. **Result:** root pe −1 → **false**, ek O(n) pass me."
+ }
+}

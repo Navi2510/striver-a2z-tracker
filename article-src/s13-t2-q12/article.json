@@ -1,0 +1,244 @@
+{
+ "title": "Symmetric Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 101",
+   "url": "https://leetcode.com/problems/symmetric-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Return true if the tree is a **mirror of itself** around the center line.\n\n```tree\n[{\"vals\": [1, 2, 2, 3, 4, 4, 3], \"name\": \"symmetric: left side mirrors the right side\", \"lab\": {\"3\": \"outer\", \"4\": \"inner\"}}]\n```",
+  "hi": "Agar tree beech ki line ke around **apna hi mirror** ho to true.\n\n```tree\n[{\"vals\": [1, 2, 2, 3, 4, 4, 3], \"name\": \"symmetric: left side right side ka mirror\", \"lab\": {\"3\": \"outer\", \"4\": \"inner\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 2, 3, 4, 4, 3]",
+   "output": "true",
+   "explain": {
+    "en": "Outer pair 3–3, inner pair 4–4.",
+    "hi": "Bahar ka pair 3–3, andar ka 4–4."
+   }
+  },
+  {
+   "input": "root = [1, 2, 2, null, 3, null, 3]",
+   "output": "false",
+   "explain": {
+    "en": "Both 3s are right children — not mirrored.",
+    "hi": "Dono 3 right children — mirror nahi."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n compare the left subtree A with the right subtree B as mirrors:\n   A.val == B.val\n   A.left  ↔ B.right   (outer pair)\n   A.right ↔ B.left    (inner pair)\n```",
+  "hi": "```\n left subtree A aur right subtree B ko mirror ki tarah compare:\n   A.val == B.val\n   A.left  ↔ B.right   (bahar ka pair)\n   A.right ↔ B.left    (andar ka pair)\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Level by level palindrome (with nulls)",
+    "hi": "Level by level palindrome (nulls ke saath)"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "A symmetric tree reads the same left-to-right and right-to-left on every level — if missing children are kept as null placeholders.",
+    "hi": "Symmetric tree har level pe left-to-right aur right-to-left same padhta — agar missing children null placeholder rakho."
+   },
+   "algo": {
+    "en": [
+     "level = [root].",
+     "Check level is a palindrome (null = null, else equal values).",
+     "next = children (incl. null) of non-null nodes.",
+     "Repeat until empty."
+    ],
+    "hi": [
+     "level = [root].",
+     "Level palindrome check (null = null, warna values barabar).",
+     "next = non-null nodes ke children (null bhi).",
+     "Khaali hone tak."
+    ]
+   },
+   "oneLiner": {
+    "en": "Each level is a palindrome.",
+    "hi": "Har level palindrome."
+   },
+   "pseudo": "level = [root]\nwhile level:\n    if not palindrome(level): return false\n    level = children of non-null nodes (including nulls)\nreturn true",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Level list.",
+     "hi": "Level list."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "palindrome levels",
+     "steps": [
+      [
+       "LEVEL",
+       "level with null placeholders"
+      ],
+      [
+       "CHECK",
+       "reads the same both ways?"
+      ],
+      [
+       "NEXT",
+       "children of non-null nodes"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "palindrome levels",
+     "steps": [
+      [
+       "LEVEL",
+       "null placeholders ke saath level"
+      ],
+      [
+       "CHECK",
+       "dono taraf same?"
+      ],
+      [
+       "AGLA",
+       "non-null nodes ke children"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Mirror recursion",
+    "hi": "Mirror recursion"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Compare the two halves at once: values equal, then the outer pair (A.left, B.right) and the inner pair (A.right, B.left) must also be mirrors.",
+    "hi": "Dono halves ek saath compare: values barabar, phir bahar ka pair (A.left, B.right) aur andar ka pair (A.right, B.left) bhi mirror hon."
+   },
+   "algo": {
+    "en": [
+     "mirror(a, b): both null → true.",
+     "One null or values differ → false.",
+     "Return mirror(a.left, b.right) && mirror(a.right, b.left)."
+    ],
+    "hi": [
+     "mirror(a, b): dono null → true.",
+     "Ek null ya values alag → false.",
+     "mirror(a.left, b.right) && mirror(a.right, b.left) return."
+    ]
+   },
+   "oneLiner": {
+    "en": "Outer with outer, inner with inner.",
+    "hi": "Bahar se bahar, andar se andar."
+   },
+   "pseudo": "mirror(a, b):\n    if a == null and b == null: return true\n    if a == null or b == null or a.val != b.val: return false\n    return mirror(a.left, b.right) and mirror(a.right, b.left)\nreturn mirror(root.left, root.right)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each pair once.",
+     "hi": "Har pair ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion.",
+     "hi": "Recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "mirror pairs",
+     "steps": [
+      [
+       "NULLS",
+       "both null → true, one null → false"
+      ],
+      [
+       "VALUE",
+       "values equal"
+      ],
+      [
+       "PAIRS",
+       "outer (a.l, b.r) and inner (a.r, b.l)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "mirror pairs",
+     "steps": [
+      [
+       "NULLS",
+       "dono null → true, ek null → false"
+      ],
+      [
+       "VALUE",
+       "values barabar"
+      ],
+      [
+       "PAIRS",
+       "bahar (a.l, b.r) aur andar (a.r, b.l)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Comparing left with left",
+    "hi": "Left ko left se"
+   },
+   "f": {
+    "en": "Mirror means A.left ↔ B.right.",
+    "hi": "Mirror = A.left ↔ B.right."
+   }
+  },
+  {
+   "m": {
+    "en": "Dropping nulls in the level check",
+    "hi": "Level check me nulls hatana"
+   },
+   "f": {
+    "en": "[1, 2, 2, null, 3, null, 3] would wrongly pass.",
+    "hi": "[1, 2, 2, null, 3, null, 3] galat pass hoga."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Mirror(a, b): equal values, outer pair, inner pair.",
+   "Nulls must match nulls.",
+   "O(n)."
+  ],
+  "hi": [
+   "Mirror(a, b): values barabar, bahar ka pair, andar ka pair.",
+   "Null se null match.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 2, 3, 4, 4, 3]**.\n1. **What do we want?** Fold the tree along the center: does the left half land exactly on the right half?\n2. **First pair:** root's children 2 and 2 → equal ✓.\n3. **Mirror pairing:** left-2's **left** (3) must match right-2's **right** (3) — the outer pair ✓. Left-2's **right** (4) must match right-2's **left** (4) — the inner pair ✓.\n4. **Shape matters:** in [1, 2, 2, null, 3, null, 3] both 3s are right children; the outer pair is (null, 3) → one missing → false.\n5. **Rule:** mirror(a, b) = equal values && mirror(a.left, b.right) && mirror(a.right, b.left). O(n).",
+  "hi": "**root = [1, 2, 2, 3, 4, 4, 3]** lete hain.\n1. **Chahiye kya?** Tree ko beech se modo: left half exactly right half pe aata?\n2. **Pehla pair:** root ke children 2 aur 2 → barabar ✓.\n3. **Mirror pairing:** left-2 ka **left** (3) right-2 ke **right** (3) se — bahar ka pair ✓. Left-2 ka **right** (4) right-2 ke **left** (4) se — andar ka pair ✓.\n4. **Shape matter:** [1, 2, 2, null, 3, null, 3] me dono 3 right children; bahar ka pair (null, 3) → ek missing → false.\n5. **Rule:** mirror(a, b) = values barabar && mirror(a.left, b.right) && mirror(a.right, b.left). O(n)."
+ }
+}

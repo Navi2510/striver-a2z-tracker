@@ -1,0 +1,232 @@
+{
+ "title": "Right/Left View of Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 199",
+   "url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+  }
+ ],
+ "problem": {
+  "en": "Standing on the right side, return the node you see on each level, top to bottom (the **last** node of each level). The left view is the mirror: the first node of each level.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, null, null, null, 5], \"name\": \"right view [1, 3, 4, 5]\", \"hl\": [0, 2, 3, 7], \"lab\": {\"0\": \"L0\", \"2\": \"L1\", \"3\": \"L2\", \"7\": \"L3\"}}]\n```",
+  "hi": "Right side se khade hoke har level pe dikhne wala node, upar se neeche return karo (har level ka **aakhri** node). Left view ulta: har level ka pehla node.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, null, null, null, 5], \"name\": \"right view [1, 3, 4, 5]\", \"hl\": [0, 2, 3, 7], \"lab\": {\"0\": \"L0\", \"2\": \"L1\", \"3\": \"L2\", \"7\": \"L3\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, null, null, null, 5]",
+   "output": "[1, 3, 4, 5]",
+   "explain": {
+    "en": "Levels 2 and 3 only have nodes on the left side, but they are still visible from the right.",
+    "hi": "Level 2 aur 3 me sirf left side nodes, phir bhi right se dikhte."
+   }
+  },
+  {
+   "input": "root = [1, null, 3]",
+   "output": "[1, 3]",
+   "explain": {
+    "en": "Simple.",
+    "hi": "Simple."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n right view = last node of each level\n a node on the left IS visible if nothing on its level is to its right\n```",
+  "hi": "```\n right view = har level ka aakhri node\n left wala node DIKHTA agar uske level pe right me kuch nahi\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Level order — last of each level",
+    "hi": "Level order — har level ka aakhri"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Do BFS by levels and take the last node popped in each level.",
+    "hi": "Levels se BFS karo aur har level ka aakhri popped node lo."
+   },
+   "algo": {
+    "en": [
+     "BFS by levels.",
+     "i == size − 1 → add."
+    ],
+    "hi": [
+     "Levels se BFS.",
+     "i == size − 1 → add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Last of each level.",
+    "hi": "Har level ka aakhri."
+   },
+   "pseudo": "for each level: for i in 0..size-1: node = pop; if i == size-1: res.add(node.val); push children",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Queue holds a level.",
+     "hi": "Queue me ek level."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "last of each level",
+     "steps": [
+      [
+       "BFS",
+       "level by level"
+      ],
+      [
+       "LAST",
+       "i == size − 1 → add"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har level ka aakhri",
+     "steps": [
+      [
+       "BFS",
+       "level by level"
+      ],
+      [
+       "AAKHRI",
+       "i == size − 1 → add"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Recursion: right first, first visit of a level",
+    "hi": "Recursion: pehle right, level ki pehli mulakaat"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Visit right before left (reverse preorder). The first node we meet on each level is the rightmost one. We know it's the first because res.size() equals that level.",
+    "hi": "Left se pehle right visit (ulta preorder). Har level pe pehla mila node sabse right wala. Pehla hai kyunki res.size() us level ke barabar."
+   },
+   "algo": {
+    "en": [
+     "dfs(node, level).",
+     "level == res.size() → add.",
+     "dfs(right, level + 1), then dfs(left, level + 1)."
+    ],
+    "hi": [
+     "dfs(node, level).",
+     "level == res.size() → add.",
+     "dfs(right, level + 1), phir dfs(left, level + 1)."
+    ]
+   },
+   "oneLiner": {
+    "en": "Right first; first per level.",
+    "hi": "Pehle right; har level ka pehla."
+   },
+   "pseudo": "dfs(node, level):\n    if node == null: return\n    if level == res.size(): res.add(node.val)\n    dfs(node.right, level+1); dfs(node.left, level+1)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Each node once.",
+     "hi": "Har node ek baar."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion only.",
+     "hi": "Sirf recursion."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "right-first DFS",
+     "steps": [
+      [
+       "NEW",
+       "level == res.size() → add"
+      ],
+      [
+       "RIGHT",
+       "dfs(right) first"
+      ],
+      [
+       "LEFT",
+       "then dfs(left)"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "right-first DFS",
+     "steps": [
+      [
+       "NAYA",
+       "level == res.size() → add"
+      ],
+      [
+       "RIGHT",
+       "pehle dfs(right)"
+      ],
+      [
+       "LEFT",
+       "phir dfs(left)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Following only right children",
+    "hi": "Sirf right children follow"
+   },
+   "f": {
+    "en": "In the example 4 and 5 are on the left but still visible.",
+    "hi": "Example me 4 aur 5 left me par dikhte."
+   }
+  },
+  {
+   "m": {
+    "en": "Left view",
+    "hi": "Left view"
+   },
+   "f": {
+    "en": "Same code with left before right (or the first node of each level).",
+    "hi": "Same code, left pehle right se (ya har level ka pehla)."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Right view = last node per level.",
+   "DFS right-first: add when level == res.size().",
+   "O(n), O(h)."
+  ],
+  "hi": [
+   "Right view = har level ka aakhri node.",
+   "Right-first DFS: level == res.size() pe add.",
+   "O(n), O(h)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 3, 4, null, null, null, 5]** (1 → 2, 3; 2 → 4; 4 → 5).\n1. **What do we want?** From the right side, one node per level: [1, 3, 4, 5].\n2. **Trap:** \"just follow right children\" gives 1, 3 and stops — but levels 2 and 3 exist on the left, and nothing blocks them.\n3. **Correct idea:** the rightmost node of every level. BFS: levels [1], [2, 3], [4], [5] → last of each → 1, 3, 4, 5.\n4. **Without a queue:** DFS that goes right first. The first node reached on a new level is the rightmost. 1 (level 0, new) → 3 (level 1, new) → 2 (level 1, seen) → 4 (level 2, new) → 5 (level 3, new).\n5. **Check \"new\":** level == res.size(). O(n) time, O(h) space.",
+  "hi": "**root = [1, 2, 3, 4, null, null, null, 5]** lete hain (1 → 2, 3; 2 → 4; 4 → 5).\n1. **Chahiye kya?** Right side se har level ka ek node: [1, 3, 4, 5].\n2. **Trap:** \"bas right children follow karo\" 1, 3 deke ruk jaata — par level 2 aur 3 left me hain, aur unhe kuch nahi chhupata.\n3. **Sahi idea:** har level ka sabse right node. BFS: levels [1], [2, 3], [4], [5] → har ek ka aakhri → 1, 3, 4, 5.\n4. **Bina queue:** DFS jo pehle right jaaye. Naye level pe pehla mila node sabse right. 1 (level 0, naya) → 3 (level 1, naya) → 2 (level 1, dekha) → 4 (level 2, naya) → 5 (level 3, naya).\n5. **\"Naya\" check:** level == res.size(). O(n) time, O(h) space."
+ }
+}

@@ -7,21 +7,21 @@ class Nd:
 
 def build(a):
     if not a or a[0] is None: return None
-    r = Nd(a[0]); q = deque([r]); i = 1
+    r = Nd(a[0]); r.i = 0; q = deque([r]); i = 1
     while q and i < len(a):
         n = q.popleft()
-        if i < len(a) and a[i] is not None: n.left = Nd(a[i]); q.append(n.left)
+        if i < len(a) and a[i] is not None: n.left = Nd(a[i]); n.left.i = i; q.append(n.left)
         i += 1
-        if i < len(a) and a[i] is not None: n.right = Nd(a[i]); q.append(n.right)
+        if i < len(a) and a[i] is not None: n.right = Nd(a[i]); n.right.i = i; q.append(n.right)
         i += 1
     return r
 
 def card(V, hl=None, ok=(), dim=(), ptr=None, lab=None, pe=None, arrays=(), vars=None, check=None,
-         en="", hi=None, title=None, final=False, extra=(), name=None):
+         en="", hi=None, title=None, final=False, extra=(), name=None, changed=None, by="val"):
     """One dry-run card: tree V (level-order, unique values) + optional arrays (stack / queue / output)."""
     hls = [hl] if hl is not None and not isinstance(hl, (list, tuple, set)) else list(hl or [])
-    t = tree(V, name=name, hl=hls, ok=[x for x in ok if x not in hls], dim=list(dim), lab=lab, ptr=ptr, pe=pe)
-    return tstep([t] + list(extra), arrays=list(arrays) or None, vars=vars, check=check, en=en, hi=hi, title=title, final=final)
+    t = tree(V, name=name, hl=hls, ok=[x for x in ok if x not in hls], dim=list(dim), lab=lab, ptr=ptr, pe=pe, by=by)
+    return tstep([t] + list(extra), arrays=list(arrays) or None, vars=vars, changed=changed, check=check, en=en, hi=hi, title=title, final=final)
 
 def lst(vals, name, **kw):
     return arr(vals if vals else ["∅"], name, **kw)

@@ -1,0 +1,242 @@
+{
+ "title": "Vertical Order Traversal of Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 987",
+   "url": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Give the root column 0; a left child is at column − 1, a right child at column + 1, and each step down is row + 1. Return the nodes column by column (left to right); inside a column, top to bottom; nodes with the **same row and column** are sorted by value.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, 6, 7], \"name\": \"column of every node\", \"lab\": {\"0\": \"c0\", \"1\": \"c-1\", \"2\": \"c1\", \"3\": \"c-2\", \"4\": \"c0\", \"5\": \"c0\", \"6\": \"c2\"}}]\n```",
+  "hi": "Root ka column 0; left child column − 1, right child column + 1, aur har step neeche row + 1. Nodes column by column (left se right) return karo; column ke andar upar se neeche; **same row aur column** wale value se sort.\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, 6, 7], \"name\": \"har node ka column\", \"lab\": {\"0\": \"c0\", \"1\": \"c-1\", \"2\": \"c1\", \"3\": \"c-2\", \"4\": \"c0\", \"5\": \"c0\", \"6\": \"c2\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, 6, 7]",
+   "output": "[[4], [2], [1, 5, 6], [3], [7]]",
+   "explain": {
+    "en": "5 and 6 share row 2, column 0 → sorted 5, 6.",
+    "hi": "5 aur 6 dono row 2, column 0 → sorted 5, 6."
+   }
+  },
+  {
+   "input": "root = [3, 9, 20, null, null, 15, 7]",
+   "output": "[[9], [3, 15], [20], [7]]",
+   "explain": {
+    "en": "Column 0 has 3 (row 0) then 15 (row 2).",
+    "hi": "Column 0 me 3 (row 0) phir 15 (row 2)."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n key of a node = (col, row, value)\n sort all keys → read column by column\n```",
+  "hi": "```\n node ki key = (col, row, value)\n saari keys sort → column by column padho\n```"
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "better",
+   "name": {
+    "en": "Collect (col, row, val) and sort",
+    "hi": "(col, row, val) collect aur sort"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Every node gets a triple (col, row, val). Sorting triples gives exactly the required order; then cut the list wherever the column changes.",
+    "hi": "Har node ko triple (col, row, val). Triples sort karo to exactly chahiye wala order; phir jahan column badle wahan list kaato."
+   },
+   "algo": {
+    "en": [
+     "DFS: record (col, row, val); left → col − 1, right → col + 1, row + 1.",
+     "Sort triples.",
+     "Group consecutive equal columns."
+    ],
+    "hi": [
+     "DFS: (col, row, val) record; left → col − 1, right → col + 1, row + 1.",
+     "Triples sort.",
+     "Lagaataar same columns group."
+    ]
+   },
+   "oneLiner": {
+    "en": "Sort (col, row, val).",
+    "hi": "(col, row, val) sort."
+   },
+   "pseudo": "dfs(node, row, col): all.add((col, row, val)); dfs(left, row+1, col-1); dfs(right, row+1, col+1)\nsort(all)\ngroup by col",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Sorting n triples.",
+     "hi": "n triples sort."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Triples.",
+     "hi": "Triples."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sort triples",
+     "steps": [
+      [
+       "TAG",
+       "(col, row, val) per node"
+      ],
+      [
+       "SORT",
+       "sort all triples"
+      ],
+      [
+       "GROUP",
+       "cut where col changes"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "triples sort",
+     "steps": [
+      [
+       "TAG",
+       "har node ka (col, row, val)"
+      ],
+      [
+       "SORT",
+       "saare triples sort"
+      ],
+      [
+       "GROUP",
+       "col badle wahan kaato"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Ordered map col → row → sorted values (Striver)",
+    "hi": "Ordered map col → row → sorted values (Striver)"
+   },
+   "short": {
+    "en": "O(n log n)",
+    "hi": "O(n log n)"
+   },
+   "intuition": {
+    "en": "Use an ordered map of columns, each holding an ordered map of rows, each holding a min-heap (or multiset) of values. A BFS/DFS fills it; reading the maps in order produces the answer.",
+    "hi": "Columns ka ordered map, har column me rows ka ordered map, har row me values ka min-heap (ya multiset). BFS/DFS bharta; maps ko order me padho to answer."
+   },
+   "algo": {
+    "en": [
+     "BFS with (node, row, col).",
+     "map[col][row].add(val).",
+     "For each col (ascending), for each row (ascending), pop values in order."
+    ],
+    "hi": [
+     "(node, row, col) ke saath BFS.",
+     "map[col][row].add(val).",
+     "Har col (ascending), har row (ascending), values order me pop."
+    ]
+   },
+   "oneLiner": {
+    "en": "TreeMap<col, TreeMap<row, PQ>>.",
+    "hi": "TreeMap<col, TreeMap<row, PQ>>."
+   },
+   "pseudo": "bfs (node, row, col): map[col][row].push(val); children with (row+1, col∓1)\nfor col in map: for row in map[col]: append sorted values",
+   "tc": {
+    "v": "O(n log n)",
+    "why": {
+     "en": "Map / heap inserts.",
+     "hi": "Map / heap inserts."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Maps.",
+     "hi": "Maps."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "nested ordered maps",
+     "steps": [
+      [
+       "BFS",
+       "carry (row, col) with each node"
+      ],
+      [
+       "STORE",
+       "map[col][row].add(val)"
+      ],
+      [
+       "READ",
+       "cols → rows → sorted values"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "nested ordered maps",
+     "steps": [
+      [
+       "BFS",
+       "har node ke saath (row, col)"
+      ],
+      [
+       "STORE",
+       "map[col][row].add(val)"
+      ],
+      [
+       "PADHO",
+       "cols → rows → sorted values"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Ignoring ties",
+    "hi": "Ties ignore"
+   },
+   "f": {
+    "en": "Same row and column → sort by value (5 before 6).",
+    "hi": "Same row aur column → value se sort (5 phir 6)."
+   }
+  },
+  {
+   "m": {
+    "en": "Sorting by value inside a whole column",
+    "hi": "Poore column me value se sort"
+   },
+   "f": {
+    "en": "Row comes first: 3 (row 0) before 15 (row 2) even if values were reversed.",
+    "hi": "Pehle row: 3 (row 0) phir 15 (row 2), values ulti hon tab bhi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Node key = (col, row, val).",
+   "Ordered maps or a sort give the order.",
+   "O(n log n)."
+  ],
+  "hi": [
+   "Node key = (col, row, val).",
+   "Ordered maps ya sort order deta.",
+   "O(n log n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 3, 4, 5, 6, 7]**.\n1. **What do we want?** Columns from left to right: [[4], [2], [1, 5, 6], [3], [7]].\n2. **Give coordinates:** 1 (row 0, col 0); 2 (1, −1); 3 (1, 1); 4 (2, −2); 5 (2, 0); 6 (2, 0); 7 (2, 2).\n3. **Column 0** holds 1, 5, 6. 1 is higher (row 0) so it comes first. 5 and 6 are in the same spot (row 2, col 0) → sort by value → 5, 6.\n4. **So the order is just (col, row, value):** sort all triples, or keep ordered maps col → row → sorted values.\n5. **Cost:** O(n log n) from the sorting / ordered maps.",
+  "hi": "**root = [1, 2, 3, 4, 5, 6, 7]** lete hain.\n1. **Chahiye kya?** Columns left se right: [[4], [2], [1, 5, 6], [3], [7]].\n2. **Coordinates do:** 1 (row 0, col 0); 2 (1, −1); 3 (1, 1); 4 (2, −2); 5 (2, 0); 6 (2, 0); 7 (2, 2).\n3. **Column 0** me 1, 5, 6. 1 upar (row 0) to pehle. 5 aur 6 ek hi jagah (row 2, col 0) → value se sort → 5, 6.\n4. **To order bas (col, row, value):** saare triples sort karo, ya ordered maps col → row → sorted values.\n5. **Cost:** sorting / ordered maps se O(n log n)."
+ }
+}

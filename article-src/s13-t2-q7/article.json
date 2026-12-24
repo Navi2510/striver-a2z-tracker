@@ -1,0 +1,161 @@
+{
+ "title": "Boundary Traversal of Binary Tree",
+ "links": [
+  {
+   "name": "LeetCode 545",
+   "url": "https://leetcode.com/problems/boundary-of-binary-tree/"
+  }
+ ],
+ "problem": {
+  "en": "Return the boundary **anticlockwise** from the root: the root, then the **left boundary** top-down (without leaves), then **all leaves** left to right, then the **right boundary** bottom-up (without leaves).\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9], \"name\": \"boundary 1 2 | 4 8 9 6 7 | 3\", \"hl\": [0], \"ok\": [3, 9, 10, 5, 6], \"lab\": {\"1\": \"left\", \"2\": \"right\"}}]\n```",
+  "hi": "Root se **anticlockwise** boundary: root, phir **left boundary** upar se neeche (leaves chhod ke), phir **saari leaves** left se right, phir **right boundary** neeche se upar (leaves chhod ke).\n\n```tree\n[{\"vals\": [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9], \"name\": \"boundary 1 2 | 4 8 9 6 7 | 3\", \"hl\": [0], \"ok\": [3, 9, 10, 5, 6], \"lab\": {\"1\": \"left\", \"2\": \"right\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9]",
+   "output": "[1, 2, 4, 8, 9, 6, 7, 3]",
+   "explain": {
+    "en": "Root, left boundary 2, leaves 4 8 9 6 7, right boundary 3.",
+    "hi": "Root, left boundary 2, leaves 4 8 9 6 7, right boundary 3."
+   }
+  },
+  {
+   "input": "root = [1]",
+   "output": "[1]",
+   "explain": {
+    "en": "A single node is both root and leaf — written once.",
+    "hi": "Akela node root bhi leaf bhi — ek baar."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n three pieces, glued in order, no node twice:\n   left boundary : keep going left (go right only if there is no left), skip leaves\n   leaves        : any DFS left → right\n   right boundary: keep going right (left only if no right), skip leaves, then reverse\n```",
+  "hi": "```\n teen tukde, order me jode, koi node do baar nahi:\n   left boundary : left jaate raho (left na ho tabhi right), leaves skip\n   leaves        : koi bhi DFS left → right\n   right boundary: right jaate raho (right na ho tabhi left), leaves skip, phir ulta\n```"
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Three passes: left edge, leaves, right edge",
+    "hi": "Teen passes: left edge, leaves, right edge"
+   },
+   "short": {
+    "en": "O(n)",
+    "hi": "O(n)"
+   },
+   "intuition": {
+    "en": "Split the outline into three parts that never overlap if leaves are handled only once: walk down the left edge skipping leaves, collect leaves with a DFS, walk down the right edge skipping leaves and add it reversed.",
+    "hi": "Outline ko teen hisson me todo jo overlap nahi karte agar leaves sirf ek baar lo: left edge neeche chalo leaves skip karke, DFS se leaves collect, right edge neeche chalo leaves skip karke aur ulta add."
+   },
+   "algo": {
+    "en": [
+     "Add root if it's not a leaf.",
+     "cur = root.left: while cur → add if not leaf; cur = left ?: right.",
+     "Add all leaves (DFS).",
+     "cur = root.right: collect non-leaves going right ?: left; add reversed."
+    ],
+    "hi": [
+     "Root add agar leaf nahi.",
+     "cur = root.left: cur tak → leaf nahi to add; cur = left ?: right.",
+     "Saari leaves add (DFS).",
+     "cur = root.right: right ?: left jaate non-leaves collect; ulta add."
+    ]
+   },
+   "oneLiner": {
+    "en": "Left edge, leaves, reversed right edge.",
+    "hi": "Left edge, leaves, ulta right edge."
+   },
+   "pseudo": "if not leaf(root): res.add(root)\ncur = root.left\nwhile cur: if not leaf(cur): res.add(cur); cur = cur.left or cur.right\naddLeaves(root)\ntmp = []; cur = root.right\nwhile cur: if not leaf(cur): tmp.add(cur); cur = cur.right or cur.left\nres += reverse(tmp)",
+   "tc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Leaves DFS visits all nodes; edges are O(h).",
+     "hi": "Leaves DFS saare nodes; edges O(h)."
+    }
+   },
+   "sc": {
+    "v": "O(h)",
+    "why": {
+     "en": "Recursion + right edge list.",
+     "hi": "Recursion + right edge list."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "three pieces",
+     "steps": [
+      [
+       "LEFT",
+       "left edge down, skip leaves"
+      ],
+      [
+       "LEAVES",
+       "all leaves left → right"
+      ],
+      [
+       "RIGHT",
+       "right edge down, skip leaves, add reversed"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "teen tukde",
+     "steps": [
+      [
+       "LEFT",
+       "left edge neeche, leaves skip"
+      ],
+      [
+       "LEAVES",
+       "saari leaves left → right"
+      ],
+      [
+       "RIGHT",
+       "right edge neeche, leaves skip, ulta add"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Adding leaves twice",
+    "hi": "Leaves do baar"
+   },
+   "f": {
+    "en": "Skip leaves on both edges; they come from the leaf pass.",
+    "hi": "Dono edges pe leaves skip; wo leaf pass se aati."
+   }
+  },
+  {
+   "m": {
+    "en": "Left edge stopping when left is null",
+    "hi": "Left null pe left edge rukna"
+   },
+   "f": {
+    "en": "If there's no left child, the edge continues to the right child.",
+    "hi": "Left child na ho to edge right child pe chalti."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Root, left edge (no leaves), leaves, right edge reversed (no leaves).",
+   "Leaves only once.",
+   "O(n)."
+  ],
+  "hi": [
+   "Root, left edge (leaves nahi), leaves, right edge ulta (leaves nahi).",
+   "Leaves sirf ek baar.",
+   "O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9]** (5 has children 8, 9).\n1. **What do we want?** Walk around the outside anticlockwise: 1 2 4 8 9 6 7 3.\n2. **Left side, going down:** 1 → 2 → 4. But 4 is a leaf — leaves will be collected together, so the left edge gives just 2.\n3. **Bottom:** all leaves left to right with any DFS: 4, 8, 9, 6, 7. (8 and 9 are inside, not on an edge, but they are leaves → part of the boundary.)\n4. **Right side, going down:** 3 → 7; 7 is a leaf → skip → [3]; add it **reversed** (bottom-up) → 3.\n5. **Glue:** [1] + [2] + [4, 8, 9, 6, 7] + [3]. Each node once → O(n).",
+  "hi": "**root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9]** lete hain (5 ke children 8, 9).\n1. **Chahiye kya?** Bahar bahar anticlockwise chalo: 1 2 4 8 9 6 7 3.\n2. **Left side, neeche:** 1 → 2 → 4. Par 4 leaf — leaves ek saath aayengi, to left edge se sirf 2.\n3. **Neeche:** koi bhi DFS se saari leaves left se right: 4, 8, 9, 6, 7. (8 aur 9 andar hain, edge pe nahi, par leaves → boundary ka hissa.)\n4. **Right side, neeche:** 3 → 7; 7 leaf → skip → [3]; **ulta** add (neeche se upar) → 3.\n5. **Jodo:** [1] + [2] + [4, 8, 9, 6, 7] + [3]. Har node ek baar → O(n)."
+ }
+}
