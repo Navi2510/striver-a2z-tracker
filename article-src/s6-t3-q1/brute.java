@@ -10,10 +10,18 @@ class Solution {
     public ListNode middleNode(ListNode head) {
         int n = 0;
 
-        for (ListNode t = head; t != null; t = t.next) n++;   // Step 1: length gino
-        ListNode t = head;
+        ListNode temp = head;   // Step 1: length gino
+        while (temp != null) {
+            n++;
+            temp = temp.next;
+        }
+        temp = head;
 
-        for (int i = 0; i < n / 2; i++) t = t.next;   // Step 2: n/2 steps chalo
-        return t;
+        int cnt = 0;   // Step 2: n/2 steps chalo
+        while (cnt < n / 2) {
+            temp = temp.next;
+            cnt++;
+        }
+        return temp;
     }
 }

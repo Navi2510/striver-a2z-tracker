@@ -9,21 +9,21 @@ class Solution {
 public:
     Node* merge(Node* a, Node* b) {
         Node dummy(-1);   // merge: dummy se
-        Node* t = &dummy;
-        while (a && b) {
+        Node* temp = &dummy;
+        while (a != nullptr && b != nullptr) {
             if (a->data <= b->data) {   // chhota node child pe jodo
-                t->child = a;
+                temp->child = a;
                 a = a->child;
             } else {
-                t->child = b;
+                temp->child = b;
                 b = b->child;
             }
 
-            t = t->child;
-            t->next = nullptr;   // flatten list sirf child use kare
+            temp = temp->child;
+            temp->next = nullptr;   // flatten list sirf child use kare
         }
 
-        t->child = a ? a : b;   // bacha hua jodo
+        temp->child = a ? a : b;   // bacha hua jodo
         return dummy.child;
     }
 

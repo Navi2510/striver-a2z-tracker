@@ -6,11 +6,11 @@ struct ListNode {
 
 class Solution {
 public:
-    int helper(ListNode* t) {
-        if (t == nullptr) return 1;    // base case: end pe +1 aata
-        int carry = helper(t->next);   // pehle baaki list ka carry
-        int sum = t->val + carry;
-        t->val = sum % 10;   // is node ka digit
+    int helper(ListNode* temp) {
+        if (temp == nullptr) return 1;    // base case: end pe +1 aata
+        int carry = helper(temp->next);   // pehle baaki list ka carry
+        int sum = temp->val + carry;
+        temp->val = sum % 10;   // is node ka digit
         return sum / 10;     // aage (left) carry
     }
 

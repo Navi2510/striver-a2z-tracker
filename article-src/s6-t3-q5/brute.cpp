@@ -8,9 +8,11 @@ class Solution {
 public:
     ListNode* detectCycle(ListNode* head) {
         unordered_set<ListNode*> seen;
-        for (ListNode* t = head; t; t = t->next) {
-            if (seen.count(t)) return t;   // Step 1: pehla node jo dobara dikhe = start
-            seen.insert(t);                // mark
+        ListNode* temp = head;
+        while (temp != nullptr) {
+            if (seen.count(temp)) return temp;   // Step 1: pehla node jo dobara dikhe = start
+            seen.insert(temp);                   // mark
+            temp = temp->next;
         }
 
         return nullptr;

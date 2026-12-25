@@ -56,15 +56,15 @@
     "en": [
      "`len` = number of nodes.",
      "If `n == len` → return `head.next`.",
-     "`t = head`; move `len − n − 1` times (now at the (len − n)-th node).",
-     "`t.next = t.next.next`.",
+     "`temp = head`; move `len − n − 1` times (now at the (len − n)-th node).",
+     "`temp.next = temp.next.next`.",
      "Return head."
     ],
     "hi": [
      "`len` = nodes ki count.",
      "`n == len` → `head.next` return.",
-     "`t = head`; `len − n − 1` baar move (ab (len − n)-th node pe).",
-     "`t.next = t.next.next`.",
+     "`temp = head`; `len − n − 1` baar move (ab (len − n)-th node pe).",
+     "`temp.next = temp.next.next`.",
      "Head return."
     ]
    },
@@ -72,7 +72,7 @@
     "en": "n-th from end = (len − n + 1)-th from front.",
     "hi": "End se n-th = front se (len − n + 1)-th."
    },
-   "pseudo": "function removeNthFromEnd(head, n):\n    len = length(head)\n    if n == len: return head.next\n    t = head\n    for i = 1 to len - n - 1: t = t.next\n    t.next = t.next.next\n    return head",
+   "pseudo": "function removeNthFromEnd(head, n):\n    len = length(head)\n    if n == len: return head.next\n    temp = head\n    cnt = 1\n    while cnt < len - n:\n        temp = temp.next\n        cnt++\n    temp.next = temp.next.next\n    return head",
    "tc": {
     "v": "O(2n)",
     "why": {
@@ -105,7 +105,7 @@
       ],
       [
        "SKIP",
-       "t.next = t.next.next"
+       "temp.next = temp.next.next"
       ]
      ]
     },
@@ -122,7 +122,7 @@
       ],
       [
        "SKIP",
-       "t.next = t.next.next"
+       "temp.next = temp.next.next"
       ]
      ]
     }
@@ -165,7 +165,7 @@
     "en": "Gap of n, stop when fast is last; slow.next is the target.",
     "hi": "n ka gap, fast last ho tab ruko; slow.next target hai."
    },
-   "pseudo": "function removeNthFromEnd(head, n):\n    fast = slow = head\n    repeat n times: fast = fast.next\n    if fast == null: return head.next\n    while fast.next != null:\n        fast = fast.next\n        slow = slow.next\n    slow.next = slow.next.next\n    return head",
+   "pseudo": "function removeNthFromEnd(head, n):\n    fast = slow = head\n    cnt = 0\n    while cnt < n:\n        fast = fast.next\n        cnt++\n    if fast == null: return head.next\n    while fast.next != null:\n        fast = fast.next\n        slow = slow.next\n    slow.next = slow.next.next\n    return head",
    "tc": {
     "v": "O(n)",
     "why": {

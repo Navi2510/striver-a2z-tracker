@@ -72,7 +72,7 @@
     "en": "Seen this node before → loop.",
     "hi": "Ye node pehle dekha → loop."
    },
-   "pseudo": "function hasCycle(head):\n    seen = set\n    for temp = head; temp != null; temp = temp.next:\n        if temp in seen: return true\n        seen.add(temp)\n    return false",
+   "pseudo": "function hasCycle(head):\n    seen = set\n    temp = head\n    while temp != null:\n        if temp in seen: return true\n        seen.add(temp)\n        temp = temp.next\n    return false",
    "tc": {
     "v": "O(n)",
     "why": {

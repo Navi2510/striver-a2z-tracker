@@ -72,7 +72,7 @@
     "en": "First node seen twice.",
     "hi": "Pehla node jo do baar dikhe."
    },
-   "pseudo": "function detectCycle(head):\n    seen = set\n    for temp = head; temp != null; temp = temp.next:\n        if temp in seen: return temp\n        seen.add(temp)\n    return null",
+   "pseudo": "function detectCycle(head):\n    seen = set\n    temp = head\n    while temp != null:\n        if temp in seen: return temp\n        seen.add(temp)\n        temp = temp.next\n    return null",
    "tc": {
     "v": "O(n)",
     "why": {

@@ -19,14 +19,14 @@ class Solution {
         return prev;
     }
 
-    private ListNode kthNode(ListNode t, int k) {
+    private ListNode kthNode(ListNode temp, int k) {
         k--;
-        while (t != null && k > 0) {   // t se k-th node
-            t = t.next;
+        while (temp != null && k > 0) {   // temp se k-th node
+            temp = temp.next;
             k--;
         }
 
-        return t;
+        return temp;
     }
 
     public ListNode reverseKGroup(ListNode head, int k) {

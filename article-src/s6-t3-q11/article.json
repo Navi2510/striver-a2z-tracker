@@ -54,15 +54,15 @@
    },
    "algo": {
     "en": [
-     "`vals = []`; add every `t.val`.",
+     "`vals = []`; add every `temp.val`.",
      "Sort `vals`.",
-     "Walk again: `t.val = vals[i++]`.",
+     "Walk again: `temp.val = vals[i++]`.",
      "Return head."
     ],
     "hi": [
-     "`vals = []`; har `t.val` add.",
+     "`vals = []`; har `temp.val` add.",
      "`vals` sort.",
-     "Dobara chalo: `t.val = vals[i++]`.",
+     "Dobara chalo: `temp.val = vals[i++]`.",
      "Head return."
     ]
    },
@@ -144,7 +144,7 @@
      "`right = mid.next`; `mid.next = null`.",
      "`left = sortList(head)`; `right = sortList(right)`.",
      "Return `merge(left, right)`:",
-     "    `dummy`, `t = dummy`; while both non-null: attach the smaller, move it.",
+     "    `dummy`, `temp = dummy`; while both non-null: attach the smaller, move it.",
      "    Attach the leftover; return `dummy.next`."
     ],
     "hi": [
@@ -153,7 +153,7 @@
      "`right = mid.next`; `mid.next = null`.",
      "`left = sortList(head)`; `right = sortList(right)`.",
      "`merge(left, right)` return:",
-     "    `dummy`, `t = dummy`; dono non-null: chhota attach, use aage badhao.",
+     "    `dummy`, `temp = dummy`; dono non-null: chhota attach, use aage badhao.",
      "    Bacha hua attach; `dummy.next` return."
     ]
    },
@@ -161,7 +161,7 @@
     "en": "Split at first middle, sort halves, merge.",
     "hi": "First middle pe split, halves sort, merge."
    },
-   "pseudo": "function sortList(head):\n    if head == null or head.next == null: return head\n    mid = findMiddle(head)        // first middle\n    right = mid.next\n    mid.next = null\n    left = sortList(head)\n    right = sortList(right)\n    return merge(left, right)\n\nfunction merge(a, b):\n    dummy = Node(-1), t = dummy\n    while a != null and b != null:\n        if a.val <= b.val: t.next = a; a = a.next\n        else: t.next = b; b = b.next\n        t = t.next\n    t.next = a != null ? a : b\n    return dummy.next",
+   "pseudo": "function sortList(head):\n    if head == null or head.next == null: return head\n    mid = findMiddle(head)        // first middle\n    right = mid.next\n    mid.next = null\n    left = sortList(head)\n    right = sortList(right)\n    return merge(left, right)\n\nfunction merge(a, b):\n    dummy = Node(-1), temp = dummy\n    while a != null and b != null:\n        if a.val <= b.val: temp.next = a; a = a.next\n        else: temp.next = b; b = b.next\n        temp = temp.next\n    temp.next = a != null ? a : b\n    return dummy.next",
    "tc": {
     "v": "O(n log n)",
     "why": {

@@ -11,12 +11,20 @@ class Solution {
         if (head == null || head.next == null) return null;   // ek node → khaali
         int n = 0;
 
-        for (ListNode t = head; t != null; t = t.next) n++;   // Step 1: length
-        ListNode t = head;
+        ListNode temp = head;   // Step 1: length
+        while (temp != null) {
+            n++;
+            temp = temp.next;
+        }
+        temp = head;
 
-        for (int i = 1; i < n / 2; i++) t = t.next;   // Step 2: middle se pehle wala
+        int cnt = 1;   // Step 2: middle se pehle wala
+        while (cnt < n / 2) {
+            temp = temp.next;
+            cnt++;
+        }
 
-        t.next = t.next.next;   // Step 3: middle skip
+        temp.next = temp.next.next;   // Step 3: middle skip
         return head;
     }
 }

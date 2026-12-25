@@ -8,7 +8,7 @@ class Solution {
 public:
     ListNode* reverse(ListNode* head) {
         ListNode* prev = nullptr;
-        while (head) {   // reverse helper
+        while (head != nullptr) {   // reverse helper
             ListNode* f = head->next;
             head->next = prev;
             prev = head;

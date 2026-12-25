@@ -55,14 +55,14 @@
    "algo": {
     "en": [
      "`map = HashMap<Node,Node>`.",
-     "For each node `t`: `map[t] = new Node(t.val)`.",
-     "For each node `t`: `map[t].next = map[t.next]`; `map[t].random = map[t.random]`.",
+     "For each node `temp`: `map[temp] = new Node(temp.val)`.",
+     "For each node `temp`: `map[temp].next = map[temp.next]`; `map[temp].random = map[temp.random]`.",
      "Return `map[head]`."
     ],
     "hi": [
      "`map = HashMap<Node,Node>`.",
-     "Har node `t`: `map[t] = new Node(t.val)`.",
-     "Har node `t`: `map[t].next = map[t.next]`; `map[t].random = map[t.random]`.",
+     "Har node `temp`: `map[temp] = new Node(temp.val)`.",
+     "Har node `temp`: `map[temp].next = map[temp.next]`; `map[temp].random = map[temp.random]`.",
      "`map[head]` return."
     ]
    },
@@ -70,7 +70,7 @@
     "en": "Create all copies first, then wire them via the map.",
     "hi": "Pehle saari copies, phir map se wire karo."
    },
-   "pseudo": "function copyRandomList(head):\n    map = {}\n    for t in list: map[t] = Node(t.val)\n    for t in list:\n        map[t].next = map[t.next]\n        map[t].random = map[t.random]\n    return map[head]",
+   "pseudo": "function copyRandomList(head):\n    map = {}\n    temp = head\n    while temp != null:\n        map[temp] = Node(temp.val)\n        temp = temp.next\n    temp = head\n    while temp != null:\n        map[temp].next = map[temp.next]\n        map[temp].random = map[temp.random]\n        temp = temp.next\n    return map[head]",
    "tc": {
     "v": "O(2n)",
     "why": {
@@ -131,19 +131,19 @@
    },
    "algo": {
     "en": [
-     "Pass 1: for each original `t`: `c = new Node(t.val)`; `c.next = t.next`; `t.next = c`; `t = c.next`.",
-     "Pass 2: for each original `t`: `t.next.random = (t.random != null) ? t.random.next : null`.",
-     "Pass 3: `dummy`, `res = dummy`; for each original `t`:",
-     "    `res.next = t.next`; `res = res.next`.",
-     "    `t.next = t.next.next` (restore).",
+     "Pass 1: for each original `temp`: `c = new Node(temp.val)`; `c.next = temp.next`; `temp.next = c`; `temp = c.next`.",
+     "Pass 2: for each original `temp`: `temp.next.random = (temp.random != null) ? temp.random.next : null`.",
+     "Pass 3: `dummy`, `res = dummy`; for each original `temp`:",
+     "    `res.next = temp.next`; `res = res.next`.",
+     "    `temp.next = temp.next.next` (restore).",
      "Return `dummy.next`."
     ],
     "hi": [
-     "Pass 1: har original `t`: `c = new Node(t.val)`; `c.next = t.next`; `t.next = c`; `t = c.next`.",
-     "Pass 2: har original `t`: `t.next.random = (t.random != null) ? t.random.next : null`.",
-     "Pass 3: `dummy`, `res = dummy`; har original `t`:",
-     "    `res.next = t.next`; `res = res.next`.",
-     "    `t.next = t.next.next` (restore).",
+     "Pass 1: har original `temp`: `c = new Node(temp.val)`; `c.next = temp.next`; `temp.next = c`; `temp = c.next`.",
+     "Pass 2: har original `temp`: `temp.next.random = (temp.random != null) ? temp.random.next : null`.",
+     "Pass 3: `dummy`, `res = dummy`; har original `temp`:",
+     "    `res.next = temp.next`; `res = res.next`.",
+     "    `temp.next = temp.next.next` (restore).",
      "`dummy.next` return."
     ]
    },
@@ -151,7 +151,7 @@
     "en": "Copy after original ⇒ copy(x) = x.next ⇒ random = x.random.next.",
     "hi": "Original ke baad copy ⇒ copy(x) = x.next ⇒ random = x.random.next."
    },
-   "pseudo": "function copyRandomList(head):\n    for t = head; t != null; t = t.next.next:\n        c = Node(t.val); c.next = t.next; t.next = c\n    for t = head; t != null; t = t.next.next:\n        t.next.random = t.random != null ? t.random.next : null\n    dummy = Node(-1), res = dummy\n    for t = head; t != null; t = t.next:\n        res.next = t.next\n        res = res.next\n        t.next = t.next.next\n    return dummy.next",
+   "pseudo": "function copyRandomList(head):\n    temp = head\n    while temp != null:\n        c = Node(temp.val); c.next = temp.next; temp.next = c\n        temp = temp.next.next\n    temp = head\n    while temp != null:\n        temp.next.random = temp.random != null ? temp.random.next : null\n        temp = temp.next.next\n    dummy = Node(-1), res = dummy\n    temp = head\n    while temp != null:\n        res.next = temp.next\n        res = res.next\n        temp.next = temp.next.next\n        temp = temp.next\n    return dummy.next",
    "tc": {
     "v": "O(3n)",
     "why": {
@@ -167,8 +167,8 @@
     }
    },
    "formula": {
-    "en": "**Why `t.random.next` is the right copy:** after pass 1 every original node is immediately followed by its own copy. `t.random` is some original node R, so `R.next` is R's copy R'. Example: A.random = C → A'.random = C.next = C' ✅.",
-    "hi": "**`t.random.next` sahi copy kyun:** pass 1 ke baad har original node ke theek baad uski apni copy hai. `t.random` koi original node R hai, to `R.next` R ki copy R' hai. Example: A.random = C → A'.random = C.next = C' ✅."
+    "en": "**Why `temp.random.next` is the right copy:** after pass 1 every original node is immediately followed by its own copy. `temp.random` is some original node R, so `R.next` is R's copy R'. Example: A.random = C → A'.random = C.next = C' ✅.",
+    "hi": "**`temp.random.next` sahi copy kyun:** pass 1 ke baad har original node ke theek baad uski apni copy hai. `temp.random` koi original node R hai, to `R.next` R ki copy R' hai. Example: A.random = C → A'.random = C.next = C' ✅."
    },
    "approachBox": {
     "en": {
@@ -236,8 +236,8 @@
     "hi": "Original restore na karna"
    },
    "f": {
-    "en": "`t.next = t.next.next` in pass 3 is required.",
-    "hi": "Pass 3 me `t.next = t.next.next` zaroori."
+    "en": "`temp.next = temp.next.next` in pass 3 is required.",
+    "hi": "Pass 3 me `temp.next = temp.next.next` zaroori."
    }
   }
  ],

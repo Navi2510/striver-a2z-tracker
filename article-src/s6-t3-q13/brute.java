@@ -11,10 +11,16 @@ class Solution {
     public ListNode getIntersectionNode(ListNode a, ListNode b) {
         Set<ListNode> seen = new HashSet<>();
 
-        for (ListNode t = a; t != null; t = t.next) seen.add(t);   // Step 1: A ke saare nodes set me
-        for (ListNode t = b; t != null; t = t.next)
-
-            if (seen.contains(t)) return t;   // Step 2: B ka pehla node jo set me ho
+        ListNode temp = a;   // Step 1: A ke saare nodes set me
+        while (temp != null) {
+            seen.add(temp);
+            temp = temp.next;
+        }
+        temp = b;
+        while (temp != null) {
+            if (seen.contains(temp)) return temp;   // Step 2: B ka pehla node jo set me ho
+            temp = temp.next;
+        }
         return null;
     }
 }

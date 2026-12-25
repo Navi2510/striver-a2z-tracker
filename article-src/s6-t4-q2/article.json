@@ -72,7 +72,7 @@
     "en": "All pairs, early break on sorted.",
     "hi": "Saare pairs, sorted pe early break."
    },
-   "pseudo": "function findPairs(head, target):\n    ans = []\n    for a = head; a != null; a = a.next:\n        for b = a.next; b != null; b = b.next:\n            if a.data + b.data == target: ans.add((a.data, b.data))\n            if a.data + b.data > target: break\n    return ans",
+   "pseudo": "function findPairs(head, target):\n    ans = []\n    a = head\n    while a != null:\n        b = a.next\n        while b != null:\n            if a.data + b.data == target: ans.add((a.data, b.data))\n            if a.data + b.data > target: break\n            b = b.next\n        a = a.next\n    return ans",
    "tc": {
     "v": "O(n²)",
     "why": {

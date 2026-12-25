@@ -66,7 +66,7 @@
     "en": "Push all, pop back into the same nodes.",
     "hi": "Sab push, wapas same nodes me pop."
    },
-   "pseudo": "function reverseDLL(head):\n    st = stack\n    for temp = head; temp != null; temp = temp.next: st.push(temp.data)\n    for temp = head; temp != null; temp = temp.next: temp.data = st.pop()\n    return head",
+   "pseudo": "function reverseDLL(head):\n    st = stack\n    temp = head\n    while temp != null:\n        st.push(temp.data)\n        temp = temp.next\n    temp = head\n    while temp != null:\n        temp.data = st.pop()\n        temp = temp.next\n    return head",
    "tc": {
     "v": "O(2n)",
     "why": {

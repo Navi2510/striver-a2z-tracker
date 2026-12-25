@@ -11,14 +11,14 @@ public:
         ListNode* cur = &dummy;
         int carry = 0;
 
-        while (l1 || l2 || carry) {   // Step 2: koi list ya carry bacha ho
+        while (l1 != nullptr || l2 != nullptr || carry) {   // Step 2: koi list ya carry bacha ho
             int sum = carry;          // pichhla carry
-            if (l1) {                 // l1 ka digit (ho to)
+            if (l1 != nullptr) {                 // l1 ka digit (ho to)
                 sum += l1->val;
                 l1 = l1->next;
             }
 
-            if (l2) {
+            if (l2 != nullptr) {
                 sum += l2->val;
                 l2 = l2->next;
             }

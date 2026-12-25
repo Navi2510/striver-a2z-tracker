@@ -21,7 +21,11 @@ Node* arrayToList(vector<int>& arr) {
 int main() {
     vector<int> arr = {2, 5, 8, 7};
     Node* head = arrayToList(arr);
-    for (Node* t = head; t; t = t->next) cout << t->data << " -> ";
+    Node* temp = head;
+    while (temp != nullptr) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
     cout << "null\n";
     return 0;
 }

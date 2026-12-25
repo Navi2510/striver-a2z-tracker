@@ -54,13 +54,13 @@
    },
    "algo": {
     "en": [
-     "`cnt[0..2] = 0`; for each node `cnt[t.val]++`.",
-     "`t = head`; for `v = 0..2`: repeat `cnt[v]` times: `t.val = v`, `t = t.next`.",
+     "`cnt[0..2] = 0`; for each node `cnt[temp.val]++`.",
+     "`temp = head`; for `v = 0..2`: repeat `cnt[v]` times: `temp.val = v`, `temp = temp.next`.",
      "Return head."
     ],
     "hi": [
-     "`cnt[0..2] = 0`; har node `cnt[t.val]++`.",
-     "`t = head`; `v = 0..2`: `cnt[v]` baar: `t.val = v`, `t = t.next`.",
+     "`cnt[0..2] = 0`; har node `cnt[temp.val]++`.",
+     "`temp = head`; `v = 0..2`: `cnt[v]` baar: `temp.val = v`, `temp = temp.next`.",
      "Head return."
     ]
    },
@@ -68,7 +68,7 @@
     "en": "Count, rewrite.",
     "hi": "Count, rewrite."
    },
-   "pseudo": "function sort012(head):\n    cnt = [0, 0, 0]\n    for each node t: cnt[t.val]++\n    t = head\n    for v in 0..2:\n        repeat cnt[v] times: t.val = v; t = t.next\n    return head",
+   "pseudo": "function sort012(head):\n    cnt = [0, 0, 0]\n    temp = head\n    while temp != null:\n        cnt[temp.val]++\n        temp = temp.next\n    temp = head\n    for v in 0..2:\n        repeat cnt[v] times: temp.val = v; temp = temp.next\n    return head",
    "tc": {
     "v": "O(2n)",
     "why": {
@@ -130,14 +130,14 @@
    "algo": {
     "en": [
      "Create `zeroD`, `oneD`, `twoD` dummies; tails `z`, `o`, `w` point to them.",
-     "For each node `t`: append to the matching tail (`z.next = t; z = t`, etc.).",
+     "For each node `temp`: append to the matching tail (`z.next = temp; z = temp`, etc.).",
      "`z.next = oneD.next != null ? oneD.next : twoD.next`.",
      "`o.next = twoD.next`; `w.next = null`.",
      "Return the first non-empty of zeroD.next, oneD.next, twoD.next."
     ],
     "hi": [
      "`zeroD`, `oneD`, `twoD` dummies banao; tails `z`, `o`, `w` unhe point karein.",
-     "Har node `t`: matching tail pe append (`z.next = t; z = t`, wagaira).",
+     "Har node `temp`: matching tail pe append (`z.next = temp; z = temp`, wagaira).",
      "`z.next = oneD.next != null ? oneD.next : twoD.next`.",
      "`o.next = twoD.next`; `w.next = null`.",
      "zeroD.next, oneD.next, twoD.next me pehla non-empty return."
@@ -147,7 +147,7 @@
     "en": "Bucket nodes into 3 lists, join them.",
     "hi": "Nodes ko 3 lists me baanto, jodo."
    },
-   "pseudo": "function sort012(head):\n    zeroD, oneD, twoD = dummy nodes\n    z, o, w = zeroD, oneD, twoD\n    for each node t:\n        if t.val == 0: z.next = t; z = t\n        else if t.val == 1: o.next = t; o = t\n        else: w.next = t; w = t\n    z.next = oneD.next != null ? oneD.next : twoD.next\n    o.next = twoD.next\n    w.next = null\n    return first non-null of zeroD.next, oneD.next, twoD.next",
+   "pseudo": "function sort012(head):\n    zeroD, oneD, twoD = dummy nodes\n    z, o, w = zeroD, oneD, twoD\n    temp = head\n    while temp != null:\n        if temp.val == 0: z.next = temp; z = temp\n        else if temp.val == 1: o.next = temp; o = temp\n        else: w.next = temp; w = temp\n        temp = temp.next\n    z.next = oneD.next != null ? oneD.next : twoD.next\n    o.next = twoD.next\n    w.next = null\n    return first non-null of zeroD.next, oneD.next, twoD.next",
    "tc": {
     "v": "O(n)",
     "why": {

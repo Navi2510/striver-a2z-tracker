@@ -10,9 +10,11 @@ class ListNode {
 class Solution {
     public ListNode detectCycle(ListNode head) {
         Set<ListNode> seen = new HashSet<>();
-        for (ListNode t = head; t != null; t = t.next) {
-            if (seen.contains(t)) return t;   // Step 1: pehla node jo dobara dikhe = start
-            seen.add(t);                      // mark
+        ListNode temp = head;
+        while (temp != null) {
+            if (seen.contains(temp)) return temp;   // Step 1: pehla node jo dobara dikhe = start
+            seen.add(temp);                         // mark
+            temp = temp.next;
         }
 
         return null;

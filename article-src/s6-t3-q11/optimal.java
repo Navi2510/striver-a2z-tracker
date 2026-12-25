@@ -8,20 +8,20 @@ class ListNode {
 
 class Solution {
     private ListNode merge(ListNode a, ListNode b) {
-        ListNode dummy = new ListNode(-1), t = dummy;   // merge: dummy se answer banao
+        ListNode dummy = new ListNode(-1), temp = dummy;   // merge: dummy se answer banao
         while (a != null && b != null) {
             if (a.val <= b.val) {   // chhota node jodo
-                t.next = a;
+                temp.next = a;
                 a = a.next;
             } else {
-                t.next = b;
+                temp.next = b;
                 b = b.next;
             }
 
-            t = t.next;
+            temp = temp.next;
         }
 
-        t.next = (a != null) ? a : b;   // bacha hua seedha jodo
+        temp.next = (a != null) ? a : b;   // bacha hua seedha jodo
         return dummy.next;
     }
 

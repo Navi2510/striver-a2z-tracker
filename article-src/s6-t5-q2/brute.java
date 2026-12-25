@@ -11,14 +11,18 @@ class Solution {
         if (head == null || head.next == null) return head;   // 0/1 node
         int n = 0;
 
-        for (ListNode t = head; t != null; t = t.next) n++;   // Step 1: length
-        k %= n;                                               // n rotations = kuch nahi
+        ListNode temp = head;   // Step 1: length
+        while (temp != null) {
+            n++;
+            temp = temp.next;
+        }
+        k %= n;   // n rotations = kuch nahi
 
         for (int r = 0; r < k; r++) {   // Step 2: k baar ek-ek rotate
-            ListNode t = head;
-            while (t.next.next != null) t = t.next;   // second-last node
-            ListNode last = t.next;
-            t.next = null;
+            temp = head;
+            while (temp.next.next != null) temp = temp.next;   // second-last node
+            ListNode last = temp.next;
+            temp.next = null;
             last.next = head;   // last node front pe
             head = last;
         }

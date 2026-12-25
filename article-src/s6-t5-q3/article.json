@@ -70,7 +70,7 @@
     "en": "Gather all values, sort, rebuild vertically.",
     "hi": "Saari values lo, sort, vertical rebuild."
    },
-   "pseudo": "function flatten(root):\n    vals = all values of all columns\n    sort(vals)\n    dummy = Node(-1), t = dummy\n    for v in vals: t.child = Node(v); t = t.child\n    return dummy.child",
+   "pseudo": "function flatten(root):\n    vals = []\n    h = root\n    while h != null:\n        c = h\n        while c != null:\n            vals.add(c.data)\n            c = c.child\n        h = h.next\n    sort(vals)\n    dummy = Node(-1), temp = dummy\n    for v in vals: temp.child = Node(v); temp = temp.child\n    return dummy.child",
    "tc": {
     "v": "O(N log N)",
     "why": {
@@ -143,7 +143,7 @@
      "`mergedRest = flatten(root.next)`.",
      "`root.next = null`.",
      "Return `merge(root, mergedRest)`:",
-     "    dummy + tail `t`; while both non-null: attach the smaller via `child`, set `t.next = null`.",
+     "    dummy + tail `temp`; while both non-null: attach the smaller via `child`, set `temp.next = null`.",
      "    Attach the leftover; return `dummy.child`."
     ],
     "hi": [
@@ -151,7 +151,7 @@
      "`mergedRest = flatten(root.next)`.",
      "`root.next = null`.",
      "`merge(root, mergedRest)` return:",
-     "    dummy + tail `t`; dono non-null: chhota `child` se attach, `t.next = null`.",
+     "    dummy + tail `temp`; dono non-null: chhota `child` se attach, `temp.next = null`.",
      "    Bacha hua attach; `dummy.child` return."
     ]
    },
@@ -159,7 +159,7 @@
     "en": "Flatten the right part, merge this column in.",
     "hi": "Right part flatten, ye column merge."
    },
-   "pseudo": "function flatten(root):\n    if root == null or root.next == null: return root\n    mergedRest = flatten(root.next)\n    root.next = null\n    return merge(root, mergedRest)\n\nfunction merge(a, b):\n    dummy = Node(-1), t = dummy\n    while a != null and b != null:\n        if a.data <= b.data: t.child = a; a = a.child\n        else: t.child = b; b = b.child\n        t = t.child\n        t.next = null\n    t.child = a != null ? a : b\n    return dummy.child",
+   "pseudo": "function flatten(root):\n    if root == null or root.next == null: return root\n    mergedRest = flatten(root.next)\n    root.next = null\n    return merge(root, mergedRest)\n\nfunction merge(a, b):\n    dummy = Node(-1), temp = dummy\n    while a != null and b != null:\n        if a.data <= b.data: temp.child = a; a = a.child\n        else: temp.child = b; b = b.child\n        temp = temp.child\n        temp.next = null\n    temp.child = a != null ? a : b\n    return dummy.child",
    "tc": {
     "v": "O(N·k)",
     "why": {

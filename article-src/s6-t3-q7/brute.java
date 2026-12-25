@@ -11,9 +11,15 @@ class Solution {
     public boolean isPalindrome(ListNode head) {
         Deque<Integer> st = new ArrayDeque<>();
 
-        for (ListNode t = head; t != null; t = t.next) st.push(t.val);   // Step 1: values stack me
-        for (ListNode t = head; t != null; t = t.next) {
-            if (t.val != st.pop()) return false;   // Step 2: stack end se values deta → compare
+        ListNode temp = head;   // Step 1: values stack me
+        while (temp != null) {
+            st.push(temp.val);
+            temp = temp.next;
+        }
+        temp = head;
+        while (temp != null) {
+            if (temp.val != st.pop()) return false;   // Step 2: stack end se values deta → compare
+            temp = temp.next;
         }
 
         return true;

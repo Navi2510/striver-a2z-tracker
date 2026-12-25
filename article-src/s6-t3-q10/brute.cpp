@@ -14,13 +14,21 @@ public:
 
         int n = 0;
 
-        for (ListNode* t = head; t; t = t->next) n++;   // Step 1: length
-        ListNode* t = head;
+        ListNode* temp = head;   // Step 1: length
+        while (temp != nullptr) {
+            n++;
+            temp = temp->next;
+        }
+        temp = head;
 
-        for (int i = 1; i < n / 2; i++) t = t->next;   // Step 2: middle se pehle wala
-        ListNode* del = t->next;
+        int cnt = 1;   // Step 2: middle se pehle wala
+        while (cnt < n / 2) {
+            temp = temp->next;
+            cnt++;
+        }
+        ListNode* del = temp->next;
 
-        t->next = del->next;   // Step 3: middle skip
+        temp->next = del->next;   // Step 3: middle skip
         delete del;
         return head;
     }

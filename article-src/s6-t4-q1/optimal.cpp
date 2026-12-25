@@ -15,8 +15,8 @@ public:
 
             if (temp->data == key) {                             // Step 2: key mila → hatao
                 if (temp == head) head = temp->next;             // head tha → head aage
-                if (temp->prev) temp->prev->next = temp->next;   // peeche wala aage ko
-                if (temp->next) temp->next->prev = temp->prev;   // aage wala peeche ko
+                if (temp->prev != nullptr) temp->prev->next = temp->next;   // peeche wala aage ko
+                if (temp->next != nullptr) temp->next->prev = temp->prev;   // aage wala peeche ko
                 delete temp;
             }
 

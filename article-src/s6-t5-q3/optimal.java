@@ -8,21 +8,21 @@ class Node {
 
 class Solution {
     private Node merge(Node a, Node b) {
-        Node dummy = new Node(-1), t = dummy;   // merge: dummy se
+        Node dummy = new Node(-1), temp = dummy;   // merge: dummy se
         while (a != null && b != null) {
             if (a.data <= b.data) {   // chhota node child pe jodo
-                t.child = a;
+                temp.child = a;
                 a = a.child;
             } else {
-                t.child = b;
+                temp.child = b;
                 b = b.child;
             }
 
-            t = t.child;
-            t.next = null;   // flatten list sirf child use kare
+            temp = temp.child;
+            temp.next = null;   // flatten list sirf child use kare
         }
 
-        t.child = (a != null) ? a : b;   // bacha hua jodo
+        temp.child = (a != null) ? a : b;   // bacha hua jodo
         return dummy.child;
     }
 

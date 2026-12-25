@@ -72,7 +72,7 @@
     "en": "Steps between two visits of the same node.",
     "hi": "Same node ke do visits ke beech ke steps."
    },
-   "pseudo": "function lengthOfLoop(head):\n    firstSeen = map, timer = 1\n    for temp = head; temp != null; temp = temp.next, timer++:\n        if temp in firstSeen: return timer - firstSeen[temp]\n        firstSeen[temp] = timer\n    return 0",
+   "pseudo": "function lengthOfLoop(head):\n    firstSeen = map, timer = 1\n    temp = head\n    while temp != null:\n        if temp in firstSeen: return timer - firstSeen[temp]\n        firstSeen[temp] = timer\n        temp = temp.next\n        timer++\n    return 0",
    "tc": {
     "v": "O(n)",
     "why": {
@@ -134,14 +134,14 @@
    "algo": {
     "en": [
      "Floyd: move slow/fast until `slow == fast` (or fast hits null → return 0).",
-     "`cnt = 1`, `t = slow.next`.",
-     "While `t != slow`: `cnt++`; `t = t.next`.",
+     "`cnt = 1`, `temp = slow.next`.",
+     "While `temp != slow`: `cnt++`; `temp = temp.next`.",
      "Return `cnt`."
     ],
     "hi": [
      "Floyd: slow/fast chalao jab tak `slow == fast` (ya fast null → 0 return).",
-     "`cnt = 1`, `t = slow.next`.",
-     "Jab tak `t != slow`: `cnt++`; `t = t.next`.",
+     "`cnt = 1`, `temp = slow.next`.",
+     "Jab tak `temp != slow`: `cnt++`; `temp = temp.next`.",
      "`cnt` return."
     ]
    },
@@ -149,7 +149,7 @@
     "en": "Meet inside, then count one lap.",
     "hi": "Andar milo, phir ek lap count karo."
    },
-   "pseudo": "function lengthOfLoop(head):\n    slow = fast = head\n    while fast != null and fast.next != null:\n        slow = slow.next; fast = fast.next.next\n        if slow == fast:\n            cnt = 1, t = slow.next\n            while t != slow: cnt++; t = t.next\n            return cnt\n    return 0",
+   "pseudo": "function lengthOfLoop(head):\n    slow = fast = head\n    while fast != null and fast.next != null:\n        slow = slow.next; fast = fast.next.next\n        if slow == fast:\n            cnt = 1, temp = slow.next\n            while temp != slow: cnt++; temp = temp.next\n            return cnt\n    return 0",
    "tc": {
     "v": "O(n)",
     "why": {
@@ -198,12 +198,12 @@
  "gotchas": [
   {
    "m": {
-    "en": "Counting from cnt = 0 with t = slow",
-    "hi": "cnt = 0 aur t = slow se count"
+    "en": "Counting from cnt = 0 with temp = slow",
+    "hi": "cnt = 0 aur temp = slow se count"
    },
    "f": {
-    "en": "The loop condition `t != slow` is false immediately. Start with t = slow.next, cnt = 1.",
-    "hi": "`t != slow` turant false. t = slow.next, cnt = 1 se start karo."
+    "en": "The loop condition `temp != slow` is false immediately. Start with temp = slow.next, cnt = 1.",
+    "hi": "`temp != slow` turant false. temp = slow.next, cnt = 1 se start karo."
    }
   },
   {

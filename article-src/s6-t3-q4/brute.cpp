@@ -8,10 +8,12 @@ class Solution {
 public:
     bool hasCycle(ListNode* head) {
         unordered_set<ListNode*> seen;   // node references store (values nahi)
-        for (ListNode* t = head; t; t = t->next) {
-            if (seen.count(t)) return true;   // Step 1: ye node pehle dekha → loop
+        ListNode* temp = head;
+        while (temp != nullptr) {
+            if (seen.count(temp)) return true;   // Step 1: ye node pehle dekha → loop
 
-            seen.insert(t);   // Step 2: mark karo
+            seen.insert(temp);   // Step 2: mark karo
+            temp = temp->next;
         }
 
         return false;   // null aaya → loop nahi

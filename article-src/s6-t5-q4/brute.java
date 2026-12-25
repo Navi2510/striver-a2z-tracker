@@ -12,10 +12,16 @@ class Solution {
         Map<Node, Node> copy = new HashMap<>();
 
         // Step 1: har original ki copy map me
-        for (Node t = head; t != null; t = t.next) copy.put(t, new Node(t.val));
-        for (Node t = head; t != null; t = t.next) {
-            copy.get(t).next = copy.get(t.next);       // Step 2: copy ka next = next ki copy
-            copy.get(t).random = copy.get(t.random);   // copy ka random = random ki copy
+        Node temp = head;
+        while (temp != null) {
+            copy.put(temp, new Node(temp.val));
+            temp = temp.next;
+        }
+        temp = head;
+        while (temp != null) {
+            copy.get(temp).next = copy.get(temp.next);       // Step 2: copy ka next = next ki copy
+            copy.get(temp).random = copy.get(temp.random);   // copy ka random = random ki copy
+            temp = temp.next;
         }
 
         return copy.get(head);   // Step 3

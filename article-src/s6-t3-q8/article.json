@@ -55,16 +55,16 @@
    "algo": {
     "en": [
      "`vals = []`.",
-     "`t = head`; while `t != null`: add `t.val`; `t = t.next?.next` (jump 2).",
-     "`t = head.next`; same jumping loop for even positions.",
-     "Walk from head: `t.val = vals[i++]`.",
+     "`temp = head`; while `temp != null`: add `temp.val`; `temp = temp.next?.next` (jump 2).",
+     "`temp = head.next`; same jumping loop for even positions.",
+     "Walk from head: `temp.val = vals[i++]`.",
      "Return head."
     ],
     "hi": [
      "`vals = []`.",
-     "`t = head`; jab tak `t != null`: `t.val` add; `t = t.next?.next` (2 jump).",
-     "`t = head.next`; even positions ke liye same jumping loop.",
-     "Head se chalo: `t.val = vals[i++]`.",
+     "`temp = head`; jab tak `temp != null`: `temp.val` add; `temp = temp.next?.next` (2 jump).",
+     "`temp = head.next`; even positions ke liye same jumping loop.",
+     "Head se chalo: `temp.val = vals[i++]`.",
      "Head return."
     ]
    },
@@ -72,7 +72,7 @@
     "en": "Odds then evens into an array, write back.",
     "hi": "Pehle odds phir evens array me, wapas likho."
    },
-   "pseudo": "function oddEvenList(head):\n    vals = []\n    for t = head; t != null; t = t.next?.next: vals.add(t.val)\n    for t = head.next; t != null; t = t.next?.next: vals.add(t.val)\n    t = head\n    for v in vals: t.val = v; t = t.next\n    return head",
+   "pseudo": "function oddEvenList(head):\n    if head == null or head.next == null: return head\n    vals = []\n    temp = head\n    while temp != null and temp.next != null:\n        vals.add(temp.val); temp = temp.next.next\n    if temp != null: vals.add(temp.val)\n    temp = head.next\n    while temp != null and temp.next != null:\n        vals.add(temp.val); temp = temp.next.next\n    if temp != null: vals.add(temp.val)\n    temp = head, i = 0\n    while temp != null:\n        temp.val = vals[i]; i++\n        temp = temp.next\n    return head",
    "tc": {
     "v": "O(2n)",
     "why": {

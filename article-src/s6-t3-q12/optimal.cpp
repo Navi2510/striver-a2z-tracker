@@ -11,17 +11,19 @@ public:
         ListNode* z = &zeroD;                     // teeno lists ke tails
         ListNode* o = &oneD;
         ListNode* w = &twoD;
-        for (ListNode* t = head; t; t = t->next) {
-            if (t->val == 0) {   // Step 1: node apni list ke end me
-                z->next = t;
-                z = t;
-            } else if (t->val == 1) {
-                o->next = t;
-                o = t;
+        ListNode* temp = head;
+        while (temp != nullptr) {
+            if (temp->val == 0) {   // Step 1: node apni list ke end me
+                z->next = temp;
+                z = temp;
+            } else if (temp->val == 1) {
+                o->next = temp;
+                o = temp;
             } else {
-                w->next = t;
-                w = t;
+                w->next = temp;
+                w = temp;
             }
+            temp = temp->next;
         }
 
         z->next = oneD.next ? oneD.next : twoD.next;   // Step 2: 0s → 1s (1s na hon to 2s)

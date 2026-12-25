@@ -11,17 +11,19 @@ class Solution {
         // teen dummy heads
         ListNode zeroD = new ListNode(-1), oneD = new ListNode(-1), twoD = new ListNode(-1);
         ListNode z = zeroD, o = oneD, w = twoD;   // teeno lists ke tails
-        for (ListNode t = head; t != null; t = t.next) {
-            if (t.val == 0) {   // Step 1: node apni list ke end me
-                z.next = t;
-                z = t;
-            } else if (t.val == 1) {
-                o.next = t;
-                o = t;
+        ListNode temp = head;
+        while (temp != null) {
+            if (temp.val == 0) {   // Step 1: node apni list ke end me
+                z.next = temp;
+                z = temp;
+            } else if (temp.val == 1) {
+                o.next = temp;
+                o = temp;
             } else {
-                w.next = t;
-                w = t;
+                w.next = temp;
+                w = temp;
             }
+            temp = temp.next;
         }
 
         z.next = (oneD.next != null) ? oneD.next : twoD.next;   // Step 2: 0s → 1s (1s na hon to 2s)

@@ -12,14 +12,18 @@ class Solution {
         List<Integer> vals = new ArrayList<>();
 
         // Step 1: values copy
-        for (ListNode t = head; t != null; t = t.next) vals.add(t.val);
+        ListNode temp = head;
+        while (temp != null) {
+            vals.add(temp.val);
+            temp = temp.next;
+        }
 
         Collections.sort(vals);   // Step 2: sort
-        ListNode t = head;
+        temp = head;
 
         for (int v : vals) {   // Step 3: wapas likho
-            t.val = v;
-            t = t.next;
+            temp.val = v;
+            temp = temp.next;
         }
 
         return head;

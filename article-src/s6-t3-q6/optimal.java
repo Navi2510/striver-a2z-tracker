@@ -15,10 +15,10 @@ class Solution {
             if (slow == fast) {   // loop ke andar mile
 
                 int cnt = 1;   // Step 2: wahan se ek chakkar
-                ListNode t = slow.next;
-                while (t != slow) {   // wapas aane tak gino
+                ListNode temp = slow.next;
+                while (temp != slow) {   // wapas aane tak gino
                     cnt++;
-                    t = t.next;
+                    temp = temp.next;
                 }
 
                 return cnt;

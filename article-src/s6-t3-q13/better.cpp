@@ -9,8 +9,16 @@ public:
     ListNode* getIntersectionNode(ListNode* a, ListNode* b) {
         int n1 = 0, n2 = 0;
 
-        for (ListNode* t = a; t; t = t->next) n1++;   // Step 1: dono lengths
-        for (ListNode* t = b; t; t = t->next) n2++;
+        ListNode* temp = a;   // Step 1: dono lengths
+        while (temp != nullptr) {
+            n1++;
+            temp = temp->next;
+        }
+        temp = b;
+        while (temp != nullptr) {
+            n2++;
+            temp = temp->next;
+        }
 
         while (n1 > n2) {   // Step 2: lambi list ke extra nodes skip
             a = a->next;

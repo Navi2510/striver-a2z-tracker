@@ -9,18 +9,24 @@ class Solution {
 public:
     Node* flatten(Node* root) {
         vector<int> vals;
-        for (Node* h = root; h; h = h->next)
-
+        Node* h = root;
+        while (h != nullptr) {
             // Step 1: har value collect
-            for (Node* c = h; c; c = c->child) vals.push_back(c->data);
+            Node* c = h;
+            while (c != nullptr) {
+                vals.push_back(c->data);
+                c = c->child;
+            }
+            h = h->next;
+        }
 
         sort(vals.begin(), vals.end());   // Step 2: sort
         Node dummy(-1);
-        Node* t = &dummy;
+        Node* temp = &dummy;
 
         for (int v : vals) {   // Step 3: nayi child-list
-            t->child = new Node(v);
-            t = t->child;
+            temp->child = new Node(v);
+            temp = temp->child;
         }
 
         return dummy.child;

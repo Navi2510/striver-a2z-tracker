@@ -12,10 +12,16 @@ public:
         copy[nullptr] = nullptr;
 
         // Step 1: har original ki copy map me
-        for (Node* t = head; t; t = t->next) copy[t] = new Node(t->val);
-        for (Node* t = head; t; t = t->next) {
-            copy[t]->next = copy[t->next];       // Step 2: copy ka next = next ki copy
-            copy[t]->random = copy[t->random];   // copy ka random = random ki copy
+        Node* temp = head;
+        while (temp != nullptr) {
+            copy[temp] = new Node(temp->val);
+            temp = temp->next;
+        }
+        temp = head;
+        while (temp != nullptr) {
+            copy[temp]->next = copy[temp->next];       // Step 2: copy ka next = next ki copy
+            copy[temp]->random = copy[temp->random];   // copy ka random = random ki copy
+            temp = temp->next;
         }
 
         return copy[head];   // Step 3

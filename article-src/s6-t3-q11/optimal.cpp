@@ -8,27 +8,27 @@ class Solution {
 public:
     ListNode* merge(ListNode* a, ListNode* b) {
         ListNode dummy(-1);   // merge: dummy se answer banao
-        ListNode* t = &dummy;
-        while (a && b) {
+        ListNode* temp = &dummy;
+        while (a != nullptr && b != nullptr) {
             if (a->val <= b->val) {   // chhota node jodo
-                t->next = a;
+                temp->next = a;
                 a = a->next;
             } else {
-                t->next = b;
+                temp->next = b;
                 b = b->next;
             }
 
-            t = t->next;
+            temp = temp->next;
         }
 
-        t->next = a ? a : b;   // bacha hua seedha jodo
+        temp->next = a ? a : b;   // bacha hua seedha jodo
         return dummy.next;
     }
 
     ListNode* findMiddle(ListNode* head) {
         ListNode* slow = head;   // pehla middle (fast ek aage)
         ListNode* fast = head->next;
-        while (fast && fast->next) {
+        while (fast != nullptr && fast->next != nullptr) {
             slow = slow->next;
             fast = fast->next->next;
         }

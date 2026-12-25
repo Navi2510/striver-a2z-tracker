@@ -10,16 +10,22 @@ class Node {
 class Solution {
     public Node flatten(Node root) {
         List<Integer> vals = new ArrayList<>();
-        for (Node h = root; h != null; h = h.next)
-
-            for (Node c = h; c != null; c = c.child) vals.add(c.data);   // Step 1: har value collect
+        Node h = root;
+        while (h != null) {
+            Node c = h;   // Step 1: har value collect
+            while (c != null) {
+                vals.add(c.data);
+                c = c.child;
+            }
+            h = h.next;
+        }
 
         Collections.sort(vals);   // Step 2: sort
-        Node dummy = new Node(-1), t = dummy;
+        Node dummy = new Node(-1), temp = dummy;
 
         for (int v : vals) {   // Step 3: nayi child-list
-            t.child = new Node(v);
-            t = t.child;
+            temp.child = new Node(v);
+            temp = temp.child;
         }
 
         return dummy.child;

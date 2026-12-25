@@ -55,12 +55,12 @@
    "algo": {
     "en": [
      "`seen = HashSet<ListNode>`; add every node of A.",
-     "Walk B: if `t` in `seen` → return `t`.",
+     "Walk B: if `temp` in `seen` → return `temp`.",
      "Return null."
     ],
     "hi": [
      "`seen = HashSet<ListNode>`; A ka har node add.",
-     "B pe chalo: `t` `seen` me → `t` return.",
+     "B pe chalo: `temp` `seen` me → `temp` return.",
      "null return."
     ]
    },
@@ -68,7 +68,7 @@
     "en": "First node of B seen in A.",
     "hi": "B ka pehla node jo A me dikha."
    },
-   "pseudo": "function getIntersectionNode(a, b):\n    seen = set of all nodes of a\n    for t in b:\n        if t in seen: return t\n    return null",
+   "pseudo": "function getIntersectionNode(a, b):\n    seen = set\n    temp = a\n    while temp != null:\n        seen.add(temp)\n        temp = temp.next\n    temp = b\n    while temp != null:\n        if temp in seen: return temp\n        temp = temp.next\n    return null",
    "tc": {
     "v": "O(n + m)",
     "why": {

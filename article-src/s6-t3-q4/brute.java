@@ -10,10 +10,12 @@ class ListNode {
 class Solution {
     public boolean hasCycle(ListNode head) {
         Set<ListNode> seen = new HashSet<>();   // node references store (values nahi)
-        for (ListNode t = head; t != null; t = t.next) {
-            if (seen.contains(t)) return true;   // Step 1: ye node pehle dekha → loop
+        ListNode temp = head;
+        while (temp != null) {
+            if (seen.contains(temp)) return true;   // Step 1: ye node pehle dekha → loop
 
-            seen.add(t);   // Step 2: mark karo
+            seen.add(temp);   // Step 2: mark karo
+            temp = temp.next;
         }
 
         return false;   // null aaya → loop nahi

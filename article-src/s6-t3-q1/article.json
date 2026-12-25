@@ -70,7 +70,7 @@
     "en": "Length, then n/2 steps.",
     "hi": "Length, phir n/2 steps."
    },
-   "pseudo": "function middleNode(head):\n    n = length(head)\n    temp = head\n    repeat n / 2 times: temp = temp.next\n    return temp",
+   "pseudo": "function middleNode(head):\n    n = length(head)\n    temp = head\n    cnt = 0\n    while cnt < n / 2:\n        temp = temp.next\n        cnt++\n    return temp",
    "tc": {
     "v": "O(n + n/2)",
     "why": {

@@ -23,7 +23,11 @@ class Solution {
         tail.next = head;   // Step 2: circle banao
         ListNode newTail = head;
 
-        for (int i = 1; i < len - k; i++) newTail = newTail.next;   // Step 3: (len-k)-th node = naya tail
+        int cnt = 1;   // Step 3: (len-k)-th node = naya tail
+        while (cnt < len - k) {
+            newTail = newTail.next;
+            cnt++;
+        }
         ListNode newHead = newTail.next;                            // uske baad wala naya head
 
         newTail.next = null;   // Step 4: circle todo

@@ -10,14 +10,18 @@ public:
         if (head == nullptr || head->next == nullptr) return head;   // 0/1 node
         int n = 0;
 
-        for (ListNode* t = head; t; t = t->next) n++;   // Step 1: length
-        k %= n;                                         // n rotations = kuch nahi
+        ListNode* temp = head;   // Step 1: length
+        while (temp != nullptr) {
+            n++;
+            temp = temp->next;
+        }
+        k %= n;   // n rotations = kuch nahi
 
         for (int r = 0; r < k; r++) {   // Step 2: k baar ek-ek rotate
-            ListNode* t = head;
-            while (t->next->next) t = t->next;   // second-last node
-            ListNode* last = t->next;
-            t->next = nullptr;
+            temp = head;
+            while (temp->next->next != nullptr) temp = temp->next;   // second-last node
+            ListNode* last = temp->next;
+            temp->next = nullptr;
             last->next = head;   // last node front pe
             head = last;
         }

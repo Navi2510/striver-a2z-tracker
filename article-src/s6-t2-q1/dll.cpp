@@ -27,12 +27,18 @@ int main() {
     Node* head = convertArr2DLL(arr);
     Node* tail = head;
     string f, b;
-    for (Node* t = head; t; t = t->next) {
-        f += to_string(t->data) + " ";
-        tail = t;
+    Node* temp = head;
+    while (temp != nullptr) {
+        f += to_string(temp->data) + " ";
+        tail = temp;
+        temp = temp->next;
     }
 
-    for (Node* t = tail; t; t = t->prev) b += to_string(t->data) + " ";
+    temp = tail;
+    while (temp != nullptr) {
+        b += to_string(temp->data) + " ";
+        temp = temp->prev;
+    }
     f.pop_back();
     b.pop_back();
     cout << "forward:  " << f << "\n";

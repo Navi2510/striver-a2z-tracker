@@ -23,10 +23,12 @@ class Solution {
         head = reverse(head);   // Step 1: reverse → units digit pehle
 
         int carry = 1;   // Step 2: +1 carry ki tarah
-        for (ListNode t = head; t != null && carry > 0; t = t.next) {
-            int sum = t.val + carry;
-            t.val = sum % 10;   // digit
-            carry = sum / 10;   // agla carry
+        ListNode temp = head;
+        while (temp != null && carry > 0) {
+            int sum = temp.val + carry;
+            temp.val = sum % 10;   // digit
+            carry = sum / 10;      // agla carry
+            temp = temp.next;
         }
 
         head = reverse(head);

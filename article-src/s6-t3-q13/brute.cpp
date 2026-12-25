@@ -9,10 +9,16 @@ public:
     ListNode* getIntersectionNode(ListNode* a, ListNode* b) {
         unordered_set<ListNode*> seen;
 
-        for (ListNode* t = a; t; t = t->next) seen.insert(t);   // Step 1: A ke saare nodes set me
-        for (ListNode* t = b; t; t = t->next)
-
-            if (seen.count(t)) return t;   // Step 2: B ka pehla node jo set me ho
+        ListNode* temp = a;   // Step 1: A ke saare nodes set me
+        while (temp != nullptr) {
+            seen.insert(temp);
+            temp = temp->next;
+        }
+        temp = b;
+        while (temp != nullptr) {
+            if (seen.count(temp)) return temp;   // Step 2: B ka pehla node jo set me ho
+            temp = temp->next;
+        }
         return nullptr;
     }
 };

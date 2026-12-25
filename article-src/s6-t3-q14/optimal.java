@@ -7,11 +7,11 @@ class ListNode {
 }
 
 class Solution {
-    private int helper(ListNode t) {
-        if (t == null) return 1;      // base case: end pe +1 aata
-        int carry = helper(t.next);   // pehle baaki list ka carry
-        int sum = t.val + carry;
-        t.val = sum % 10;   // is node ka digit
+    private int helper(ListNode temp) {
+        if (temp == null) return 1;      // base case: end pe +1 aata
+        int carry = helper(temp.next);   // pehle baaki list ka carry
+        int sum = temp.val + carry;
+        temp.val = sum % 10;   // is node ka digit
         return sum / 10;    // aage (left) carry
     }
 

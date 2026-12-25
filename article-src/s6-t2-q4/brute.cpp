@@ -11,11 +11,17 @@ public:
         stack<int> st;
 
         // Step 1: pehle pass me values stack me
-        for (Node* t = head; t != nullptr; t = t->next) st.push(t->data);
+        Node* temp = head;
+        while (temp != nullptr) {
+            st.push(temp->data);
+            temp = temp->next;
+        }
 
-        for (Node* t = head; t != nullptr; t = t->next) {   // Step 2: dusre pass me ulti values likho
-            t->data = st.top();
+        temp = head;   // Step 2: dusre pass me ulti values likho
+        while (temp != nullptr) {
+            temp->data = st.top();
             st.pop();
+            temp = temp->next;
         }
 
         return head;

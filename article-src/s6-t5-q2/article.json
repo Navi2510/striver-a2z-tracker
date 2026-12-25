@@ -57,16 +57,16 @@
      "If 0/1 node → return head.",
      "`n` = length; `k = k % n`.",
      "Repeat k times:",
-     "    Walk `t` to the second-last node; `last = t.next`.",
-     "    `t.next = null`; `last.next = head`; `head = last`.",
+     "    Walk `temp` to the second-last node; `last = temp.next`.",
+     "    `temp.next = null`; `last.next = head`; `head = last`.",
      "Return head."
     ],
     "hi": [
      "0/1 node → head return.",
      "`n` = length; `k = k % n`.",
      "k baar repeat:",
-     "    `t` ko second-last tak chalao; `last = t.next`.",
-     "    `t.next = null`; `last.next = head`; `head = last`.",
+     "    `temp` ko second-last tak chalao; `last = temp.next`.",
+     "    `temp.next = null`; `last.next = head`; `head = last`.",
      "Head return."
     ]
    },
@@ -74,7 +74,7 @@
     "en": "Move last to front, k % n times.",
     "hi": "Last ko front, k % n baar."
    },
-   "pseudo": "function rotateRight(head, k):\n    if head == null or head.next == null: return head\n    n = length(head); k = k % n\n    repeat k times:\n        t = second-last node\n        last = t.next\n        t.next = null\n        last.next = head\n        head = last\n    return head",
+   "pseudo": "function rotateRight(head, k):\n    if head == null or head.next == null: return head\n    n = length(head); k = k % n\n    repeat k times:\n        temp = second-last node\n        last = temp.next\n        temp.next = null\n        last.next = head\n        head = last\n    return head",
    "tc": {
     "v": "O(n · (k mod n))",
     "why": {
@@ -157,7 +157,7 @@
     "en": "Circle, then cut after the (len − k)-th node.",
     "hi": "Circle, phir (len − k)-th node ke baad cut."
    },
-   "pseudo": "function rotateRight(head, k):\n    if head == null or head.next == null or k == 0: return head\n    len = 1, tail = head\n    while tail.next != null: tail = tail.next; len++\n    k = k % len\n    if k == 0: return head\n    tail.next = head\n    newTail = head\n    for i = 1 to len - k - 1: newTail = newTail.next\n    newHead = newTail.next\n    newTail.next = null\n    return newHead",
+   "pseudo": "function rotateRight(head, k):\n    if head == null or head.next == null or k == 0: return head\n    len = 1, tail = head\n    while tail.next != null: tail = tail.next; len++\n    k = k % len\n    if k == 0: return head\n    tail.next = head\n    newTail = head\n    cnt = 1\n    while cnt < len - k:\n        newTail = newTail.next\n        cnt++\n    newHead = newTail.next\n    newTail.next = null\n    return newHead",
    "tc": {
     "v": "O(n)",
     "why": {

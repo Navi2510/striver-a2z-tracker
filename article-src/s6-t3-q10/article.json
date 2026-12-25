@@ -56,21 +56,21 @@
     "en": [
      "If 0/1 node → return null.",
      "`n` = length.",
-     "`t = head`; move `n/2 − 1` times.",
-     "`t.next = t.next.next`; return head."
+     "`temp = head`; move `n/2 − 1` times.",
+     "`temp.next = temp.next.next`; return head."
     ],
     "hi": [
      "0/1 node → null return.",
      "`n` = length.",
-     "`t = head`; `n/2 − 1` baar move.",
-     "`t.next = t.next.next`; head return."
+     "`temp = head`; `n/2 − 1` baar move.",
+     "`temp.next = temp.next.next`; head return."
     ]
    },
    "oneLiner": {
     "en": "Stand at index n/2 − 1, skip.",
     "hi": "Index n/2 − 1 pe khade ho, skip."
    },
-   "pseudo": "function deleteMiddle(head):\n    if head == null or head.next == null: return null\n    n = length(head)\n    t = head\n    for i = 1 to n/2 - 1: t = t.next\n    t.next = t.next.next\n    return head",
+   "pseudo": "function deleteMiddle(head):\n    if head == null or head.next == null: return null\n    n = length(head)\n    temp = head\n    cnt = 1\n    while cnt < n / 2:\n        temp = temp.next\n        cnt++\n    temp.next = temp.next.next\n    return head",
    "tc": {
     "v": "O(n + n/2)",
     "why": {

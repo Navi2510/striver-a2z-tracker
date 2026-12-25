@@ -10,17 +10,31 @@ class ListNode {
 class Solution {
     public ListNode oddEvenList(ListNode head) {
         List<Integer> vals = new ArrayList<>();
+        if (head == null || head.next == null) return head;
 
-        // Step 1: odd positions ki values
-        for (ListNode t = head; t != null; t = t.next == null ? null : t.next.next) vals.add(t.val);
-        if (head != null)
-            // even positions ki values
-            for (ListNode t = head.next; t != null; t = t.next == null ? null : t.next.next) vals.add(t.val);
-        ListNode t = head;
+        // Step 1: odd positions ki values (1st, 3rd, 5th …) — do-do kadam
+        ListNode temp = head;
+        while (temp != null && temp.next != null) {
+            vals.add(temp.val);
+            temp = temp.next.next;
+        }
+        if (temp != null) vals.add(temp.val);   // odd length → aakhri node bacha
 
-        for (int v : vals) {   // Step 2: usi order me overwrite
-            t.val = v;
-            t = t.next;
+        // even positions ki values (2nd, 4th …)
+        temp = head.next;
+        while (temp != null && temp.next != null) {
+            vals.add(temp.val);
+            temp = temp.next.next;
+        }
+        if (temp != null) vals.add(temp.val);
+
+        // Step 2: usi order me overwrite
+        temp = head;
+        int i = 0;
+        while (temp != null) {
+            temp.val = vals.get(i);
+            i++;
+            temp = temp.next;
         }
 
         return head;

@@ -10,7 +10,11 @@ class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
         ListNode fast = head, slow = head;
 
-        for (int i = 0; i < n; i++) fast = fast.next;   // Step 1: fast ko n aage
+        int cnt = 0;   // Step 1: fast ko n aage
+        while (cnt < n) {
+            fast = fast.next;
+            cnt++;
+        }
         if (fast == null) return head.next;             // n == length → head hatao
 
         while (fast.next != null) {   // Step 2: dono saath, fast last node tak

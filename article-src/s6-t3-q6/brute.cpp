@@ -9,9 +9,12 @@ public:
     int lengthOfLoop(ListNode* head) {
         unordered_map<ListNode*, int> firstSeen;   // node → pehli baar kis step pe
         int timer = 1;
-        for (ListNode* t = head; t; t = t->next, timer++) {
-            if (firstSeen.count(t)) return timer - firstSeen[t];   // Step 1: dobara mila → steps ka farak = loop length
-            firstSeen[t] = timer;                                  // pehli baar → step save
+        ListNode* temp = head;
+        while (temp != nullptr) {
+            if (firstSeen.count(temp)) return timer - firstSeen[temp];   // Step 1: dobara mila → steps ka farak = loop length
+            firstSeen[temp] = timer;                                     // pehli baar → step save
+            temp = temp->next;
+            timer++;
         }
 
         return 0;

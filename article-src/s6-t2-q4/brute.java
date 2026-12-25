@@ -11,9 +11,17 @@ class Solution {
     public Node reverseDLL(Node head) {
         Deque<Integer> st = new ArrayDeque<>();
 
-        for (Node t = head; t != null; t = t.next) st.push(t.data);   // Step 1: pehle pass me values stack me
+        Node temp = head;   // Step 1: pehle pass me values stack me
+        while (temp != null) {
+            st.push(temp.data);
+            temp = temp.next;
+        }
 
-        for (Node t = head; t != null; t = t.next) t.data = st.pop();   // Step 2: dusre pass me ulti values likho
+        temp = head;   // Step 2: dusre pass me ulti values likho
+        while (temp != null) {
+            temp.data = st.pop();
+            temp = temp.next;
+        }
         return head;
     }
 }

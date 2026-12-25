@@ -8,17 +8,21 @@ class Solution {
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         vector<int> vals;
-        for (ListNode* h : lists)
-
-            for (ListNode* t = h; t; t = t->next) vals.push_back(t->val);   // Step 1: saari values
+        for (ListNode* h : lists) {
+            ListNode* temp = h;   // Step 1: saari values
+            while (temp != nullptr) {
+                vals.push_back(temp->val);
+                temp = temp->next;
+            }
+        }
 
         sort(vals.begin(), vals.end());   // Step 2: sort
         ListNode dummy(-1);
-        ListNode* t = &dummy;
+        ListNode* temp = &dummy;
 
         for (int v : vals) {   // Step 3: nayi list banao
-            t->next = new ListNode(v);
-            t = t->next;
+            temp->next = new ListNode(v);
+            temp = temp->next;
         }
         return dummy.next;
     }

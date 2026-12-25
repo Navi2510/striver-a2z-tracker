@@ -10,14 +10,18 @@ public:
         vector<int> vals;
 
         // Step 1: values copy
-        for (ListNode* t = head; t; t = t->next) vals.push_back(t->val);
+        ListNode* temp = head;
+        while (temp != nullptr) {
+            vals.push_back(temp->val);
+            temp = temp->next;
+        }
 
         sort(vals.begin(), vals.end());   // Step 2: sort
-        ListNode* t = head;
+        temp = head;
 
         for (int v : vals) {   // Step 3: wapas likho
-            t->val = v;
-            t = t->next;
+            temp->val = v;
+            temp = temp->next;
         }
 
         return head;

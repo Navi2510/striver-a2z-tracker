@@ -25,13 +25,19 @@ public class Main {
         Node head = convertArr2DLL(new int[] {1, 3, 5, 7});
         Node tail = head;
         StringBuilder f = new StringBuilder();
-        for (Node t = head; t != null; t = t.next) {
-            f.append(t.data).append(" ");
-            tail = t;
+        Node temp = head;
+        while (temp != null) {
+            f.append(temp.data).append(" ");
+            tail = temp;
+            temp = temp.next;
         }
 
         StringBuilder b = new StringBuilder();
-        for (Node t = tail; t != null; t = t.prev) b.append(t.data).append(" ");
+        temp = tail;
+        while (temp != null) {
+            b.append(temp.data).append(" ");
+            temp = temp.prev;
+        }
         System.out.println("forward:  " + f.toString().trim());
         System.out.println("backward: " + b.toString().trim());
     }

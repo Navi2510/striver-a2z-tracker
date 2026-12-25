@@ -68,7 +68,7 @@
     "en": "Compare forward walk with stack pops.",
     "hi": "Forward walk ko stack pops se compare karo."
    },
-   "pseudo": "function isPalindrome(head):\n    st = stack\n    for each node t: st.push(t.val)\n    for each node t:\n        if t.val != st.pop(): return false\n    return true",
+   "pseudo": "function isPalindrome(head):\n    st = stack\n    temp = head\n    while temp != null:\n        st.push(temp.val)\n        temp = temp.next\n    temp = head\n    while temp != null:\n        if temp.val != st.pop(): return false\n        temp = temp.next\n    return true",
    "tc": {
     "v": "O(2n)",
     "why": {

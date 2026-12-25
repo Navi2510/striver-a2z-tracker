@@ -11,10 +11,18 @@ class Solution {
     public ListNode reverseList(ListNode head) {
         Deque<Integer> st = new ArrayDeque<>();
 
-        for (ListNode t = head; t != null; t = t.next) st.push(t.val);   // Step 1: saari values stack me
+        ListNode temp = head;   // Step 1: saari values stack me
+        while (temp != null) {
+            st.push(temp.val);
+            temp = temp.next;
+        }
 
         // Step 2: ulti values wapas likho
-        for (ListNode t = head; t != null; t = t.next) t.val = st.pop();
+        temp = head;
+        while (temp != null) {
+            temp.val = st.pop();
+            temp = temp.next;
+        }
         return head;
     }
 }

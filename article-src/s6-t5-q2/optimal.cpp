@@ -12,7 +12,7 @@ public:
         int len = 1;
         ListNode* tail = head;
 
-        while (tail->next) {   // Step 1: tail aur length
+        while (tail->next != nullptr) {   // Step 1: tail aur length
             tail = tail->next;
             len++;
         }
@@ -23,7 +23,11 @@ public:
         tail->next = head;   // Step 2: circle banao
         ListNode* newTail = head;
 
-        for (int i = 1; i < len - k; i++) newTail = newTail->next;   // Step 3: (len-k)-th node = naya tail
+        int cnt = 1;   // Step 3: (len-k)-th node = naya tail
+        while (cnt < len - k) {
+            newTail = newTail->next;
+            cnt++;
+        }
         ListNode* newHead = newTail->next;                           // uske baad wala naya head
 
         newTail->next = nullptr;   // Step 4: circle todo

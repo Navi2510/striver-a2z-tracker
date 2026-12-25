@@ -9,21 +9,27 @@ class Node {
 class Solution {
     public Node copyRandomList(Node head) {
         // Step 1: har original ke baad uski copy: A → A' → B → B'
-        for (Node t = head; t != null; t = t.next.next) {
-            Node c = new Node(t.val);
-            c.next = t.next;
-            t.next = c;
+        Node temp = head;
+        while (temp != null) {
+            Node c = new Node(temp.val);
+            c.next = temp.next;
+            temp.next = c;
+            temp = temp.next.next;
         }
 
-        for (Node t = head; t != null; t = t.next.next)
-
-            t.next.random = (t.random != null) ? t.random.next : null;   // Step 2: copy.random = original.random ki copy (uske baad wala node)
+        temp = head;
+        while (temp != null) {
+            temp.next.random = (temp.random != null) ? temp.random.next : null;   // Step 2: copy.random = original.random ki copy (uske baad wala node)
+            temp = temp.next.next;
+        }
 
         Node dummy = new Node(-1), res = dummy;   // Step 3: dono lists alag karo
-        for (Node t = head; t != null; t = t.next) {
-            res.next = t.next;   // copy answer me
+        temp = head;
+        while (temp != null) {
+            res.next = temp.next;   // copy answer me
             res = res.next;
-            t.next = t.next.next;   // original list wapas
+            temp.next = temp.next.next;   // original list wapas
+            temp = temp.next;
         }
 
         return dummy.next;

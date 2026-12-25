@@ -68,7 +68,7 @@
     "en": "Push all, pop back.",
     "hi": "Sab push, wapas pop."
    },
-   "pseudo": "function reverseList(head):\n    st = stack\n    for each node t: st.push(t.val)\n    for each node t: t.val = st.pop()\n    return head",
+   "pseudo": "function reverseList(head):\n    st = stack\n    temp = head\n    while temp != null:\n        st.push(temp.val)\n        temp = temp.next\n    temp = head\n    while temp != null:\n        temp.val = st.pop()\n        temp = temp.next\n    return head",
    "tc": {
     "v": "O(2n)",
     "why": {

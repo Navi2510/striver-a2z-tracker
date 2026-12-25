@@ -13,7 +13,7 @@ public:
         Node* left = head;
         Node* right = head;
 
-        while (right->next) right = right->next;   // Step 1: right ko tail pe
+        while (right->next != nullptr) right = right->next;   // Step 1: right ko tail pe
 
         while (left->data < right->data) {   // Step 2: cross hone tak
             int sum = left->data + right->data;

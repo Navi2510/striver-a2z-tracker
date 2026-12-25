@@ -55,16 +55,16 @@
    "algo": {
     "en": [
      "`head = reverse(head)`; `carry = 1`.",
-     "For `t = head` while `t != null && carry > 0`:",
-     "    `sum = t.val + carry`; `t.val = sum % 10`; `carry = sum / 10`.",
+     "For `temp = head` while `temp != null && carry > 0`:",
+     "    `sum = temp.val + carry`; `temp.val = sum % 10`; `carry = sum / 10`.",
      "`head = reverse(head)`.",
      "If `carry > 0` → new node(carry) before head.",
      "Return head."
     ],
     "hi": [
      "`head = reverse(head)`; `carry = 1`.",
-     "`t = head` se jab tak `t != null && carry > 0`:",
-     "    `sum = t.val + carry`; `t.val = sum % 10`; `carry = sum / 10`.",
+     "`temp = head` se jab tak `temp != null && carry > 0`:",
+     "    `sum = temp.val + carry`; `temp.val = sum % 10`; `carry = sum / 10`.",
      "`head = reverse(head)`.",
      "`carry > 0` → head ke pehle naya node(carry).",
      "Head return."
@@ -74,7 +74,7 @@
     "en": "Reverse so units come first, add, reverse back.",
     "hi": "Reverse taaki units pehle aaye, add, wapas reverse."
    },
-   "pseudo": "function addOne(head):\n    head = reverse(head)\n    carry = 1\n    for t = head; t != null and carry > 0; t = t.next:\n        sum = t.val + carry\n        t.val = sum % 10\n        carry = sum / 10\n    head = reverse(head)\n    if carry > 0: head = Node(carry, next = head)\n    return head",
+   "pseudo": "function addOne(head):\n    head = reverse(head)\n    carry = 1\n    temp = head\n    while temp != null and carry > 0:\n        sum = temp.val + carry\n        temp.val = sum % 10\n        carry = sum / 10\n        temp = temp.next\n    head = reverse(head)\n    if carry > 0: head = Node(carry, next = head)\n    return head",
    "tc": {
     "v": "O(3n)",
     "why": {
@@ -147,16 +147,16 @@
    },
    "algo": {
     "en": [
-     "`helper(t)`: if `t == null` → return 1.",
-     "    `carry = helper(t.next)`.",
-     "    `sum = t.val + carry`; `t.val = sum % 10`; return `sum / 10`.",
+     "`helper(temp)`: if `temp == null` → return 1.",
+     "    `carry = helper(temp.next)`.",
+     "    `sum = temp.val + carry`; `temp.val = sum % 10`; return `sum / 10`.",
      "`carry = helper(head)`.",
      "If `carry > 0` → return new node(carry) before head; else return head."
     ],
     "hi": [
-     "`helper(t)`: `t == null` → 1 return.",
-     "    `carry = helper(t.next)`.",
-     "    `sum = t.val + carry`; `t.val = sum % 10`; `sum / 10` return.",
+     "`helper(temp)`: `temp == null` → 1 return.",
+     "    `carry = helper(temp.next)`.",
+     "    `sum = temp.val + carry`; `temp.val = sum % 10`; `sum / 10` return.",
      "`carry = helper(head)`.",
      "`carry > 0` → head ke pehle naya node(carry) return; warna head return."
     ]
@@ -165,7 +165,7 @@
     "en": "Recurse to the end; carry flows back up.",
     "hi": "End tak recurse; carry wapas upar aata."
    },
-   "pseudo": "function helper(t):\n    if t == null: return 1\n    carry = helper(t.next)\n    sum = t.val + carry\n    t.val = sum % 10\n    return sum / 10\n\nfunction addOne(head):\n    carry = helper(head)\n    if carry > 0: return Node(carry, next = head)\n    return head",
+   "pseudo": "function helper(temp):\n    if temp == null: return 1\n    carry = helper(temp.next)\n    sum = temp.val + carry\n    temp.val = sum % 10\n    return sum / 10\n\nfunction addOne(head):\n    carry = helper(head)\n    if carry > 0: return Node(carry, next = head)\n    return head",
    "tc": {
     "v": "O(n)",
     "why": {

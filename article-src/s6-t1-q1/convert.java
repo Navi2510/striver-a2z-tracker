@@ -21,7 +21,11 @@ public class Main {
     public static void main(String[] args) {
         Node head = arrayToList(new int[] {2, 5, 8, 7});
         StringBuilder sb = new StringBuilder();
-        for (Node t = head; t != null; t = t.next) sb.append(t.data).append(" -> ");
+        Node temp = head;
+        while (temp != null) {
+            sb.append(temp.data).append(" -> ");
+            temp = temp.next;
+        }
         System.out.println(sb + "null");
     }
 }

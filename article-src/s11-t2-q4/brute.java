@@ -11,16 +11,20 @@ class ListNode {
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
         List<Integer> vals = new ArrayList<>();
-        for (ListNode h : lists)
-
-            for (ListNode t = h; t != null; t = t.next) vals.add(t.val);   // Step 1: saari values
+        for (ListNode h : lists) {
+            ListNode temp = h;   // Step 1: saari values
+            while (temp != null) {
+                vals.add(temp.val);
+                temp = temp.next;
+            }
+        }
 
         Collections.sort(vals);   // Step 2: sort
-        ListNode dummy = new ListNode(-1), t = dummy;
+        ListNode dummy = new ListNode(-1), temp = dummy;
 
         for (int v : vals) {   // Step 3: nayi list banao
-            t.next = new ListNode(v);
-            t = t.next;
+            temp.next = new ListNode(v);
+            temp = temp.next;
         }
         return dummy.next;
     }

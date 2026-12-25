@@ -10,7 +10,11 @@ public:
         ListNode* fast = head;
         ListNode* slow = head;
 
-        for (int i = 0; i < n; i++) fast = fast->next;   // Step 1: fast ko n aage
+        int cnt = 0;   // Step 1: fast ko n aage
+        while (cnt < n) {
+            fast = fast->next;
+            cnt++;
+        }
         if (fast == nullptr) {                           // n == length → head hatao
             ListNode* nh = head->next;
             delete head;
