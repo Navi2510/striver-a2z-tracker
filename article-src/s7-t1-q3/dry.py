@@ -12,3 +12,30 @@ o = [step(vars={"even": 3, "odd": 2}, check="even = (5+1)/2 = 3, odd = 5/2 = 2",
      rec(["p(4,2)"], vars={"ret": 16}, check="even: 4·4 = 16", en="4^2", hi="4^2", title="return"),
      step(vars={"answer": 2000}, final=True, check="125 · 16 % MOD = 2000", en="Same answer in O(log n).", hi="Same answer O(log n) me.")]
 DRY = {"brute": {"input": "n = 5", "steps": b}, "optimal": {"input": "n = 5", "steps": o}}
+
+# ===== recursion-tree dry runs (rectree) =====
+from rectree import RT, board
+from treesim import lst
+try:
+    DRY
+except NameError:
+    DRY = {}
+def S(x): return "[" + ",".join(map(str, x)) + "]"
+
+MOD = 10**9 + 7
+t = RT("two fast-power trees: 5^even (left) and 4^odd (right)")
+def pw(x, n):
+    t.call(f"{x}^{n}")
+    if n == 0:
+        t.snap(f"power({x}, 0) → 1", en="Base case.", hi="Base case.", title="base", vars={"x": x, "n": 0})
+        t.ret("ret 1"); return 1
+    t.snap(f"power({x}, {n}): call power({x}, {n // 2})", en="Halve n.", hi="n aadha.", title=f"{x}^{n}", vars={"x": x, "n": n})
+    half = pw(x, n // 2)
+    r = half * half % MOD
+    if n % 2: r = r * x % MOD
+    t.snap(f"back in power({x}, {n}): half = {half} → {half}·{half}" + (f"·{x}" if n % 2 else "") + f" = {r}", en="Square (×x if odd).", hi="Square (odd ho to ×x).", title=f"= {r}", vars={"x": x, "n": n, "half": half, "return": r})
+    t.ret(f"ret {r}"); return r
+t.snap("n = 5 → even indices (0,2,4) = 3, odd indices (1,3) = 2 → answer = 5³ · 4²", en="Split into two powers.", hi="Do powers me baanto.", title="setup", vars={"n": 5, "even": 3, "odd": 2}, cur=None)
+a = pw(5, 3); b = pw(4, 2)
+t.snap(f"5³ · 4² = {a} · {b} = {a * b % MOD}", en="Multiply the two results.", hi="Dono results multiply.", final=True, vars={"answer": a * b % MOD}, cur=None)
+DRY["optimal"] = {"input": "n = 5", "steps": t.steps()}

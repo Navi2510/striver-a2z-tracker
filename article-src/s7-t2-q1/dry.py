@@ -16,3 +16,32 @@ def go(cur, st):
 go("", [])
 o.append(rec([], out=out, outname="ans", final=True, en="000 001 010 100 101", hi="000 001 010 100 101"))
 DRY = {"brute": {"input": "n = 3", "steps": b}, "optimal": {"input": "n = 3", "steps": o}}
+
+# ===== recursion-tree dry runs (rectree) =====
+from rectree import RT, board
+from treesim import lst
+try:
+    DRY
+except NameError:
+    DRY = {}
+def S(x): return "[" + ",".join(map(str, x)) + "]"
+
+n = 3; ans = []
+t = RT("node = string built so far; +0 / +1 = appended character")
+def go(cur, edge):
+    t.call(cur or "·", edge=edge)
+    if len(cur) == n:
+        ans.append(cur)
+        t.snap(f"len = {n} → save {cur}", en="Leaf: one valid string.", hi="Leaf: ek valid string.", title=f"save {cur}", arrays=[lst(list(cur), "cur"), lst(ans, "ans", ok=[len(ans) - 1])], vars={"len": len(cur)})
+        t.ret("✓"); return
+    t.snap(f"cur = {cur or '∅'}: append '0' (always allowed)", en="Choice 1: add 0.", hi="Choice 1: 0 jodo.", title=f"{cur or '·'} +0", arrays=[lst(list(cur), "cur"), lst(ans, "ans")], vars={"len": len(cur), "last": cur[-1] if cur else "none"})
+    go(cur + "0", "+0")
+    if not cur or cur[-1] == "0":
+        t.snap(f"back at {cur or '∅'}: last char is {cur[-1] if cur else 'none'} → '1' allowed", en="Choice 2: add 1 (no '11').", hi="Choice 2: 1 jodo ('11' nahi).", title=f"{cur or '·'} +1", arrays=[lst(list(cur), "cur"), lst(ans, "ans")], vars={"len": len(cur), "last": cur[-1] if cur else "none"})
+        go(cur + "1", "+1")
+    else:
+        t.snap(f"back at {cur}: last char is 1 → '1' NOT allowed (would make 11)", en="Prune.", hi="Prune.", title=f"{cur} no 1", arrays=[lst(list(cur), "cur"), lst(ans, "ans")], vars={"len": len(cur), "last": "1"})
+    t.ret()
+go("", None)
+t.snap("all strings without consecutive 1s", en=f"{len(ans)} strings.", hi=f"{len(ans)} strings.", final=True, arrays=[lst(ans, "ans")], cur=None)
+DRY["optimal"] = {"input": "n = 3", "steps": t.steps()}

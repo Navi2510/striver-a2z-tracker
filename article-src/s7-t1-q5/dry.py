@@ -9,3 +9,41 @@ o = [rec(["rev([1,2,3])"], extra=[arr([1, 2], "stack")], check="pop 3", en="Hold
      rec(["bottom(3)"], extra=[arr([2, 1], "stack")], check="hold 1, hold 2, push 3, push 2, push 1", en="3 goes to the very bottom.", hi="3 sabse neeche.", title="insert 3"),
      rec([], extra=[arr([3, 2, 1], "stack", ok=[0, 1, 2])], final=True, en="bottom → top: 3, 2, 1", hi="bottom → top: 3, 2, 1")]
 DRY = {"brute": {"input": "bottom → top: [1, 2, 3]", "steps": b}, "optimal": {"input": "bottom → top: [1, 2, 3]", "steps": o}}
+
+# ===== recursion-tree dry runs (rectree) =====
+from rectree import RT, board
+from treesim import lst
+try:
+    DRY
+except NameError:
+    DRY = {}
+def S(x): return "[" + ",".join(map(str, x)) + "]"
+
+st = [1, 2, 3]
+t = RT("R = reverseStack, B x = insertAtBottom(x); label = stack after the call (bottom → top)")
+def bot(x):
+    t.call(f"B{x}")
+    if not st:
+        st.append(x)
+        t.snap(f"insertAtBottom({x}): empty → push {x} (it is now the bottom)", en="Base case.", hi="Base case.", title=f"push {x}", arrays=[lst(st, "stack (bottom → top)", hl=[0])], vars={"x": x})
+        t.ret(S(st)); return
+    top = st.pop()
+    t.snap(f"insertAtBottom({x}): pop {top}, go deeper", en="Hold the top.", hi="Top hold.", title=f"hold {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"x": x, "top": top})
+    bot(x)
+    st.append(top)
+    t.snap(f"back in insertAtBottom({x}): push {top} back", en="Restore above x.", hi="x ke upar wapas.", title=f"push {top}", arrays=[lst(st, "stack (bottom → top)", hl=[len(st) - 1])], vars={"x": x, "top": top})
+    t.ret(S(st))
+def rev():
+    t.call("R")
+    if not st:
+        t.snap("reverseStack: empty → return", en="Base case.", hi="Base case.", title="empty", arrays=[lst(st, "stack (bottom → top)")])
+        t.ret("[]"); return
+    top = st.pop()
+    t.snap(f"reverseStack: pop {top}, reverse the rest {S(st)}", en="Take the top out, recurse.", hi="Top nikaalo, recursion.", title=f"pop {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"top": top})
+    rev()
+    t.snap(f"back in reverseStack: rest reversed {S(st)} → insertAtBottom({top})", en="Old top goes to the bottom.", hi="Purana top neeche.", title=f"bottom {top}", arrays=[lst(st, "stack (bottom → top)"), lst([top], "held")], vars={"top": top})
+    bot(top)
+    t.ret(S(st))
+rev()
+t.snap("stack reversed", en="[3, 2, 1] bottom → top.", hi="[3, 2, 1] bottom → top.", final=True, arrays=[lst(st, "stack (bottom → top)")], cur=None)
+DRY["optimal"] = {"input": "bottom → top: [1, 2, 3]", "steps": t.steps()}

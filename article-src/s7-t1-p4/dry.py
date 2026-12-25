@@ -29,3 +29,30 @@ while True:
     k, fact = nk, nf
 s.append(step(arrays=[lst(list(ans), "ans", ok=list(range(len(ans))))], vars={"answer": '"' + ans + '"'}, final=True, en="17th permutation of 1..4.", hi="1..4 ka 17th permutation."))
 DRY = {"brute": {"input": "n = 3, k = 3", "steps": b}, "optimal": {"input": "n = 4, k = 17", "steps": s}}
+
+# ===== recursion-tree dry runs (rectree) =====
+from rectree import RT, board
+from treesim import lst
+try:
+    DRY
+except NameError:
+    DRY = {}
+def S(x): return "[" + ",".join(map(str, x)) + "]"
+
+allp = []
+t = RT("brute: swap recursion on '123'; node = string after swaps", spread=0.8)
+def go(ind, s, edge):
+    t.call("".join(s), edge=edge)
+    if ind == 3:
+        allp.append("".join(s))
+        t.snap(f"ind = 3 → add {''.join(s)}", en="Leaf.", hi="Leaf.", title="".join(s), arrays=[lst(allp, "all")], vars={"ind": ind})
+        t.ret(); return
+    for i in range(ind, 3):
+        s[ind], s[i] = s[i], s[ind]
+        go(ind + 1, s, f"{ind}↔{i}")
+        s[ind], s[i] = s[i], s[ind]
+    t.ret()
+go(0, list("123"), None)
+srt = sorted(allp)
+t.snap(f"sort → {srt}; k = 3 → index 2 = {srt[2]}", en="Pick index k − 1.", hi="Index k − 1.", final=True, arrays=[lst(srt, "sorted", ok=[2])], vars={"answer": srt[2]}, cur=None)
+DRY["brute"] = {"input": "n = 3, k = 3", "steps": t.steps()}

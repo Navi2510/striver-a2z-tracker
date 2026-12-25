@@ -18,3 +18,33 @@ def go(i, s, st):
 tot = go(0, 0, [])
 o.append(rec([], vars={"answer": tot}, final=True, en="Count = 2.", hi="Count = 2."))
 DRY = {"brute": {"input": "arr = [1, 2, 1], k = 2", "steps": b}, "optimal": {"input": "arr = [1, 2, 1], k = 2", "steps": o}}
+
+# ===== recursion-tree dry runs (rectree) =====
+from rectree import RT, board
+from treesim import lst
+try:
+    DRY
+except NameError:
+    DRY = {}
+def S(x): return "[" + ",".join(map(str, x)) + "]"
+
+arr = [1, 2, 1]; k = 2
+t = RT("count(i, sum): node = i, label = sum → count; ✂ = pruned (sum > k)")
+def cnt(i, s, edge):
+    t.call(f"{i}", edge=edge, lab=f"s={s}")
+    if s > k:
+        t.snap(f"count({i}, {s}): sum {s} > k → return 0 (prune)", en="Stop early.", hi="Jaldi ruko.", title="prune", vars={"i": i, "sum": s, "k": k})
+        t.ret(f"s={s} ✂"); return 0
+    if i == len(arr):
+        r = 1 if s == k else 0
+        t.snap(f"count({i}, {s}): end → {'match' if r else 'no match'} → {r}", en="Leaf.", hi="Leaf.", title=f"ret {r}", vars={"i": i, "sum": s, "k": k})
+        t.ret(f"s={s}→{r}"); return r
+    t.snap(f"count({i}, {s}): pick {arr[i]} → sum {s + arr[i]}", en="Pick.", hi="Pick.", title=f"pick {arr[i]}", vars={"i": i, "sum": s})
+    a = cnt(i + 1, s + arr[i], f"+{arr[i]}")
+    t.snap(f"back at count({i}, {s}): pick = {a}; not pick", en="Not pick.", hi="Not pick.", title="not pick", vars={"i": i, "sum": s, "pick": a})
+    b = cnt(i + 1, s, "✗")
+    t.snap(f"count({i}, {s}) = {a} + {b} = {a + b}", en="Return the sum.", hi="Sum return.", title=f"= {a + b}", vars={"i": i, "sum": s, "pick": a, "notPick": b})
+    t.ret(f"s={s}→{a + b}"); return a + b
+r = cnt(0, 0, None)
+t.snap(f"answer {r}: [1,1] and [2]", en=f"{r} subsequences.", hi=f"{r} subsequences.", final=True, vars={"answer": r}, cur=None)
+DRY["optimal"] = {"input": "arr = [1, 2, 1], k = 2", "steps": t.steps()}

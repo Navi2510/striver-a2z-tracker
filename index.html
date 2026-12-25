@@ -154,6 +154,7 @@ svg .cell{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
 svg .cell.hl{fill:var(--accent);stroke:var(--accent)}
 svg .cell.ok{fill:var(--doneBg);stroke:var(--done)}
 svg .cell.dim{opacity:.35}
+svg text.cv.dim,svg .gw.dim,svg .gwt.dim{opacity:.3}
 svg .cv{fill:var(--ink);font:600 15px var(--mono);text-anchor:middle;dominant-baseline:central}
 svg .cell.hl+.cv{fill:#fff}
 svg .ix{fill:var(--muted);font:500 10px var(--mono);text-anchor:middle}
@@ -423,9 +424,9 @@ function svgGraph(g){
     const sx=x1+dx/L*R,sy=y1+dy/L*R,ex=x2-dx/L*(R+(g.directed?3:0)),ey=y2-dy/L*(R+(g.directed?3:0));
     const isP=key(u,v).some(k=>pe.has(k)),isD=key(u,v).some(k=>de.has(k));
     b+=`<line class="te${isP?' pe':''}${isD?' dim':''}" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"${g.directed?` marker-end="url(#gah${isP?'p':''})"`:''}/>`;
-    if(w!=null){const mxp=(x1+x2)/2+ox,myp=(y1+y2)/2+oy;b+=`<rect class="gw" x="${mxp-11}" y="${myp-9}" width="22" height="16" rx="4"/><text class="gwt" x="${mxp}" y="${myp}">${esc(String(w))}</text>`}});
+    if(w!=null){const mxp=(x1+x2)/2+ox,myp=(y1+y2)/2+oy;b+=`<rect class="gw${isD?' dim':''}" x="${mxp-11}" y="${myp-9}" width="22" height="16" rx="4"/><text class="gwt${isD?' dim':''}" x="${mxp}" y="${myp}">${esc(String(w))}</text>`}});
   ns.forEach(v=>{const k=String(v),cls=hl.has(k)?' hl':ok.has(k)?' ok':'';
-    b+=`<circle class="cell${cls}${dim.has(k)?' dim':''}" cx="${X(v)}" cy="${Y(v)}" r="${R}"/><text class="cv${hl.has(k)?' w':''}" x="${X(v)}" y="${Y(v)}">${esc(k)}</text>`;
+    b+=`<circle class="cell${cls}${dim.has(k)?' dim':''}" cx="${X(v)}" cy="${Y(v)}" r="${R}"/><text class="cv${hl.has(k)?' w':''}${dim.has(k)?' dim':''}" x="${X(v)}" y="${Y(v)}">${esc(k)}</text>`;
     if(lab[k]!=null)b+=`<text class="tl" x="${X(v)}" y="${Y(v)+R+12}">${esc(String(lab[k]))}</text>`});
   const ps={};Object.entries(g.ptr||{}).forEach(([nm,v])=>{(ps[v]=ps[v]||[]).push(nm)});
   Object.entries(ps).forEach(([v,nm])=>{if(pos[v])b+=`<text class="pt" x="${X(v)}" y="${Y(v)-R-6}">${esc(nm.join(','))} ▼</text>`});

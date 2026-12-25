@@ -22,3 +22,52 @@ def go(op, cl, cur, st):
 go(0, 0, "", [])
 o.append(rec([], out=out, outname="ans", final=True, en="(()) and ()() — no invalid string was built.", hi="(()) aur ()() — koi invalid string nahi bani."))
 DRY = {"brute": {"input": "n = 2", "steps": b}, "optimal": {"input": "n = 2", "steps": o}}
+
+# ===== recursion-tree dry runs (rectree) =====
+from rectree import RT, board
+from treesim import lst
+try:
+    DRY
+except NameError:
+    DRY = {}
+def S(x): return "[" + ",".join(map(str, x)) + "]"
+
+n = 2
+t = RT("all 2ⁿ·² strings; ✓ = valid, ✗ = rejected at the leaf", spread=0.6)
+ans = []
+def allg(cur, edge):
+    t.call(cur or "·", edge=edge)
+    if len(cur) == 2 * n:
+        bal = 0; ok = True
+        for c in cur:
+            bal += 1 if c == "(" else -1
+            if bal < 0: ok = False
+        ok = ok and bal == 0
+        if ok: ans.append(cur)
+        t.snap(f"len 4: {cur} → " + ("valid, save" if ok else "invalid"), en="Check only at the leaf.", hi="Sirf leaf pe check.", title=cur, arrays=[lst(ans, "ans")], vars={"cur": cur})
+        t.ret("✓" if ok else "✗"); return
+    allg(cur + "(", "(")
+    allg(cur + ")", ")")
+    t.ret()
+t.snap("generate every string of length 4, check each", en="16 leaves.", hi="16 leaves.", title="start", cur=None)
+allg("", None)
+t.snap("only 2 of 16 are valid — lots of wasted work", en="(()) and ()().", hi="(()) aur ()().", final=True, arrays=[lst(ans, "ans")], cur=None)
+DRY["brute"] = {"input": "n = 2", "steps": t.steps()}
+t = RT("only valid prefixes are built; label = open/close")
+ans = []
+def go(o, c, cur, edge):
+    t.call(cur or "·", edge=edge, lab=f"{o}/{c}")
+    if len(cur) == 2 * n:
+        ans.append(cur)
+        t.snap(f"len 4 → save {cur}", en="Every leaf is valid.", hi="Har leaf valid.", title=f"save {cur}", arrays=[lst(ans, "ans", ok=[len(ans) - 1])], vars={"open": o, "close": c, "cur": cur})
+        t.ret("✓"); return
+    if o < n:
+        t.snap(f"cur = {cur or '∅'}: open {o} < n = {n} → add '('", en="Rule 1: open < n.", hi="Rule 1: open < n.", title=f"{cur or '·'} + (", arrays=[lst(ans, "ans")], vars={"open": o, "close": c, "cur": cur or "∅"})
+        go(o + 1, c, cur + "(", "(")
+    if c < o:
+        t.snap(f"cur = {cur}: close {c} < open {o} → add ')'", en="Rule 2: close < open.", hi="Rule 2: close < open.", title=f"{cur} + )", arrays=[lst(ans, "ans")], vars={"open": o, "close": c, "cur": cur})
+        go(o, c + 1, cur + ")", ")")
+    t.ret()
+go(0, 0, "", None)
+t.snap("only valid prefixes were ever built", en="2 leaves, both valid.", hi="2 leaves, dono valid.", final=True, arrays=[lst(ans, "ans")], cur=None)
+DRY["optimal"] = {"input": "n = 2", "steps": t.steps()}
