@@ -127,6 +127,8 @@ header p{margin:4px 0 0;color:var(--muted)}
 .codetabs button{padding:6px 14px;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .codetabs button[aria-pressed=true]{background:#0f1420;color:#fff;border-color:#0f1420}
 .codetabs+.pre{margin-top:0}.codetabs+.pre pre{border-top-left-radius:0}
+.dry .card.wide{grid-column:1/-1}
+.dry .card.wide .trees svg{max-width:100%;height:auto}
 .dry{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:10px 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .card.final{border-color:var(--done);box-shadow:inset 0 0 0 1px var(--done)}
@@ -463,7 +465,7 @@ function dryHtml(d){
   const keepLang=artLang;artLang='en';   // picture cards always in English
   d.steps.forEach((st,k)=>{
     const fin=st.final;
-    h+=`<div class="card${fin?' final':''}"><div class="sn">${fin?L('✅ Result','✅ Result'):L('Step ','Step ')+(k+1)}${st.title?' · '+esc(T(st.title)):''}</div>`;
+    h+=`<div class="card${fin?' final':''}${st.wide?' wide':''}"><div class="sn">${fin?L('✅ Result','✅ Result'):L('Step ','Step ')+(k+1)}${st.title?' · '+esc(T(st.title)):''}</div>`;
     if(st.trees)h+=treesHtml(st.trees);
     if(st.mat)h+=svgMatrix(st.mat);
     if(st.arrays)h+=svgArrays(st.arrays);

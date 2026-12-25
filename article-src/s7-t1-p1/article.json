@@ -1,0 +1,187 @@
+{
+ "title": "Recursion on Subsequences | Printing Subsequences",
+ "links": [
+  {
+   "name": "LeetCode 78",
+   "url": "https://leetcode.com/problems/subsets/"
+  },
+  {
+   "name": "Striver video: L6. Recursion on Subsequences",
+   "url": "https://www.youtube.com/watch?v=AxNNVECce8c"
+  }
+ ],
+ "problem": {
+  "en": "Given an array, print **all its subsequences**. A subsequence is any contiguous **or non-contiguous** sequence that **keeps the original order**. For n elements there are **2ⁿ** subsequences (the empty one included).\n\n```graph\n[{\"nodes\": [\"0\", \"1​\", \"2​​\", \"3​​​\", \"3​​​​\", \"2​​​​​\", \"3​​​​​​\", \"3​​​​​​​\", \"1​​​​​​​​\", \"2​​​​​​​​​\", \"3​​​​​​​​​​\", \"3​​​​​​​​​​​\", \"2​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​​\"], \"edges\": [[\"2​​\", \"3​​​\", \"+2\"], [\"2​​\", \"3​​​​\", \"✗\"], [\"1​\", \"2​​\", \"+1\"], [\"2​​​​​\", \"3​​​​​​\", \"+2\"], [\"2​​​​​\", \"3​​​​​​​\", \"✗\"], [\"1​\", \"2​​​​​\", \"✗\"], [\"0\", \"1​\", \"+3\"], [\"2​​​​​​​​​\", \"3​​​​​​​​​​\", \"+2\"], [\"2​​​​​​​​​\", \"3​​​​​​​​​​​\", \"✗\"], [\"1​​​​​​​​\", \"2​​​​​​​​​\", \"+1\"], [\"2​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​\", \"+2\"], [\"2​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​​\", \"✗\"], [\"1​​​​​​​​\", \"2​​​​​​​​​​​​\", \"✗\"], [\"0\", \"1​​​​​​​​\", \"✗\"]], \"pos\": {\"3​​​\": [0, 3], \"3​​​​\": [1, 3], \"2​​\": [0.5, 2], \"3​​​​​​\": [2, 3], \"3​​​​​​​\": [3, 3], \"2​​​​​\": [2.5, 2], \"1​\": [1.5, 1], \"3​​​​​​​​​​\": [4, 3], \"3​​​​​​​​​​​\": [5, 3], \"2​​​​​​​​​\": [4.5, 2], \"3​​​​​​​​​​​​​\": [6, 3], \"3​​​​​​​​​​​​​​\": [7, 3], \"2​​​​​​​​​​​​\": [6.5, 2], \"1​​​​​​​​\": [5.5, 1], \"0\": [3.5, 0]}, \"name\": \"recursion tree for [3, 1, 2]: node = index, label = ds, edge +x = pick, ✗ = not pick\", \"lab\": {\"0\": \"{}\", \"1​\": \"{3}\", \"2​​\": \"{3,1}\", \"3​​​\": \"{3,1,2}\", \"3​​​​\": \"{3,1}\", \"2​​​​​\": \"{3}\", \"3​​​​​​\": \"{3,2}\", \"3​​​​​​​\": \"{3}\", \"1​​​​​​​​\": \"{}\", \"2​​​​​​​​​\": \"{1}\", \"3​​​​​​​​​​\": \"{1,2}\", \"3​​​​​​​​​​​\": \"{1}\", \"2​​​​​​​​​​​​\": \"{}\", \"3​​​​​​​​​​​​​\": \"{2}\", \"3​​​​​​​​​​​​​​\": \"{}\"}}]\n```",
+  "hi": "Array diya hai, uske **saare subsequences** print karo. Subsequence = koi bhi contiguous **ya non-contiguous** sequence jo **original order maintain** kare. n elements ke **2ⁿ** subsequences hote hain (empty bhi gina).\n\n```graph\n[{\"nodes\": [\"0\", \"1​\", \"2​​\", \"3​​​\", \"3​​​​\", \"2​​​​​\", \"3​​​​​​\", \"3​​​​​​​\", \"1​​​​​​​​\", \"2​​​​​​​​​\", \"3​​​​​​​​​​\", \"3​​​​​​​​​​​\", \"2​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​​\"], \"edges\": [[\"2​​\", \"3​​​\", \"+2\"], [\"2​​\", \"3​​​​\", \"✗\"], [\"1​\", \"2​​\", \"+1\"], [\"2​​​​​\", \"3​​​​​​\", \"+2\"], [\"2​​​​​\", \"3​​​​​​​\", \"✗\"], [\"1​\", \"2​​​​​\", \"✗\"], [\"0\", \"1​\", \"+3\"], [\"2​​​​​​​​​\", \"3​​​​​​​​​​\", \"+2\"], [\"2​​​​​​​​​\", \"3​​​​​​​​​​​\", \"✗\"], [\"1​​​​​​​​\", \"2​​​​​​​​​\", \"+1\"], [\"2​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​\", \"+2\"], [\"2​​​​​​​​​​​​\", \"3​​​​​​​​​​​​​​\", \"✗\"], [\"1​​​​​​​​\", \"2​​​​​​​​​​​​\", \"✗\"], [\"0\", \"1​​​​​​​​\", \"✗\"]], \"pos\": {\"3​​​\": [0, 3], \"3​​​​\": [1, 3], \"2​​\": [0.5, 2], \"3​​​​​​\": [2, 3], \"3​​​​​​​\": [3, 3], \"2​​​​​\": [2.5, 2], \"1​\": [1.5, 1], \"3​​​​​​​​​​\": [4, 3], \"3​​​​​​​​​​​\": [5, 3], \"2​​​​​​​​​\": [4.5, 2], \"3​​​​​​​​​​​​​\": [6, 3], \"3​​​​​​​​​​​​​​\": [7, 3], \"2​​​​​​​​​​​​\": [6.5, 2], \"1​​​​​​​​\": [5.5, 1], \"0\": [3.5, 0]}, \"name\": \"recursion tree for [3, 1, 2]: node = index, label = ds, edge +x = pick, ✗ = not pick\", \"lab\": {\"0\": \"{}\", \"1​\": \"{3}\", \"2​​\": \"{3,1}\", \"3​​​\": \"{3,1,2}\", \"3​​​​\": \"{3,1}\", \"2​​​​​\": \"{3}\", \"3​​​​​​\": \"{3,2}\", \"3​​​​​​​\": \"{3}\", \"1​​​​​​​​\": \"{}\", \"2​​​​​​​​​\": \"{1}\", \"3​​​​​​​​​​\": \"{1,2}\", \"3​​​​​​​​​​​\": \"{1}\", \"2​​​​​​​​​​​​\": \"{}\", \"3​​​​​​​​​​​​​\": \"{2}\", \"3​​​​​​​​​​​​​​\": \"{}\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "arr = [3, 1, 2]",
+   "output": "[3,1,2] [3,1] [3,2] [3] [1,2] [1] [2] []",
+   "explain": {
+    "en": "8 = 2³ subsequences. [3,2] is valid (non-contiguous, order kept). [2,1] is NOT a subsequence — 2 comes after 1 in the array.",
+    "hi": "8 = 2³ subsequences. [3,2] valid hai (non-contiguous, order sahi). [2,1] subsequence NAHI — array me 2, 1 ke baad aata hai."
+   }
+  },
+  {
+   "input": "arr = [5]",
+   "output": "[5] []",
+   "explain": {
+    "en": "Pick 5 or don't — 2¹ = 2.",
+    "hi": "5 lo ya mat lo — 2¹ = 2."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n subarray     : sirf contiguous            → [3,1], [1,2], [3,1,2] ...\n subsequence  : contiguous ya gap wala, ORDER same → [3,2] bhi chalega, [2,3] nahi\n```\n**Pattern (the whole idea of the video):** every subsequence is just a choice per index.\n```\n [3, 2]  = take 3 | skip 1 | take 2\n [1, 2]  = skip 3 | take 1 | take 2\n []      = skip   | skip   | skip\n```\n**Cases at every index `ind`:**\n- **Case 1 — base:** `ind == n` → every index is decided → print `ds`, return.\n- **Case 2 — pick:** add `arr[ind]` to `ds`, recurse on `ind + 1`.\n- **Case 3 — not pick:** first **remove** what you added (back to the old `ds`), then recurse on `ind + 1`.\n\n**Why remove? (trial room example):** to try the next dress you must take off the current one. If `3` is still in `ds`, the \"not pick\" call would carry `[3]` instead of `[]` — wrong subsequence.",
+  "hi": "```\n subarray     : sirf contiguous            → [3,1], [1,2], [3,1,2] ...\n subsequence  : contiguous ya gap wala, ORDER same → [3,2] bhi chalega, [2,3] nahi\n```\n**Pattern (video ka poora idea):** har subsequence bas har index pe ek choice hai.\n```\n [3, 2]  = 3 lo | 1 chhodo | 2 lo\n [1, 2]  = 3 chhodo | 1 lo | 2 lo\n []      = chhodo | chhodo | chhodo\n```\n**Har index `ind` pe cases:**\n- **Case 1 — base:** `ind == n` → saare index decide → `ds` print, return.\n- **Case 2 — pick:** `arr[ind]` ko `ds` me add, `ind + 1` pe recursion.\n- **Case 3 — not pick:** pehle jo add kiya wo **remove** karo (purana `ds` wapas), phir `ind + 1` pe recursion.\n\n**Remove kyun? (trial room example):** agla kapda try karne ke liye pehna hua utaarna padta hai. Agar `3` abhi bhi `ds` me hai to \"not pick\" call `[]` ki jagah `[3]` le jaayegi — galat subsequence."
+ },
+ "approaches": [
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Pick / not pick recursion",
+    "hi": "Pick / not pick recursion"
+   },
+   "short": {
+    "en": "O(2ⁿ · n)",
+    "hi": "O(2ⁿ · n)"
+   },
+   "intuition": {
+    "en": "At every index make two calls: one where `arr[ind]` is in `ds` (pick) and one where it is not (not pick). When `ind` reaches `n`, `ds` holds one complete subsequence. Since each of the n indices has 2 choices, the tree has 2ⁿ leaves = 2ⁿ subsequences.",
+    "hi": "Har index pe do calls: ek jisme `arr[ind]` `ds` me hai (pick), ek jisme nahi (not pick). Jab `ind` `n` pe pahunche, `ds` me ek poora subsequence hai. n index × 2 choices → tree ke 2ⁿ leaves = 2ⁿ subsequences."
+   },
+   "algo": {
+    "en": [
+     "If ind == n: print ds, return.",
+     "ds.add(arr[ind]); f(ind + 1, ds)  ← pick",
+     "ds.removeLast(); f(ind + 1, ds)  ← not pick"
+    ],
+    "hi": [
+     "ind == n: ds print, return.",
+     "ds.add(arr[ind]); f(ind + 1, ds)  ← pick",
+     "ds.removeLast(); f(ind + 1, ds)  ← not pick"
+    ]
+   },
+   "oneLiner": {
+    "en": "Add → recurse → remove → recurse.",
+    "hi": "Add → recurse → remove → recurse."
+   },
+   "pseudo": "f(ind, ds):\n    if ind == n:\n        print(ds)\n        return\n    ds.add(arr[ind])        # pick\n    f(ind + 1, ds)\n    ds.removeLast()         # undo the pick\n    f(ind + 1, ds)          # not pick",
+   "tc": {
+    "v": "O(2ⁿ · n)",
+    "why": {
+     "en": "2ⁿ leaves (2 choices per index); printing/copying a subsequence costs up to n.",
+     "hi": "2ⁿ leaves (har index 2 choice); har subsequence print/copy max n."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "Recursion depth is n (index 0 → n), plus ds of size ≤ n (output not counted).",
+     "hi": "Recursion depth n (index 0 → n), aur ds ≤ n (output alag)."
+    }
+   },
+   "formula": {
+    "en": "**Why 2ⁿ:** each index independently says yes/no → 2 × 2 × … × 2 (n times). For [3,1,2]: 2 × 2 × 2 = 8. Level i of the tree has 2ⁱ nodes; total nodes = 2ⁿ⁺¹ − 1 = 15.",
+    "hi": "**2ⁿ kyun:** har index alag se haan/na bolta → 2 × 2 × … × 2 (n baar). [3,1,2]: 2 × 2 × 2 = 8. Tree ke level i pe 2ⁱ nodes; kul nodes = 2ⁿ⁺¹ − 1 = 15."
+   },
+   "approachBox": {
+    "en": {
+     "title": "har index pe 2 raaste",
+     "steps": [
+      [
+       "BASE",
+       "ind == n → print ds"
+      ],
+      [
+       "PICK",
+       "ds.add(arr[ind]), f(ind + 1)"
+      ],
+      [
+       "UNDO",
+       "ds.removeLast()"
+      ],
+      [
+       "SKIP",
+       "f(ind + 1) without it"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "har index pe 2 raaste",
+     "steps": [
+      [
+       "BASE",
+       "ind == n → ds print"
+      ],
+      [
+       "PICK",
+       "ds.add(arr[ind]), f(ind + 1)"
+      ],
+      [
+       "UNDO",
+       "ds.removeLast()"
+      ],
+      [
+       "SKIP",
+       "bina liye f(ind + 1)"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": false,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting to remove after the pick call",
+    "hi": "Pick call ke baad remove bhoolna"
+   },
+   "f": {
+    "en": "The not-pick branch then carries the picked element — you get [3,1,2] twice and never [].",
+    "hi": "Not-pick branch me picked element reh jaata — [3,1,2] do baar, [] kabhi nahi."
+   }
+  },
+  {
+   "m": {
+    "en": "Saving ds instead of a copy",
+    "hi": "Copy ki jagah ds save karna"
+   },
+   "f": {
+    "en": "ds keeps changing; in Java save `new ArrayList<>(ds)` (C++ push_back copies).",
+    "hi": "ds badalta rehta; Java me `new ArrayList<>(ds)` save karo (C++ push_back copy karta)."
+   }
+  },
+  {
+   "m": {
+    "en": "Base case ind > n",
+    "hi": "Base case ind > n"
+   },
+   "f": {
+    "en": "Index moves by exactly 1, so `ind == n` is enough.",
+    "hi": "Index exactly 1 badhta, `ind == n` kaafi."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Subsequence = any picks keeping order; 2ⁿ of them.",
+   "Template: base → pick → remove → not pick.",
+   "Swap the two calls to print not-pick first (empty set first).",
+   "Time O(2ⁿ·n), stack O(n)."
+  ],
+  "hi": [
+   "Subsequence = order rakhte hue koi bhi picks; 2ⁿ.",
+   "Template: base → pick → remove → not pick.",
+   "Dono calls ulte karo to not-pick pehle (empty pehle).",
+   "Time O(2ⁿ·n), stack O(n)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **arr = [3, 1, 2]**.\n1. **What do we want?** Every sequence we can make by keeping some elements in their original order.\n2. **Look at one answer:** [3, 2] = take index 0, skip index 1, take index 2. Every subsequence is such a take/skip pattern.\n3. **So at index 0 the world splits in two:** subsequences that contain 3 and ones that don't. Same split again at index 1, and at index 2 → 2 × 2 × 2 = 8 patterns.\n4. **Recursion does this naturally:** f(ind) calls f(ind+1) once with arr[ind] added and once without. At ind = 3 nothing is left to decide → print.\n5. **The remove step:** after the \"with 3\" side finishes, ds still holds 3 — take it out before exploring the \"without 3\" side. Time O(2ⁿ·n), stack O(n).",
+  "hi": "**arr = [3, 1, 2]** lo.\n1. **Chahiye kya?** Har wo sequence jo kuch elements original order me rakh ke ban sake.\n2. **Ek answer dekho:** [3, 2] = index 0 lo, index 1 chhodo, index 2 lo. Har subsequence aisa hi lo/chhodo pattern hai.\n3. **To index 0 pe duniya do hisso me:** jinme 3 hai aur jinme nahi. Index 1 pe phir split, index 2 pe phir → 2 × 2 × 2 = 8 patterns.\n4. **Recursion yahi karta:** f(ind), f(ind+1) ko ek baar arr[ind] ke saath aur ek baar bina call karta. ind = 3 pe decide karne ko kuch nahi → print.\n5. **Remove step:** \"3 ke saath\" wala side khatam hone pe ds me 3 abhi bhi hai — \"bina 3\" side se pehle use nikaalo. Time O(2ⁿ·n), stack O(n)."
+ }
+}

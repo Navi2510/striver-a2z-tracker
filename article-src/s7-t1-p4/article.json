@@ -1,0 +1,264 @@
+{
+ "title": "K-th Permutation Sequence",
+ "links": [
+  {
+   "name": "LeetCode 60",
+   "url": "https://leetcode.com/problems/permutation-sequence/"
+  },
+  {
+   "name": "Striver video: L18. K-th Permutation Sequence",
+   "url": "https://www.youtube.com/watch?v=wT7gcXLYoao"
+  }
+ ],
+ "problem": {
+  "en": "The set [1, 2, …, n] has n! permutations. Listed in **sorted (lexicographic)** order, return the **k-th** one as a string.\n\n```graph\n[{\"nodes\": [\"·\", \"1\", \"2\", \"3\", \"4\"], \"edges\": [[\"·\", \"1\"], [\"·\", \"2\"], [\"·\", \"3\"], [\"·\", \"4\"]], \"pos\": {\"·\": [1.5, 0], \"1\": [0, 1], \"2\": [1, 1], \"3\": [2, 1], \"4\": [3, 1]}, \"name\": \"n = 4: each first digit owns a block of 3! = 6 permutations (0-based ranks under each node)\", \"hl\": [\"3\"], \"lab\": {\"1\": \"0 – 5\", \"2\": \"6 – 11\", \"3\": \"12 – 17\", \"4\": \"18 – 23\"}}]\n```",
+  "hi": "[1, 2, …, n] ke n! permutations hain. **Sorted (lexicographic)** order me likho to **k-th** wala string ke roop me return karo.\n\n```graph\n[{\"nodes\": [\"·\", \"1\", \"2\", \"3\", \"4\"], \"edges\": [[\"·\", \"1\"], [\"·\", \"2\"], [\"·\", \"3\"], [\"·\", \"4\"]], \"pos\": {\"·\": [1.5, 0], \"1\": [0, 1], \"2\": [1, 1], \"3\": [2, 1], \"4\": [3, 1]}, \"name\": \"n = 4: each first digit owns a block of 3! = 6 permutations (0-based ranks under each node)\", \"hl\": [\"3\"], \"lab\": {\"1\": \"0 – 5\", \"2\": \"6 – 11\", \"3\": \"12 – 17\", \"4\": \"18 – 23\"}}]\n```"
+ },
+ "examples": [
+  {
+   "input": "n = 3, k = 3",
+   "output": "\"213\"",
+   "explain": {
+    "en": "Sorted: 123, 132, 213, 231, 312, 321 → 3rd is 213.",
+    "hi": "Sorted: 123, 132, 213, 231, 312, 321 → 3rd = 213."
+   }
+  },
+  {
+   "input": "n = 4, k = 17",
+   "output": "\"3412\"",
+   "explain": {
+    "en": "Permutations starting with 3 are ranks 13–18; the 17th is 3412.",
+    "hi": "3 se shuru hone wale ranks 13–18 hain; 17th = 3412."
+   }
+  }
+ ],
+ "understand": {
+  "en": "```\n n = 4 → 24 permutations, har first digit ke 3! = 6\n   1 _ _ _ : 0-based ranks  0 –  5\n   2 _ _ _ :                6 – 11\n   3 _ _ _ :               12 – 17   ← k = 17 → 0-based 16 yahan\n   4 _ _ _ :               18 – 23\n```\n**Cases of the solution:**\n- **Case 1 — 0-based k:** the k-th permutation is rank k − 1 (17 → 16).\n- **Case 2 — pick the digit:** block size = (remaining − 1)!; `k / blockSize` = index of the digit in the sorted remaining list (16 / 6 = 2 → digit 3).\n- **Case 3 — go inside the block:** `k = k % blockSize` (16 % 6 = 4), remove the digit, block size shrinks: `fact = fact / remaining`.\n- **Case 4 — stop** when no digits are left.",
+  "hi": "```\n n = 4 → 24 permutations, har first digit ke 3! = 6\n   1 _ _ _ : 0-based ranks  0 –  5\n   2 _ _ _ :                6 – 11\n   3 _ _ _ :               12 – 17   ← k = 17 → 0-based 16 yahan\n   4 _ _ _ :               18 – 23\n```\n**Solution ke cases:**\n- **Case 1 — 0-based k:** k-th permutation = rank k − 1 (17 → 16).\n- **Case 2 — digit chuno:** block size = (bache − 1)!; `k / blockSize` = sorted bache list me digit ka index (16 / 6 = 2 → digit 3).\n- **Case 3 — block ke andar jao:** `k = k % blockSize` (16 % 6 = 4), digit hatao, block chhota: `fact = fact / bache`.\n- **Case 4 — ruko** jab koi digit na bache."
+ },
+ "approaches": [
+  {
+   "key": "brute",
+   "level": "brute",
+   "name": {
+    "en": "Generate all, sort, pick index k − 1",
+    "hi": "Sab banao, sort, index k − 1"
+   },
+   "short": {
+    "en": "O(n! · n · log n!)",
+    "hi": "O(n! · n · log n!)"
+   },
+   "intuition": {
+    "en": "Use recursion (swap approach) to generate all n! permutations as strings, sort them, and return the one at index k − 1. Interviewers usually just want you to state it and its complexity before moving on.",
+    "hi": "Recursion (swap approach) se saare n! permutations strings me banao, sort karo, index k − 1 wala return. Interviewer aksar bas ye aur iski complexity sunna chahta, phir optimal."
+   },
+   "algo": {
+    "en": [
+     "Generate all permutations of \"12..n\".",
+     "Sort them.",
+     "Return all[k − 1]."
+    ],
+    "hi": [
+     "\"12..n\" ke saare permutations banao.",
+     "Sort karo.",
+     "all[k − 1] return."
+    ]
+   },
+   "oneLiner": {
+    "en": "All, sort, index.",
+    "hi": "Sab, sort, index."
+   },
+   "pseudo": "all = permutations(\"12..n\")\nsort(all)\nreturn all[k - 1]",
+   "tc": {
+    "v": "O(n! · n · log n!)",
+    "why": {
+     "en": "n! permutations (n each to copy) + sorting n! strings.",
+     "hi": "n! permutations (har copy n) + n! strings sort."
+    }
+   },
+   "sc": {
+    "v": "O(n! · n)",
+    "why": {
+     "en": "Stores every permutation.",
+     "hi": "Har permutation store."
+    }
+   },
+   "approachBox": {
+    "en": {
+     "title": "sab banao, sort",
+     "steps": [
+      [
+       "GEN",
+       "all n! permutations"
+      ],
+      [
+       "SORT",
+       "lexicographic order"
+      ],
+      [
+       "PICK",
+       "index k − 1"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "sab banao, sort",
+     "steps": [
+      [
+       "GEN",
+       "saare n! permutations"
+      ],
+      [
+       "SORT",
+       "lexicographic order"
+      ],
+      [
+       "PICK",
+       "index k − 1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "optimal",
+   "level": "optimal",
+   "name": {
+    "en": "Block math with factorials",
+    "hi": "Factorial se block math"
+   },
+   "short": {
+    "en": "O(n²)",
+    "hi": "O(n²)"
+   },
+   "intuition": {
+    "en": "All permutations starting with the same digit form a block of (n−1)! consecutive ranks. So k / (n−1)! tells the first digit; k % (n−1)! is the rank inside that block, among the remaining digits. Repeat with (n−2)!, … until no digits remain.",
+    "hi": "Same digit se shuru hone wale saare permutations (n−1)! consecutive ranks ka block banate. To k / (n−1)! pehla digit batata; k % (n−1)! us block ke andar (bache digits me) rank. (n−2)!, … ke saath repeat jab tak digit bache."
+   },
+   "algo": {
+    "en": [
+     "numbers = [1..n], fact = (n−1)!, k = k − 1.",
+     "Loop: ans += numbers[k / fact]; remove it.",
+     "    If empty → stop.",
+     "    k = k % fact; fact = fact / numbers.size()."
+    ],
+    "hi": [
+     "numbers = [1..n], fact = (n−1)!, k = k − 1.",
+     "Loop: ans += numbers[k / fact]; use hatao.",
+     "    Khaali → ruko.",
+     "    k = k % fact; fact = fact / numbers.size()."
+    ]
+   },
+   "oneLiner": {
+    "en": "Divide picks the digit, mod goes inside the block.",
+    "hi": "Divide digit chunta, mod block ke andar le jaata."
+   },
+   "pseudo": "numbers = [1..n]; fact = (n-1)!; k = k - 1\nwhile true:\n    ans += numbers[k / fact]\n    numbers.remove(k / fact)\n    if numbers empty: break\n    k = k % fact\n    fact = fact / numbers.size\nreturn ans",
+   "tc": {
+    "v": "O(n²)",
+    "why": {
+     "en": "n rounds; removing from the list costs O(n) each.",
+     "hi": "n rounds; list se remove har baar O(n)."
+    }
+   },
+   "sc": {
+    "v": "O(n)",
+    "why": {
+     "en": "The numbers list.",
+     "hi": "numbers list."
+    }
+   },
+   "formula": {
+    "en": "**Derivation on n = 4, k = 17:** k = 16 (0-based). Round 1: fact = 3! = 6 → 16 / 6 = 2 → numbers[2] = 3; k = 16 % 6 = 4; fact = 6 / 3 = 2. Round 2: numbers = [1,2,4] → 4 / 2 = 2 → 4; k = 0; fact = 2 / 2 = 1. Round 3: [1,2] → 0 / 1 = 0 → 1; k = 0; fact = 1 / 1 = 1. Round 4: [2] → 2. Answer 3412.",
+    "hi": "**n = 4, k = 17 pe derivation:** k = 16 (0-based). Round 1: fact = 3! = 6 → 16 / 6 = 2 → numbers[2] = 3; k = 16 % 6 = 4; fact = 6 / 3 = 2. Round 2: numbers = [1,2,4] → 4 / 2 = 2 → 4; k = 0; fact = 2 / 2 = 1. Round 3: [1,2] → 0 / 1 = 0 → 1; k = 0; fact = 1. Round 4: [2] → 2. Answer 3412."
+   },
+   "approachBox": {
+    "en": {
+     "title": "block math",
+     "steps": [
+      [
+       "ZERO",
+       "k = k − 1, fact = (n−1)!"
+      ],
+      [
+       "DIGIT",
+       "numbers[k / fact] → ans, remove"
+      ],
+      [
+       "INSIDE",
+       "k = k % fact, fact /= remaining"
+      ]
+     ]
+    },
+    "hi": {
+     "title": "block math",
+     "steps": [
+      [
+       "ZERO",
+       "k = k − 1, fact = (n−1)!"
+      ],
+      [
+       "DIGIT",
+       "numbers[k / fact] → ans, hatao"
+      ],
+      [
+       "ANDAR",
+       "k = k % fact, fact /= bache"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "compare": true,
+ "gotchas": [
+  {
+   "m": {
+    "en": "Forgetting k − 1",
+    "hi": "k − 1 bhoolna"
+   },
+   "f": {
+    "en": "Blocks are 0-based; with k = 17 directly you'd get 17 / 6 = 2 → right here by luck, but k = 18 would give 3 → wrong block.",
+    "hi": "Blocks 0-based; k = 17 seedha lo to 17 / 6 = 2 (yahan luck se sahi), par k = 18 pe 3 → galat block."
+   }
+  },
+  {
+   "m": {
+    "en": "Updating fact before removing",
+    "hi": "Remove se pehle fact update"
+   },
+   "f": {
+    "en": "fact must become (remaining − 1)! — divide by the size AFTER removal.",
+    "hi": "fact ko (bache − 1)! banana — remove ke BAAD size se divide."
+   }
+  },
+  {
+   "m": {
+    "en": "Recomputing factorial each round",
+    "hi": "Har round factorial dobara"
+   },
+   "f": {
+    "en": "Fine for n ≤ 9, but dividing the running fact is simpler.",
+    "hi": "n ≤ 9 pe theek, par chalte fact ko divide karna simple."
+   }
+  }
+ ],
+ "keyPoints": {
+  "en": [
+   "Same first digit → block of (n−1)! ranks.",
+   "digit index = k / fact, new k = k % fact.",
+   "Use 0-based k.",
+   "O(n²) instead of generating n! permutations."
+  ],
+  "hi": [
+   "Same first digit → (n−1)! ranks ka block.",
+   "digit index = k / fact, naya k = k % fact.",
+   "0-based k use karo.",
+   "n! permutations banane ki jagah O(n²)."
+  ]
+ },
+ "firstPrinciples": {
+  "en": "Take **n = 4, k = 17**.\n1. **What do we want?** The 17th permutation of 1234 in sorted order — without listing all 24.\n2. **Count by first digit:** fix the first digit → the other 3 digits make 3! = 6 orderings. So 1___ takes ranks 1–6, 2___ 7–12, 3___ 13–18, 4___ 19–24.\n3. **Rank 17 lies in 3___** → first digit 3. Using 0-based rank 16: 16 / 6 = 2 → the 3rd smallest digit = 3.\n4. **Inside 3___**, we need rank 16 % 6 = 4 (0-based) among the permutations of [1,2,4]. Each first digit now owns 2! = 2 → 4 / 2 = 2 → digit 4, rank 0 left → then 1, then 2.\n5. **Answer 3412** in n rounds — O(n²) because of list removals.",
+  "hi": "**n = 4, k = 17** lo.\n1. **Chahiye kya?** 1234 ka sorted order me 17th permutation — saare 24 likhe bina.\n2. **First digit se gino:** first digit fix → baaki 3 digits ke 3! = 6 orderings. To 1___ ranks 1–6, 2___ 7–12, 3___ 13–18, 4___ 19–24.\n3. **Rank 17, 3___ me** → first digit 3. 0-based rank 16: 16 / 6 = 2 → teesra sabse chhota digit = 3.\n4. **3___ ke andar** [1,2,4] ke permutations me rank 16 % 6 = 4 (0-based) chahiye. Ab har first digit ke 2! = 2 → 4 / 2 = 2 → digit 4, rank 0 bacha → phir 1, phir 2.\n5. **Answer 3412**, n rounds me — list removal ki wajah se O(n²)."
+ }
+}
