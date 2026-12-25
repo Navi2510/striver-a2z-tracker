@@ -55,6 +55,8 @@ header p{margin:4px 0 0;color:var(--muted)}
 .minibar i{display:block;height:100%;background:#fff}
 .body{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
 .sub{background:var(--surface2);color:var(--accentInk);font-weight:600;padding:8px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.sub.pre{background:transparent;color:var(--muted);font-weight:600;font-style:italic;border-top:1px dashed var(--line)}
+.q.preq .n{font-size:11px;color:var(--accentInk)}
 .sub span:last-child{font-family:var(--mono);font-weight:500;font-size:12px;white-space:nowrap}
 .q{display:grid;grid-template-columns:28px 1fr 60px 74px 48px 44px 44px;align-items:center;gap:8px;padding:7px 14px;border-top:1px solid var(--line)}
 .q .n{color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
@@ -211,21 +213,29 @@ try{const c=JSON.parse(localStorage.getItem(KEY)||'[]');done=new Set(c)}catch(e)
 try{rev=new Set(JSON.parse(localStorage.getItem('a2z-rev-v1')||'[]'))}catch(e){}
 try{const o=JSON.parse(localStorage.getItem('a2z-open')||'null');if(o)openSteps=new Set(o)}catch(e){}
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-DATA.forEach((s,si)=>{let k=0;s.subs.forEach((t,ti)=>t.qs.forEach((q,qi)=>{q.push(`s${si+1}-t${ti+1}-q${qi+1}`);q.push(YT[si+'-'+(k++)]||null)}))});
+const PRE={"6-1":{"title":"Prerequisite: Recursion on Subsequences","qs":[["Recursion on Subsequences | Printing Subsequences","LeetCode","https://leetcode.com/problems/subsets/","https://www.youtube.com/watch?v=AxNNVECce8c"]]},"6-2":{"title":"Prerequisite: Permutations","qs":[["Print all Permutations of a String/Array (Approach 1: visited array)","LeetCode","https://leetcode.com/problems/permutations/","https://www.youtube.com/watch?v=YK78FU5Ffjw"],["Print all Permutations of a String/Array (Approach 2: swapping)","LeetCode","https://leetcode.com/problems/permutations/","https://www.youtube.com/watch?v=f2ic2Rsc9pU"],["K-th Permutation Sequence","LeetCode","https://leetcode.com/problems/permutation-sequence/","https://www.youtube.com/watch?v=wT7gcXLYoao"]]}};
+Object.entries(PRE).forEach(([k,p])=>{const[si,ti]=k.split('-').map(Number);p.qs=p.qs.map((q,i)=>[q[0],q[1],q[2],`s${si+1}-t${ti+1}-p${i+1}`,q[3]])});
+const MAIN=new Set();
+DATA.forEach((s,si)=>{let k=0;s.subs.forEach((t,ti)=>t.qs.forEach((q,qi)=>{q.push(`s${si+1}-t${ti+1}-q${qi+1}`);q.push(YT[si+'-'+(k++)]||null);MAIN.add(q[3])}))});
+function rowHtml(q,num,cls){const d=done.has(q[3]);
+  return `<div class="q${d?' done':''}${cls||''}"><span class="n">${num}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
+        (q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Striver ka video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
+        `<label><input type="checkbox" data-id="${q[3]}" ${d?'checked':''} ${readOnly?'disabled':''} aria-label="${esc(q[0])} done"></label><button class="star" data-rev="${q[3]}" aria-pressed="${rev.has(q[3])}" ${readOnly?'disabled':''} aria-label="${esc(q[0])} revision">${rev.has(q[3])?'★':'☆'}</button></div>`;
+}
 function render(){
   const ql=query.trim().toLowerCase();let html='';
   DATA.forEach((s,si)=>{
     const all=s.subs.flatMap(t=>t.qs);const dn=all.filter(q=>done.has(q[3])).length;
     let inner='';
-    s.subs.forEach(t=>{
+    s.subs.forEach((t,ti)=>{
+      const pre=PRE[si+'-'+ti];
+      if(pre){const pr=pre.qs.filter(q=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||q[0].toLowerCase().includes(ql)));
+        if(pr.length){inner+=`<div class="sub pre"><span>${esc(pre.title)}</span><span>${pre.qs.filter(q=>done.has(q[3])).length}/${pre.qs.length}</span></div>`;pr.forEach(q=>{inner+=rowHtml(q,'P'+q[3].split('-p')[1],' preq')})}}
       const rows=t.qs.map((q,qi)=>[q,qi]).filter(([q])=>(!onlyPending||!done.has(q[3]))&&(!onlyRev||rev.has(q[3]))&&(!ql||q[0].toLowerCase().includes(ql)));
       if(!rows.length)return;
       const td=t.qs.filter(q=>done.has(q[3])).length;
       inner+=`<div class="sub"><span>${esc(t.title.replace(/\s*\(\d+\)$/,''))}</span><span>${td}/${t.qs.length}</span></div>`;
-      rows.forEach(([q,qi])=>{const d=done.has(q[3]);
-        inner+=`<div class="q${d?' done':''}"><span class="n">${qi+1}</span><span class="nm">${esc(q[0])}</span>`+(ARTS.has(q[3])?`<a class="art-ic" href="#a/${q[3]}" target="_blank" rel="noopener" aria-label="${esc(q[0])} article" title="Read the article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></a>`:'<span class="novid">–</span>')+
-        (q[2]?`<a class="${esc(q[1])}" href="${esc(q[2])}" target="_blank" rel="noopener">${esc(q[1])}</a>`:'<span></span>')+(q[4]?`<a class="yt" href="${esc(q[4])}" target="_blank" rel="noopener" aria-label="${esc(q[0])} video" title="Striver ka video"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e62117"/><path d="M9.6 4.8v7.4l6.2-3.7z" fill="#fff"/></svg></a>`:'<span class="novid">–</span>')+
-        `<label><input type="checkbox" data-id="${q[3]}" ${d?'checked':''} ${readOnly?'disabled':''} aria-label="${esc(q[0])} done"></label><button class="star" data-rev="${q[3]}" aria-pressed="${rev.has(q[3])}" ${readOnly?'disabled':''} aria-label="${esc(q[0])} revision">${rev.has(q[3])?'★':'☆'}</button></div>`});
+      rows.forEach(([q,qi])=>{inner+=rowHtml(q,qi+1)});
     });
     if(!inner&&(ql||onlyPending||onlyRev))return;
     const rc=all.filter(q=>rev.has(q[3])).length;
@@ -233,7 +243,7 @@ function render(){
     html+=`<section class="step${open?'':' closed'}"><button class="stephd" data-step="${si}" aria-expanded="${!!open}"><span class="chev">▾</span><span class="t">${esc(s.title)}</span><span class="minibar"><i style="width:${all.length?dn/all.length*100:0}%"></i></span><span class="c">${rc?'★'+rc+' · ':''}${dn}/${all.length}</span></button><div class="body"><div class="colhd"><span>#</span><span>Problem</span><span>Article</span><span>Link</span><span>Video</span><span>Done</span><span>Rev</span></div>${inner||'<div class="empty">All done 🔥</div>'}</div></section>`;
   });
   $('list').innerHTML=html||'<div class="empty">Nothing found.</div>';
-  const n=done.size;$('doneN').textContent=n;$('pct').textContent=Math.round(n/453*100)+'%';$('barI').style.width=(n/453*100)+'%';$('revN').textContent='★ '+rev.size+(rev.size===1?' question':' questions')+' to revise';
+  const n=[...done].filter(x=>MAIN.has(x)).length;$('doneN').textContent=n;$('pct').textContent=Math.round(n/453*100)+'%';$('barI').style.width=(n/453*100)+'%';$('revN').textContent='★ '+rev.size+(rev.size===1?' question':' questions')+' to revise';
 }
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify([...done]));localStorage.setItem('a2z-rev-v1',JSON.stringify([...rev]))}catch(e){}}
 // ================= Supabase config: your project URL and key =================
